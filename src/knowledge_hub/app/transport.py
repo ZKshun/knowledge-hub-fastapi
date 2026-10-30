@@ -3,6 +3,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from knowledge_hub.app.body_reader import prepare_request_body
 from knowledge_hub.app.responses import LegacyJSONResponse
 from knowledge_hub.integrations.http.errors import BodyDecodingError
+from knowledge_hub.modules.documents.transport import normalize_document_path
 
 
 class LegacyTransportMiddleware:
@@ -13,11 +14,7 @@ class LegacyTransportMiddleware:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        path = scope["path"]
-        if path.split("/")[1:2] and path.split("/")[1].lower() == "documents":
-            scope["legacy_original_path"] = path
-            normalized = "/documents" + path[len("/documents") :]
-            scope["path"] = normalized[:-1] if normalized.endswith("/") else normalized
+        normalize_document_path(scope)
         try:
             prepared, body = await prepare_request_body(scope, receive)
         except BodyDecodingError as error:

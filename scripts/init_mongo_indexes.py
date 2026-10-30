@@ -7,7 +7,7 @@ from pymongo.asynchronous.collection import AsyncCollection
 
 from knowledge_hub.core.config import Settings
 from knowledge_hub.integrations.mongodb.client import MongoDatabase
-from knowledge_hub.modules.documents.infrastructure.content_record import DocumentContentRecord
+from knowledge_hub.modules.documents.storage_models import DocumentContentRecord
 
 
 async def initialize_indexes(collection: AsyncCollection[DocumentContentRecord]) -> None:

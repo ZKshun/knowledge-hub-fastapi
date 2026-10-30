@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.domain.document import Document, DocumentDetail
+from knowledge_hub.modules.documents.models import Document, DocumentDetail
 
 
 class ProcessStopped(BaseException):

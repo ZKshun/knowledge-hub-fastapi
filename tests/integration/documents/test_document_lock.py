@@ -5,7 +5,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure.document_lock import DocumentLock
+from knowledge_hub.modules.documents.operations import DocumentLock
 from tests.integration.documents.conftest import Databases
 
 

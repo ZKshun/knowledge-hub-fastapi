@@ -4,8 +4,7 @@ from uuid import UUID
 from bson import ObjectId
 from sqlalchemy import select
 
-from knowledge_hub.modules.documents.infrastructure.document_row import DocumentRow
-from knowledge_hub.modules.documents.infrastructure.operation_row import OperationRow
+from knowledge_hub.modules.documents.storage_models import DocumentRow, OperationRow
 from scripts.init_mongo_indexes import initialize_indexes
 from scripts.legacy_v1.database import BIGINT_COLUMNS
 

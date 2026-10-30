@@ -3,11 +3,16 @@ from datetime import UTC, datetime
 
 import pytest
 
-from knowledge_hub.core.errors import DocumentNotFound, InvalidDocumentChange
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.application.commands.update_document import update_document
-from knowledge_hub.modules.documents.domain.commands import DocumentMutation, UpdateDocumentCommand
-from knowledge_hub.modules.documents.domain.document import Document, DocumentDetail, DocumentStatus
+from knowledge_hub.modules.documents.errors import DocumentNotFound, InvalidDocumentChange
+from knowledge_hub.modules.documents.models import (
+    Document,
+    DocumentDetail,
+    DocumentMutation,
+    DocumentStatus,
+    UpdateDocumentCommand,
+)
+from knowledge_hub.modules.documents.service import update_document
 
 OLD = datetime(2026, 1, 1, tzinfo=UTC)
 NOW = datetime(2026, 1, 2, 0, 0, 0, 123456, tzinfo=UTC)

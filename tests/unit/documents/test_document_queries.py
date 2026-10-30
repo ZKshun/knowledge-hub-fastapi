@@ -2,12 +2,15 @@ from datetime import UTC, datetime
 
 import pytest
 
-from knowledge_hub.core.errors import DocumentNotFound
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.application.queries.get_document import get_document
-from knowledge_hub.modules.documents.application.queries.list_documents import list_documents
-from knowledge_hub.modules.documents.domain.commands import DocumentQuery
-from knowledge_hub.modules.documents.domain.document import Document, DocumentDetail, DocumentPage
+from knowledge_hub.modules.documents.errors import DocumentNotFound
+from knowledge_hub.modules.documents.models import (
+    Document,
+    DocumentDetail,
+    DocumentPage,
+    DocumentQuery,
+)
+from knowledge_hub.modules.documents.service import get_document, list_documents
 
 
 class ReadingStore:

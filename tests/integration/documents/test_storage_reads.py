@@ -9,10 +9,10 @@ from pymongo.errors import DuplicateKeyError
 from sqlalchemy import text
 
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.domain.commands import DocumentQuery
-from knowledge_hub.modules.documents.infrastructure.content_repository import ContentRepository
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
-from knowledge_hub.modules.documents.infrastructure.mappers import make_content_record
+from knowledge_hub.modules.documents.models import DocumentQuery
+from knowledge_hub.modules.documents.repositories import ContentRepository
+from knowledge_hub.modules.documents.storage_models import make_content_record
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from scripts.init_mongo_indexes import initialize_indexes
 from scripts.legacy_v1.runner import MONGO_URI
 from tests.integration.documents.conftest import Databases

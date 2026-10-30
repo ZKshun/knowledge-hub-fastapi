@@ -1,8 +1,8 @@
 import pytest
 
-from knowledge_hub.core.errors import DocumentNotFound
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.application.commands.delete_document import delete_document
+from knowledge_hub.modules.documents.errors import DocumentNotFound
+from knowledge_hub.modules.documents.service import delete_document
 
 
 class DeletingStore:

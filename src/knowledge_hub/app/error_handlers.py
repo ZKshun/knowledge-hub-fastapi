@@ -3,9 +3,10 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 
 from knowledge_hub.app.responses import LegacyJSONResponse
-from knowledge_hub.core.errors import ApplicationError, DocumentContentNotFound, DocumentNotFound
+from knowledge_hub.core.errors import ApplicationError
 from knowledge_hub.core.logging import log_failure
-from knowledge_hub.modules.documents.api.validation import LegacyValidationError
+from knowledge_hub.modules.documents.errors import DocumentContentNotFound, DocumentNotFound
+from knowledge_hub.modules.documents.schemas import LegacyValidationError
 
 
 async def application_error(request: Request, error: Exception) -> LegacyJSONResponse:
