@@ -1,5 +1,7 @@
 # v1 文档服务验收记录
 
+> 2026-10-30 模块整理：文档模块按功能压平，取消固定文件行数门禁；隔离双库完整测试 **441 passed、0 skipped、94.31%**。原 451 项中的 10 项专门验证已移除的行数门禁，历史证据保留如下；最终整理和合并状态见[当前状态](../../refactor/status.md)。
+
 > 2026-10-30托管补充：`main`和`v1`已推送至[公开GitHub仓库](https://github.com/ZKshun/knowledge-hub-fastapi)，首次[云端CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/40994987091)成功。下文原验收现场为2026-10-29；文末记录新增云端证据。
 
 - 日期与执行者：2026-10-29，Codex；状态：**merged，本地main已核对**。

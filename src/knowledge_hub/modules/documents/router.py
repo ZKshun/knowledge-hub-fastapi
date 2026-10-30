@@ -1,32 +1,58 @@
-from typing import Annotated
+from dataclasses import dataclass
+from typing import Annotated, cast
 
-from fastapi import APIRouter, Body
+from fastapi import APIRouter, Body, Depends, Request
 
+from knowledge_hub.core.clock import Clock
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.api.dependencies import QueryInput, Services
-from knowledge_hub.modules.documents.api.mappers import (
+from knowledge_hub.core.ids import IdGenerator
+from knowledge_hub.modules.documents.models import DocumentStore
+from knowledge_hub.modules.documents.schemas import (
+    CreateDocumentRequest,
+    DeleteDocumentResponse,
+    DocumentPageResponse,
+    DocumentQueryRequest,
+    DocumentResponse,
+    ErrorResponse,
+    UpdateDocumentRequest,
     create_command,
     document_query,
     document_response,
     page_response,
+    query_parameters,
     update_command,
 )
-from knowledge_hub.modules.documents.api.query_schema import query_parameters
-from knowledge_hub.modules.documents.api.requests import (
-    CreateDocumentRequest,
-    UpdateDocumentRequest,
+from knowledge_hub.modules.documents.service import (
+    create_document,
+    delete_document,
+    get_document,
+    list_documents,
+    update_document,
 )
-from knowledge_hub.modules.documents.api.responses import (
-    DeleteDocumentResponse,
-    DocumentPageResponse,
-    DocumentResponse,
-    ErrorResponse,
-)
-from knowledge_hub.modules.documents.application.commands.create_document import create_document
-from knowledge_hub.modules.documents.application.commands.delete_document import delete_document
-from knowledge_hub.modules.documents.application.commands.update_document import update_document
-from knowledge_hub.modules.documents.application.queries.get_document import get_document
-from knowledge_hub.modules.documents.application.queries.list_documents import list_documents
+
+
+@dataclass(frozen=True, slots=True)
+class DocumentServices:
+    store: DocumentStore
+    ids: IdGenerator
+    clock: Clock
+
+
+def get_services(request: Request) -> DocumentServices:
+    return cast(DocumentServices, request.app.state.document_services)
+
+
+def parse_query(request: Request) -> DocumentQueryRequest:
+    data: dict[str, object] = {}
+    for key in request.query_params:
+        values = request.query_params.getlist(key)
+        data[key] = values[0] if len(values) == 1 else values
+    return DocumentQueryRequest.model_validate(data)
+
+
+Services = Annotated[DocumentServices, Depends(get_services)]
+QueryInput = Annotated[DocumentQueryRequest, Depends(parse_query)]
+
 
 router = APIRouter(
     prefix="/documents",

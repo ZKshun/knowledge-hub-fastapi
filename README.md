@@ -63,7 +63,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | 下一步做什么、什么还没做 | [当前状态](docs/refactor/status.md) |
 | 各版本功能与验收出口 | [v1–v21 路线图](docs/refactor/roadmap.md) |
 | 代码存在哪里、怎样依赖 | [架构与目录](docs/refactor/architecture.md) |
-| 命名、排版、类型和文件行数 | [代码规范](docs/refactor/code-standards.md) |
+| 命名、排版、类型和模块职责 | [代码规范](docs/refactor/code-standards.md) |
 | 接口、数据、MQ、流式如何兼容 | [兼容策略](docs/refactor/compatibility.md)、[契约入口](docs/contracts/README.md) |
 | Agent 开发、验证、恢复和交接 | [开发 SOP](docs/refactor/agent-sop.md) |
 | 已确认的规则及其来源 | [决策记录](docs/refactor/decisions.md) |
@@ -107,7 +107,6 @@ uv run --locked python -m knowledge_hub.main --env-file .env.local
 uv run --locked ruff format --check .
 uv run --locked ruff check .
 uv run --locked mypy src scripts migrations tests/contract/comparison.py
-uv run --locked python scripts/check_file_limits.py
 $env:KH_RUN_STORAGE_DB_TESTS='1'
 $env:KH_RUN_LEGACY_DB_TESTS='1'
 uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85

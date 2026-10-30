@@ -2,7 +2,7 @@
 
 这是一堂“用 FastAPI 完成第一个知识库后端模块”的课。学完本版，应能沿着一次文档请求，指出请求在哪里校验、业务规则在哪里执行、两种数据库分别保存什么，以及写到一半失败时如何收尾。v1 已完成的是**文档服务**；上传、解析、检索和 RAG 问答属于[后续版本](../../refactor/roadmap.md)。
 
-本讲义讲实现思路和代码入口；逐例运行记录、命令与测试边界见[验收记录](acceptance.md)。本次只改讲义，没有重跑业务测试。
+本讲义讲实现思路和当前代码入口；原 v1 逐例运行记录、命令与测试边界见[验收记录](acceptance.md)。后续模块整理的验证进度见[当前状态](../../refactor/status.md)。
 
 ## 1. 本版学会了哪些需求闭环
 
@@ -25,7 +25,7 @@
 
 ## 2. 文件树：到哪里读代码
 
-把项目想成一条流水线：**外层接 HTTP，中间做业务，内层访问存储**。先看目录职责，再顺着第 3 节的图打开文件；不需要逐个读完 259 个文件。
+把项目想成一条流水线：**外层接 HTTP，中间做业务，内层访问存储**。文档模块已按功能压平，同类代码可以在相邻文件中找到。
 
 ```text
 knowledge-hub-fastapi/
@@ -41,16 +41,16 @@ knowledge-hub-fastapi/
 │   ├── integrations/postgres/             SQLAlchemy 连接与会话
 │   ├── integrations/mongodb/              PyMongo Async 客户端
 │   └── modules/documents/
-│       ├── api/                           路由、Pydantic 模型、依赖与映射
-│       ├── application/commands/          创建、修改、删除用例
-│       ├── application/queries/           详情、分页用例
-│       ├── application/ports.py           应用层要求的存储接口
-│       ├── domain/                        文档数据与纯文本规则
-│       └── infrastructure/                双库仓储、写入协调、日志与恢复
+│       ├── router.py / schemas.py         路由、依赖、请求响应与映射
+│       ├── service.py / models.py         文档业务动作、数据和存储协议
+│       ├── store.py / repositories.py     双库存储入口和数据库访问
+│       ├── storage_models.py              双库存储记录、映射与写入计划
+│       ├── operations.py / writes.py      操作日志、文档锁和双库写入
+│       ├── recovery.py                    故障核对和补偿恢复
+│       └── errors.py / transport.py       文档异常与路径兼容
 ├── migrations/versions/0001_documents.py PostgreSQL 表结构
 ├── scripts/init_mongo_indexes.py         MongoDB 索引初始化
 ├── scripts/recover_document_operations.py 未决操作恢复命令
-├── scripts/check_file_limits.py          Python 单文件行数门禁
 ├── deploy/compose.test.yml               隔离的测试双库
 ├── tests/{unit,integration,contract,e2e}/ 规则、真实库、接口契约、完整用户路径
 ├── tests/fixtures/                     固定请求/响应与数据库样本
@@ -62,13 +62,13 @@ knowledge-hub-fastapi/
 
 - 相对初始空 `main`（`5e43438`），v1 新增 **259** 个受版本控制文件，没有在该基准上修改既有文件。树里合并展示了重复的 `__init__.py` 与测试样本。
 - v1 验收合并后，新增了本讲义，并修改 README、AGENTS、SOP、状态、决策、模板和验收等文档。
-- 后续讲义调整只涉及文档；业务代码、迁移、测试及依赖锁没有随报告改动。
+- 后续按用户要求整理了 V1 代码模块，相关测试导入、工程规则和本讲义同步调整；详情以[当前状态](../../refactor/status.md)和工作日志为准。
 
 **建议的阅读顺序**：
 
-1. 读 [router.py](../../../src/knowledge_hub/modules/documents/api/router.py)，找到五个 HTTP 入口。
-2. 读 [create_document.py](../../../src/knowledge_hub/modules/documents/application/commands/create_document.py)，看创建用例如何处理业务规则。
-3. 读 [document_store.py](../../../src/knowledge_hub/modules/documents/infrastructure/document_store.py)，看双库存储如何落地。
+1. 读 [router.py](../../../src/knowledge_hub/modules/documents/router.py)，找到五个 HTTP 入口。
+2. 读 [service.py](../../../src/knowledge_hub/modules/documents/service.py)，看创建用例如何处理业务规则。
+3. 读 [store.py](../../../src/knowledge_hub/modules/documents/store.py)，看双库存储如何落地。
 
 先建立请求主线，再研究恢复细节。
 
@@ -95,9 +95,9 @@ flowchart TD
 **这里的 FastAPI 知识点**：
 
 - **应用装配**：[factory.py](../../../src/knowledge_hub/app/factory.py) 创建应用，挂载中间件、异常处理和路由。
-- **路由**：[router.py](../../../src/knowledge_hub/modules/documents/api/router.py) 用装饰器声明路径与 HTTP 方法。
-- **依赖注入**：[dependencies.py](../../../src/knowledge_hub/modules/documents/api/dependencies.py) 用 `Depends` 注入存储、时钟和 ID 生成器。
-- **请求和响应模型**：[requests.py](../../../src/knowledge_hub/modules/documents/api/requests.py) 用 Pydantic 描述输入；[responses.py](../../../src/knowledge_hub/modules/documents/api/responses.py) 把内部 `snake_case` 映射为外部 `camelCase`。
+- **路由**：[router.py](../../../src/knowledge_hub/modules/documents/router.py) 用装饰器声明路径与 HTTP 方法。
+- **依赖注入**：[router.py](../../../src/knowledge_hub/modules/documents/router.py) 用 `Depends` 注入存储、时钟和 ID 生成器。
+- **请求和响应模型**：[schemas.py](../../../src/knowledge_hub/modules/documents/schemas.py) 用 Pydantic 描述输入，并把内部 `snake_case` 映射为外部 `camelCase`。
 
 **为什么还有协议适配层**：FastAPI 默认的校验错误、JSON 编码和请求体解析不一定等于项目已有接口。
 
@@ -107,40 +107,40 @@ flowchart TD
 
 ### 3.2 文档生命周期：创建、读取、修改、删除各做什么
 
-应用层的一个函数对应一个动作。例如 `create_document()` 接受已经校验过的命令，产生 ID、默认草稿状态、字数和时间，然后调用 `DocumentStore`；它不认识 FastAPI 的 `Request`，也不自己写 SQL。`DocumentStore` 是应用层定义的接口，实际的 PostgreSQL + MongoDB 实现在基础设施层。
+应用层的一个函数对应一个动作。例如 `create_document()` 接受已经校验过的命令，产生 ID、默认草稿状态、字数和时间，然后调用 `DocumentStore`；它不认识 FastAPI 的 `Request`，也不自己写 SQL。`DocumentStore` 是业务代码使用的存储协议，实际的 PostgreSQL + MongoDB 实现在存储文件中。
 
 ```mermaid
 flowchart TD
     classDef default font-size:20px;
     A["发起：五个 /documents 操作"] --> B["api：请求映射与响应映射"]
-    B --> C["application：一项动作一个用例"]
-    C --> D["domain：文档状态、字数等规则"]
+    B --> C["service：文档业务用例"]
+    C --> D["models：文档状态、字数等规则"]
     C --> E["DocumentStore 接口"]
-    E --> F["infrastructure：SQL / Mongo 仓储"]
+    E --> F["store / repositories：SQL / Mongo 仓储"]
     F --> G["结束：创建201、读取/修改/删除200；删除后404"]
 ```
 
 五个操作的具体流转：
 
-1. **创建** `POST /documents`：[create_document.py](../../../src/knowledge_hub/modules/documents/application/commands/create_document.py) 计算 ID、默认值和字数；存储层保存元数据与正文；接口返回包含字符串 ID、标题和正文的 201 响应。
-2. **列表** `GET /documents`：[list_documents.py](../../../src/knowledge_hub/modules/documents/application/queries/list_documents.py) 交给 SQL 仓储筛选、排序和分页；接口返回 `items`、`total`、`page` 和 `pageSize`，不读取 Mongo 正文。
-3. **详情** `GET /documents/{id}`：[get_document.py](../../../src/knowledge_hub/modules/documents/application/queries/get_document.py) 按 ID 找 SQL 元数据，再用 `contentId` 取 Mongo 正文并拼成详情；文档不存在时返回 404。
-4. **修改** `PATCH /documents/{id}`：[update_document.py](../../../src/knowledge_hub/modules/documents/application/commands/update_document.py) 按明确提交的字段改值，并区分“未提交”和“提交 null”。显式提交 `content` 时，即使文本未变，正文版本也会加 1。
-5. **软删除** `DELETE /documents/{id}`：[delete_document.py](../../../src/knowledge_hub/modules/documents/application/commands/delete_document.py) 触发双库删除标记并保留记录；之后列表不展示该文档，详情返回 404。
+1. **创建** `POST /documents`：[service.py](../../../src/knowledge_hub/modules/documents/service.py) 计算 ID、默认值和字数；存储层保存元数据与正文；接口返回包含字符串 ID、标题和正文的 201 响应。
+2. **列表** `GET /documents`：[service.py](../../../src/knowledge_hub/modules/documents/service.py) 交给 SQL 仓储筛选、排序和分页；接口返回 `items`、`total`、`page` 和 `pageSize`，不读取 Mongo 正文。
+3. **详情** `GET /documents/{id}`：[service.py](../../../src/knowledge_hub/modules/documents/service.py) 按 ID 找 SQL 元数据，再用 `contentId` 取 Mongo 正文并拼成详情；文档不存在时返回 404。
+4. **修改** `PATCH /documents/{id}`：[service.py](../../../src/knowledge_hub/modules/documents/service.py) 按明确提交的字段改值，并区分“未提交”和“提交 null”。显式提交 `content` 时，即使文本未变，正文版本也会加 1。
+5. **软删除** `DELETE /documents/{id}`：[service.py](../../../src/knowledge_hub/modules/documents/service.py) 触发双库删除标记并保留记录；之后列表不展示该文档，详情返回 404。
 
 这里最值得练习的是**职责边界**：
 
 - **路由**负责 HTTP 请求与响应。
 - **应用用例**负责具体业务动作。
-- **领域模型**：[document.py](../../../src/knowledge_hub/modules/documents/domain/document.py) 保存不依赖框架的文档数据。
-- **存储实现**：[document_store.py](../../../src/knowledge_hub/modules/documents/infrastructure/document_store.py) 实现文档存取。
+- **领域模型**：[models.py](../../../src/knowledge_hub/modules/documents/models.py) 保存不依赖框架的文档数据。
+- **存储实现**：[store.py](../../../src/knowledge_hub/modules/documents/store.py) 实现文档存取。
 
 [连续 E2E 测试](../../../tests/e2e/test_document_lifecycle.py)把这些操作连起来，验证用户看到的结果和数据库实际状态一致。
 
 **两个容易忽略的规则**：
 
 - **文档 ID**：外部 ID 是十进制字符串，生成逻辑集中在 [ids.py](../../../src/knowledge_hub/core/ids.py)。
-- **文本计算**：字数与正文摘要遵循原有 JavaScript 文本语义，纯计算放在 [text_metrics.py](../../../src/knowledge_hub/modules/documents/domain/text_metrics.py)。
+- **文本计算**：字数与正文摘要遵循原有 JavaScript 文本语义，纯计算放在 [models.py](../../../src/knowledge_hub/modules/documents/models.py)。
 
 因此路由无需知道雪花 ID 位布局，也无需在每个接口复制文本算法。
 
@@ -180,8 +180,8 @@ PostgreSQL 和 MongoDB 各有自己的事务，不能假设写完 Mongo 就一�
 ```mermaid
 flowchart TD
     classDef default font-size:20px;
-    A["发起：创建 / 修改 / 删除"] --> B["PG 先提交 prepared 操作日志"]
-    B --> C["文档锁；业务事务锁住日志行"]
+    A["发起：创建 / 修改 / 删除"] --> B["获取单文档锁"]
+    B --> C["PG 提交 prepared 日志，业务事务锁住日志行"]
     C --> D["按版本和操作 ID 写 Mongo"]
     D --> E["PG 元数据 + completed 同事务提交"]
     E --> F["结束：返回用户结果"]
@@ -195,10 +195,10 @@ flowchart TD
 
 **实现步骤与代码入口**：
 
-1. **记录操作**：[operation_journal.py](../../../src/knowledge_hub/modules/documents/infrastructure/operation_journal.py) 先持久保存操作身份和恢复依据。
-2. **保护并发**：[document_lock.py](../../../src/knowledge_hub/modules/documents/infrastructure/document_lock.py) 避免同一文档的并发写入互相干扰。
-3. **组织写入**：[write_coordinator.py](../../../src/knowledge_hub/modules/documents/infrastructure/write_coordinator.py) 和 [mutation_writer.py](../../../src/knowledge_hub/modules/documents/infrastructure/mutation_writer.py) 协调双库写入。Mongo 条件写入比较版本和操作 ID，避免覆盖较新的数据。
-4. **核对与恢复**：[recovery.py](../../../src/knowledge_hub/modules/documents/infrastructure/recovery.py) 判断应保留结果还是补偿；创建失败时留下内部空标记，阻止迟到的插入再次制造孤立正文。
+1. **记录操作**：[operations.py](../../../src/knowledge_hub/modules/documents/operations.py) 先持久保存操作身份和恢复依据。
+2. **保护并发**：[operations.py](../../../src/knowledge_hub/modules/documents/operations.py) 避免同一文档的并发写入互相干扰。
+3. **组织写入**：[writes.py](../../../src/knowledge_hub/modules/documents/writes.py) 协调双库写入。Mongo 条件写入比较版本和操作 ID，避免覆盖较新的数据。
+4. **核对与恢复**：[recovery.py](../../../src/knowledge_hub/modules/documents/recovery.py) 判断应保留结果还是补偿；创建失败时留下内部空标记，阻止迟到的插入再次制造孤立正文。
 
 **一次操作的可能结果**：
 
@@ -226,7 +226,7 @@ flowchart TD
 2. [factory.py](../../../src/knowledge_hub/app/factory.py)：装配 FastAPI 应用。
 3. [lifespan.py](../../../src/knowledge_hub/app/lifespan.py)：管理数据库等资源的启动和关闭。
 4. [README](../../../README.md)：提供锁定安装、初始化、启动和测试命令。
-5. [质量工作流](../../../.github/workflows/quality.yml)：运行格式、lint、严格类型、300 行限制和测试检查。
+5. [质量工作流](../../../.github/workflows/quality.yml)：运行格式、lint、严格类型和测试检查。
 
 v1 已在隔离双库上完整验证，并从 `v1` 分支合并到 `main`。2026-10-30，两个分支已推送至[公开 GitHub 仓库](https://github.com/ZKshun/knowledge-hub-fastapi)；云端 CI 的实际结果见[当前状态](../../refactor/status.md)。
 
@@ -240,6 +240,7 @@ v1 已在隔离双库上完整验证，并从 `v1` 分支合并到 `main`。2026
 
 **验收与后续范围**：
 
-- 本版此前完整验收为 **451 项通过、0 跳过、覆盖率 94.71%**；合并后关键回归 **197 项通过**。数据来自[验收记录](acceptance.md)，本次整理讲义未重跑业务测试。
+- 本版此前完整验收为 **451 项通过、0 跳过、覆盖率 94.71%**；合并后关键回归 **197 项通过**。这是旧结构的历史证据，数据来自[验收记录](acceptance.md)；整理后验证结果以[当前状态](../../refactor/status.md)为准。
+- 本次模块整理在隔离 PostgreSQL 和 MongoDB 上完成 **441 项测试、0 跳过、覆盖率 94.31%**。相较原来的 451 项，减少的是已删除的 10 项行数门禁测试，接口、业务和跨库恢复测试均保留。
 - v2–v21、旧业务库正式切换、整库停机或网络分区演练及生产发布仍未完成。代码托管状态和云端验证结果以[当前状态](../../refactor/status.md)为准。
 - 下一版从[当前状态](../../refactor/status.md)继续。

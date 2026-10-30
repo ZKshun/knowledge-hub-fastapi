@@ -3,19 +3,21 @@ from datetime import UTC, datetime
 
 import pytest
 
-from knowledge_hub.core.errors import (
+from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.modules.documents.errors import (
     DocumentContentNotFound,
     DocumentNotFound,
     InvalidDocumentChange,
 )
-from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.domain.commands import (
+from knowledge_hub.modules.documents.models import (
     CreateDocumentCommand,
+    Document,
+    DocumentDetail,
     DocumentMutation,
     DocumentQuery,
+    DocumentStatus,
     UpdateDocumentCommand,
 )
-from knowledge_hub.modules.documents.domain.document import Document, DocumentDetail, DocumentStatus
 
 
 def test_update_keeps_explicit_null_and_same_content() -> None:

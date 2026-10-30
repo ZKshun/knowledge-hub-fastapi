@@ -1,9 +1,9 @@
 from datetime import UTC, datetime
 
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.application.commands.update_document import update_document
-from knowledge_hub.modules.documents.domain.commands import UpdateDocumentCommand
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents.models import UpdateDocumentCommand
+from knowledge_hub.modules.documents.service import update_document
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.create_support import draft
 

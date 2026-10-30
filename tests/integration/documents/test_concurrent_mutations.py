@@ -2,9 +2,9 @@ import asyncio
 
 import pytest
 
-from knowledge_hub.core.errors import DocumentNotFound
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents.errors import DocumentNotFound
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.mutation_support import change, seeded
 from tests.integration.documents.test_document_lock import wait_for_blocked_lock

@@ -1,12 +1,14 @@
 # 当前重构状态
 
+> 2026-10-30 补充：用户已确认按功能整理 V1、取消 Python 单文件行数硬限制。当前从 main `8b76e0d` 派生的本地维护分支 `v1-modularization` 已实施[设计](../superpowers/specs/2026-10-30-v1-modularization-design.md)；隔离双库完整测试 441 passed、0 skipped、覆盖 94.31%，独立审查发现两处文档偏差已修正，待本地合并和合并后回归。该新要求优先于下方历史记录中的 300 行门禁，v2 暂不开始。执行步骤见[计划](../superpowers/plans/2026-10-30-v1-modularization.md)。
+
 最后更新：2026-10-30。此文件是新会话入口中的当前状态摘要；先与实际 Git 核对。
 
 ## 当前定位
 
 - 项目：`knowledge-hub/knowledge-hub-fastapi`，独立 Git 仓库。
 - 最新交付：**v1 merged**；下一版本：**v2 planned，分支尚未创建**。
-- 当前分支：`main`；v1从原main `5e43438819bb660612799983c6af52bdef99941e`派生，验收提交`75f62ed639f784cac5c2e039ac9afcb622327aa5`，本地合并提交`d1d4a2703d6be62a4ce11efad9627fe874e897a6`。本文件后续文档提交可能使main HEAD前进，始终先以Git核对。
+- 当前分支：`v1-modularization`；v1 从原 main `5e43438819bb660612799983c6af52bdef99941e` 派生，验收提交 `75f62ed639f784cac5c2e039ac9afcb622327aa5`，本地合并提交 `d1d4a2703d6be62a4ce11efad9627fe874e897a6`。整理维护分支从 main `8b76e0d` 派生，始终先以 Git 核对实际状态。
 - 公开仓库：[ZKshun/knowledge-hub-fastapi](https://github.com/ZKshun/knowledge-hub-fastapi)，`origin` 已配置，默认分支为 `main`；`main`、`v1` 已首次推送并设置 upstream。未发布 Release 或打标签。
 - 首次云端 CI：[运行 40994987091](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/40994987091)，针对 `main` 的 `fe1da8f`，**success**：Ubuntu/Python3.12真实双库完整451项通过、0跳过、覆盖94.71%，静态门禁全部通过。随后托管记录仅修改文档；最新运行状态以GitHub为准。
 - 来源后端 v1：`f9dfce20ffe798dc35ede0a74219f06bf3d6980f`。
@@ -35,6 +37,8 @@
 - [ ] v2–v21全部未开始；v2尚无分支、规格、契约或实现。
 
 ## 下一项可直接执行的任务
+
+当前先将已完成审查的 `v1-modularization` 合并 main，运行合并后关键回归并记录；不要提前开始 v2。
 
 下次按用户要求开始v2时：先核对main实际HEAD/工作区、`origin/main`及[验收记录](../versions/v1/acceptance.md)，读取[开发SOP](agent-sop.md)、[版本路线](roadmap.md)及旧NestJS v2来源；从**更新后的main**新建`v2`，先做v2源功能/协议/多数据库变化盘点，编写`docs/versions/v2/spec.md`、`docs/contracts/v2.md`和分步计划，再按契约→实现→验证→验收循环推进。v2范围为上传、PDF/DOCX/PPTX/XLSX/TXT解析与RustFS；具体接口以固定v2源码与运行证据为准，不沿用聊天猜测。v1不需重做；本次首次推送已获用户授权，后续推送与发布依当时授权执行。
 
