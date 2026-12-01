@@ -1,7 +1,7 @@
 # v3 验收记录
 
-- 日期：2026-12-01；状态：**verifying，本地门禁已通过，云端CI与合并待执行**。
-- 分支：v3；先行映射已提交并推送 `cf7b5bf17ccc62c6fffa709ff15c1d87193cce09`，本次提交包含通过本地门禁的实现；实际当前head以Git核验。
+- 日期：2026-12-01；状态：**accepted，实现本地及Linux门禁已通过，最终文档提交CI与PR合并待执行**。
+- 分支：v3；先行映射已提交并推送 `cf7b5bf17ccc62c6fffa709ff15c1d87193cce09`，实现提交 `3361aef81a8a10af1abe853b953d271dbc39a054` 已推送并通过Linux CI；本次仅补验收记录，实际当前head以Git核验。
 - 原版：NestJS `96707be645ed649dbf306b2c8585016dbb4f7ebc`。
 - 起点：已验收 main `4470019085ff7a713eb7d89c6b75994b6db0c7a2`。
 - 范围：[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v3.md)、[计划](../../superpowers/plans/2026-12-01-v3.md)、[学习讲义](implementation-flow-report.md)。
@@ -65,7 +65,7 @@ uv build --out-dir .local/dist
 | 正式CLI | 7运维调用exit0、20业务HTTP/7OpenAPI操作、12步/5消息/4模型调用、对象与关闭核验通过 | [CLI实测记录](cli-verification.md) |
 | 最终全套回归与覆盖 | 1516 passed、0 skipped、0 failed；92.16%；505.60秒，exit0 | `.local/v3-full-002.log` / 同名JUnit |
 | 最终包重建/审计 | 源包1299文件、Windows wheel147文件；两包各34份许可原bytes一致，wheel RECORD及生产源码一致；E2E重命名已入源包 | `.local/dist-v3-final-002/`及`audit.json`；本表等随后追加的验证记录属于文档变化 |
-| Linux CI | 未运行本版实现 | PR仍为映射阶段草稿 |
+| Linux CI实现提交3361aef | 1516 passed、0 skipped、92.91%、223.99秒；Ruff310/mypy140/uv88、源码包与Linux平台wheel构建、真实五存储全部通过 | [运行46592348534](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46592348534)，job142453013887 |
 
 ## 差异、审查与限制
 
@@ -85,6 +85,6 @@ uv build --out-dir .local/dist
 
 - [Issue5](https://github.com/ZKshun/knowledge-hub-fastapi/issues/5)、[PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6)，PR通过 `Closes #5` 关联。
 - 用户已授权提交、推送、公开MIT仓库及验收后PR合并；无需逐任务确认。
-- 本次提交包含实现与验收资料，准备推送并核验实现CI；main仍为已验收v2。
-- 最终CI、合并SHA、远端main/v3树核验和用户改动保留同步：未执行。
+- 实现3361aef已推送且CI成功；本次验收资料提交仍需最新head CI。main仍为已验收v2。
+- 实现CI已通过；最终文档head CI、合并SHA、远端main/v3树核验和用户改动保留同步：待执行。
 - 下一版v4须从本版验收合并后的main创建；不得从未合并v3派生。

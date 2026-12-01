@@ -2,6 +2,8 @@
 
 ## 2026-12-01 v3接续（当前，优先于下方所有历史）
 
+**最新：v3 accepted，PR集成待完成。** 实现`3361aef81a8a10af1abe853b953d271dbc39a054`已push；[Linux CI46592348534](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46592348534)/job142453013887 success：1516 passed、0 skipped、92.91%、223.99秒，Ruff310/mypy140/uv88、源码及Linux平台包、真实五存储全部通过。本次仅补最终验收资料；待该文档head CI通过后合并PR6，核对Issue5关闭与远端main/v3并保留用户改动同步，再从更新main创建v4。原main用户4文件/study已另存v3同步前patch/audit于port/.local，尚未stash或同步。下面保留实施过程记录，以本段和Git为准。
+
 - **移植不是重写；不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成v1–v21，逐版Issue/关联PR/验收后合并推送，不需逐任务确认。
 - v2已通过[PR4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)合并，Issue3关闭。main/原本地main=`4470019085ff7a713eb7d89c6b75994b6db0c7a2`，远端v2=`270a873cdd3ec675e9498e570684b3150698e3e2`，tree相同`43e2c57f`。[最终CI46573837512](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46573837512)success：1006 passed/0skip/92.82%/117.74秒，静态/锁/源码及平台包构建通过。
 - 原main四文件用户改动已恢复为未暂存，仍20增/1删；factory/lifespan AST与已验收main相同，所有用户注释及study两文件hash保持。保留stash `b68897ea11a0f6fcf75c3191553393a952050f46`、更早`f92360867c196198428d45e499b33a0a7ca8699c`及port/.local两个同步前patch；不要清除。恢复冲突仅保留双方日志与注释，不撤回新上传代码。

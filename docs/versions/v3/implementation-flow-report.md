@@ -3,7 +3,7 @@
 本版依据 NestJS `96707be645ed649dbf306b2c8585016dbb4f7ebc`，从已验收 main
 `4470019085ff7a713eb7d89c6b75994b6db0c7a2` 移植。**这是移植不是重写；不顺便优化；先映射后代码；不确定先查原版。**
 
-当前为验证阶段，尚未合并。本讲义解释已实现的调用链；实际验证及未完成门禁以
+当前实现已通过本地及Linux验收，最终文档CI与PR合并待完成。本讲义解释已实现的调用链；实际验证及未完成门禁以
 [验收记录](acceptance.md)、[状态](../../refactor/status.md)为准。
 
 ## 一、主要需求闭环
@@ -172,10 +172,10 @@ key；生产默认没有为测试而改变。关闭时先释放管线资源，�
 
 已独立重放原版 12 步/5 消息完整链路；原 v1/v2 的 1006 项测试通过。
 MQ 76 项及 Embedding 147 项独立限定复跑通过。ES和BSON修复已由其他审查者独立复核；正式CLI同12步通过。完整本地回归
-**1516项/0跳过/覆盖92.16%**通过。构建与Linux CI的最终结果见[验收记录](acceptance.md)，
-尚未完成的云端门禁不能由本地结果代替。
+**1516项/0跳过/覆盖92.16%**通过。Linux实现CI同样1516项/0跳过，覆盖92.91%，源码包和平台包构建通过，见
+[验收记录](acceptance.md)。最终文档head仍须CI通过后才能合并。
 
 原版证据均为合成内容；模型只调用本地受控 HTTP，不代表验证远程模型的检索
 质量。启动/失败/并发用例也不是所有数据库或网络调度的穷尽证明。
 当前 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 关联
-[Issue5](https://github.com/ZKshun/knowledge-hub-fastapi/issues/5)，仍待整版验收后合并。
+[Issue5](https://github.com/ZKshun/knowledge-hub-fastapi/issues/5)，实现已验收，待最终文档head CI通过后合并。

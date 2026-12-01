@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v2 上传/六格式解析/RustFS 已验收并通过[PR4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)合并**。v3已在先行映射提交后实现发布/MQ/分块/Embedding/ES主链路，本地完整1516项/0跳过/覆盖92.16%、正式CLI及独立审查通过，正在收口文档并等待实现提交的CI；[PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6)仍为草稿，尚未验收或合并。v2最终代码[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999) **1006项全部通过、覆盖92.82%**，这些数值不是v3验收结果。正式 CLI 的六格式/CRUD/三存储实测见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)，完整范围与限制见[v2验收](docs/versions/v2/acceptance.md)和[实现学习讲义](docs/versions/v2/implementation-flow-report.md)。最终集成状态以[重构状态](docs/refactor/status.md)为准；下列 v1 数值为历史结果。
+2026-12-01：**v2 上传/六格式解析/RustFS 已验收并通过[PR4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)合并**。v3已在先行映射提交后实现发布/MQ/分块/Embedding/ES主链路，本地1516项/0跳过/92.16%、[Linux实现CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46592348534)1516项/0跳过/92.91%、正式CLI及独立审查均通过；[PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6)实现已验收，待最终文档head CI后合并。v2最终代码[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999) **1006项全部通过、覆盖92.82%**，这些数值不是v3验收结果。正式 CLI 的六格式/CRUD/三存储实测见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)，完整范围与限制见[v2验收](docs/versions/v2/acceptance.md)和[实现学习讲义](docs/versions/v2/implementation-flow-report.md)。最终集成状态以[重构状态](docs/refactor/status.md)为准；下列 v1 数值为历史结果。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
