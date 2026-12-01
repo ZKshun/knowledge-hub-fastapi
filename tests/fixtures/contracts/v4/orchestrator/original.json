@@ -1,0 +1,1996 @@
+{
+  "observations": [
+    {
+      "recipe": {
+        "id": "rag-delete-0",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-1",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": null
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-2",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": false
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-3",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": 0
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-4",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": ""
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-5",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-6",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {}
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-7",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "trace": [
+        [
+          "vector-delete",
+          "1"
+        ],
+        [
+          "vector-delete",
+          "2"
+        ],
+        [
+          "vector-delete",
+          "1"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-8",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": [
+          0,
+          false,
+          null,
+          {},
+          []
+        ]
+      },
+      "trace": [
+        [
+          "vector-delete",
+          0
+        ],
+        [
+          "vector-delete",
+          false
+        ],
+        [
+          "vector-delete",
+          null
+        ],
+        [
+          "vector-delete",
+          {}
+        ],
+        [
+          "vector-delete",
+          []
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-9",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": "1😀"
+      },
+      "trace": [
+        [
+          "vector-delete",
+          "1"
+        ],
+        [
+          "vector-delete",
+          "😀"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-10",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": 1
+        }
+      },
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "documentIds is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-11",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": 0
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-12",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": []
+        }
+      },
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "documentIds is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-13",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": {}
+        }
+      },
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "documentIds is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-14",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": ""
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-15",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": 42
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-16",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": true
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "rag-delete-failure",
+        "route": "rag",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2",
+          "3"
+        ],
+        "failure": "2"
+      },
+      "trace": [
+        [
+          "vector-delete",
+          "1"
+        ],
+        [
+          "vector-delete",
+          "2"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic vector failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-18",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "Search INDEX 消息缺少 document 快照：documentId=outer"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-19",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": null
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "Search INDEX 消息缺少 document 快照：documentId=outer"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-20",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": false
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "Search INDEX 消息缺少 document 快照：documentId=outer"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-21",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": 0
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "Search INDEX 消息缺少 document 快照：documentId=outer"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-22",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": ""
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "Search INDEX 消息缺少 document 快照：documentId=outer"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-23",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": []
+      },
+      "trace": [
+        [
+          "search-index",
+          []
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-24",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": {}
+      },
+      "trace": [
+        [
+          "search-index",
+          {}
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-25",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": [
+          "snapshot"
+        ]
+      },
+      "trace": [
+        [
+          "search-index",
+          [
+            "snapshot"
+          ]
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-26",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": "body"
+      },
+      "trace": [
+        [
+          "search-index",
+          "body"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-27",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": true
+      },
+      "trace": [
+        [
+          "search-index",
+          true
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-28",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": 42
+      },
+      "trace": [
+        [
+          "search-index",
+          42
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-29",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": {
+          "id": "inner",
+          "title": "Synthetic"
+        }
+      },
+      "trace": [
+        [
+          "search-index",
+          {
+            "id": "inner",
+            "title": "Synthetic"
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-30",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-31",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": null
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-32",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": false
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-33",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": 0
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-34",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": ""
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-35",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": []
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-36",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": {}
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-37",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": [
+          "snapshot"
+        ]
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-38",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": "body"
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-39",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": true
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-40",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": 42
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-41",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "document": {
+          "id": "inner",
+          "title": "Synthetic"
+        }
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-42",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-43",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": null
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-44",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": false
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-45",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": 0
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-46",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": ""
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-47",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-48",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": {}
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-49",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": [
+          "snapshot"
+        ]
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-50",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": "body"
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-51",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": true
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-52",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": 42
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-53",
+        "route": "search",
+        "type": "OTHER",
+        "documentId": "outer",
+        "document": {
+          "id": "inner",
+          "title": "Synthetic"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-54",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-55",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": null
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-56",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": false
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-57",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": 0
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-58",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": ""
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-59",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-60",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": {}
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-61",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": [
+          "snapshot"
+        ]
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-62",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": "body"
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-63",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": true
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-64",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": 42
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-65",
+        "route": "search",
+        "type": null,
+        "documentId": "outer",
+        "document": {
+          "id": "inner",
+          "title": "Synthetic"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=null"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-66",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-67",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": null
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-68",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": false
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-69",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": 0
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-70",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": ""
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-71",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-72",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": {}
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-73",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": [
+          "snapshot"
+        ]
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-74",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": "body"
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-75",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": true
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-76",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": 42
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-77",
+        "route": "search",
+        "type": {},
+        "documentId": "outer",
+        "document": {
+          "id": "inner",
+          "title": "Synthetic"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=[object Object]"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-78",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-79",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": null
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-80",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": false
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-81",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": 0
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-82",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": ""
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-83",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-84",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": {}
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-85",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": [
+          "snapshot"
+        ]
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-86",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": "body"
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-87",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": true
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-88",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": 42
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-89",
+        "route": "search",
+        "type": [
+          "INDEX"
+        ],
+        "documentId": "outer",
+        "document": {
+          "id": "inner",
+          "title": "Synthetic"
+        }
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 Search 消息：type=INDEX"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-90",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "search-delete",
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-91",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": null
+      },
+      "trace": [
+        [
+          "search-delete",
+          null
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-92",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": 0
+      },
+      "trace": [
+        [
+          "search-delete",
+          0
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-93",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": false
+      },
+      "trace": [
+        [
+          "search-delete",
+          false
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-94",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": []
+      },
+      "trace": [
+        [
+          "search-delete",
+          []
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-95",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": {}
+      },
+      "trace": [
+        [
+          "search-delete",
+          {}
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-id-96",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "00101"
+      },
+      "trace": [
+        [
+          "search-delete",
+          "00101"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-index-failure",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": "outer",
+        "document": {
+          "id": "inner"
+        },
+        "failure": "index"
+      },
+      "trace": [
+        [
+          "search-index",
+          {
+            "id": "inner"
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic search index failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "search-delete-failure",
+        "route": "search",
+        "type": "DELETE",
+        "documentId": "outer",
+        "failure": "delete"
+      },
+      "trace": [
+        [
+          "search-delete",
+          "outer"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic search delete failure"
+      }
+    }
+  ]
+}

@@ -1,14 +1,16 @@
 # v4 原版到 Python 总映射
 
-日期：2026-12-01；阶段：**映射先行，尚未实现或运行 v4**。
+日期：2026-12-01；阶段：**先行映射已于 d355729 提交，现已有实现与运行证据，整版验证进行中**。
 Python v4 从已验收 v3 合并后的 main
 `27015aee8abe612167c65cebffcf260f486ad078` 创建。
 **这是移植不是重写；不顺便优化；先映射再代码；不确定先查原项目。**
 
-本文依据固定 Git 源码和当前 Python v3 实现只读核对，给出本版需求、职责、接口候选及
-证据计划。下文行为均为**源码推导，待原版运行验证**；没有 v4 安装、构建、HTTP、
-broker、ES 或测试通过记录。专题细节分别见[发布与 MQ 映射](publish-mq-mapping.md)
-和[Search 索引映射](search-mapping.md)，不得把候选签名或文件位置当作已有实现。
+本文首先依据固定 Git 源码和 Python v3 实现只读核对，给出本版需求、职责、接口及
+证据计划，先于任何 v4 代码提交。原锁构建、HTTP、broker、ES 和生命周期已补运行
+证据，分别见[发布实现](publication-implementation.md)、[MQ实现报告](../../../scripts/legacy_v4/mq-implementation-report.md)、
+[Search实现](search-implementation.md)和[生命周期](lifecycle-evidence.md)。专题细节见
+[发布与 MQ 映射](publish-mq-mapping.md)和[Search 索引映射](search-mapping.md)；最终结果
+及仍未关闭的审查/回归项见[验收记录](acceptance.md)，不从文件存在推定版本通过。
 
 ## 1. 固定来源与变化范围
 
@@ -136,15 +138,15 @@ PG先提交、无v1锁/pending fence、TypeORM saved快照及reader宽松内容�
 | R4.5 | disabled/health颜色/URL错误/缺索引/旧mapping/create race；覆盖、delete404/500、非字符串message | 原真实SDK method/path/body/retry/异常；真实ES mapping/docs/refresh；includes二次抛出单列 |
 | R4.6 | 两client独立失败、pending两发布/消费时关闭和取消；create/upload/PATCH/GET | 原生命周期trace及Python资源释放；非触发入口零消息，Search快照与RAG读库竞态，v1–v3回归 |
 
-正式采证目录拟为 `scripts/legacy_v4/` 与 `tests/fixtures/contracts/v4/`，只能在先行映射
-完成后按计划创建。固定源/依赖、编译产物、recipe和每个原观测须绑定hash；Git blob LF
+正式采证目录为 `scripts/legacy_v4/` 与 `tests/fixtures/contracts/v4/`，已在先行映射
+完成后按计划创建。固定源/依赖、编译产物、recipe和每个原观测均绑定hash；Git blob LF
 与可能的实际导出CRLF分别留hash并声明转换，不用归一化文本掩盖来源差异。
 受控函数trace、真实HTTP、真实broker、真实ES和完整链路分别标清，不能互相冒充。
 原SDKgolden由原运行生成，不由Python实现反推，后续先RED再最小移植。
 
 隔离原版与Python的数据库/vhost/ES，不读实际.env，不调用收费模型、不操作参考仓库
-运行卷，不重置旧版本证据。当前阶段没有执行以上矩阵，最终出口还包括独立审查、
-静态/锁/覆盖门禁、真实旧版回归、正式CLI、源码及平台包、CI与PR验收。
+运行卷，不重置旧版本证据。上述矩阵的实际执行范围按各专题报告区分；最终出口还
+包括独立审查、静态/锁/覆盖门禁、真实旧版回归、正式CLI、源码及平台包、CI与PR验收。
 
 ## 6. 不属于本版的行为与源码锚点
 
@@ -165,4 +167,6 @@ D039仍仅对应已授权PDF缺陷修复，不扩展到本版原缺陷。
 | `src/pipeline/pipeline.orchestrator.ts` | `218b1dee484c1229573943c0460974a9b7b9b2aa` | `42dde77380c1f432a6ac0d0ee396862068ebd72f59d5f8486c1af54d0eea2704` |
 | `src/pipeline/search-index.service.ts` | `67d27115d2a3c451b47eaaa6f744c4a9c26b54f4` | `d982600569161d2b51eaea07fb0331ecf18b5967bdd4777f95f011fb9225a74c` |
 
-当前完成的是上述映射与源码核对，v4代码、依赖导出/安装及所有运行验证仍未开始。
+先行映射提交与原固定构建已完成，实现和分模块证据已落盘；Search独审三项传输差异
+已按原SDK行为修正并限定复审关闭，正式CLI独审通过。整版回归和最终CI结果详见
+[验收记录](acceptance.md)。

@@ -1,10 +1,10 @@
 # v4 Search ES 与生命周期映射
 
-2026-12-01，正式实现前映射。v3已经PR6合并；活动v4从已验收main `27015aee8abe612167c65cebffcf260f486ad078`创建，本文已以Git核对。原v4固定 `3199525bd11e7ea78de1c20217bb0b2ebab44420`；本轮只写映射，没有导出/安装/运行原v4、启动服务、写生产代码或执行测试。原仓库以显式safe.directory的`git show <固定SHA>:path`只读核对，不读取真实.env。
+2026-12-01，先行映射与实施补证。v3已经PR6合并；活动v4从已验收main `27015aee8abe612167c65cebffcf260f486ad078`创建，本文已以Git核对。原v4固定 `3199525bd11e7ea78de1c20217bb0b2ebab44420`。第1–7节是实现前固定的S/D映射；第8节记录先行提交后新增原版运行证据与适配，当前实现及限定验证见[实施记录](search-implementation.md)，尚不代表整版验收。原仓库仅以显式safe.directory的`git show <固定SHA>:path`只读核对，不读取真实.env。
 
-本文承接[总映射](source-mapping.md)和[发布/MQ映射](publish-mq-mapping.md)，负责 **R4.5 SearchES** 与 **R4.6生命周期**，并规定RAG DELETE与Search分发在pipeline中的边界。正式代码与运行证据尚未开始；所有签名是本版拟实施接口。
+本文承接[总映射](source-mapping.md)和[发布/MQ映射](publish-mq-mapping.md)，负责 **R4.5 SearchES** 与 **R4.6生命周期**，并规定RAG DELETE与Search分发在pipeline中的边界。先行映射中的候选签名由后续实施保持；运行结论独立标记。
 
-**移植不是重写，不顺便优化；先映射再实现；不确定先查固定原版。** 本文标记为S的结论来自应用源码，D来自锁定依赖实际文件；全部新运行结论R仍待正式v4采证。不能把TS类型声明或SDK说明视为形状校验。
+**移植不是重写，不顺便优化；先映射再实现；不确定先查固定原版。** 本文标记为S的结论来自应用源码，D来自锁定依赖实际文件；后续运行结论R见第8节及独立证据。不能把TS类型声明或SDK说明视为形状校验。
 
 | 需求 | 入口与模块 | 存储/失败恢复/对外边界 | 必须提供的证据 |
 | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ class PipelineOrchestrator:
 
 `UNDEFINED`来自既有`core.json_values`。默认值与业务入参宽度供consumer直接映射缺失字段，不能用空dict或空字符串代替。现RAG重建实现及模型不为Search扩大或重写；DELETE分支在现重建判断前按源加入。`Clock`只在可用Search的index路径、完成原ID转换后读取一次用于indexedAt；不是每batch时间，也不影响消息taskId。可选窄HTTP helper的名字由实施时确定，但必须保留第3节的统一原规则，不能引入按输入样例切换的请求路径。
 
-## 7. R4.5 / R4.6正式采证矩阵（全部待运行）
+## 7. R4.5 / R4.6先行采证矩阵（执行结果另见第8节）
 
 | 组 | 必采控制 | 证据与断言 |
 | --- | --- | --- |
@@ -175,3 +175,69 @@ class PipelineOrchestrator:
 | S07 独立性 | Search初始化失败Vector正常，反向亦然；INDEX/DELETE乱序与重复 | 两Client状态不共享；无版本栅栏/重放抑制，允许晚到INDEX恢复已删记录 |
 
 HTTP模拟用真实loopback server与锁定Node SDK；真实ES验证只操作独立v4测试index/合成ID。涉及删除request，应先完整采`method/path/body`，不能把无请求的Python本地ValueError伪装成原服务器拒绝。时间/UUID仅按本来非确定部分比较；原字节、schema异常、请求是否发出均不放宽。本版映射先提交并固定后，才进入这些原版采证及RED→实现→GREEN步骤。
+
+## 8. 实施前原版运行补证（R，2026-12-01）
+
+先行映射提交 `d355729e9af9d41a923b8bb6f02193ad0e3989d6` 后，使用固定 v4 编译文件、
+Node22.23.2 / JS Client8.19.2 / transport8.10.2 完成 50 组真实 loopback 请求采集。
+原输入、请求原 body bytes（UTF8/base64）、method/path、步骤异常及日志保存在
+`tests/fixtures/contracts/v4/search/`，`manifest.json`绑定源码、编译文件、锁、recipe和逐文件SHA。
+`scripts/legacy_v4/search_capture.cjs`只冻结new Date默认值；没有替换SDK请求/错误实现。
+原真实ES59200另存 `real-es.json`及独立manifest，首次创建kh_document，八阶段仅操作
+`v4-search-contract-replace`，最终仅清该ID，未删除整个索引。
+
+- 空ID/空数组原wire均为PUT或DELETE尾斜杠，逗号编码`%2C`，`!'()*`保留；lone surrogate
+  的index为URIError，delete的URIError被catch后正常返回。missing/null delete无HTTP。
+- 原direct service对根null/undefined index抛TypeError；空容器、数字、字符串均照原spread。
+  consumer的truthy gate与direct service观测不能混为一谈。
+- delete HTTP错误body=false/0/42均在catch内抛`TypeError: message.includes is not a function`；
+  null/数组/普通对象错误正常吞掉。bad-toString的delete参数错误进入catch后，又在日志插值
+  抛`Cannot convert object to primitive value`；禁用分支也保留该字符串转换错误。
+- health=null只发一次health后禁用；{}继续；health503重试共四次；Search create竞态禁用。
+- 真实ES确认整文档替换清除旧字段、重复写/删无幂等去重、DELETE之后晚到INDEX恢复记录。
+
+Python先以有类型空实现跑实际行为断言得到50 failed/1 hash passed；真实ES无mapping得到
+1 failed，均是缺失职责导致，日志在本地工作记录。下一步实现使用Search局部值转换与请求
+适配；不改变既有Vector serializer/API，不将非字符串错误message提前str化。
+
+两项实施适配边界已由原wire和共同调用确认：Search专属HTTP node使用
+`URL(..., encoded=True)`保留SDK已经编码的`%2C`；公共node新增窄_request_url扩展点但
+默认仍返回原字符串，client工厂默认类不变，因此v3 Vector路径不变，29项原ES回归单列。
+consumer日志与Search ID都需要同一JSON可达JS String/属性访问：实现落点统一为
+`core/js_values.py: js_string(value: object)->str / js_property(value: object,key: str)->object`，
+只移动已采证的原语，Search局部显式兼容导出旧名。`UNDEFINED`及JSON codec仍复用原
+`core/json_values.py`，不改v1 JSON规则、不让MQ反向依赖ES；SDK `.toString`/URI/spread
+仍留Search适配，未扩成完整JS解释器。
+
+额外三组 `error-shape.json`真实HTTP补证：原SDK的`error.type`可作为非字符串message
+原样抛出（含`{toString:1}`），Search delete随后在`.includes`处抛错。适配异常构造器
+不能提前String(message)，否则将原ResponseError换成TypeError并被delete catch吞掉。
+补充断言已得到1 RED/2 GREEN，修正只将message字符串化推迟至实际展示，原50组证据不变。
+
+`transport-edges.json`五组R补证确认：原每个2xx请求都校验产品头，初始化时缺失会禁用；
+初始化成功后index缺失仍抛ProductNotSupportedError。299与无Location的302不被原视为
+ResponseError，delete302也不产生失败warn。Python生成client只首次校验且将299/3xx抛错，
+五组实际RED后由Search窄request适配解决：每请求取共享transport的options视图，忽略
+299–399的Python状态拒绝，并保持每次产品校验；原产品错误名/message单独映射，不当作
+HTTP错误body。Vector及其默认client未改变，没有应用级新重试或请求。
+
+## 9. 独立审查I1–I3补证与修正映射
+
+独立审查者另行运行固定原Search/SDK与Python的真实loopback，确认三个未被原92项覆盖
+的移植差异，原50组及既有补证不改。本轮仅修下面三处，先固化原输出和正式RED：
+
+| 审查项 | 原源码与真实观测 | 最小Python落点 |
+| --- | --- | --- |
+| I1 HEAD302 | transport8.10.2 Transport.js:519–551：HEAD状态<400返回true，404返回false；302无Location时原不创建索引，继续正常文档写删 | search_request按实际meta.status返回HEAD布尔，不复用Python仅2xx为true的HeadApiResponse.body |
+| I2 Location302 | UndiciConnection.js:96–127直接pool.request；原文档PUT收到302+Location后不跟随，Python aiohttp默认新增PUT /redirect-target | 共享HTTP node新增默认True的窄redirect参数，Search子类显式False；Vector保留原Python默认行为，不在本项扩大修复 |
+| I3 caused_by数组 | errors.js:138、213–214的isObject为非null object，包括数组；error.type=false、caused_by=[]会拼成字符串message，原index抛ResponseError、delete warn后返回 | Search的caused_by判断按dict或list，保留其他已证非字符串message再抛的分支，不统一str(message) |
+
+正式新增 `review-regressions.json`及独立manifest/采集器，保留原审查3组请求、错误和日志。
+根将修复期间的完整套件运行明确标为修复前证据，修正后仍需统一重跑；此前92 GREEN
+不是对这三个新分支的证明。修复者只提供定向GREEN，I1/I2/I3由原独立审查者复核关闭。
+
+执行结果：正式3组loopback断言先3 RED、1来源完整性GREEN；按表逐项修正后，原92项加
+本轮3回放/1来源校验共96 passed、0 skipped、15.94秒。新原输出与独审原输出逐字节一致，
+SHA256 `cbf8b07e33b9e7c0eed7a66b2705b3ad40c56f8847c65730084740067b8338dc`；来源脚本与
+固定编译文件均由独立manifest绑定。Ruff10文件、strict mypy7文件、Node脚本语法检查通过。
+完整证据和命令见[实施补记](search-implementation.md#独立审查i1i3修正)，独立关闭仍待复核。

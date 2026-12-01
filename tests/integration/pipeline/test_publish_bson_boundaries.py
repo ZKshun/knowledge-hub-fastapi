@@ -67,11 +67,15 @@ async def test_real_bson_code_and_date_publication_reader_boundaries(storage, ca
         calls.append("chunk")
         return []
 
+    async def unexpected_search(value):
+        pytest.fail("The existing RAG BSON failure must not invoke Search")
+
     pipeline = PipelineOrchestrator(
         reader,
         SimpleNamespace(chunk=chunk),
         None,
         SimpleNamespace(delete_by_doc_id=delete),
+        SimpleNamespace(index_document=unexpected_search, delete_document=unexpected_search),
     )
     assert original_pipeline["ok"] is False
     with pytest.raises(TypeError) as error:

@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v3 发布、RabbitMQ、分块、Embedding 与 ES 向量索引已通过 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 合并 main**。[最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215) 1516项全部通过、0跳过、覆盖率92.90%；本地1516项/92.16%、正式CLI及独立审查通过。完整范围见 [v3验收](docs/versions/v3/acceptance.md)、[实现学习讲义](docs/versions/v3/implementation-flow-report.md) 和 [CLI验证](docs/versions/v3/cli-verification.md)。v4已从该main创建分支并建立 [Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)，目前仅先行映射阶段，未实现；入口见 [v4规格](docs/versions/v4/spec.md) 与 [当前状态](docs/refactor/status.md)。下文旧版数值保留为历史记录。
+2026-12-01：**v3 发布、RabbitMQ、分块、Embedding 与 ES 向量索引已通过 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 合并 main**。[最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215) 1516项全部通过、0跳过、覆盖率92.90%；本地1516项/92.16%、正式CLI及独立审查通过。完整范围见 [v3验收](docs/versions/v3/acceptance.md)、[实现学习讲义](docs/versions/v3/implementation-flow-report.md) 和 [CLI验证](docs/versions/v3/cli-verification.md)。v4在先行映射提交后已实现发布/删除双消息与文档全文索引，本地完整 **1897项通过、0跳过、覆盖92.56%**，正式CLI及独立审查通过；[PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)待最终Linux CI，尚未合并。详情见[v4验收](docs/versions/v4/acceptance.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)和[CLI验证](docs/versions/v4/cli-verification.md)。下文旧版数值保留为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -78,6 +78,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v1 全部需求如何实现、如何验收 | [v1 验收记录](docs/versions/v1/acceptance.md) |
 | v2 正式启动、上传与三存储实测 | [CLI 验证与保留资源](docs/versions/v2/cli-verification.md)、[v2 规格](docs/versions/v2/spec.md) |
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
+| v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
@@ -127,7 +128,7 @@ uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 
 `CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
 
-上传/CRUD六项为：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。v3另新增`PUT /documents/{id}/publish`，共七项；上面关闭MQ的演示不会生成向量索引。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
+上传/CRUD六项为：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。v3另新增`PUT /documents/{id}/publish`，v4仍共七项；上面关闭MQ的演示不会生成索引。启用v4管线后，PUT发布并行投递RAG与全文快照，DELETE正常完成后投递两路清理；create、upload、PATCH（含归档）不触发索引。HTTP成功不承诺两索引都成功，快照/失败/乱序边界见[v4契约](docs/contracts/v4.md)。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
 
 ```powershell
 curl.exe -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse

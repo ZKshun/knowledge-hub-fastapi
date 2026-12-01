@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+  "node": "v22.23.2",
+  "buildManifestSha256": "6744dfe4a22c8688d8f1c1eaa1c7a1af3c9764808203081d96564f3d8f626829",
+  "files": [
+    {
+      "file": "src/mq/document-pipeline.consumer.ts",
+      "sha256": "e7eeb66dcf53262fed8e89bd9890e8e928cde411d5b979dd458e978e80459d70"
+    },
+    {
+      "file": "src/mq/rabbitmq.service.ts",
+      "sha256": "e7223de546a9f743e0deec0a1b62a2de47ca53177ab6188b8a4d0df7c0de468b"
+    },
+    {
+      "file": "src/mq/mq.constants.ts",
+      "sha256": "2f30db5b80ac027a97a9fd514644cd6ff0e25c68c9d415993a2d298dd8bbdf94"
+    },
+    {
+      "file": "src/pipeline/pipeline.orchestrator.ts",
+      "sha256": "bebfef6ce4efb2e570b30747d3fe98a581ba989ef7f6d16b3336384ee65f58d5"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "6b31e5d35d7b4095c8bf7e308da7b878a170cea399c3d97dd60937e2eb05baee"
+    },
+    {
+      "file": "dist/mq/document-pipeline.consumer.js",
+      "sha256": "bf4f6e495d52c0f7888527ddf817e1d6b50a7308ba134f88396c624875957917"
+    },
+    {
+      "file": "dist/mq/rabbitmq.service.js",
+      "sha256": "b612af241496aad71b8f69aba292af6f8ce2f02aa5fdf932926b49eaf6f46362"
+    },
+    {
+      "file": "dist/pipeline/pipeline.orchestrator.js",
+      "sha256": "034bd2f6b916471a049e6de29a4d05f9825d9b1dc66a79c7a3bfdc31a1af50e6"
+    }
+  ],
+  "evidenceSha256": "cdf1993508198c514a3629a4dd0761af314bd2b1443350b7307c2550afcbeda3",
+  "scripts": [
+    {
+      "file": "orchestrator_capture.cjs",
+      "sha256": "027c2d6ee81a15f57e65458d6677c4209066d32614de04940c896c7d6ed111ab"
+    },
+    {
+      "file": "mq_source.cjs",
+      "sha256": "9b3a78436567bb2b1dcd3358c6028f913ee1ba8e89401465c8dbaf23734eebca"
+    }
+  ]
+}

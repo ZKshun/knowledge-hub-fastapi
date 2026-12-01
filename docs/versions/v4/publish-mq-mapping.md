@@ -1,10 +1,10 @@
 # v4 发布、删除钩子与双管线 MQ 映射
 
-日期：2026-12-01；阶段：**正式实现前映射，尚未实现或运行v4**。原版固定SHA为`3199525bd11e7ea78de1c20217bb0b2ebab44420`，对照原v3 `96707be645ed649dbf306b2c8585016dbb4f7ebc`的最终文件树；Python起点为v3合并后的main `27015aee8abe612167c65cebffcf260f486ad078`，活动分支已核对为v4，[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)。
+日期：2026-12-01；阶段：**先行映射已冻结，后续 Task2 原运行与实现见文末补证及[实施记录](publication-implementation.md)**。原版固定SHA为`3199525bd11e7ea78de1c20217bb0b2ebab44420`，对照原v3 `96707be645ed649dbf306b2c8585016dbb4f7ebc`的最终文件树；Python起点为v3合并后的main `27015aee8abe612167c65cebffcf260f486ad078`，活动分支已核对为v4，[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)。
 
 **这是移植不是重写，不许顺便优化；先映射再代码；不确定先查固定原项目。** 本文承接[总映射](source-mapping.md)、[规格](spec.md)及[契约](../../contracts/v4.md)，负责R4.1双发布、R4.2快照、R4.3删除、R4.4双队列与R4.6不触发边界；R4.5 Search ES及R4.6完整生命周期见[Search映射](search-mapping.md)。
 
-全部v4行为为**S（固定应用源码）/D（锁定依赖源码）级静态推导，R（原版运行观测）仍待采集**。未导出/安装/启动v4、未写生产代码或测试、未执行v4运行验证；v3已验收结果不代替v4证据。下文目标签名供本版实施与采证使用，不表示实现已经存在；运行观测若推翻推导，须先更新映射再实现。
+以下第1–9节保留先行映射时的状态：当时全部v4行为为**S（固定应用源码）/D（锁定依赖源码）级静态推导，R（原版运行观测）仍待采集**，尚未导出/安装/启动v4或写实现；各处“未运行”是该阶段事实。文末补证单列后续结果；v3已验收结果不代替v4证据。运行观测若推翻推导，须先更新映射再实现。
 
 | 需求 | 源入口及目标模块 | 兼容边界 | 验证出口（待运行） |
 | --- | --- | --- | --- |
@@ -152,3 +152,36 @@ v3 E2E的5消息/4模型调用、正式CLI删除后块保留等属于历史版�
 | src/mq/rabbitmq.service.ts | d4f8f56a0a7d53fa91fc80aac7afcab04f713b55 | 57731f94702601799b701fe92a1c2917652ddb24529f2e005b6ac2a6bf2d8124 |
 
 已直接核对固定publisher134行、consumer59行、消息类型19行、constants21行、service publish/remove及Rabbit新增拓扑/确认段、orchestrator两分发分支；当前Python raw正文/HTTP转换、正常删除/恢复路径、MQ拓扑及相关v3测试已只读核对。本文件冻结先行规则、目标职责与采证出口；所有R级证据仍待正式采集，不构成v4运行通过或验收结论。
+# Task2 原运行补证（2026-12-01，先于发布/删除入口实现）
+
+固定v4已由根独立构建，manifest绑定46源/112编译文件。新证据位于
+`tests/fixtures/contracts/v4/publish/`，原v3记录不变：
+
+- `direct.json`：47组原publisher值边界与4组Promise.all事件屏障。运行固定v4
+  dist Publisher/RabbitMqService及锁定ChannelWrapper编码器，confirm channel是受控边界，
+  不冒充真实broker。确认Code/Binary先保留对象预览后toJSON；UTF16截界保留孤立代理项；
+  Search构造失败先拒绝整体，已进入等待的RAG在释放confirm后仍完成。
+- `http.json`：原HTTP3105、真实PG/Mongo专用v4库和独立exclusive probequeue取得
+  55次操作/88份消息bytes。probe只按本轮ID观察交换机副本，不消费应用业务队列。
+  41种raw正文均HTTP200，4种length/substring错误只有RAG消息；重复删除404、status9
+  发布400、两个Mongo cast故障500且不投递；Mongo缺失正常继续。删除raw前导0请求ID
+  保留在两消息中；PATCH与GET没有消息。后续Python回放结果见实施记录。
+- 两个manifest分别绑定原记录、recipe、构建清单及使用的输入重建helper。原数据不经修饰；
+  直接采证001有记录字段name被error.name覆盖，未冻结，用修正recipe重采002；HTTP首轮
+  因两个合成坏content_id重复触发唯一约束中止，未作golden，改为各自唯一坏ID重采002。
+
+新publisher回放首次运行52项中51failed/1passed（1.04秒）：尚无Document+raw正文签名、
+Search消息或unpublish，属于预期RED。实现将限定worker局部`publisher_snapshot.py`，
+先原值preview，再在MQ编码失败捕获边界复用既有BSON转换；不改全局core codec或旧HTTP。
+
+## Task2 补证：raw BSON length 的关系比较
+
+原 `document-pipeline.publisher.ts` 的 `content.length > 1000` 先执行 JavaScript
+ToPrimitive/Number，不能直接用 Python 的字符串继承关系。先独立运行固定原 publisher 的
+`publish_length_capture.cjs`，冻结18组到 `length.json`/`length-manifest.json`：Code("1001")
+作为对象得到 NaN；Binary、数字形 ObjectId、Decimal128、Date、Long、Timestamp 的数值
+及数组转换可能超过1000；数组内 Date 使用字符串而不是直接 Date 的毫秒 valueOf；
+自有非函数 `toString` 的对象会抛 `Cannot convert object to primitive value`。
+
+这18组加进原47值/4并发回放后，实际11 failed/60 passed；随后仅在worker局部helper
+补数字比较所需转换，保持预览先于toJSON，71 passed。固定原记录和原v3 golden均未修改。

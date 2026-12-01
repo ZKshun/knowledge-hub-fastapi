@@ -13,6 +13,7 @@ from knowledge_hub.app.safe_errors import SafeExceptionMiddleware
 from knowledge_hub.app.transport import LegacyTransportMiddleware
 from knowledge_hub.core.clock import SystemClock
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.modules.documents.models import Document
 from knowledge_hub.modules.documents.router import router
 from knowledge_hub.modules.documents.storage_models import OperationRecord
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
@@ -23,10 +24,18 @@ from tests.support.v3_publish_replay import LABELS, check_result, observation, s
 class RecordingPublisher:
     def __init__(self, *, fail: bool = False) -> None:
         self.ids: list[DocumentId] = []
+        self.deleted_ids: list[DocumentId] = []
+        self.details: list[tuple[Document, object]] = []
         self.fail = fail
 
-    async def after_publish(self, document_id: DocumentId) -> None:
-        self.ids.append(document_id)
+    async def after_publish(self, document: Document, content: object = None) -> None:
+        self.ids.append(document.id)
+        self.details.append((document, content))
+        if self.fail:
+            raise RuntimeError("synthetic-publisher-failure")
+
+    async def after_unpublish(self, document_id: DocumentId) -> None:
+        self.deleted_ids.append(document_id)
         if self.fail:
             raise RuntimeError("synthetic-publisher-failure")
 
@@ -105,7 +114,7 @@ async def test_publication_commits_before_mongo_without_post_commit_sql_reload(
             trace.append("mongo")
         return await find(target, *args, **kwargs)
 
-    async def after_publish(identifier):
+    async def after_publish(document, content=None):
         trace.append("publisher")
 
     def sql_execute(connection, cursor, statement, parameters, context, executemany):
@@ -173,7 +182,7 @@ async def test_publication_does_not_consult_v1_recovery_journal(storage: Databas
     assert publisher.ids == [record["document_id"]]
 
 
-async def test_existing_crud_does_not_deliver_pipeline_messages(storage: Databases) -> None:
+async def test_create_patch_get_stay_silent_and_delete_delivers_cleanup(storage: Databases) -> None:
     publisher = RecordingPublisher()
     app = publish_app(storage, publisher)
     app.state.document_services.ids = SimpleNamespace(
@@ -196,6 +205,35 @@ async def test_existing_crud_does_not_deliver_pipeline_messages(storage: Databas
         assert detail.status_code == 200
         assert detail.json()["content"] == "Synthetic text"
         assert publisher.ids == []
+        assert publisher.deleted_ids == []
         deleted = await client.delete(path)
         assert deleted.status_code == 200
         assert publisher.ids == []
+        assert publisher.deleted_ids == [created.json()["id"]]
+
+
+async def test_publish_delivers_saved_metadata_and_raw_bson_before_http_json(
+    storage: Databases,
+) -> None:
+    from bson import Code, ObjectId
+
+    record, _ = observation("draft-1")
+    await seed(storage, record)
+    raw_content = Code("", {"n": 1})
+    await storage.collection.update_one(
+        {"_id": ObjectId(record["mongo_id"])}, {"$set": {"content": raw_content}}
+    )
+    publisher = RecordingPublisher()
+    app = publish_app(storage, publisher)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
+    ) as client:
+        response = await client.put(record["request"]["path"])
+    assert response.status_code == 200
+    assert len(publisher.details) == 1
+    document, content = publisher.details[0]
+    assert document.id == response.json()["id"]
+    assert document.status == response.json()["status"] == 1
+    assert document.title == response.json()["title"]
+    assert isinstance(content, Code) and content == raw_content
+    assert response.json()["content"] == {"code": "", "scope": {"n": 1}}

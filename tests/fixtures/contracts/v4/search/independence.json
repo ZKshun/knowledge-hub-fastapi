@@ -1,0 +1,60 @@
+[
+  {
+    "failed": "search",
+    "requests": {
+      "search": [
+        {
+          "method": "GET",
+          "url": "/_cluster/health",
+          "bodyUtf8": ""
+        }
+      ],
+      "vector": [
+        {
+          "method": "GET",
+          "url": "/_cluster/health",
+          "bodyUtf8": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "/kh_chunk",
+          "bodyUtf8": ""
+        },
+        {
+          "method": "POST",
+          "url": "/kh_chunk/_delete_by_query?refresh=true",
+          "bodyUtf8": "{\"query\":{\"term\":{\"document_id\":\"v4-search-independent\"}}}"
+        }
+      ]
+    }
+  },
+  {
+    "failed": "vector",
+    "requests": {
+      "search": [
+        {
+          "method": "GET",
+          "url": "/_cluster/health",
+          "bodyUtf8": ""
+        },
+        {
+          "method": "HEAD",
+          "url": "/kh_document",
+          "bodyUtf8": ""
+        },
+        {
+          "method": "PUT",
+          "url": "/kh_document/_doc/v4-search-independent?refresh=true",
+          "bodyUtf8": "{\"id\":\"v4-search-independent\",\"title\":\"independent\",\"indexedAt\":\"2026-12-01T00:00:00.123Z\"}"
+        }
+      ],
+      "vector": [
+        {
+          "method": "GET",
+          "url": "/_cluster/health",
+          "bodyUtf8": ""
+        }
+      ]
+    }
+  }
+]

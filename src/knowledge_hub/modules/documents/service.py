@@ -122,8 +122,14 @@ def _metadata(document: Document, command: UpdateDocumentCommand) -> Document:
     )
 
 
-async def delete_document(document_id: DocumentId, *, store: DocumentStore) -> DeleteDocumentResult:
+async def delete_document(
+    document_id: DocumentId, *, store: DocumentStore, publisher: DocumentPipelinePublisher
+) -> DeleteDocumentResult:
     await store.soft_delete(document_id)
+    try:
+        await publisher.after_unpublish(document_id)
+    except Exception as error:
+        logging.getLogger(__name__).warning("Deletion delivery failed: %s", type(error).__name__)
     return DeleteDocumentResult(document_id=document_id, deleted=True)
 
 
@@ -157,7 +163,7 @@ async def publish_document(
 
     detail = await store.publish(document_id, transform)
     try:
-        await publisher.after_publish(detail.document.id)
+        await publisher.after_publish(detail.document, detail.content)
     except Exception as error:
         logging.getLogger(__name__).warning("Publication delivery failed: %s", type(error).__name__)
     return detail

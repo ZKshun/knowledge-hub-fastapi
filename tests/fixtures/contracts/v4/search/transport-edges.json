@@ -1,0 +1,234 @@
+[
+  {
+    "scenario": "missing_product_init",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      }
+    ],
+    "steps": [
+      {
+        "label": "initialize",
+        "error": null
+      },
+      {
+        "label": "index",
+        "error": null
+      },
+      {
+        "label": "delete",
+        "error": null
+      }
+    ],
+    "logs": [
+      {
+        "level": "warn",
+        "message": "Elasticsearch 不可用，搜索索引将跳过写入：The client noticed that the server is not Elasticsearch and we do not support this unknown product."
+      },
+      {
+        "level": "warn",
+        "message": "跳过搜索索引写入（ES 不可用）：documentId=v4-search-transport"
+      },
+      {
+        "level": "warn",
+        "message": "跳过搜索索引删除（ES 不可用）：documentId=v4-search-transport"
+      }
+    ]
+  },
+  {
+    "scenario": "missing_product_index",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "initialize",
+        "error": null
+      },
+      {
+        "label": "index",
+        "error": {
+          "name": "ProductNotSupportedError",
+          "message": "The client noticed that the server is not Elasticsearch and we do not support this unknown product."
+        }
+      },
+      {
+        "label": "delete",
+        "error": null
+      }
+    ],
+    "logs": [
+      {
+        "level": "log",
+        "message": "SearchIndex ES 已连接：<NODE>, status=green"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已删除：documentId=v4-search-transport"
+      }
+    ]
+  },
+  {
+    "scenario": "index_299",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "initialize",
+        "error": null
+      },
+      {
+        "label": "index",
+        "error": null
+      },
+      {
+        "label": "delete",
+        "error": null
+      }
+    ],
+    "logs": [
+      {
+        "level": "log",
+        "message": "SearchIndex ES 已连接：<NODE>, status=green"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已写入 ES：documentId=v4-search-transport"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已删除：documentId=v4-search-transport"
+      }
+    ]
+  },
+  {
+    "scenario": "index_302",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "initialize",
+        "error": null
+      },
+      {
+        "label": "index",
+        "error": null
+      },
+      {
+        "label": "delete",
+        "error": null
+      }
+    ],
+    "logs": [
+      {
+        "level": "log",
+        "message": "SearchIndex ES 已连接：<NODE>, status=green"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已写入 ES：documentId=v4-search-transport"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已删除：documentId=v4-search-transport"
+      }
+    ]
+  },
+  {
+    "scenario": "delete_302",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-transport?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "initialize",
+        "error": null
+      },
+      {
+        "label": "index",
+        "error": null
+      },
+      {
+        "label": "delete",
+        "error": null
+      }
+    ],
+    "logs": [
+      {
+        "level": "log",
+        "message": "SearchIndex ES 已连接：<NODE>, status=green"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已写入 ES：documentId=v4-search-transport"
+      },
+      {
+        "level": "log",
+        "message": "搜索索引已删除：documentId=v4-search-transport"
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import json
 import os
@@ -23,6 +24,13 @@ from tests.support.v3_pipeline import (
 
 SOURCE = json.loads(
     Path("tests/fixtures/contracts/v3/pipeline/end-to-end.json").read_text(encoding="utf-8")
+)
+V4_DELETE = next(
+    step
+    for step in json.loads(
+        Path("tests/fixtures/contracts/v4/pipeline/end-to-end.json").read_text(encoding="utf-8")
+    )["steps"]
+    if step["name"] == "delete"
 )
 
 
@@ -55,6 +63,13 @@ async def observe_completion(step, client, identity, caplog):
         await wait_for_event(caplog, identity, "Empty document content")
     elif step["name"] == "publish-provider-failure":
         await wait_for_event(caplog, identity, "RAG indexing failed")
+    elif step["name"] == "delete":
+        # V4 adds deletion delivery; keep the original V3 fixture immutable.
+        async with asyncio.timeout(30):
+            while True:
+                if not await search_chunks(client, identity):
+                    break
+                await asyncio.sleep(0.03)
 
 
 async def compare_databases(storage, identity, step):
@@ -98,14 +113,17 @@ async def replay_steps(client, probe, storage, caplog):
             await message.ack()
         await observe_completion(step, client, identity, caplog)
         chunks = await search_chunks(client, identity)
-        compare_chunks(chunks, step["hits"], identity)
+        compare_chunks(
+            chunks,
+            V4_DELETE["indexes"]["chunks"] if step["name"] == "delete" else step["hits"],
+            identity,
+        )
         if step["name"] in {
             "patch-content",
             "patch-empty",
             "publish-empty",
             "patch-provider-failure",
             "patch-after-failure",
-            "delete",
         }:
             assert chunks == previous[identity]
         if step["name"] in {"publish-first", "republish"}:
@@ -158,6 +176,10 @@ async def test_original_real_publish_pipeline_and_unchanged_legacy_entry_points(
 
                         ids = await replay_steps(Client(), probe, storage, caplog)
                         for identity in ids:
+                            await external.delete(
+                                "http://127.0.0.1:59201/kh_document/_doc/" + identity,
+                                params={"refresh": "true"},
+                            )
                             response = await external.post(
                                 "http://127.0.0.1:59201/kh_chunk/_delete_by_query?refresh=true",
                                 json={"query": {"term": {"document_id": identity}}},

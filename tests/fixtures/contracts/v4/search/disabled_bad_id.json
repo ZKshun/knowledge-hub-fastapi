@@ -1,0 +1,49 @@
+{
+  "name": "disabled_bad_id",
+  "scenario": "disabled",
+  "document": {
+    "kind": "json",
+    "value": {
+      "id": {
+        "toString": 1
+      }
+    }
+  },
+  "id": {
+    "kind": "json",
+    "value": {
+      "toString": 1
+    }
+  },
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "label": "delete",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [],
+  "logs": [
+    {
+      "level": "warn",
+      "message": "Elasticsearch 已禁用，搜索索引将跳过写入"
+    }
+  ]
+}

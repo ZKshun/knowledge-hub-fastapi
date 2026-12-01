@@ -1,17 +1,18 @@
 # 当前重构状态
 
-## 2026-12-01 v4 映射（当前，优先于下方历史）
+## 2026-12-01 v4 最终验证（当前，优先于下方历史）
 
-**当前：v3 merged；v4 mapping，尚未写 v4 代码或运行证据。** 活动工作树 `../knowledge-hub-fastapi-port`，分支 v4，严格从已验收 main `27015aee8abe612167c65cebffcf260f486ad078` 创建。[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7) 已建立；正式先行映射待核验/提交/push/建草稿 PR，不能先实现。
+**当前：v3 merged；v4 本地门禁通过，待最终 Linux CI 与 PR 合并。** 活动工作树 `../knowledge-hub-fastapi-port`，分支 v4，严格从已验收 main `27015aee8abe612167c65cebffcf260f486ad078` 创建。[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)、[PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)，关联`Closes #7`。先行映射`d355729e9af9d41a923b8bb6f02193ad0e3989d6`已提交推送，之后才采证/实现；当前实现将随本次提交，实际HEAD以Git为准。
 
-- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成 v1–v21，逐版 Issue/关联 PR/验收合并推送；D039 只授权 PDF 跨页共享图片挂起修复。
-- v3 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 已合并，Issue5 已关闭并补齐验证；远端 v3=`43e401f5e9f06080d87b79d3878e703f91cb0c81`，main=`27015aee8abe612167c65cebffcf260f486ad078`，tree 相同 `03e9b2892c0ced7b42198158e178a2978c880115`。最终 [CI46593340215](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215)/job142456302028 success：1516 passed、0 skipped、92.90%、193.18秒，静态/锁/源码与Linux平台包/真实五存储通过。这是 v3 结果。
-- 原 main 已 FF 同步；用户四文件仍未暂存 20增/1删，factory/lifespan AST 与新 main 完全相同，docs/study 两文件 hash 不变，无冲突或暂存内容。保留新 stash `55fd15d3f709c326c47e0d6a579ad836715a2e35`、旧两个 stash、同步前 patch SHA256 `06b32e907d0a2ba6dd06ca9a31c17b4ecdf9aeb4a883f33c2c15a9cc42ece699`、完整四文件备份及 `.local/v3-user-restore-audit.json`；不要清除或提交用户资料。
-- 固定源 v4=`3199525bd11e7ea78de1c20217bb0b2ebab44420`；与固定 v3 最终树比较，11文本+3系统元数据变化，无 controller/DTO/entity/DDL/依赖/环境键变化。[规格](../versions/v4/spec.md)、[总映射](../versions/v4/source-mapping.md)、[发布/MQ](../versions/v4/publish-mq-mapping.md)、[Search](../versions/v4/search-mapping.md)、[契约](../contracts/v4.md)、[计划](../superpowers/plans/2026-12-01-v4.md)。
-- v4 只在 PUT publish 与 DELETE 之后触发两管线；create/upload/PATCH（含归档）不触发。Search 独立 ES client 写/删 kh_document，RAG 增加按 ID 删除；无全文搜索 API、Outbox、自动重建/恢复/DLQ。D041 纠正旧路线表；既有 v1 恢复保留，但恢复扫描不调用新 hook。
-- 当前所有 v4 运行/测试均未执行。原版两路并发、raw BSON/UTF16 快照、SDK ID/spread/error.message、双 client 生命周期须先补证；不可把 v3 通过数值作为 v4 结果。
-- 共用测试服务保留：PG55432、Mongo57017、RustFS59000、Rabbit55672/admin55673、原ES59200/PythonES59201，均专用项目；原v2 HTTP3102/3103、v3 HTTP3104与合成embedding58103保留。新v4须另建库/vhost/ID；不要删除整个共享索引或操作其他项目容器。上版正式CLI进程已停止，资源/证据保留。
-- 下一步：核对正式映射并提交推送、创建关联 Issue7 的草稿PR，随后固定原版隔离导出/原锁构建/真实采证，再依计划实现。文件所有权由根统一分派，不能提前开 v5。
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成v1–v21，逐版Issue/PR/验收合并推送；D039只允许PDF跨页共享图片挂起修复。
+- 固定源v4=`3199525bd11e7ea78de1c20217bb0b2ebab44420`；[规格](../versions/v4/spec.md)、[映射](../versions/v4/source-mapping.md)、[契约](../contracts/v4.md)、[计划](../superpowers/plans/2026-12-01-v4.md)、[验收](../versions/v4/acceptance.md)、[学习讲义](../versions/v4/implementation-flow-report.md)。仅PUT发布/DELETE触发双管线，Search独立client写删kh_document，RAG按ID删除；无新查询API/Outbox/DLQ/自动重建，原乱序复活保留。既有v1恢复保留但扫描不发新消息。
+- **最终本地完整002：1897 passed、0 skipped、0 failed、92.56%、560.56秒**，全部六个真实集成开关开启，独立coverage文件；日志/JUnit `.local/v4-full-002.*`。Ruff350格式/check、strict mypy150、uv离线88包通过；最后两测试修改另做格式/lint通过。
+- 发布独审135项、MQ独审173项、生命周期/E2E独审13项及3资源故障探针通过；Search三重要差异经原探针/正式3RED/最小修正/96GREEN，独立三trace与4正式项复核关闭；全部未关闭C/I/M为0。首轮完整001为1891pass/2fail/0skip，旧日志JSON测试范围和100ms诊断时序已修，原生产/golden及严格断言保留；两项修正独审通过，失败记录不删除。
+- [正式CLI002](../versions/v4/cli-verification.md) `.local/v4-cli-20261201_074407_8a6230`及独审PASS：真实TCP、19业务HTTP、16消息、3合成模型、7运维命令、双索引与对象留存/正常关闭；121文件三时刻digest `05ac3a2e4f774b2492bf68e4e851945bbda49b7cc82b0e915ba1b0974196d026`与当前生产一致。Windows launcher退出码3，日志正常shutdown，自己的端口/进程已结束。001修复前运行另保留为历史。
+- 源码包/Windows wheel构建与RECORD、113生产Python文件完整性/bytes、34原许可/NOTICE通过。170暂存文件/105新原证据与采集器blob逐字节一致；旧v1–v3 fixture不改，无.local/真实env/volumes/study/密钥模式混入。最后文档资料更新后重建包，Linux平台由最终CI验证。
+- v3 PR6已合并、Issue5已关闭；main=`27015aee8abe612167c65cebffcf260f486ad078`、v3=`43e401f5e9f06080d87b79d3878e703f91cb0c81`，tree相同03e9b289…。原main用户4文件仍20增/1删、两Python AST等于main、study两hash不变。新v4同步前patch SHA`8d4b1b9313d42331289f502608ce166671687b0517f7b3601f63183a52d644ad`及4文件完整备份在port/.local，尚未stash/FF；旧stash55fd15d3、b68897ea、f9236086与所有备份继续保留，禁止提交用户资料。
+- 原v4固定原锁导出/构建46源/112产物保留`.local/v4-source-build-manifest.json`；原HTTP3105 Node37128/launcher67076，独立knowledge_hub_legacy_v4库/legacy-v4 vhost；共享合成embedding58103。专用测试PG55432/Mongo57017/RustFS59000/Rabbit55672-admin55673/ES59200-59201保留；原v2 HTTP3102/3103、v3 3104仍运行，不操作其他项目容器/卷，不删共享索引，只清理自有ID。
+- **下一步：最终资料/包/链接复核后提交push v4，更新PR8/Issue7；exact-head Linux CI成功后合并，核对Issue关闭/main-v4树与远端，保留用户改动同步main，再从新已验收main创建v5并自主继续。** v5仅有只读`.local/v5-source-preflight.md`（固定bb867d5e…），无分支/Issue/实现；不能从未合并v4开下一版。
 
 ## 2026-12-01 v3接续（当前，优先于下方所有历史）
 

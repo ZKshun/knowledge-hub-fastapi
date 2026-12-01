@@ -1,0 +1,749 @@
+{
+  "vhost": "mq-probe-v4-original-1796109891956",
+  "topology": [
+    {
+      "source": "rag.reindex.exchange",
+      "destination": "kh.rag.reindex.queue",
+      "routing_key": "rag.reindex.by_ids"
+    },
+    {
+      "source": "rag.reindex.exchange",
+      "destination": "kh.rag.reindex.queue",
+      "routing_key": "rag.reindex.delete"
+    },
+    {
+      "source": "search.index.exchange",
+      "destination": "kh.search.index.queue",
+      "routing_key": "search.index.delete"
+    },
+    {
+      "source": "search.index.exchange",
+      "destination": "kh.search.index.queue",
+      "routing_key": "search.index.document"
+    }
+  ],
+  "observations": [
+    {
+      "id": "rag-delete-swallow",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a2244454c4554455f42595f444f435f494453222c22646f63756d656e74496473223a5b2231222c2232225d7d",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/kh_chunk/_delete_by_query?refresh=true",
+          "body": "{\"query\":{\"term\":{\"document_id\":\"1\"}}}"
+        },
+        {
+          "method": "POST",
+          "url": "/kh_chunk/_delete_by_query?refresh=true",
+          "body": "{\"query\":{\"term\":{\"document_id\":\"2\"}}}"
+        }
+      ]
+    },
+    {
+      "id": "rag-unknown",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a224f54484552227d",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "requests": []
+    },
+    {
+      "id": "search-index",
+      "route": "search",
+      "bodyHex": "7b2274797065223a22494e444558222c22646f63756d656e744964223a226f75746572222c22646f63756d656e74223a7b226964223a22696e6e6572222c22636f6e74656e74223a2273796e746865746963227d7d",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "/kh_document/_doc/inner?refresh=true",
+          "body": "{\"id\":\"inner\",\"content\":\"synthetic\",\"indexedAt\":\"2026-12-01T07:24:55.473Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "search-missing",
+      "route": "search",
+      "bodyHex": "7b2274797065223a22494e444558222c22646f63756d656e744964223a226f75746572227d",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "requests": []
+    },
+    {
+      "id": "index-fail",
+      "route": "search",
+      "bodyHex": "7b2274797065223a22494e444558222c22646f63756d656e744964223a22696e6465782d6661696c222c22646f63756d656e74223a7b226964223a22696e6465782d6661696c227d7d",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "/kh_document/_doc/index-fail?refresh=true",
+          "body": "{\"id\":\"index-fail\",\"indexedAt\":\"2026-12-01T07:24:55.493Z\"}"
+        }
+      ]
+    },
+    {
+      "id": "delete-ordinary",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a2264656c6574652d6f7264696e617279222c22646f63756d656e74223a7b226964223a2264656c6574652d6f7264696e617279227d7d",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "/kh_document/_doc/delete-ordinary?refresh=true",
+          "body": ""
+        }
+      ]
+    },
+    {
+      "id": "delete-false",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a2264656c6574652d66616c7365222c22646f63756d656e74223a7b226964223a2264656c6574652d66616c7365227d7d",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "/kh_document/_doc/delete-false?refresh=true",
+          "body": ""
+        }
+      ]
+    },
+    {
+      "id": "delete-zero",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a2264656c6574652d7a65726f222c22646f63756d656e74223a7b226964223a2264656c6574652d7a65726f227d7d",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "/kh_document/_doc/delete-zero?refresh=true",
+          "body": ""
+        }
+      ]
+    },
+    {
+      "id": "delete-number",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a2264656c6574652d6e756d626572222c22646f63756d656e74223a7b226964223a2264656c6574652d6e756d626572227d7d",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "/kh_document/_doc/delete-number?refresh=true",
+          "body": ""
+        }
+      ]
+    },
+    {
+      "id": "search-bad-log",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a7b22746f537472696e67223a317d7d",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": []
+    },
+    {
+      "id": "rag-bad-log",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a7b22746f537472696e67223a317d7d",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": []
+    },
+    {
+      "id": "search-null",
+      "route": "search",
+      "bodyHex": "6e756c6c",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": []
+    },
+    {
+      "id": "rag-bad-json",
+      "route": "rag",
+      "bodyHex": "7b",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "requests": []
+    }
+  ],
+  "concurrency": {
+    "startsBeforeRelease": [
+      "rag-1",
+      "rag-2",
+      "search-1"
+    ],
+    "finishesBeforeRelease": []
+  },
+  "trace": [],
+  "methods": [
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 61,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 65
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 68
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 68
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 70
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 71
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 78
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 79
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 89
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 91
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 100
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 101
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 111
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 113
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 122
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 124
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 140
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 141
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 151
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 152
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 159
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 160
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 162
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 164
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 167
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 210
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 222,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 233
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 234,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 238
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 251,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 253
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 253,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 258
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 263,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 279
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 297,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 310
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 316,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 324
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 329,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 344
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 351,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 371
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 371,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 375
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 375,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 379
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 379,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 381
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 382,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 40,
+      "atMs": 384
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 41,
+      "atMs": 386
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 397,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 400
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 402
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 402
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 403
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 404
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 405
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 406
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 408
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 409
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 412
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 412
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 415
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 416
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 418
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 419
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 421
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 421
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 424
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 424
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 427
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 427
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 429
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 430
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 432
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 435
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 435
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 435
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 447,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 447,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 447,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 40,
+      "atMs": 463
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 41,
+      "atMs": 467
+    }
+  ]
+}

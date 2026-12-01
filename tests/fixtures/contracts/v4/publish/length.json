@@ -1,0 +1,448 @@
+{
+  "sourceCommit": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+  "kind": "fixed-v4-bson-length-comparison",
+  "node": "v22.23.2",
+  "buildManifestSha256": "6744dfe4a22c8688d8f1c1eaa1c7a1af3c9764808203081d96564f3d8f626829",
+  "recipeSha256": "3f184e9654967f148e0623dc72e3c2770e6a0152c400c731ad69f160d6cea8f1",
+  "channelEncoderSha256": "b525b3c6992bcb521d003d712b61d25af1a0113fc7eb530fe8fc9dc96562d994",
+  "observations": [
+    {
+      "name": "code",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$code\":\"1001\"}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2235393737333763302d336436642d343235632d626637642d336632346638303365386362222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2232346534383962342d366363302d343261332d383764392d363262613264303931373762222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a7b22636f6465223a2231303031227d7d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "binary",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$binary\":{\"base64\":\"MTAwMQ==\",\"subType\":\"00\"}}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2265316261343737652d373964342d346231322d386336632d633536373162333664626461222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "objectid",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$oid\":\"000000000000000000001001\"}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2264633836396561652d353662632d343063632d616334642d333736323163353232386131222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "objectid-nonnumeric",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$oid\":\"abcdefabcdefabcdefabcdef\"}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2239383033346161662d323063362d343961662d623835312d313935323636646366353237222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2266383661636266322d333037302d343666322d626161302d383337353430353131613666222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a22616263646566616263646566616263646566616263646566227d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "decimal",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$numberDecimal\":\"1001\"}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2265363839333063322d653532612d343132662d393539662d633864336661656664643561222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "date",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$date\":{\"$numberLong\":\"1001\"}}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2265653362653832322d633664322d343461372d623862342d373438396661353661646335222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "date-small",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$date\":{\"$numberLong\":\"999\"}}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2264633065663161312d663433312d346631382d623030632d633039333930326362386437222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2237353439376130612d336232362d343636302d396232302d613839333039396438383061222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a22313937302d30312d30315430303a30303a30302e3939395a227d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "long",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$numberLong\":\"9007199254740993\"}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2263303835383336632d306166642d343037372d616562362d343938633432393830343439222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "timestamp",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$timestamp\":{\"t\":123,\"i\":7}}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2262626662653033322d366138352d346333612d396665312d613739316561616436313131222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "regex",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$regularExpression\":{\"pattern\":\"1001\",\"options\":\"\"}}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2265303133323265662d383930642d346535312d396233652d636634616263333934333539222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2234396431373735312d333236372d343931632d383139642d623465623235316263393632222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a7b7d7d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "minkey",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$minKey\":1}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2261653839323464652d333835642d343139372d616563372d646465666631646336643235222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2265336363653534642d653534392d346334362d383633302d363938626166393765663865222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a7b7d7d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "maxkey",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"$maxKey\":1}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2262633438643632342d643839382d343966322d386239612d613366656536396137623265222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2236323137343237662d373965372d346264652d383837322d363238663536386165373163222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a7b7d7d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "array-code",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":[{\"$code\":\"1001\"}]}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2264623735313061382d333932392d346432332d386531652d363064343361383965663239222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2232636636303135342d343961642d346535622d616437642d336163396133306330643233222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a5b7b22636f6465223a2231303031227d5d7d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "array-binary",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":[{\"$binary\":{\"base64\":\"MTAwMQ==\",\"subType\":\"00\"}}]}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2238323530353736372d656234312d343836352d393264612d373132323864613738353034222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "array-date",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":[{\"$date\":{\"$numberLong\":\"1001\"}}]}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2261333634393731382d623035392d346232622d383764312d303561316562373062313165222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyHex": "7b227461736b4964223a2261333033653733642d363533632d346136312d613833632d393361623963653135646262222c2274797065223a22494e444558222c22646f63756d656e744964223a2238313030303030303030303030303030313233222c22646f63756d656e74223a7b226964223a2238313030303030303030303030303030313233222c227469746c65223a2253796e746865746963206c656e677468222c2273756d6d617279223a6e756c6c2c22636f6e74656e74223a7b226c656e677468223a5b22313937302d30312d30315430303a30303a30312e3030315a225d7d2c2263617465676f72794964223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c22617574686f724964223a6e756c6c2c227075626c69736854696d65223a22323032362d31322d30315430303a30303a30302e3132335a222c22637265617465644174223a6e756c6c2c22757064617465644174223a6e756c6c7d7d"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "array-objectid",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":[{\"$oid\":\"000000000000000000001001\"}]}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2238643365656238342d386662642d346439652d393262352d616531336463326166386463222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "array-nested",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":[[{\"$binary\":{\"base64\":\"MTAwMQ==\",\"subType\":\"00\"}}]]}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2230663665666639392d353761632d343564382d613362662d306630343331613637373735222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "content.substring is not a function"
+    },
+    {
+      "name": "shadowed-toString",
+      "document": {
+        "id": "8100000000000000123",
+        "title": "Synthetic length",
+        "status": 1,
+        "publishTime": "2026-12-01T00:00:00.123Z"
+      },
+      "input": {
+        "kind": "ejson",
+        "value": "{\"length\":{\"toString\":\"1001\"}}"
+      },
+      "calls": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyHex": "7b227461736b4964223a2234313062373930642d373339312d346263362d386266382d303363346238623032326165222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b2238313030303030303030303030303030313233225d7d"
+        }
+      ],
+      "ok": false,
+      "errorName": "TypeError",
+      "message": "Cannot convert object to primitive value"
+    }
+  ]
+}

@@ -45,7 +45,7 @@ def _timer_seconds(milliseconds: float) -> float:
 
 
 class RabbitMqClient:
-    def __init__(self, config: Settings, topology: RabbitTopology) -> None:
+    def __init__(self, config: Settings, topology: tuple[RabbitTopology, ...]) -> None:
         self._config = config
         self._topology = topology
         self._handlers: dict[str, MessageHandler] = {}
@@ -179,9 +179,11 @@ class RabbitMqClient:
             self._channel = None
 
     async def _setup(self, channel: AbstractChannel) -> None:
-        exchange = await channel.declare_exchange(self._topology.exchange, "topic", durable=True)
-        queue = await channel.declare_queue(self._topology.queue, durable=True)
-        await queue.bind(exchange, self._topology.routing_key)
+        for topology in self._topology:
+            exchange = await channel.declare_exchange(topology.exchange, "topic", durable=True)
+            queue = await channel.declare_queue(topology.queue, durable=True)
+            for routing_key in topology.routing_keys:
+                await queue.bind(exchange, routing_key)
         index = 0
         # JS Map iteration sees handlers appended while an earlier consume awaits.
         while index < len(self._handlers):

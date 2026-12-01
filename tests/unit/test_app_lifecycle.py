@@ -89,8 +89,10 @@ async def test_request_logging_correlates_errors_without_private_body(caplog):
     events = [
         json.loads(record.message)
         for record in caplog.records
-        if record.name.startswith("knowledge_hub")
+        # Source-compatible pipeline warnings are plain text; HTTP owns this JSON contract.
+        if record.name == "knowledge_hub.http"
     ]
+    assert {event["event"] for event in events} == {"http_request", "request_failed"}
     assert any(
         e.get("request_id") == "contract-request-1" and e.get("error_type") == "RuntimeError"
         for e in events
