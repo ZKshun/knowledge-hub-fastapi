@@ -1,6 +1,6 @@
 # v3 验收记录
 
-- 日期：2026-12-01；状态：**accepted，实现本地及Linux门禁已通过，最终文档提交CI与PR合并待执行**。
+- 日期：2026-12-01；状态：**merged，最终head43e401f的CI通过，PR6已合并、Issue5已关闭，main/v3远端与本地核验完成**。
 - 分支：v3；先行映射已提交并推送 `cf7b5bf17ccc62c6fffa709ff15c1d87193cce09`，实现提交 `3361aef81a8a10af1abe853b953d271dbc39a054` 已推送并通过Linux CI；本次仅补验收记录，实际当前head以Git核验。
 - 原版：NestJS `96707be645ed649dbf306b2c8585016dbb4f7ebc`。
 - 起点：已验收 main `4470019085ff7a713eb7d89c6b75994b6db0c7a2`。
@@ -88,3 +88,9 @@ uv build --out-dir .local/dist
 - 实现3361aef已推送且CI成功；本次验收资料提交仍需最新head CI。main仍为已验收v2。
 - 实现CI已通过；最终文档head CI、合并SHA、远端main/v3树核验和用户改动保留同步：待执行。
 - 下一版v4须从本版验收合并后的main创建；不得从未合并v3派生。
+
+## 最终合并核验（2026-12-01）
+
+最终 v3 head `43e401f5e9f06080d87b79d3878e703f91cb0c81` 的 [CI46593340215](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215)/job142456302028 全部成功：1516 passed、0 skipped、92.90%、193.18秒；静态、锁、源码/Linux平台包及真实五存储通过。以该 exact head 合并 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6)，main=`27015aee8abe612167c65cebffcf260f486ad078`，Issue5 closed/completed。远端main与v3分别核验，两tree同为`03e9b2892c0ced7b42198158e178a2978c880115`。
+
+原main用户4文件恢复后仍20增/1删、全部未暂存；Python AST与新main一致，study hash保持，stash/patch/完整文件备份保留。后续v4严格从该已验收main新建。这段为v4先行文档提交中的历史收口，不修改已保留v3分支。

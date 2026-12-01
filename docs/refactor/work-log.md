@@ -246,3 +246,9 @@ v3完整002最终exit0：1516 passed、0 skipped、0 failed，92.16%，505.60秒
 公开交付审计完成：119本地links有效，README关闭管线示例可构造真实Settings/Embedding且未联网、OpenAPI7ops；5映射/契约过期现状、PublishedDocumentDetail和publisher ID签名、禁止v1锁/pending建议已修正，限定24links/4Python fence AST及Ruff通过。最终final-002源包1299文件/Windows wheel147文件，34许可各自逐字节一致、RECORD和生产源码一致、新E2E命名存在旧名不存在；本地审计器首次README后缀匹配多个同名文档的断言已修正为精确包根路径，包未改、重查通过。暂存534文件，414新增证据/notice的Git blob与工作区bytes一致；无.local/env/volumes/study混入。Ruff310/mypy140/uv88再次通过；本次随后只追加验证记录，准备提交push/CI。
 
 v3实现3361aef已提交push，PR6正文更新Closes #5，Issue5已补实现/验证链接。Linux CI46592348534/job142453013887全success：1516 passed、0 skipped、92.91%、223.99秒；Ruff310、strict mypy140、uv88、源码/Linux平台wheel及真实PG/Mongo/RustFS/RabbitMQ/ES通过。版本实现accepted，最后资料提交CI后再合并。原main四份20增/1删仍不变，study两hash保持，两个注释Python AST与main相同；v3同步前patch SHA06b32e907d0a2ba6dd06ca9a31c17b4ecdf9aeb4a883f33c2c15a9cc42ece699及audit已保存，尚未stash/main同步。v4仅有固定3199525只读盘点，无分支/实现。
+
+## 2026-12-01 v3 合并与 v4 先行映射
+
+v3最终43e401f的CI46593340215/job142456302028成功：1516/0skip/92.90%/193.18秒。PR6 exact head合并main27015aee，Issue5 closed且正文补齐，远端main/v3 tree一致03e9b289。原main同步前保存完整4文件、patch SHA06b32e90和stash55fd15d3；FF后3处上下文冲突按新代码加全部用户注释/日志处理，最终4文件仍20增/1删且未暂存，两Python AST与新main相同，study hash保持，所有备份保留。
+
+活动port从已验收main创建v4，Issue7建立；固定原3199525与v3最终树比较。三份只读草案转正式映射，根补规格/契约/计划与D041，纠正旧路线触发/恢复误述。此阶段没有v4生产实现、导出/安装/原运行采证，所有runtime待验证。随后先核验映射提交push并建关联草稿PR，再进入实现；不提前开v5。

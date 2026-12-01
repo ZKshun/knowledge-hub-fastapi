@@ -1,5 +1,18 @@
 # 当前重构状态
 
+## 2026-12-01 v4 映射（当前，优先于下方历史）
+
+**当前：v3 merged；v4 mapping，尚未写 v4 代码或运行证据。** 活动工作树 `../knowledge-hub-fastapi-port`，分支 v4，严格从已验收 main `27015aee8abe612167c65cebffcf260f486ad078` 创建。[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7) 已建立；正式先行映射待核验/提交/push/建草稿 PR，不能先实现。
+
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成 v1–v21，逐版 Issue/关联 PR/验收合并推送；D039 只授权 PDF 跨页共享图片挂起修复。
+- v3 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 已合并，Issue5 已关闭并补齐验证；远端 v3=`43e401f5e9f06080d87b79d3878e703f91cb0c81`，main=`27015aee8abe612167c65cebffcf260f486ad078`，tree 相同 `03e9b2892c0ced7b42198158e178a2978c880115`。最终 [CI46593340215](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215)/job142456302028 success：1516 passed、0 skipped、92.90%、193.18秒，静态/锁/源码与Linux平台包/真实五存储通过。这是 v3 结果。
+- 原 main 已 FF 同步；用户四文件仍未暂存 20增/1删，factory/lifespan AST 与新 main 完全相同，docs/study 两文件 hash 不变，无冲突或暂存内容。保留新 stash `55fd15d3f709c326c47e0d6a579ad836715a2e35`、旧两个 stash、同步前 patch SHA256 `06b32e907d0a2ba6dd06ca9a31c17b4ecdf9aeb4a883f33c2c15a9cc42ece699`、完整四文件备份及 `.local/v3-user-restore-audit.json`；不要清除或提交用户资料。
+- 固定源 v4=`3199525bd11e7ea78de1c20217bb0b2ebab44420`；与固定 v3 最终树比较，11文本+3系统元数据变化，无 controller/DTO/entity/DDL/依赖/环境键变化。[规格](../versions/v4/spec.md)、[总映射](../versions/v4/source-mapping.md)、[发布/MQ](../versions/v4/publish-mq-mapping.md)、[Search](../versions/v4/search-mapping.md)、[契约](../contracts/v4.md)、[计划](../superpowers/plans/2026-12-01-v4.md)。
+- v4 只在 PUT publish 与 DELETE 之后触发两管线；create/upload/PATCH（含归档）不触发。Search 独立 ES client 写/删 kh_document，RAG 增加按 ID 删除；无全文搜索 API、Outbox、自动重建/恢复/DLQ。D041 纠正旧路线表；既有 v1 恢复保留，但恢复扫描不调用新 hook。
+- 当前所有 v4 运行/测试均未执行。原版两路并发、raw BSON/UTF16 快照、SDK ID/spread/error.message、双 client 生命周期须先补证；不可把 v3 通过数值作为 v4 结果。
+- 共用测试服务保留：PG55432、Mongo57017、RustFS59000、Rabbit55672/admin55673、原ES59200/PythonES59201，均专用项目；原v2 HTTP3102/3103、v3 HTTP3104与合成embedding58103保留。新v4须另建库/vhost/ID；不要删除整个共享索引或操作其他项目容器。上版正式CLI进程已停止，资源/证据保留。
+- 下一步：核对正式映射并提交推送、创建关联 Issue7 的草稿PR，随后固定原版隔离导出/原锁构建/真实采证，再依计划实现。文件所有权由根统一分派，不能提前开 v5。
+
 ## 2026-12-01 v3接续（当前，优先于下方所有历史）
 
 **最新：v3 accepted，PR集成待完成。** 实现`3361aef81a8a10af1abe853b953d271dbc39a054`已push；[Linux CI46592348534](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46592348534)/job142453013887 success：1516 passed、0 skipped、92.91%、223.99秒，Ruff310/mypy140/uv88、源码及Linux平台包、真实五存储全部通过。本次仅补最终验收资料；待该文档head CI通过后合并PR6，核对Issue5关闭与远端main/v3并保留用户改动同步，再从更新main创建v4。原main用户4文件/study已另存v3同步前patch/audit于port/.local，尚未stash或同步。下面保留实施过程记录，以本段和Git为准。
