@@ -1,0 +1,400 @@
+{
+  "kind": "compact-derived-observations-not-inferences",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "direct_manifest": {
+    "kind": "observed-original-compiled-service-real-rustfs",
+    "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "image": {
+      "Id": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
+      "RepoDigests": [
+        "rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+      ],
+      "Created": "2026-11-26T11:58:41.540625681Z",
+      "Architecture": "amd64",
+      "Os": "linux"
+    },
+    "cases": [
+      {
+        "name": "01-initialize-new-bucket",
+        "file": "01-initialize-new-bucket.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 0
+      },
+      {
+        "name": "02-initialize-existing-bucket",
+        "file": "02-initialize-existing-bucket.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 0
+      },
+      {
+        "name": "03-ascii-repeat-uuid",
+        "file": "03-ascii-repeat-uuid.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 2
+      },
+      {
+        "name": "04-chinese-filename",
+        "file": "04-chinese-filename.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "05-emoji-filename",
+        "file": "05-emoji-filename.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "06-multiple-dots",
+        "file": "06-multiple-dots.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "07-hidden-dotfile",
+        "file": "07-hidden-dotfile.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "08-trailing-dot",
+        "file": "08-trailing-dot.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "09-no-extension-mime",
+        "file": "09-no-extension-mime.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 5
+      },
+      {
+        "name": "10-empty-name",
+        "file": "10-empty-name.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "11-long-base-name",
+        "file": "11-long-base-name.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "12-prefix-slashes",
+        "file": "12-prefix-slashes.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 3
+      },
+      {
+        "name": "13-public-url-trailing-slashes",
+        "file": "13-public-url-trailing-slashes.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "14-empty-public-url-fallback",
+        "file": "14-empty-public-url-fallback.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "15-disabled-lowercase",
+        "file": "15-disabled-lowercase.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": false,
+        "upload_count": 1
+      },
+      {
+        "name": "16-disabled-uppercase",
+        "file": "16-disabled-uppercase.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": false,
+        "upload_count": 1
+      },
+      {
+        "name": "17-enabled-empty",
+        "file": "17-enabled-empty.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "18-enabled-zero",
+        "file": "18-enabled-zero.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "19-enabled-default",
+        "file": "19-enabled-default.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "20-invalid-bucket",
+        "file": "20-invalid-bucket.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "21-invalid-credential",
+        "file": "21-invalid-credential.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      },
+      {
+        "name": "22-unreachable-endpoint",
+        "file": "22-unreachable-endpoint.json",
+        "kind": "observed-compiled-original-service-real-s3",
+        "is_enabled": true,
+        "upload_count": 1
+      }
+    ],
+    "dependency_source_sha256": {
+      "package.json": "bf5145a2bb4556a6087d0d8968cd734381f6dd0482cf3dc32042fffc5a1c8c9e",
+      "pnpm-lock.yaml": "c8c6232fa3f87b74cef8a98bdb950216a93ff68bb6abb381aed815b868d48e51",
+      "dist/storage/rustfs.service.js": "1e56c18cbaa64a30eff9efbbd05d77aad1e1a63164b48574fe8219a11c54bdd2"
+    },
+    "capture_script_sha256": "4b9b35b84d33c01afe2a7bb63ae1ae80a7d68aa8fd47ef47207c07788c151785",
+    "worker_script_sha256": "d7dadfdf3e956624013b6c793f0cbc75ec667fc6e907625fc2fac8902bdf9553"
+  },
+  "http_manifest": {
+    "kind": "observed-original-http-real-postgres-mongo-rustfs",
+    "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "base_url": "http://127.0.0.1:3103",
+    "database": "knowledge_hub_legacy_v2_storage",
+    "bucket": "kh-v2-http-storage",
+    "image_digest": "rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
+    "captured_at": "2026-12-01T02:11:50.175239+00:00",
+    "capture_script_sha256": "a7c600d2f6737026a514d2f188b1bae0e96b64babc174c410aeea7d90043be3c",
+    "cases": [
+      {
+        "name": "01-text-metadata",
+        "file": "01-text-metadata.json",
+        "status": 201,
+        "count_delta": {
+          "postgres": 1,
+          "mongo": 1
+        },
+        "new_object_count": 1
+      },
+      {
+        "name": "02-markdown-chinese-name",
+        "file": "02-markdown-chinese-name.json",
+        "status": 201,
+        "count_delta": {
+          "postgres": 1,
+          "mongo": 1
+        },
+        "new_object_count": 1
+      },
+      {
+        "name": "03-pdf-repeat-one-page",
+        "file": "03-pdf-repeat-one-page.json",
+        "status": 201,
+        "count_delta": {
+          "postgres": 1,
+          "mongo": 1
+        },
+        "new_object_count": 3
+      },
+      {
+        "name": "04-pdf-image-only",
+        "file": "04-pdf-image-only.json",
+        "status": 201,
+        "count_delta": {
+          "postgres": 1,
+          "mongo": 1
+        },
+        "new_object_count": 2
+      },
+      {
+        "name": "05-invalid-author-after-upload",
+        "file": "05-invalid-author-after-upload.json",
+        "status": 500,
+        "count_delta": {
+          "postgres": 0,
+          "mongo": 0
+        },
+        "new_object_count": 1
+      },
+      {
+        "name": "06-whitespace-before-upload",
+        "file": "06-whitespace-before-upload.json",
+        "status": 400,
+        "count_delta": {
+          "postgres": 0,
+          "mongo": 0
+        },
+        "new_object_count": 0
+      },
+      {
+        "name": "07-corrupt-pdf-before-upload",
+        "file": "07-corrupt-pdf-before-upload.json",
+        "status": 400,
+        "count_delta": {
+          "postgres": 0,
+          "mongo": 0
+        },
+        "new_object_count": 0
+      }
+    ]
+  },
+  "verification": {
+    "verified": true,
+    "direct_cases": 22,
+    "direct": {
+      "attempts": 27,
+      "verified_objects": 21,
+      "recorded_errors": 6
+    },
+    "http_cases": 7,
+    "http": {
+      "201": 4,
+      "new_objects": 8,
+      "500": 1,
+      "400": 2
+    },
+    "source_modified": false,
+    "mocked_storage_or_database": false,
+    "known_unresolved": "pdf-images image extraction HTTP did not answer within the measured 45s; preserved separately in http-run-001"
+  },
+  "instrumentation": "Direct-source calls observe SDK send inputs/results and delegate to the original network implementation. HTTP service has no harness patches. No storage/database responses are faked.",
+  "files": [
+    {
+      "file": "direct-01-initialize-new-bucket.json",
+      "sha256": "927d5c49b23857944dfab563176599a3b285d56a2d89a4bae65b1c584472aaf5"
+    },
+    {
+      "file": "direct-02-initialize-existing-bucket.json",
+      "sha256": "def9e0a46065a45bd65a5091193b9209be9c3b48a04313be803b076d46c54d22"
+    },
+    {
+      "file": "direct-03-ascii-repeat-uuid.json",
+      "sha256": "60b4cc283991b5b31025f6596bb1e9df20db50003e82d9440287de0c559c29ac"
+    },
+    {
+      "file": "direct-04-chinese-filename.json",
+      "sha256": "d70396c0cd755c542293fe6891b1a2d4bed53c12aa46b7559199c734214dfa9f"
+    },
+    {
+      "file": "direct-05-emoji-filename.json",
+      "sha256": "25bbcb18528200fb8d86dd89f4e19a6321b6b22efecf93e128dc0fbf0481be75"
+    },
+    {
+      "file": "direct-06-multiple-dots.json",
+      "sha256": "18327c9cf66ae5b0a7626cec6462861c6848ddb93644f45d668fcf7fd8cd8f69"
+    },
+    {
+      "file": "direct-07-hidden-dotfile.json",
+      "sha256": "23ff239e764dcee98313afee8ad8c587468706cf7270fc5bfd9ce703d515db85"
+    },
+    {
+      "file": "direct-08-trailing-dot.json",
+      "sha256": "24a12430db0b7b4588e8410e7c7141a0ae652c295178f0c54f1c0d336d8b3095"
+    },
+    {
+      "file": "direct-09-no-extension-mime.json",
+      "sha256": "bc972487836129282216ba1dc1e6def179e7d53bc31cd31c9766bfda07b2b92a"
+    },
+    {
+      "file": "direct-10-empty-name.json",
+      "sha256": "5d2b2c940032c64328b15d6f0bd3044ef8dc10c4bece35a907a050aa9be4d113"
+    },
+    {
+      "file": "direct-11-long-base-name.json",
+      "sha256": "79f5887982018e156c6a152d3dcd2e0fb7aa730e52478a9442dca9a5fa92a903"
+    },
+    {
+      "file": "direct-12-prefix-slashes.json",
+      "sha256": "b7601ebc7caa64e4c0af633287aff87ea1b1a3cc242b1ddb1541b19cc86fc720"
+    },
+    {
+      "file": "direct-13-public-url-trailing-slashes.json",
+      "sha256": "299e040a6509dd98d3d2a6142ed4f4d078a4f1bfdf1305118c3b294c976a21f6"
+    },
+    {
+      "file": "direct-14-empty-public-url-fallback.json",
+      "sha256": "06b7c5fdd1a5615063d795888b9b9428a18cba0c219e93e4262d824b122d6f98"
+    },
+    {
+      "file": "direct-15-disabled-lowercase.json",
+      "sha256": "966962d62575f388c7a9e0cf89119432a2602f84e081e5507164159c43759e7f"
+    },
+    {
+      "file": "direct-16-disabled-uppercase.json",
+      "sha256": "cc42d09a0b447e81683e3deb35e1a9e12e203ca75aa0f57280302a779277d92d"
+    },
+    {
+      "file": "direct-17-enabled-empty.json",
+      "sha256": "c05c8c0f8984038b6b2e92cf9138384b622761b1abeb97d16a931226bcabdf45"
+    },
+    {
+      "file": "direct-18-enabled-zero.json",
+      "sha256": "830c361e8ca65eab31c2251184858c91e0be2160d279ed31eba37c1864ca4045"
+    },
+    {
+      "file": "direct-19-enabled-default.json",
+      "sha256": "fec8532475e191900071b44370afc697cff56c1aaddba4cc892af06d3893471b"
+    },
+    {
+      "file": "direct-20-invalid-bucket.json",
+      "sha256": "e3bbd58c494bfe1d36fb3b5ad910afdf3169c677800d700af2df5f8f203507bc"
+    },
+    {
+      "file": "direct-21-invalid-credential.json",
+      "sha256": "a88482070a53257c2b19e963ac17532a320a430d3f3d640fbb134ccce4fa0e2e"
+    },
+    {
+      "file": "direct-22-unreachable-endpoint.json",
+      "sha256": "fdce0ef0285540489f1e6a776ac005d2d6e033e1560003cc38ecbcfb0fac54e3"
+    },
+    {
+      "file": "http-01-text-metadata.json",
+      "sha256": "a9d597b92fbec32955027ea1817254e2463ef5bec857265a1e29ea3525687b57"
+    },
+    {
+      "file": "http-02-markdown-chinese-name.json",
+      "sha256": "c826d54b0b8a8a33509fd068b7f70ba0758ce5d316026dd9323194ad61cd6787"
+    },
+    {
+      "file": "http-03-pdf-repeat-one-page.json",
+      "sha256": "17c5eb9e882324ca0f481caefb5ef4a8628fd6446754d81ea651408428d53bec"
+    },
+    {
+      "file": "http-04-pdf-image-only.json",
+      "sha256": "f8719f2c65cfc12c2b385df908dd704164aebfe4ad76b42cad285cb282ecf4a3"
+    },
+    {
+      "file": "http-05-invalid-author-after-upload.json",
+      "sha256": "21b10d7d66d57c36dda1f5d08b1b5ca4926adf3c7a5948de7a73dfa2113ff1a1"
+    },
+    {
+      "file": "http-06-whitespace-before-upload.json",
+      "sha256": "72d9eb9ce6fbb6e01d3940e5a2a806f812b0055ad51ab0c97c3b990241ada2c4"
+    },
+    {
+      "file": "http-07-corrupt-pdf-before-upload.json",
+      "sha256": "9c149ee2224660de3c42f4a410fa3e601b1fa7298f41d5deb58032904dada020"
+    }
+  ]
+}

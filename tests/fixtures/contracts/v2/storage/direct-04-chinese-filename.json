@@ -1,0 +1,130 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "04-chinese-filename",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:45.582Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:45.637Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:45.663Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:45.637Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:45.648Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:45.649Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/\u5408\u6210\u6587\u6863-8424afd7-b3b0-4384-bc26-b1c7b4df2fa5.txt",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:45.678Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "\u5408\u6210\u6587\u6863.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000/kh-v2-storage-baseline/documents/2026/12/01/\u5408\u6210\u6587\u6863-8424afd7-b3b0-4384-bc26-b1c7b4df2fa5.txt",
+      "key": "documents/2026/12/01/\u5408\u6210\u6587\u6863-8424afd7-b3b0-4384-bc26-b1c7b4df2fa5.txt",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 403,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "110"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:45 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "d0ec1a2f-f0b3-4823-ad1f-09d04dd70900"
+          ],
+          [
+            "x-request-id",
+            "d0ec1a2f-f0b3-4823-ad1f-09d04dd70900"
+          ]
+        ]
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 2,
+    "keys_sha256": "d462e14fc5829a6e7edb56619878e318fe4be51a87406ea6122a5e926f39638b"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 3,
+    "keys_sha256": "39db4bd1e7ba56ebcd6909170cf24c564c0da3171af26ab269477b3c418b98ec"
+  },
+  "finished_at": "2026-12-01T02:07:45.821Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "731091641bf5a10bc88a3b7542c9b5498ac72f1eeea8ee6b6325b938dbeb9157",
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/\u5408\u6210\u6587\u6863-8424afd7-b3b0-4384-bc26-b1c7b4df2fa5.txt",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    }
+  ],
+  "input": {
+    "name": "04-chinese-filename",
+    "uploads": [
+      {
+        "options": {
+          "fileName": "\u5408\u6210\u6587\u6863.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ],
+    "config": {}
+  }
+}

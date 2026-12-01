@@ -1,0 +1,132 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "17-enabled-empty",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:58.995Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:59.034Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:59.043Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:59.034Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:59.044Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:59.044Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/synthetic-73b526d1-eb20-4a7e-abf4-8736818e1320.txt",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:59.060Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000/kh-v2-storage-baseline/documents/2026/12/01/synthetic-73b526d1-eb20-4a7e-abf4-8736818e1320.txt",
+      "key": "documents/2026/12/01/synthetic-73b526d1-eb20-4a7e-abf4-8736818e1320.txt",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 403,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "110"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:59 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "51df96f9-f973-4aa0-8f6a-f91cd91f0dab"
+          ],
+          [
+            "x-request-id",
+            "51df96f9-f973-4aa0-8f6a-f91cd91f0dab"
+          ]
+        ]
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 18,
+    "keys_sha256": "0452535215ebb9858b5192e175b7cb4a2588edbfe9bdb11ab0fb192701f3ee0e"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 19,
+    "keys_sha256": "1ba2e21c11f1b3f7883084476cab7efed6e6eb380f23da0946ec0cd311e7b827"
+  },
+  "finished_at": "2026-12-01T02:07:59.122Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "79547b540576be33dc6476d5b872b948b921b53a6f912662f80dce95f079a281",
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/synthetic-73b526d1-eb20-4a7e-abf4-8736818e1320.txt",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    }
+  ],
+  "input": {
+    "name": "17-enabled-empty",
+    "config": {
+      "RUSTFS_ENABLED": ""
+    },
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ]
+  }
+}

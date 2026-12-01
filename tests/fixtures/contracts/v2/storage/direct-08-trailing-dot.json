@@ -1,0 +1,130 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "08-trailing-dot",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:49.620Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:49.675Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:49.691Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:49.676Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:49.685Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:49.685Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/synthetic.-14aa4509-1b98-4fd0-844c-622835dc6fc4.",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:49.707Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000/kh-v2-storage-baseline/documents/2026/12/01/synthetic.-14aa4509-1b98-4fd0-844c-622835dc6fc4.",
+      "key": "documents/2026/12/01/synthetic.-14aa4509-1b98-4fd0-844c-622835dc6fc4.",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 403,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "110"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:49 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "5a0c0f8e-6a78-40bd-96d9-a11e0df33202"
+          ],
+          [
+            "x-request-id",
+            "5a0c0f8e-6a78-40bd-96d9-a11e0df33202"
+          ]
+        ]
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 6,
+    "keys_sha256": "c0c87e9d36724b056e37722a4a1e891acc744adf190f05342d7f5d8c0cf01753"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 7,
+    "keys_sha256": "430d9f8ff7e769c30fc8a4ecfe089d95d356e522a45da52811653b3fe2969f26"
+  },
+  "finished_at": "2026-12-01T02:07:49.801Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "119bdda5ad25aa30943201bb86318120306836207f2a85ab5a9a01ca71f87930",
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/synthetic.-14aa4509-1b98-4fd0-844c-622835dc6fc4.",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    }
+  ],
+  "input": {
+    "name": "08-trailing-dot",
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ],
+    "config": {}
+  }
+}

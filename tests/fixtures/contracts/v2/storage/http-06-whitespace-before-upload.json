@@ -1,0 +1,80 @@
+{
+  "kind": "observed-real-http-and-three-stores",
+  "name": "06-whitespace-before-upload",
+  "request": {
+    "filename": "synthetic-whitespace.txt",
+    "mime": "text/plain",
+    "fields": [],
+    "file_size": 4,
+    "file_sha256": "708708aa72d48546834083dabeebec20af2cf4be1fd2c237dd74bc3c7f61ed75",
+    "body_sha256": "978c18033f1116ab5690c7938962d6c5def644a0349fec7bfab097cbaae6b40b",
+    "body_recipe": {
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [],
+      "filename_utf8": "synthetic-whitespace.txt",
+      "mime": "text/plain",
+      "file_base64": "IA0KCQ=="
+    }
+  },
+  "before_counts": {
+    "postgres": 6,
+    "mongo": 6
+  },
+  "before_objects": {
+    "bucket": "kh-v2-http-storage",
+    "count": 10
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "125"
+      ],
+      [
+        "etag",
+        "W/\"7d-E67ElrsZ7462n8XD8R3nsKq/Sds\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 02:11:56 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "\u6587\u4ef6\u89e3\u6790\u7ed3\u679c\u4e3a\u7a7a\uff0c\u8bf7\u786e\u8ba4\u6587\u4ef6\u5305\u542b\u53ef\u63d0\u53d6\u7684\u6587\u672c\u5185\u5bb9",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "cac34e6d74d2014d9a4cae5395607d18ce2b163b13bcf304330c00daab14e8b1"
+  },
+  "after_counts": {
+    "postgres": 6,
+    "mongo": 6
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "after_objects": {
+    "bucket": "kh-v2-http-storage",
+    "count": 10
+  },
+  "new_objects": [],
+  "raw_observation_sha256": "ffff0225b7c4cc5a1b34b64f54e8acfb44de61d35f986411032ae363ad0bb4c1"
+}

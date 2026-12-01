@@ -1,0 +1,106 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "22-unreachable-endpoint",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:08:03.604Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:08:03.649Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "error": {
+        "name": "Error",
+        "message": "connect ECONNREFUSED 127.0.0.1:59001",
+        "code": "ECONNREFUSED"
+      },
+      "completed_at": "2026-12-01T02:08:03.883Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:08:03.649Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "error": {
+        "name": "Error",
+        "message": "connect ECONNREFUSED 127.0.0.1:59001",
+        "code": "ECONNREFUSED"
+      },
+      "completed_at": "2026-12-01T02:08:03.898Z"
+    },
+    {
+      "command": "CreateBucketCommand",
+      "started_at": "2026-12-01T02:08:03.883Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "error": {
+        "name": "Error",
+        "message": "connect ECONNREFUSED 127.0.0.1:59001",
+        "code": "ECONNREFUSED"
+      },
+      "completed_at": "2026-12-01T02:08:04.024Z"
+    },
+    {
+      "command": "CreateBucketCommand",
+      "started_at": "2026-12-01T02:08:03.898Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "error": {
+        "name": "Error",
+        "message": "connect ECONNREFUSED 127.0.0.1:59001",
+        "code": "ECONNREFUSED"
+      },
+      "completed_at": "2026-12-01T02:08:04.086Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "error": {
+        "name": "Error",
+        "message": "connect ECONNREFUSED 127.0.0.1:59001",
+        "code": "ECONNREFUSED"
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 21,
+    "keys_sha256": "4ced41c09383e4eb231ae2a579ec961d2e049c46d9fe1b1de49f96a20075360e"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 21,
+    "keys_sha256": "4ced41c09383e4eb231ae2a579ec961d2e049c46d9fe1b1de49f96a20075360e"
+  },
+  "finished_at": "2026-12-01T02:08:04.106Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "12157502c722bee95bfcd8afade63cc92d249b5677136c40d643efa73e8dcfd1",
+  "new_objects": [],
+  "input": {
+    "name": "22-unreachable-endpoint",
+    "config": {
+      "RUSTFS_ENDPOINT": "http://127.0.0.1:59001"
+    },
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ]
+  }
+}

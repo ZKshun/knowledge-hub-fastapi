@@ -194,3 +194,10 @@
 - Task2实现JS文本、文件名/UTF16与PPTX主算法。完整双库483passed/0skip/93.89%（159.04s）；审查后修复local名称、未压缩长度和全ZIP条目范围/压缩方法校验，保留不查CRC。4项Task1/2 Important经两轮RED→GREEN和限定复审全关闭；最终Task2 59passed/0.16s，Ruff/mypy通过。后续Task3/4新增代码不在此次完整回归结论内。
 - 用户明确仅允许修复PDF跨页共享Image XObject挂起，写D039；保留原4项超时，另建修复回归。原版S3完成22直连+7HTTP真实三存储证据，匿名URL403、DB失败留对象均保留。
 - S3/PDF/DOCX按文件ownership并行；root处理XLSX/fallback及集成。v2仍implementing、PR4草稿，未合并，v3未建。依赖新增正在单独后续提交，不能把库安装视作功能验收。原用户目录/学习笔记及备份stash不变；既有3102/3103/双库/RustFS测试资源保持运行。
+
+### 2026-12-01 v2 Task3 局部验收与 Task4/5 接续
+
+- Task3 RustFS适配经2项审查修复及限定复审通过：48单元+5真实S3集成53passed/39.60s，模块覆盖95.60%，Ruff/mypy通过。新增CI object-storage profile和开关，使远端全量任务实际执行RustFS；新原生PDF依赖运行库也列入CI准备。
+- Task1/2已推送v2=b00a714，PR4仍draft；云端运行46561950521 success。一次自动推送审批因证据来源不明拒绝，已检查180个待推路径无原源码/.env/个人test-files/运行卷；37输入从合成脚本重建，ZIP entry正文/其他文件逐字节一致，源码manifest仅路径/hash。复核后同一正式push获得批准，未绕过审批。证据.local/v2-publication-audit/report.json。
+- Task4 DOCX76项/94.37%和PDF42项/局部93%已完成实施，独立审查进行中；PDF15/15 PNG完整字节相等，固定Skia144.1正式锁定，Linux尚待CI。Office fallback正在独立映射/补证/移植。root XLSX已有8项差分（含序号60、JS数字、CRC）；ZIP原函数机械移动供三种Office格式实际复用，不全局patch、不提前解压无关条目。
+- Task5首个真实差分RED为404!=201；完成multipart/DTO/文本链路装配后52原请求全部GREEN（22.04s），含真实PG/Mongo。该结论仅原52TXT/MD/传输样本，不代表六格式S3闭环或全部新边界完成。Office fallback暂缺时dispatcher的PPTX/失败XLSX路径仍待集成；不可提交为完整版本。

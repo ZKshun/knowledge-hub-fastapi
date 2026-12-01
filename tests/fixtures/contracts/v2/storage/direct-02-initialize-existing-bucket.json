@@ -1,0 +1,40 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "02-initialize-existing-bucket",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:43.603Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:43.679Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:43.689Z"
+    }
+  ],
+  "uploads": [],
+  "before": {
+    "status": 200,
+    "object_count": 0,
+    "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "is_enabled": true,
+  "initialized_bucket_status": 200,
+  "after": {
+    "status": 200,
+    "object_count": 0,
+    "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "finished_at": "2026-12-01T02:07:43.698Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "ede86921e393f709f1096b6d2cf2b5f98cc454cf9c28f6f73ed1b09f53b6ad10",
+  "new_objects": [],
+  "input": {
+    "name": "02-initialize-existing-bucket",
+    "mode": "init",
+    "config": {}
+  }
+}

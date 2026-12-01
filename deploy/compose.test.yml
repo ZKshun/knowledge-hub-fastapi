@@ -32,6 +32,28 @@ services:
       timeout: 3s
       retries: 30
 
+  rustfs:
+    profiles: ["object-storage"]
+    image: rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_ACCESS_KEY: khstorageadmin
+      RUSTFS_SECRET_KEY: local-storage-contract-only
+      RUSTFS_UNSAFE_BYPASS_DISK_CHECK: "true"
+    ports:
+      - "127.0.0.1:${KH_TEST_RUSTFS_PORT:-59000}:9000"
+    volumes:
+      - rustfs_test:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:9000/health || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
 volumes:
   postgres_test:
   mongo_test:
+  rustfs_test:

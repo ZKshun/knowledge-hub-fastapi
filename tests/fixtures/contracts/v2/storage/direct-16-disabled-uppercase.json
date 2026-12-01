@@ -1,0 +1,58 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "16-disabled-uppercase",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:58.044Z",
+  "source_calls": [],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "error": {
+        "name": "ServiceUnavailableException",
+        "message": "RustFS \u672a\u542f\u7528\u6216\u672a\u914d\u7f6e\uff0c\u65e0\u6cd5\u4e0a\u4f20\u6587\u4ef6",
+        "status": 503,
+        "response": {
+          "message": "RustFS \u672a\u542f\u7528\u6216\u672a\u914d\u7f6e\uff0c\u65e0\u6cd5\u4e0a\u4f20\u6587\u4ef6",
+          "error": "Service Unavailable",
+          "statusCode": 503
+        }
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 18,
+    "keys_sha256": "0452535215ebb9858b5192e175b7cb4a2588edbfe9bdb11ab0fb192701f3ee0e"
+  },
+  "is_enabled": false,
+  "after": {
+    "status": 200,
+    "object_count": 18,
+    "keys_sha256": "0452535215ebb9858b5192e175b7cb4a2588edbfe9bdb11ab0fb192701f3ee0e"
+  },
+  "finished_at": "2026-12-01T02:07:58.118Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "ecedc91bf21c88035b0adc5358d1ddcbe7fbf7a486140a39541b73fd7c799b06",
+  "new_objects": [],
+  "input": {
+    "name": "16-disabled-uppercase",
+    "config": {
+      "RUSTFS_ENABLED": "FALSE"
+    },
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ]
+  }
+}
