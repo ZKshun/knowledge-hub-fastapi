@@ -1,6 +1,6 @@
 # v2 上传解析与 RustFS 规格
 
-日期：2026-12-01。状态：**实现验收通过，PR集成待完成，尚未合并**。本规格及源码映射在生产实现前归档；六格式解析、上传和RustFS现已完成。代码`c5f523b`的[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)为1006 passed、0 skipped、覆盖92.82%，123.21秒；完整依据见[验收记录](acceptance.md)。
+日期：2026-12-01。状态：**实现验收通过，已通过PR4合并**。本规格及源码映射在生产实现前归档；六格式解析、上传和RustFS现已完成。代码`c5f523b`的[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)为1006 passed、0 skipped、覆盖92.82%，123.21秒；完整依据见[验收记录](acceptance.md)。
 
 **这是移植不是重写，不许顺便优化；先映射再代码；不确定先查原项目。**
 
@@ -34,4 +34,4 @@
 
 本版需求已通过固定原版差分、真实PG/Mongo/S3、正式CLI、独立审查及上述完整CI验证。原PDF跨页共享图片挂起仅按[D039](../../refactor/decisions.md)修复；原超时观测保留。Linux/Windows原版PNG完整字节合同已通过固定私有编码依赖保持，来源及运行范围见[PDF跨平台记录](pdf-linux-ci.md)。
 
-任意损坏Office/XML、ZIP64、所有PDF字体/加密/CMYK、压力或断电等未穷尽边界仍按各格式报告保留，不扩充为本版新功能或宣称全部输入等价。PR最终文档提交CI、合并及main/v2远端SHA核对尚待集成步骤完成；不得据实现验收通过推定已经合并。
+任意损坏Office/XML、ZIP64、所有PDF字体/加密/CMYK、压力或断电等未穷尽边界仍按各格式报告保留，不扩充为本版新功能或宣称全部输入等价。最终文档提交270a873的CI及PR4合并已完成，main/v2远端SHA和合并树已核对；实际集成记录见验收文件。

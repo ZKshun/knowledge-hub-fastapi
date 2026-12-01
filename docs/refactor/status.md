@@ -1,5 +1,15 @@
 # 当前重构状态
 
+## 2026-12-01 v3接续（当前，优先于下方所有历史）
+
+- **移植不是重写；不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成v1–v21，逐版Issue/关联PR/验收后合并推送，不需逐任务确认。
+- v2已通过[PR4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)合并，Issue3关闭。main/原本地main=`4470019085ff7a713eb7d89c6b75994b6db0c7a2`，远端v2=`270a873cdd3ec675e9498e570684b3150698e3e2`，tree相同`43e2c57f`。[最终CI46573837512](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46573837512)success：1006 passed/0skip/92.82%/117.74秒，静态/锁/源码及平台包构建通过。
+- 原main四文件用户改动已恢复为未暂存，仍20增/1删；factory/lifespan AST与已验收main相同，所有用户注释及study两文件hash保持。保留stash `b68897ea11a0f6fcf75c3191553393a952050f46`、更早`f92360867c196198428d45e499b33a0a7ca8699c`及port/.local两个同步前patch；不要清除。恢复冲突仅保留双方日志与注释，不撤回新上传代码。
+- 活动worktree仍`../knowledge-hub-fastapi-port`，当前**v3**从上述已验收main新建。[Issue5](https://github.com/ZKshun/knowledge-hub-fastapi/issues/5)，PR尚未建立。固定源v3=`96707be645ed649dbf306b2c8585016dbb4f7ebc`。当前mapping、无v3生产实现/运行证据；[规格](../versions/v3/spec.md)、[总映射](../versions/v3/source-mapping.md)、[契约](../contracts/v3.md)、[计划](../superpowers/plans/2026-12-01-v3.md)。
+- 已核源码：新增PUT publish、同进程Rabbit消费、UTF16分块、Embedding、ES kh_chunk；没有Outbox/独立Worker/DLQ/任务表。D040已按用户D038纠正旧规划，保留已验收v1恢复，不把它套入源v3发布顺序。
+- 原v2 HTTP3102/3103和专用PG55432/Mongo57017/RustFS59000保留；两个已完成的诊断容器kh-pdf-ci-probe/kh-xlsx-ci-probe已停止，证据/镜像保留。不得操作其他项目容器。v3新增MQ/ES/模型HTTP设施尚未启动。
+- 下一步：完成三份详细映射并提交/push，建立Closes #5草稿PR；再固定导出/构建原v3及独立服务，先取真实证据再按任务实现。模型只用本地受控HTTP，不调用收费远程服务。
+
 ## 2026-12-01 接续状态（优先于下方历史记录）
 
 **最新：v2 accepted，PR集成待完成。** 完整代码`c5f523b001a2d93ac01a09b4fe76c6919be64174`的[Linux CI46572496999](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)已success：1006 passed、0 skipped、92.82%、123.21秒，Ruff227/mypy100/锁74/源码包与平台包均通过。本次只补最终验收资料；文档提交CI后合并PR4，核对Issue3关闭与main/v2远端，保留原4文件用户改动和study再同步本地main。从合并main开v3；只读v3盘点不等于已建分支或开始实现。下面保留本轮过程记录，阶段以此段为准。

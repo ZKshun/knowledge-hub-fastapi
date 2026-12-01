@@ -222,3 +222,11 @@ Task4/5提交8e1c90b、b090839已推送，PR4更新完整范围并保持draft。
 跨平台差异补证：XLSX Linux真实RED的3文件各仅ZIP创建平台一byte不同，generator显式create_system=0后Win/Linux10输入与原档逐字节一致；3文件限定独立复审C/I/M0。PDF固定原Node22.23.2+Canvas0.1.80实际Linux/Win21完整PNG一致，Skia144.1 Linux链接系统zlib1.2.13而Win/原Canvas内置Chromium646b（1.3.0.1-motley）。先写pdf-linux-ci映射，再用不变24源文件+私有C ABI/Hatch hook+typed ctypes与libpng窗口/CMF/8192分块规则；不修改系统库/原golden，不加入生产Node。逐行与整批NO_FLUSH+FINISH21流一致，正式Linuxwheel47测试通过，WindowsPDF/XLSX/codec66通过。PDF adapter与native/build独立复核均无未关闭C/I/M，uv缓存递归glob一项已修正；18许可原文与来源hash完整，Windows平台wheel/sdist排除模拟混入.so/.dylib并核验24vendor/18license。Ruff227/mypy100/uv74通过，Linux由同一Windows生成sdist构建平台wheel通过，18许可匹配、-I独立import、三kh_*导出/仅libc链接确认；临时C文件变化触发uv editable自动重建实测通过。随后提交并重跑完整CI。
 
 修正提交c5f523b已推送，暂存74文件检查无源个人数据/真实凭据/运行卷，56份新增证据/vendor/license与Git blob原bytes一致，24vendor/18许可hash通过。Linux CI46572496999/job142386795721全success：1006 passed、0 skipped、92.82%，123.21秒；Ruff227/mypy100/uv74、native editable安装、sdist/platform wheel构建、真实三存储与资源关闭均通过。v2实现accepted；最终资料收口纠正准备阶段过期陈述，PR4仍待该文档提交CI及合并。原main用户改动再次确认仍四文件20增/1删，study两文件hash不变。下一版仅并行只读核对源码，未创建v3分支或写v3实现。
+
+## 2026-12-01 v2合并与v3映射
+
+最终文档270a873已推送，CI46573837512/job142391260011 success：1006 passed/0skip/92.82%/117.74秒。PR4以明确expected_head_sha合并为4470019085ff7a713eb7d89c6b75994b6db0c7a2；Issue3自动closed，Issue/PR验证结果已补齐。远端main/v2分别4470019/270a873，Git tree同为43e2c57fa28baffc720c89e56d23a8f6e905adda。只停止本任务PDF/XLSX两个诊断容器，没有删除证据、镜像或存储卷。
+
+原main四文件用户改动先保存独立patch（SHA256 6f3b2cbb9d98d86fdb93dba4acff0436028cc48deda4aa674a0c21a71fc3020d）和stash b68897ea11a0f6fcf75c3191553393a952050f46，再FF main；stash apply的work-log/factory/lifespan上下文冲突按保留新功能和全部用户注释处理。最终四文件仍20增/1删、未暂存，study两文件hash不变，两个Python文件AST与新main一致；审计.local/v2-user-restore-audit.json。旧stash/patch也保留。
+
+从新main创建v3，Issue5已建立。固定原v3 96707be645ed649dbf306b2c8585016dbb4f7ebc；两份先行只读盘点落.local，随后正式规格/映射/契约/计划先于任何实现。原版无Outbox/任务表/独立Worker/DLQ，D040说明D038覆盖旧泛化可靠性规划，已同步design/architecture/compatibility/roadmap；v1已验收恢复仍保留。v3真实HTTP/MQ/ES/受控Embedding证据均未运行，当前mapping阶段。
