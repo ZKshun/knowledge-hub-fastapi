@@ -1,0 +1,74 @@
+{
+  "name": "missing-boundary",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data"
+    },
+    "body_length": 13,
+    "body_sha256": "c600091fed824dbaa376dba9dae61184c0749c577617b2e2ec8f823934e7595b",
+    "builder": {
+      "kind": "raw",
+      "body": {
+        "kind": "base64",
+        "value": "bm90IG11bHRpcGFydA==",
+        "length": 13,
+        "sha256": "c600091fed824dbaa376dba9dae61184c0749c577617b2e2ec8f823934e7595b"
+      }
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "82"
+      ],
+      [
+        "etag",
+        "W/\"52-mA/IfWdq4eAnAkHe/p2N/pCC0N0\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:20 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "Multipart: Boundary not found",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "edab5f29cdeed05b907f0bd172b7c204a762a6ec36ea0e91d4685db86f1cb4bc"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "a600ace20375c3aec1954451a4e66b4c397ef3b9e34cc3f6c7edece8e334113b"
+}

@@ -178,3 +178,12 @@
 - 本轮 v1 完整基线退出0：441 passed、0 skipped、94.31%，202.57秒；Ruff format137/check、mypy58、uv lock --check --offline46通过。日志 .local/v1-baseline-20261201.log。
 - 用户确认 MIT，加入 LICENSE 与 README 许可/来源入口；尚未合并或推送本轮变更。
 - 独立只读审查 v1_publication_review 完成：Critical/Important/Minor 均0；AST/引用绑定、故障注入、测试断言和132个文档链接通过。准备提交与维护PR。
+
+## 2026-12-01 · v1 PR合并与v2映射/基线
+
+- 维护提交6b31c08推送v1-publication，v1-modularization亦推送；PR #2关联Closes #1，云端CI46556619792 success后合并。main=c5ba6c2，合并树与验收分支一致。
+- 原main已有4文件注释/清理记录先保存patch+精确stash，快进后恢复。work-log追加冲突保留双方；恢复后仍4文件20增/1删、未暂存，study两文件hash保持。备份stash f923608及.local/user-edits-before-v1-sync-20261201.patch保留。
+- 从更新main创建v2，建立Issue #3；先写上传/解析映射、规格、契约、实施计划。尚无v2生产实现。
+- 固定原版导出到.local/legacy-v2，37文件Git blob核对；pnpm frozen安装、Nest构建成功，Node22.23.2。仅用新测试库knowledge_hub_legacy_v2，原版PID55140/3102。
+- 52条真实HTTP/双库002证据验证完成：20成功、32失败，输入构造与原响应hash/存储关联全部核对；紧凑约205KB，超大重复输入可再生。001文件名碰撞失效，保留但不采用。
+- 多余根package.json不属于Python项目，未提交，已完整保存在.local/unexpected-root-package.json。当前仅为本地准备产物，未删除原记录。

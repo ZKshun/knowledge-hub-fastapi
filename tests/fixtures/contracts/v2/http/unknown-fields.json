@@ -1,0 +1,121 @@
+{
+  "name": "unknown-fields",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 486,
+    "body_sha256": "d937d5db794845f82e1bd05bb8926ad31b20a1f63b8dde7bbe51539614d6d21c",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [
+        {
+          "name": "title",
+          "value": {
+            "kind": "base64",
+            "value": "Rm9yYmlkZGVuIHRpdGxl",
+            "length": 15,
+            "sha256": "f0f3143211083d71ceeb34e407406b8b052b12d77223f3cc7d96a933d3461d32"
+          }
+        },
+        {
+          "name": "status",
+          "value": {
+            "kind": "base64",
+            "value": "MQ==",
+            "length": 1,
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          }
+        },
+        {
+          "name": "content",
+          "value": {
+            "kind": "base64",
+            "value": "Zm9yYmlkZGVu",
+            "length": 9,
+            "sha256": "43ed5c457b799abe72e15e5ce574960937404f72402c5c15837044c1fc1a3a4a"
+          }
+        }
+      ],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c3ludGhldGljLnR4dA==",
+            "length": 13,
+            "sha256": "2ed96eeee8ee2a8953566a80a23a3b1a404b651feb5221483ead12c3f49f7110"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "SGVsbG8gc3ludGhldGljIFJBRwo=",
+            "length": 20,
+            "sha256": "4fc0d9af1cd11329e0503207ad6bce4cb71160cf2ed4f9e8d32a8afebe6f1044"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "157"
+      ],
+      [
+        "etag",
+        "W/\"9d-UyzxZH29urzXddcfI4Nd1CH5d7o\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": [
+        "property title should not exist",
+        "property status should not exist",
+        "property content should not exist"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "6d05e3ada0df24da27414cb392e79626fa7bc7c8a8ebd9728a05dc023ea3a141"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "252bfe06259db86ebe1f6ce4817df2b232298e10f620dbfa8aab561434c8405a"
+}

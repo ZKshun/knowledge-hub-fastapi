@@ -1,0 +1,101 @@
+{
+  "name": "ispublic-04-TRUE",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 291,
+    "body_sha256": "4f2698d986680792aabeb043244a85dfc7473e69b27c639d3d58d972a0feb4e2",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [
+        {
+          "name": "isPublic",
+          "value": {
+            "kind": "base64",
+            "value": "VFJVRQ==",
+            "length": 4,
+            "sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081"
+          }
+        }
+      ],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c3ludGhldGljLnR4dA==",
+            "length": 13,
+            "sha256": "2ed96eeee8ee2a8953566a80a23a3b1a404b651feb5221483ead12c3f49f7110"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "SGVsbG8gc3ludGhldGljIFJBRwo=",
+            "length": 20,
+            "sha256": "4fc0d9af1cd11329e0503207ad6bce4cb71160cf2ed4f9e8d32a8afebe6f1044"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 32,
+    "mongo": 32
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "87"
+      ],
+      [
+        "etag",
+        "W/\"57-Mv+4OxZZnQp6RLiRDopl9aSakY8\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": [
+        "isPublic must be a boolean value"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "27e2ffae4b315626ccf3b581ae395329fa5003c3b17125f38fc2485f24d365d8"
+  },
+  "after_counts": {
+    "postgres": 32,
+    "mongo": 32
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "6273e5c4a633ab08223f4929b55d02e82390bda6f9222d099c013e380657dcd9"
+}
