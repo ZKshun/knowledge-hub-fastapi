@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v2 上传/六格式解析/RustFS 正在验收，尚未合并**。正式 CLI 已在全新命名的 PostgreSQL/MongoDB 与专用 bucket 上实测，记录见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)。本段不代表全套回归或 CI 已完成；最终状态以[重构状态](docs/refactor/status.md)为准。下列 v1 数值为历史验收结果。
+2026-12-01：**v2 上传/六格式解析/RustFS 已验收，PR集成待完成**。最终代码[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999) **1006项全部通过、覆盖92.82%**，静态检查和源码包/平台包构建通过。正式 CLI 的六格式/CRUD/三存储实测见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)，完整范围与限制见[v2验收](docs/versions/v2/acceptance.md)和[实现学习讲义](docs/versions/v2/implementation-flow-report.md)。最终集成状态以[重构状态](docs/refactor/status.md)为准；下列 v1 数值为历史结果。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 

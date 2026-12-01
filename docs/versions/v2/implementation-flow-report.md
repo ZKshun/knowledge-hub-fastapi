@@ -35,11 +35,12 @@ knowledge-hub-fastapi/
 │   ├── integrations/object_storage/             新增：3 个 Python 文件
 │   │   ├── client.py                           RustfsStorage、S3 调用及关闭
 │   │   └── errors.py                           存储边界错误
+│   ├── integrations/png_codec/                  新增：原固定压缩依赖的私有Python绑定
 │   └── modules/
 │       ├── documents/
 │       │   ├── models.py / transport.py          修改：共享空白定义、上传路径适配
 │       │   └── service/store/writes/recovery 等  复用：v1 草稿、双库写入与恢复
-│       └── ingestion/                           新增：含子目录共 33 个 Python 文件
+│       └── ingestion/                           新增：含子目录共 34 个 Python 文件
 │           ├── router.py / schemas.py           HTTP 入口、元数据和返回模型
 │           ├── multipart*.py                    分块、part headers、大小与字段规则
 │           ├── service.py / dispatcher.py       上传顺序、格式分发和结果检查
@@ -63,6 +64,7 @@ knowledge-hub-fastapi/
 ├── typings/                                     新增缺少上游类型的解析 SDK 声明
 ├── .env.example / deploy/compose.test.yml         修改：配置样例和隔离 RustFS profile
 ├── pyproject.toml / uv.lock                      修改：锁定解析与 S3 依赖
+├── hatch_build.py / native/ / vendor/            新增：构建包内固定Chromium PNG依赖
 └── THIRD_PARTY_NOTICES.md / licenses/third-party/ 新增派生规则的来源与许可原文
 ```
 
@@ -154,11 +156,13 @@ DOCX 与 XLSX 都使用 [zip_compat.py](../../../src/knowledge_hub/modules/inges
 
 继续看《巡检报告.pdf》。当 RustFS 开启时，PDF parser 先尝试抽取内嵌图片：宽和高都必须超过 50 像素，按页和出现顺序生成 PNG；每张上传成功后，把 URL 放进对应页的 Markdown。图片名类似 `pdf_img_p1_0.png`，对象前缀为 `pdf-images`。这不是把整页截图当作图片，也没有 OCR。
 
+相同像素不一定得到相同PNG字节：压缩器也参与输出。Windows的Skia内置依赖已与原Canvas一致；Linux的Skia wheel使用系统zlib，因此 `pdf_png.py` 保留其真实过滤后像素行，再通过原版固定Chromium压缩依赖生成IDAT，沿用原窗口、CMF和8192字节分块规则。依赖在构建时放入Python包的私有库，业务运行不需要Node，也不替换系统zlib。21个原版双平台PNG均按完整字节比较；原理、来源及构建验证见[跨平台记录](pdf-linux-ci.md)。
+
 ```mermaid
 flowchart TD
     A[PDF 同步解码取得页文字与几何] --> B{RustFS 是否开启}
     B -->|否| C[只拼文字及可检测表格]
-    B -->|是| D[PDFium 抽图，Skia 编码 PNG]
+    B -->|是| D[PDFium 抽图，Skia与固定压缩依赖编码 PNG]
     D -->|批处理失败| C
     D --> E[按页顺序逐张 upload_bytes，前缀 pdf-images]
     E -->|某张失败| F[跳过该图，继续后续图片]
@@ -283,16 +287,16 @@ flowchart TD
 
 验证也分层：固定原版档案证明“应该输出什么”；解析器测试比较完整正文、错误与 PNG 字节；HTTP 契约测试比较响应和双库副作用；真实 S3/E2E 再检查上传顺序、对象字节和后续文档查询。普通 mock 或仅返回 201，不能替代后三类证据。证据入口集中在[契约基线](contract-baseline.md)、各格式报告及[验收记录](acceptance.md)。
 
-本文是按实际实现、映射和断言编写的教学文档。编写期间，主控制器提供并归档了以下本地验证；本次文档写作没有重复运行这些门禁，也没有执行提交或合并：
+本文按实际实现、映射和断言编写；以下区分历史本地全套与最新完整CI。本次文档收口没有改变生产代码，也没有为文字修改重复运行本地门禁：
 
 | 验证层 | 已取得的结果 | 结论范围 |
 | --- | --- | --- |
 | 完整本地测试一轮 | 998 passed、0 skipped，覆盖率 92.89%，338.57 秒 | 该轮实际执行的全套；日志 `.local/v2-full-002.log`，命令与环境由验收记录保存 |
 | 全套之后新增的闭环回归 | D039 跨页共享图片 HTTP 1 passed；原文件上传失败真实集成 3 passed | 后者分别覆盖无效 bucket、凭据和拒绝连接，检查 400 前缀及零双库净增；这是分次验证，不能写成已经跑过一轮 1002 项全套 |
-| 静态检查与依赖 | Ruff 218 文件 format/check、strict mypy 98 源文件、uv 74 包锁检查通过 | 当前本地代码和锁；不代替运行时验证 |
-| 分发包 | `uv build --offline` 生成 0.2.0 的 sdist/wheel | wheel 内 15 份第三方许可逐字节一致，共 17 条许可记录；未包含 Node、`.local` 或 `.env` |
-| 最终 CI 与合并 | 最终 Linux CI 未运行，v2 未合并 | 本地通过不能写成跨平台 CI 或发布已完成 |
+| 静态检查与依赖 | Ruff 227 文件 format/check、strict mypy 100 源文件、uv 74 包锁检查通过 | 最新代码CI实际执行；不代替运行时验证 |
+| 分发包 | Windows与Linux平台wheel、同一sdist跨平台重建通过 | 18份第三方许可逐字节保留，异平台native产物排除，C源码变更触发editable重建；生产没有Node依赖 |
+| 完整Linux CI | 1006 passed、0 skipped、92.82%，123.21秒；静态、源码包/平台包构建和三存储全部success | [代码c5f523b的CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)；最终文档提交与PR合并另行核验 |
 
-因此编写时 v2 仍处于集成验证，不能标作已验收/已发布；后续真实结果以[验收记录](acceptance.md)、[CLI 实测](cli-verification.md)和[当前状态](../../refactor/status.md)为准。D039 之外没有获得修改原行为的授权。
+v2实现已通过验收，最终文档提交CI与PR合并尚待完成；集成结果以[验收记录](acceptance.md)、[CLI 实测](cli-verification.md)和[当前状态](../../refactor/status.md)为准。D039之外没有获得修改原行为的授权。
 
-同样，当前合成样本通过不代表所有 PDF/Office 文件都已穷尽验证：例如 PDF 的未覆盖竖排字体和跨平台图像编码、Office ZIP64/罕见损坏组合、原生库和长时间网络故障边界，仍须按各格式报告和验收记录标明实际范围。到下一版本时，可以复用这里的文档内容和生命周期；不能提前把尚未实现的分块、检索或问答画进本版成功链路。
+同样，当前合成样本通过不代表所有PDF/Office文件都已穷尽验证：例如未覆盖的竖排字体、加密/CMYK PDF、macOS/非x86平台、Office ZIP64/罕见损坏组合、原生库和长时间网络故障边界，仍须按各格式报告标明实际范围。到下一版本时，可以复用这里的文档内容和生命周期；不能提前把尚未实现的分块、检索或问答画进本版成功链路。

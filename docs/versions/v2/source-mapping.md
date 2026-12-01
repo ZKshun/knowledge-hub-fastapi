@@ -1,15 +1,15 @@
 # v2 上传与对象存储源码映射
 
-日期：2026-12-01。原版 v2 固定提交 `4e4610079bf9fe43d7ee3bf9e2765996556a91e1`；v1 `f9dfce20ffe798dc35ede0a74219f06bf3d6980f`。以下仅源码推导，运行证据待采集。
+日期：2026-12-01。原版 v2 固定提交 `4e4610079bf9fe43d7ee3bf9e2765996556a91e1`；v1 `f9dfce20ffe798dc35ede0a74219f06bf3d6980f`。初稿在生产实现前按原源码归档；下表已结合真实原版证据与最终Python入口核对。实现验收通过，PR集成待完成，未合并；完整CI及证据见[验收记录](acceptance.md)。
 
 第一性原则：这是移植不是重写，不许顺便优化；先映射再写代码；不确定先查原项目。
 
 | 源文件/入口 | Python 入口 | 存储/副作用与保留行为 | 验证 |
 | --- | --- | --- | --- |
-| document.controller.ts uploadAndParse | modules/ingestion/router.py upload_and_parse | POST /documents/upload/parse，file 单文件，50 MiB；原 POST 201 | multipart 成功/缺文件/重复/超限/大小写路径 |
+| document.controller.ts uploadAndParse | modules/ingestion/router.py::upload | POST /documents/upload/parse，file 单文件，50 MiB；原 POST 201 | multipart 成功/缺文件/重复/超限/大小写路径 |
 | document/dto/upload-parse.dto.ts | ingestion/schemas.py UploadParseRequest | categoryId/teamId/authorId/tags/remark/createBy/isPublic；未知字段拒绝；IsOptional null；窄 bool 转换 | 原版错误数组/顺序对比 |
 | document.service.ts uploadAndCreateDocument | ingestion/service.py upload_and_create_document | 空文件→文件名解码→扩展名→解析→可选原文件上传→复用 create_document；始终草稿 | HTTP→GET→SQL/Mongo关联 |
-| src/document/parser/file-parser.service.ts | ingestion/parsers/dispatcher.py FileParser | pdf, docx, xlsx, pptx, txt, md 严格顺序，按扩展名而非 MIME；结果只 trim 判空 | 六格式原版样例 |
+| src/document/parser/file-parser.service.ts | ingestion/dispatcher.py::FileParser.parse | pdf, docx, xlsx, pptx, txt, md 严格顺序，按扩展名而非 MIME；结果只 trim 判空 | 六格式原版样例、HTTP/双库及S3闭环 |
 | src/document/parser/utils/markdown.util.ts | ingestion/markdown.py；core/text.py共享JS trim/UTF16原语 | JS trim/文件名/表格；UTF-16 contentLength 与 preview；v1仅导入原值相同的共享空白常量 | Unicode/换行/空白边界 |
 | document.service.ts create | 复用 documents/service.py create_document | 既有双库、雪花 ID、摘要/词数/恢复；不增字段或附件表 | v1 全回归 |
 | storage/rustfs.service.ts | integrations/object_storage/client.py RustfsStorage | 每次 HEAD→必要时 CREATE→PUT；path style；原文件与PDF图片；URL直接拼接 | 真实 S3 对象字节与元数据 |
@@ -45,9 +45,9 @@ HEAD任何错误后尝试CREATE；CREATE错误消息匹配BucketAlreadyOwnedByYo
 固定来源 Busboy 1.6.0 `lib/types/multipart.js`/`lib/utils.js` 与 Multer 2.2.0。
 原服务3102真实30请求补证位于 `tests/fixtures/contracts/v2/multipart-supplement/`。
 
-| 原规则 | Python 对应 | 观测/待验证 |
+| 原规则 | Python 对应 | 已归档观测与回归 |
 | --- | --- | --- |
-| Busboy StreamSearch 从 CRLF--boundary 搜索，允许 MIME preamble 和超过200字节的 boundary | ingestion multipart 流读取 | preamble/long-boundary；增加逐字节分块重放 |
+| Busboy StreamSearch 从 CRLF--boundary 搜索，允许 MIME preamble 和超过200字节的 boundary | ingestion multipart 流读取 | preamble/long-boundary；已增加逐字节分块重放 |
 | HeaderParser 16KiB按状态计数，折叠行保留空白；只保留前1999对，继续验证其余头 | multipart header parser | headers-16380..16385、header-count-before-1998..2001、folded-disposition |
 | disposition参数首值优先，filename*先于filename，UTF8百分号解码 | multipart parameter parser | duplicate-name、filename-star 两例 |
 | Multer无/空name先报Field name missing；basename点/双点变空并忽略文件 | multipart Parts | empty-name/no-name、filename-dot/dotdot |
@@ -58,3 +58,5 @@ HEAD任何错误后尝试CREATE；CREATE错误消息匹配BucketAlreadyOwnedByYo
 
 python-multipart默认解析在上述已实证边界不同，改为按原规则的局部解析适配；
 保持文件50MiB/字段1MiB原临界值、DTO顺序、原52条HTTP合同和存储编排。
+
+原HTTP/双库52例、原S3直连22例和完整HTTP/三存储7例，以及新增multipart、六格式、失败留存与正式CLI证据均已运行。入口、实际命令和结果分别见[契约](../../contracts/v2.md)、[CLI记录](cli-verification.md)及[验收记录](acceptance.md)；原始阶段性数量不相加为独立测试总数。
