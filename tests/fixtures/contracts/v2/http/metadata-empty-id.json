@@ -1,0 +1,98 @@
+{
+  "name": "metadata-empty-id",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 289,
+    "body_sha256": "2cbbe415e62d316758e6dad54ae9a9359913111386c3d0cd4abbe7b025134646",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [
+        {
+          "name": "categoryId",
+          "value": {
+            "kind": "base64",
+            "value": "",
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c3ludGhldGljLnR4dA==",
+            "length": 13,
+            "sha256": "2ed96eeee8ee2a8953566a80a23a3b1a404b651feb5221483ead12c3f49f7110"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "SGVsbG8gc3ludGhldGljIFJBRwo=",
+            "length": 20,
+            "sha256": "4fc0d9af1cd11329e0503207ad6bce4cb71160cf2ed4f9e8d32a8afebe6f1044"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 500,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "52"
+      ],
+      [
+        "etag",
+        "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    },
+    "body_sha256": "fcbda2e2660dbbff82ba8df76212f3d4ab9ced3b9b9a8b8700621f45fb5ce006"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "751128afbe04065532502e85d553e80ac9fa2d8bfbaa0b8f9d8a6d785f756741"
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "observed-real-http-and-three-stores",
+  "name": "07-corrupt-pdf-before-upload",
+  "request": {
+    "filename": "synthetic-corrupt.pdf",
+    "mime": "application/pdf",
+    "fields": [],
+    "file_size": 19,
+    "file_sha256": "42c055193da3a69fa534398488769be17faf23f2f41ddd3f2d4138a59db1ae31",
+    "body_sha256": "d8169486e493286ec6b914db3dbac5808221257683c3d6fd7c72dad9908c7c75",
+    "body_recipe": {
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [],
+      "filename_utf8": "synthetic-corrupt.pdf",
+      "mime": "application/pdf",
+      "file_base64": "c3ludGhldGljIG5vdCBhIFBERg=="
+    }
+  },
+  "before_counts": {
+    "postgres": 6,
+    "mongo": 6
+  },
+  "before_objects": {
+    "bucket": "kh-v2-http-storage",
+    "count": 10
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "95"
+      ],
+      [
+        "etag",
+        "W/\"5f-1Ot3uENBPfTsRARFsXfpf1+il9Y\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 02:11:57 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "\u6587\u4ef6\u89e3\u6790\u5931\u8d25: Invalid PDF structure.",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "f1296f6572e3d374fd5260b7b89e3cb4cfcec30c55af4c5d3022e085afd8b4fd"
+  },
+  "after_counts": {
+    "postgres": 6,
+    "mongo": 6
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "after_objects": {
+    "bucket": "kh-v2-http-storage",
+    "count": 10
+  },
+  "new_objects": [],
+  "raw_observation_sha256": "b5486278e474c453a7d2168d07c66ae1d4690bb6131d7cdf7aa59585a554026f"
+}

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "xlsx-basic",
+  "inputSha256": "e4893e24b772571680bb755297f384b8dfb68b15d230a21d19b55c41f6eced59",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "## Basic\n\n| Name | Value |\n| --- | --- |\n| Alpha | 42 |",
+  "utf16Length": 55
+}

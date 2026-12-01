@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pptx-basic",
+  "inputSha256": "f0c3c9361af4a144d3091bd3453261d7a1e204456ba280fca8243f65a2999841",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "## 幻灯片 1\n\n### Basic title\n\nBasic body",
+  "utf16Length": 37
+}

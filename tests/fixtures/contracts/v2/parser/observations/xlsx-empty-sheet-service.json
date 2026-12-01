@@ -1,0 +1,9 @@
+{
+  "fixtureId": "xlsx-empty-sheet",
+  "inputSha256": "0aac9f211b0afb3c77a7828d14d21633f0bfc5061d863aa46851f403c79924f2",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "## Empty",
+  "utf16Length": 8
+}

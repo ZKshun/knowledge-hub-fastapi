@@ -1,0 +1,9 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "nodeVersion": "v22.23.2",
+  "compiledParserSha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11",
+  "fixtureId": "pdf-geometry",
+  "inputSha256": "8283010c89ee1ef5d8d89062fb8512ebe7ca86d81da13a948088d523eacfa0b0",
+  "content": "ABCD E F\nline\tnear big\nfiflſ\n\n\nRotated\n\tNext\nNormal\n\n\nInside\n\n\nRotated page\n\tSecond",
+  "uploads": []
+}

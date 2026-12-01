@@ -178,3 +178,47 @@
 - 本轮 v1 完整基线退出0：441 passed、0 skipped、94.31%，202.57秒；Ruff format137/check、mypy58、uv lock --check --offline46通过。日志 .local/v1-baseline-20261201.log。
 - 用户确认 MIT，加入 LICENSE 与 README 许可/来源入口；尚未合并或推送本轮变更。
 - 独立只读审查 v1_publication_review 完成：Critical/Important/Minor 均0；AST/引用绑定、故障注入、测试断言和132个文档链接通过。准备提交与维护PR。
+
+## 2026-12-01 · v1 PR合并与v2映射/基线
+
+- 维护提交6b31c08推送v1-publication，v1-modularization亦推送；PR #2关联Closes #1，云端CI46556619792 success后合并。main=c5ba6c2，合并树与验收分支一致。
+- 原main已有4文件注释/清理记录先保存patch+精确stash，快进后恢复。work-log追加冲突保留双方；恢复后仍4文件20增/1删、未暂存，study两文件hash保持。备份stash f923608及.local/user-edits-before-v1-sync-20261201.patch保留。
+- 从更新main创建v2，建立Issue #3；先写上传/解析映射、规格、契约、实施计划。尚无v2生产实现。
+- 固定原版导出到.local/legacy-v2，37文件Git blob核对；pnpm frozen安装、Nest构建成功，Node22.23.2。仅用新测试库knowledge_hub_legacy_v2，原版PID55140/3102。
+- 52条真实HTTP/双库002证据验证完成：20成功、32失败，输入构造与原响应hash/存储关联全部核对；紧凑约205KB，超大重复输入可再生。001文件名碰撞失效，保留但不采用。
+- 多余根package.json不属于Python项目，未提交，已完整保存在.local/unexpected-root-package.json。当前仅为本地准备产物，未删除原记录。
+
+### 2026-12-01 v2 Task1/2 与原版缺陷授权
+
+- Task1提交d5d2268：52HTTP真实重采完全匹配；parser37输入/92观测/12PNG原字节归档；编译树补证为固定源码独立outDir重编译与采证时保留dist的24JS对比，不回写历史观测。19证据测试通过；152个暂存Git blob逐项hash一致。原始CRLF/PDF空白保留，归档目录禁用文本/空白改写。
+- Task2实现JS文本、文件名/UTF16与PPTX主算法。完整双库483passed/0skip/93.89%（159.04s）；审查后修复local名称、未压缩长度和全ZIP条目范围/压缩方法校验，保留不查CRC。4项Task1/2 Important经两轮RED→GREEN和限定复审全关闭；最终Task2 59passed/0.16s，Ruff/mypy通过。后续Task3/4新增代码不在此次完整回归结论内。
+- 用户明确仅允许修复PDF跨页共享Image XObject挂起，写D039；保留原4项超时，另建修复回归。原版S3完成22直连+7HTTP真实三存储证据，匿名URL403、DB失败留对象均保留。
+- S3/PDF/DOCX按文件ownership并行；root处理XLSX/fallback及集成。v2仍implementing、PR4草稿，未合并，v3未建。依赖新增正在单独后续提交，不能把库安装视作功能验收。原用户目录/学习笔记及备份stash不变；既有3102/3103/双库/RustFS测试资源保持运行。
+
+### 2026-12-01 v2 Task3 局部验收与 Task4/5 接续
+
+- Task3 RustFS适配经2项审查修复及限定复审通过：48单元+5真实S3集成53passed/39.60s，模块覆盖95.60%，Ruff/mypy通过。新增CI object-storage profile和开关，使远端全量任务实际执行RustFS；新原生PDF依赖运行库也列入CI准备。
+- Task1/2已推送v2=b00a714，PR4仍draft；云端运行46561950521 success。一次自动推送审批因证据来源不明拒绝，已检查180个待推路径无原源码/.env/个人test-files/运行卷；37输入从合成脚本重建，ZIP entry正文/其他文件逐字节一致，源码manifest仅路径/hash。复核后同一正式push获得批准，未绕过审批。证据.local/v2-publication-audit/report.json。
+- Task4 DOCX76项/94.37%和PDF42项/局部93%已完成实施，独立审查进行中；PDF15/15 PNG完整字节相等，固定Skia144.1正式锁定，Linux尚待CI。Office fallback正在独立映射/补证/移植。root XLSX已有8项差分（含序号60、JS数字、CRC）；ZIP原函数机械移动供三种Office格式实际复用，不全局patch、不提前解压无关条目。
+- Task5首个真实差分RED为404!=201；完成multipart/DTO/文本链路装配后52原请求全部GREEN（22.04s），含真实PG/Mongo。该结论仅原52TXT/MD/传输样本，不代表六格式S3闭环或全部新边界完成。Office fallback暂缺时dispatcher的PPTX/失败XLSX路径仍待集成；不可提交为完整版本。
+
+
+## 2026-12-01 v2 Task4/5集成与审查收口
+
+Task3依赖/存储提交f0ac3ee、2691365已推远端，CI46565247635成功。Task4六格式已接通：DOCX76、PDF43、Office85；ZIP/XLSX主路径联合108。独立审查先发现再修复ZIP消息、inline空cell、XLSX逐entry解压、fallback辅助first及PDF Tc/Cf；均经历真实RED→GREEN并由另一代理限定复审关闭。D039仍只修用户批准的PDF跨页共享图片挂起；原4超时不改，额外真实HTTP+双库+S3场景1通过/2.22秒。
+
+Task5原52HTTP双库从404 RED到GREEN。新增30原HTTP multipart观测×whole/1byte/19byte分块先51RED/39pass，修复后与52合并142通过；charset12RED→24GREEN；独立审查另3参数/路径点4RED→限定修正。最新multipart121通过，独立复跑8.64秒且四项全ADDRESSED。六格式37个原service样本经HTTP/双库，原7组真实S3链路+3Office，连charset补充联合161通过/39.12秒；测试脚本曾误将wordCount等同UTF16长度、误用list而非items，均按已确认v1契约修正，未改生产以迎合测试。应用owned初始化/注入/取消/OpenAPI5通过，v1-only测试禁用新增S3资源后118通过。
+
+正式CLI代理在全新knowledge_hub_fastapi_v2_cli_20261201_032013_7170c5执行迁移head→base→head、索引×2、恢复前后0、六格式真实TCP/全部CRUD/三存储对象留存，通过33HTTP、7CLI、15completed操作、8对象逐字节对比。38122自身server正常shutdown，原3102/3103及三个测试存储保留。README与cli-verification记录真实命令，不写未发生的合并。
+
+MIT项目下补直接派生第三方notice；独立审查补齐ExcelJS/pdfminer两项，15份原许可文本与来源hash保留。Python版本0.2.0、uv离线锁74包，Ruff216格式/check与strict mypy98源通过（后续文件头/补证工具仍需最终复核）。全套v2-full-001无可见进度被中断，不计通过；改用unbuffered verbose与60秒faulthandler诊断的v2-full-002在运行，未发生已证生产失败，不标验收。Task4/5当前未提交，main/v2远端仍c5ba6c2/2691365。
+
+最终本地全套v2-full-002：998 passed、0skip、92.89%、338.57秒exit0。随后新增D039 HTTP1项2.22秒、真实原文件S3失败3项17.50秒通过；没有生产逻辑变更。19归因注释文件AST逐一不变；最新Ruff218/check/mypy98/uv74均通过。uv build offline成功构建sdist与wheel0.2.0，wheel15第三方许可逐字节相同（共17许可记录）、无Node/.local/.env。待发布258文件审计无原.ts/个人test-files/volumes/真实.env、无private key/GitHub PAT/AWS key模式；新增样本均为生成器和固定源码capture关联的合成文件。
+
+Task4已提交8e1c90b（219文件）；暂存182份fixture/license逐一与工作区原字节相同。docx/office archived CRLF按原bytes保留，scoped -whitespace仅用于不可改写证据，不放宽生产格式。15项许可归因限定复核已关闭全部2I；四部分讲义34链接、6图核验通过。Task5/6映射、HTTP实现、测试/README/验收记录随本次提交，推送后以Linux CI结果决定后续合并。
+
+Task4/5提交8e1c90b、b090839已推送，PR4更新完整范围并保持draft。正式最终Linux CI46569073423/job142375352447：1000passed、2failed、92.93%、96.42秒；静态/依赖/三服务步骤全部通过。失败是pdf-pixels透明图PNG IDAT903→904字节（与原Windows金样不同）及XLSX synthetic generator重建hash跨平台不同。未放宽断言或改golden，PDF与XLSX分代理并行定位；错误详情.local/v2-linux-ci-failure.log。仍verifying，不得合并/开v3。
+
+跨平台差异补证：XLSX Linux真实RED的3文件各仅ZIP创建平台一byte不同，generator显式create_system=0后Win/Linux10输入与原档逐字节一致；3文件限定独立复审C/I/M0。PDF固定原Node22.23.2+Canvas0.1.80实际Linux/Win21完整PNG一致，Skia144.1 Linux链接系统zlib1.2.13而Win/原Canvas内置Chromium646b（1.3.0.1-motley）。先写pdf-linux-ci映射，再用不变24源文件+私有C ABI/Hatch hook+typed ctypes与libpng窗口/CMF/8192分块规则；不修改系统库/原golden，不加入生产Node。逐行与整批NO_FLUSH+FINISH21流一致，正式Linuxwheel47测试通过，WindowsPDF/XLSX/codec66通过。PDF adapter与native/build独立复核均无未关闭C/I/M，uv缓存递归glob一项已修正；18许可原文与来源hash完整，Windows平台wheel/sdist排除模拟混入.so/.dylib并核验24vendor/18license。Ruff227/mypy100/uv74通过，Linux由同一Windows生成sdist构建平台wheel通过，18许可匹配、-I独立import、三kh_*导出/仅libc链接确认；临时C文件变化触发uv editable自动重建实测通过。随后提交并重跑完整CI。
+
+修正提交c5f523b已推送，暂存74文件检查无源个人数据/真实凭据/运行卷，56份新增证据/vendor/license与Git blob原bytes一致，24vendor/18许可hash通过。Linux CI46572496999/job142386795721全success：1006 passed、0 skipped、92.82%，123.21秒；Ruff227/mypy100/uv74、native editable安装、sdist/platform wheel构建、真实三存储与资源关闭均通过。v2实现accepted；最终资料收口纠正准备阶段过期陈述，PR4仍待该文档提交CI及合并。原main用户改动再次确认仍四文件20增/1删，study两文件hash不变。下一版仅并行只读核对源码，未创建v3分支或写v3实现。

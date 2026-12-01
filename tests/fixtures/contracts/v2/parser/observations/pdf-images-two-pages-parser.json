@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-images-two-pages",
+  "inputSha256": "709321f2fdb1e8abcb472cc844131dfaff9a3594173c8f7e49f32199051f6e7c",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "Page one\n\n\nPage two",
+  "utf16Length": 19
+}

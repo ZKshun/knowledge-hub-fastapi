@@ -16,7 +16,7 @@ async def test_real_uvicorn_does_not_log_private_exception_or_rethrow(caplog):
             raise RuntimeError("PRIVATE_UVICORN_SENTINEL")
 
     caplog.set_level(logging.INFO)
-    app = create_app(Settings(_env_file=None), document_store=FailingStore())
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=FailingStore())
     listener = socket.socket()
     listener.bind(("127.0.0.1", 0))
     listener.listen(16)

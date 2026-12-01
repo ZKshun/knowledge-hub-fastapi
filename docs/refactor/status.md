@@ -2,15 +2,28 @@
 
 ## 2026-12-01 接续状态（优先于下方历史记录）
 
+**最新：v2 accepted，PR集成待完成。** 完整代码`c5f523b001a2d93ac01a09b4fe76c6919be64174`的[Linux CI46572496999](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)已success：1006 passed、0 skipped、92.82%、123.21秒，Ruff227/mypy100/锁74/源码包与平台包均通过。本次只补最终验收资料；文档提交CI后合并PR4，核对Issue3关闭与main/v2远端，保留原4文件用户改动和study再同步本地main。从合并main开v3；只读v3盘点不等于已建分支或开始实现。下面保留本轮过程记录，阶段以此段为准。
+
 - 第一性原则：**这是移植不是重写，不许顺便优化；先映射再写代码；不确定先查原项目。** 上下文压缩必须保留。
 - 用户授权连续完成 v1–v21，逐版 Issue + 关联 PR + 验收后合并/同步远程，无需逐任务确认。
-- 原工作区 main=`ef6bf95`，领先 origin/main=`8b76e0d` 三个提交；已实际 fetch 核对。已有 `docs/study/`、factory/lifespan 注释和两份清理记录未提交，保持原样，不混入本次提交。
-- 活动隔离工作树：`../knowledge-hub-fastapi-port`；当前 `v1-publication` 从本地已验收 main 创建。应用 worktree 工具因根目录非 Git 仓库失败，使用明确 Python 仓库的 git worktree 创建。
-- 公开仓库仍为 ZKshun/knowledge-hub-fastapi，已确认 public；[v1 维护 Issue #1](https://github.com/ZKshun/knowledge-hub-fastapi/issues/1) 已创建，PR 尚未建立。
-- 当前先复核并通过 PR 同步 v1 历史维护提交，后从更新后的 main 创建 v2。v2 固定原版 SHA=`4e4610079bf9fe43d7ee3bf9e2765996556a91e1`，映射调查进行中，尚未实现。
+- 本地/远程 main 均为 `c5ba6c2e6d48bab68596debd65ece58ab53e17f3`；[v1维护PR #2](https://github.com/ZKshun/knowledge-hub-fastapi/pull/2)已合并并关闭Issue #1；[CI 46556619792](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46556619792) success。合并树与验收分支相同，v1及两个维护分支远程保留。
+- 原工作区的 `docs/study/`、factory/lifespan 注释和两份清理记录已原样恢复为未暂存；仅工作日志追加段的合并冲突按保留双方内容解决，仍是原4文件20增/1删。备份stash `f92360867c196198428d45e499b33a0a7ca8699c` 和 port/.local/user-edits-before-v1-sync-20261201.patch 保留；不要自动清除。
+- 活动隔离工作树：`../knowledge-hub-fastapi-port`；当前 `v2` 从更新main `c5ba6c2` 创建。原生worktree工具因导航根部非Git仓库不可用，使用明确Python仓库的git worktree建立。
+- v2固定原版SHA=`4e4610079bf9fe43d7ee3bf9e2765996556a91e1`；[Issue #3](https://github.com/ZKshun/knowledge-hub-fastapi/issues/3)、[草稿PR #4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)。映射先于代码已提交`f343403`，Git换行派生hash修正`d0341d9`已推送。已写[规格](../versions/v2/spec.md)、[上传映射](../versions/v2/source-mapping.md)、[解析映射](../versions/v2/parser-mapping.md)、[契约](../contracts/v2.md)、[计划](../superpowers/plans/2026-12-01-v2.md)。当前implementing，不得合并或开v3。
 - 独立测试 Compose 项目 `kh-fastapi-port-test` 已启动 PostgreSQL/MongoDB，使用新卷和回环测试端口 55432/57017；本轮完整 **441 passed、0 skipped、覆盖94.31%**（202.57秒）。Ruff格式137文件/check、mypy58文件、uv离线锁46包均通过。日志 `.local/v1-baseline-20261201.log`。
-- 用户已确认 MIT；已增加 LICENSE 和 README 入口。独立维护审查 Critical/Important/Minor 均0：函数/类/常量 AST、142处全局引用与故障注入绑定保持，132个文档本地链接有效。远程 PR/CI 尚待完成。
-- 下一步：完成锁定环境安装与 v1 基线验证→维护 PR/CI/合并→v2 映射、规格、契约、计划→实现与原版差分。
+- 用户已确认 MIT；LICENSE 已合入main。独立维护审查 Critical/Important/Minor 均0：函数/类/常量 AST、142处全局引用与故障注入绑定保持，132个文档本地链接有效。
+- v2已有52份真实HTTP/双库证据（201×20/400×28/500×2/413×2）归档至 tests/fixtures/contracts/v2/http，20成功链路/32失败零净增及所有请求/响应hash已验证；RustFS关闭，不代表S3已验证。解析器合成基线正在采集。
+- 本机原版v2 PID55140、端口3102，专属库 knowledge_hub_legacy_v2；源码/锁/构建/环境/原始证据在.local/。001采集因大小写文件名覆盖无效，必须用002；原始证据保留。
+- Task1证据工具已提交`d5d2268`，Task2文本/PPTX主路径随当前变更提交；联合真实双库回归**483 passed、0 skipped、覆盖93.89%**，159.04秒，日志`.local/v2-task12-full1.log`。后续审查4项Important全部经RED→GREEN及限定复审关闭：证据19项、文本/PPTX58项、第二轮PPTX10项分别通过，Ruff/mypy通过。修复后完整集成仍待后续统一运行，不标v2验收。
+- 原版parser归档37输入/92观测/12PNG；4个PDF共享跨页图像超时已确认为依赖缺陷，用户明确允许仅修复此缺陷，见D039。保留超时golden并另测修复，不扩展授权到其他行为。
+- 原版S3直连22+HTTP7证据已完成，21成功对象直接GET一致；HTTP4成功/1数据库失败保留对象/2解析失败无对象。新服务3103/PID29220、库knowledge_hub_legacy_v2_storage、RustFS59000（kh-fastapi-v2-storage-test）保持运行，3102不变。原版返回URL匿名403，不增设public policy。
+- Task3依赖锁与RustFS实现已提交/推送`f0ac3ee`、`2691365`；[CI 46565247635](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46565247635) success。48单元+5真实S3通过，模块95.60%，原2项审查问题已复审关闭。
+- Task4六格式解析、共享ZIP与Office fallback已实现并提交`8e1c90b`，DOCX76/PDF43/Office85等限定测试通过；独立审查的ZIP错误/XLSX empty inlineStr/unused坏deflate、Office重复辅助entry首值语义已修复并限定复审关闭。PDF Tc/Cf间距一项已修复，限定复审进行中。所有变更均按原证据保持行为；D039仍是唯一新授权缺陷修复。
+- Task5上传HTTP/生命周期已接入（随本次提交）：原52真实双库用例、30新增multipart原HTTP样本×三种分块、24原charset观测已通过；37种格式样本HTTP/双库+10真实S3/E2E联合含边界集共161通过。5应用资源/取消/OpenAPI测试通过。v1-only测试明确关闭新S3以保持其隔离范围，118受影响测试通过。
+- 本地完整v1/v2真实三存储回归998 passed、0 skipped、92.89%，338.57秒（`.local/v2-full-002.log`）；后增D039 HTTP1项与真实原文件上传失败3项定向通过。Ruff218格式/check、strict mypy98、uv离线74包通过。HTTP四项/PDF一项审查已独立关闭；正式CLI六格式与CRUD/33HTTP/8对象通过，README已同步。19派生文件仅归因注释（AST不变）；15第三方原许可+sdist/wheel打包核验通过。当前verifying，等待最终提交、Linux CI与PR合并。
+- Task4/5已提交`8e1c90b`、`b090839`并推送，工作树在后续CI修复前干净。最新[Linux CI46569073423](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46569073423) **1000 passed / 2 failed，覆盖92.93%**；失败为pdf-pixels alpha PNG压缩字节跨平台不同（903→904字节IDAT）及XLSX合成generator重建ZIP字节不同。原golden不改、断言不放宽；PDF代理和XLSX代理分别定位，尚未验收/合并。
+- 两项Linux差异已修正且独立复审通过：XLSX显式ZIP平台元数据，原12输入/输出不变；PDF原Node Linux/Win21PNG一致，Python现以原固定Chromium zlib私有库匹配。Win相关66测试、Linux正式wheel47测试通过；不替换系统zlib、不加生产Node。新增18许可/24vendor原文件hash核验、Windows平台wheel/sdist及混入异平台binary排除通过；Ruff227/mypy100/uv74通过。Linux从同一sdist构建平台wheel、18许可核验、独立导入/三导出符号与libc-only链接通过；修改临时C文件后uv自动重建已实测。
+- 下一步：最终验收文档提交/push及其CI，随后合并PR4并同步main，从更新main开v3，无需用户逐步确认。
 
 > 2026-10-30 补充：用户确认的 V1 功能模块整理已完成并以 `3f1a626` 合入本地 main；代码提交 `e7df960`，维护分支 `v1-modularization` 保留。隔离双库完整测试 441 passed、0 skipped、覆盖 94.31%；独立审查的两处文档偏差已修正，合并后关键回归 223 passed。当前规则不再设单文件行数硬门禁；详细方案和证据见[设计](../superpowers/specs/2026-10-30-v1-modularization-design.md)及[计划](../superpowers/plans/2026-10-30-v1-modularization.md)。本次尚未推送 GitHub，v2 尚未开始。
 

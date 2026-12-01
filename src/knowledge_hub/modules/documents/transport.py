@@ -6,7 +6,12 @@ def normalize_document_path(scope: Scope) -> None:
     if path.split("/")[1:2] and path.split("/")[1].lower() == "documents":
         scope["legacy_original_path"] = path
         normalized = "/documents" + path[len("/documents") :]
-        scope["path"] = normalized[:-1] if normalized.endswith("/") else normalized
+        normalized = normalized[:-1] if normalized.endswith("/") else normalized
+        scope["path"] = (
+            "/documents/upload/parse"
+            if normalized.lower() == "/documents/upload/parse"
+            else normalized
+        )
 
 
 def document_requires_body(scope: Scope) -> bool:

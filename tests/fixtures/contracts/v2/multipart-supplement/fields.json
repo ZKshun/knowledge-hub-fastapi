@@ -1,0 +1,67 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "append_field": "1.0.0",
+  "source_parse_path_sha256": "2ecbacf8bb8141a9de8e2d206fe061395bfa340134165847d536c1e4e13450ad",
+  "compiled_dto_sha256": "1a776ac8c8c7f0f4f3d60aee64611153d80976e5e8c00a49ea82e1923eb3511d",
+  "cases": [
+    {
+      "name": "tags[][x]",
+      "value": "value",
+      "mapped_fields": {
+        "tags[][x]": "value"
+      },
+      "result": {
+        "ok": false,
+        "status": 400,
+        "body": {
+          "message": [
+            "property tags[][x] should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "tags[][]",
+      "value": "value",
+      "mapped_fields": {
+        "tags[][]": "value"
+      },
+      "result": {
+        "ok": false,
+        "status": 400,
+        "body": {
+          "message": [
+            "property tags[][] should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "tags[0][x]",
+      "value": "value",
+      "mapped_fields": {
+        "tags": [
+          {
+            "x": "value"
+          }
+        ]
+      },
+      "result": {
+        "ok": false,
+        "status": 400,
+        "body": {
+          "message": [
+            "tags must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  ]
+}

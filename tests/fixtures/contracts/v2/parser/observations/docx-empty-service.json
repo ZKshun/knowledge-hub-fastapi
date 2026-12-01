@@ -1,0 +1,17 @@
+{
+  "fixtureId": "docx-empty",
+  "inputSha256": "5d0e0fc788c2b9fc4043d8624b7db5be9dce97c1abb1b81a985e5ff0d03d8a94",
+  "mode": "service",
+  "uploads": [],
+  "ok": false,
+  "error": {
+    "name": "BadRequestException",
+    "message": "文件解析结果为空，请确认文件包含可提取的文本内容",
+    "status": 400,
+    "response": {
+      "message": "文件解析结果为空，请确认文件包含可提取的文本内容",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  }
+}

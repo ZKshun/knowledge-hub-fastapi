@@ -1,0 +1,74 @@
+{
+  "name": "bad-multipart",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 46,
+    "body_sha256": "9548e811b4df5d3d0dffafe9779ab62dc5fcfbb8fe6994cbe3e131392e0b7159",
+    "builder": {
+      "kind": "raw",
+      "body": {
+        "kind": "base64",
+        "value": "LS1raC12Mi1zeW50aGV0aWMtZXZpZGVuY2UtYm91bmRhcnkNCmludmFsaWQNCg==",
+        "length": 46,
+        "sha256": "9548e811b4df5d3d0dffafe9779ab62dc5fcfbb8fe6994cbe3e131392e0b7159"
+      }
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "85"
+      ],
+      [
+        "etag",
+        "W/\"55-RF4Sf3gsQssZJ9Gk8qNmov1rL6E\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:20 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "Multipart: Malformed part header",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "b19b492016c930ce5c76f4663e2af3909a7df05e00836fcf6c05deffde4b77ae"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "790a363211a308a531c82869a604f219f52338c60a228431a7310ceeb95c2a98"
+}

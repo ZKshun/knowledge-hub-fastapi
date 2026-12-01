@@ -1,0 +1,50 @@
+{
+  "sourceCells": [
+    "<c r=\"A2\"><f>1-1</f><v>0</v></c>",
+    "<c r=\"B2\" t=\"b\"><f>1=2</f><v>0</v></c>",
+    "<c r=\"C2\" t=\"str\"><f>&quot;&quot;</f><v></v></c>",
+    "<c r=\"D2\"><f>1+1</f></c>",
+    "<c r=\"E2\"><f>20+22</f><v>42</v></c>",
+    "<c r=\"F2\" t=\"e\"><f>1/0</f><v>#DIV/0!</v></c>",
+    "<c r=\"G2\"><f t=\"shared\" ref=\"G2:G3\" si=\"0\">A2+1</f><v>1</v></c>"
+  ],
+  "modifiedCells": [
+    "<c r=\"A2\"><f>1-1</f><v>0</v></c>",
+    "<c r=\"B2\" t=\"b\"><f>1=2</f><v>0</v></c>",
+    "<c r=\"C2\" t=\"str\"><f>\"\"</f><v></v></c>",
+    "<c r=\"D2\"><f>1+1</f></c>",
+    "<c r=\"E2\"><f>20+22</f><v>42</v></c>",
+    "<c r=\"F2\" t=\"e\"><f>1/0</f><v>#DIV/0!</v></c>",
+    "<c r=\"G2\"><f t=\"shared\" ref=\"G2:G3\" si=\"0\">A2+1</f><v>1</v></c>"
+  ],
+  "loadedValues": {
+    "A2": {
+      "formula": "1-1"
+    },
+    "B2": {
+      "formula": "1=2"
+    },
+    "C2": {
+      "formula": "\"\""
+    },
+    "D2": {
+      "formula": "1+1"
+    },
+    "E2": {
+      "formula": "20+22",
+      "result": 42
+    },
+    "F2": {
+      "formula": "1/0",
+      "result": {
+        "error": "#DIV/0!"
+      }
+    },
+    "G2": {
+      "formula": "A2+1",
+      "result": 1,
+      "ref": "G2:G3",
+      "shareType": "shared"
+    }
+  }
+}

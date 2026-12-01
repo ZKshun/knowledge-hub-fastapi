@@ -1,0 +1,99 @@
+{
+  "name": "field-1mib-exact",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 1048862,
+    "body_sha256": "538a5e7cd5ea1f468913de0fa544424a5d5033263c37b5690eb5d307951e9ba4",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [
+        {
+          "name": "unknown",
+          "value": {
+            "kind": "repeat-byte",
+            "byte": 120,
+            "count": 1048576,
+            "sha256": "8f990ba0b577b51cf009ea049368c16bbda1b21e1b93be07a824758bb253c39b"
+          }
+        }
+      ],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c3ludGhldGljLnR4dA==",
+            "length": 13,
+            "sha256": "2ed96eeee8ee2a8953566a80a23a3b1a404b651feb5221483ead12c3f49f7110"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "SGVsbG8gc3ludGhldGljIFJBRwo=",
+            "length": 20,
+            "sha256": "4fc0d9af1cd11329e0503207ad6bce4cb71160cf2ed4f9e8d32a8afebe6f1044"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 40,
+    "mongo": 40
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "83"
+      ],
+      [
+        "etag",
+        "W/\"53-k7xD+l4Sgd4HhIGZD4Eo84BkmZI\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:22 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "Field value too long - unknown",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "ab0969aad21ed9041e9cd13b77d328e0140641bbd48bf8bd9832218ba56ac9e2"
+  },
+  "after_counts": {
+    "postgres": 40,
+    "mongo": 40
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "898bc1b7a70c1f30366a672e716a1356d7855b32e9163c73f6978496b01d5d99"
+}

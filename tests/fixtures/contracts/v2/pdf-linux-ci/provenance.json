@@ -1,0 +1,9 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "dockerImage": "python:3.12-bookworm",
+  "imageDigest": "sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6",
+  "compiledFiles": {
+    "legacy/dist/document/parser/parsers/pdf.parser.js": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11",
+    "legacy/dist/document/parser/utils/markdown.util.js": "ce7d520c114c602ba6936bdac6fd9ca05525b17e21e1f013b017cac0bda5c7cd"
+  }
+}

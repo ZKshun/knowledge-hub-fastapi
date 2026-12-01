@@ -1,0 +1,156 @@
+{
+  "files": [
+    {
+      "file": "inputs/xlsx-nonzip.xlsx",
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4"
+    },
+    {
+      "file": "inputs/xlsx-zero.xlsx",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "inputs/xlsx-pk.xlsx",
+      "sha256": "8dcc7e601606217f3b754766511182a916b17e9a26a94c9d887104eba92e9bb2"
+    },
+    {
+      "file": "inputs/xlsx-emptyzip.xlsx",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "file": "inputs/baseline-xlsx-basic-xlsx.xlsx",
+      "sha256": "e4893e24b772571680bb755297f384b8dfb68b15d230a21d19b55c41f6eced59"
+    },
+    {
+      "file": "inputs/baseline-xlsx-corrupt-xlsx.xlsx",
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4"
+    },
+    {
+      "file": "inputs/baseline-xlsx-empty-sheet-xlsx.xlsx",
+      "sha256": "0aac9f211b0afb3c77a7828d14d21633f0bfc5061d863aa46851f403c79924f2"
+    },
+    {
+      "file": "inputs/baseline-xlsx-explicit-cache-xlsx.xlsx",
+      "sha256": "cdc0260f088b5438b973cf795400f304851c23f5106e533a7773f62b5f9e337d"
+    },
+    {
+      "file": "inputs/baseline-xlsx-format-xlsx.xlsx",
+      "sha256": "05aeda8c1f87f0342915fa18107b466e1cd36fac3684f24ac9740e0432731ae4"
+    },
+    {
+      "file": "inputs/baseline-xlsx-no-sheets-xlsx.xlsx",
+      "sha256": "8b47b3d26f69970172c9e50f813a7747f758f9cf34e2d9bbc05f6721a2250acb"
+    },
+    {
+      "file": "inputs/pptx-nonzip.pptx",
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4"
+    },
+    {
+      "file": "inputs/pptx-zero.pptx",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "inputs/pptx-pk.pptx",
+      "sha256": "8dcc7e601606217f3b754766511182a916b17e9a26a94c9d887104eba92e9bb2"
+    },
+    {
+      "file": "inputs/pptx-emptyzip.pptx",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "file": "inputs/baseline-pptx-basic-pptx.pptx",
+      "sha256": "f0c3c9361af4a144d3091bd3453261d7a1e204456ba280fca8243f65a2999841"
+    },
+    {
+      "file": "inputs/baseline-pptx-corrupt-pptx.pptx",
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4"
+    },
+    {
+      "file": "inputs/baseline-pptx-empty-slide-pptx.pptx",
+      "sha256": "c40a9d786bae10dadbc7e0ebf4a2d71d4766cbc7aba3f6a0bf5f0e70c74ebb52"
+    },
+    {
+      "file": "inputs/baseline-pptx-format-pptx.pptx",
+      "sha256": "a2edade9d97847ec8d6f1debb95636d8b9377039b78a8d6ae6ed6b323fe18893"
+    },
+    {
+      "file": "inputs/baseline-pptx-no-slides-pptx.pptx",
+      "sha256": "3668c7fd6c7e34eb7ac0a7dbfcc612f9a6dd750a580c563e0a5a90ae36915d18"
+    },
+    {
+      "file": "inputs/xlsx-missing-workbook-recovery.xlsx",
+      "sha256": "bcf81b13b117e35b006ac6fbc93b9bfbf12a9a9da560b234da5e7a1b8f5052e2"
+    },
+    {
+      "file": "inputs/xlsx-local-only-recovery.xlsx",
+      "sha256": "ab5fd7ea409f9ba024094b20d8955c40d68ce8e700b0aaee0405ba1edb2a4263"
+    },
+    {
+      "file": "inputs/xlsx-descriptor.xlsx",
+      "sha256": "8d6aa9b08ab99c221da0e0ac3785e01e069299a0cb17b1488bab876f049000bb"
+    },
+    {
+      "file": "inputs/xlsx-sheet-bzip2-method.xlsx",
+      "sha256": "df3cb0378a8c60a5e383bc6bc501b5e75816ad7bb8ebb2c9ff11871a24a254f3"
+    },
+    {
+      "file": "inputs/xlsx-unused-bzip2-method.xlsx",
+      "sha256": "86de467225d824dc0b6347451bdfdb193d1d4fbe620cc6e2a20e0322a4adaa5f"
+    },
+    {
+      "file": "inputs/xlsx-formatting.xlsx",
+      "sha256": "bbff1cbf47e1e7fab656a234eb1025c1b0319594635b6898ddad23d041009ab1"
+    },
+    {
+      "file": "inputs/xlsx-metadata.xlsx",
+      "sha256": "5678eaabfeb6aee80e2f430374f6b340d07cb588c15552fd00147421f47ed8a6"
+    },
+    {
+      "file": "inputs/xlsx-bad-core-xml.xlsx",
+      "sha256": "576fb51aabbcf47fad85d8db06cbd99abbd316cd613356932f0a14d82c0fd1e4"
+    },
+    {
+      "file": "inputs/pptx-metadata.pptx",
+      "sha256": "5678eaabfeb6aee80e2f430374f6b340d07cb588c15552fd00147421f47ed8a6"
+    },
+    {
+      "file": "inputs/pptx-bad-core-xml.pptx",
+      "sha256": "576fb51aabbcf47fad85d8db06cbd99abbd316cd613356932f0a14d82c0fd1e4"
+    },
+    {
+      "file": "inputs/pptx-prefix-recovery.pptx",
+      "sha256": "afc34656cdef18e66d4bfdf1140df78e4cf34a9869af3ca5456df290b89cf206"
+    },
+    {
+      "file": "inputs/pptx-structured-direct.pptx",
+      "sha256": "2513feeb4e3994b9e78b8f08578919f2a6e856cde62fb51a438c840cbf580dab"
+    },
+    {
+      "file": "inputs/pptx-local-only-recovery.pptx",
+      "sha256": "77b37aedafb9fec76b1f3bb9a5f22a82f9856d47deb1d3a8b7c0522ee849b7ac"
+    },
+    {
+      "file": "inputs/pptx-descriptor.pptx",
+      "sha256": "8d1988f8ee620f27818a520c69c2339a3a69c2f0b31eb0114e56b03b5f2e29f8"
+    },
+    {
+      "file": "inputs/pptx-slide-bzip2-method.pptx",
+      "sha256": "838e884c5c47020306ef3da8802439bb283ff0e55d5e3058a8ca45edf05413b1"
+    },
+    {
+      "file": "inputs/pptx-unused-bzip2-method.pptx",
+      "sha256": "7f65ade8bd7dad140095b25e18be708b6e98125661365ce8469ebed4a4355c39"
+    },
+    {
+      "file": "inputs/pptx-bad-slide-xml.pptx",
+      "sha256": "8177dada0053e17c784a921f9149a192549f06a9d09ea1483076d2786cdd5d23"
+    },
+    {
+      "file": "inputs/pptx-links-images.pptx",
+      "sha256": "d382c049af3a4306712ad8241d72883ad05cb3d888db03c494d9f367fa276874"
+    },
+    {
+      "file": "observations.json",
+      "sha256": "9ae3c086086146fe7723a938aa5c24d2e4254847e7b8b9e7c37ac7880cdefb45"
+    }
+  ]
+}

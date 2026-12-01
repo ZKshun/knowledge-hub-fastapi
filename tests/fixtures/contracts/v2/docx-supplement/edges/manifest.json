@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "file": "inputs/xml-unclosed-p.docx",
+      "sha256": "82b201d6d4e260dbf45846f0610997ecbf5bc0f58be2eaf67b76ae80be7dcdd1"
+    },
+    {
+      "file": "inputs/xml-unbound-w.docx",
+      "sha256": "7107ad6f2d104094d8d0f0123460fa51660292abdd68af64234dee1e4dedbe9a"
+    },
+    {
+      "file": "inputs/xml-empty.docx",
+      "sha256": "f8a0be3396d4a61eaf9b929ba318eecbc00e1ac6749c0b97ddb1ed576acc9683"
+    },
+    {
+      "file": "inputs/xml-text.docx",
+      "sha256": "568a5cbd470b004dd571758503fd76a99a555e8605d256ae1e69e722cd13b16e"
+    },
+    {
+      "file": "inputs/xml-unknown-root.docx",
+      "sha256": "fa73d1c7a3957f155bd00ab2bec81c2cd5155755bc6e17a2639d21b6d83ec76e"
+    },
+    {
+      "file": "inputs/xml-missing-body.docx",
+      "sha256": "321a359e5c087daf520ef4b11516c355854c76adf10634d42a3d283433a5e5c3"
+    },
+    {
+      "file": "inputs/xml-unknown-entity.docx",
+      "sha256": "ce28939c1ea9d6168f1fa706fed1071a96f5489fc6402acd030fc78665b46ed2"
+    },
+    {
+      "file": "inputs/xml-duplicate-attribute.docx",
+      "sha256": "63feedbd9093be87488349da6aa7f5c98979aa995435e5217b97191e61df9133"
+    },
+    {
+      "file": "inputs/xml-mismatched-tag.docx",
+      "sha256": "9c1eb8e77cfcadac88a7fe79e5ff39fd64f2c1a4e7f2d6c3483e56e55fbe76b2"
+    },
+    {
+      "file": "inputs/crc-ignored.docx",
+      "sha256": "4554500e80bb81306646036c1e0cd238b68de2eb956ceb9f2505c29b309eb000"
+    },
+    {
+      "file": "observations.json",
+      "sha256": "09809dd235d23f7b1c6777f27b34473a4ae1c02e988a50fda8b06f86bb875e68"
+    }
+  ]
+}

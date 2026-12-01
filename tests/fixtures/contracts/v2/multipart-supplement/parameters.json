@@ -1,0 +1,38 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "busboy": "1.6.0",
+  "source_utils_sha256": "32df95b2d52d7f1c3f7afe9ebd03ca4780b418c17b7bb540548167f2ac14f975",
+  "cases": [
+    {
+      "name": "disposition-raw-parentheses",
+      "kind": "disposition",
+      "raw": "form-data; name=\"file\"; filename*=UTF-8''a(b).txt",
+      "result": null
+    },
+    {
+      "name": "disposition-percent-parentheses",
+      "kind": "disposition",
+      "raw": "form-data; name=\"file\"; filename*=UTF-8''a%28b%29.txt",
+      "result": {
+        "type": "form-data",
+        "params": {
+          "name": "file",
+          "filename*": "a(b).txt"
+        }
+      }
+    },
+    {
+      "name": "top-duplicate-boundary",
+      "kind": "content-type",
+      "raw": "multipart/form-data; boundary=good; boundary=bad",
+      "result": {
+        "type": "multipart",
+        "subtype": "form-data",
+        "params": {
+          "boundary": "good"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "text-format",
+  "inputSha256": "216770dbf0324ca717306b225236470404bc57e416746ca1cfadbda4901385b4",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "﻿  # title\r\n\r\n\r\n\r\nbody\rsolo  ",
+  "utf16Length": 29
+}

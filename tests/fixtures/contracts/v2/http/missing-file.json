@@ -1,0 +1,82 @@
+{
+  "name": "missing-file",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 134,
+    "body_sha256": "b9fc328a7df23537b2816071e37e48670b0bab9780d177a4ecadc79cc0f0cae7",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [
+        {
+          "name": "remark",
+          "value": {
+            "kind": "base64",
+            "value": "bm8gZmlsZQ==",
+            "length": 7,
+            "sha256": "b87c858242a566bb0a376e448c29e014e084d2debeeeec03336303365eba5345"
+          }
+        }
+      ],
+      "files": [],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "99"
+      ],
+      [
+        "etag",
+        "W/\"63-SNqRzyy/N1jtU1Zhl1Na3/6beps\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "\u8bf7\u4e0a\u4f20\u6587\u4ef6\uff08form-data \u5b57\u6bb5\u540d: file\uff09",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "16ac0c996f1c9673d76e3170da2bc5686c49cd97fec5a83fe5b4b1c4ffbca2ca"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "8e3da9b1cef8f010c361a7ef039a942e18017b6bda6e8cd3eae9e30f3f1986cd"
+}

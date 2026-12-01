@@ -1,0 +1,56 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "01-initialize-new-bucket",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:42.652Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:42.718Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "error": {
+        "name": "NotFound",
+        "message": "UnknownError",
+        "status": 404
+      },
+      "completed_at": "2026-12-01T02:07:42.733Z"
+    },
+    {
+      "command": "CreateBucketCommand",
+      "started_at": "2026-12-01T02:07:42.734Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:42.784Z"
+    }
+  ],
+  "uploads": [],
+  "before": {
+    "error": {
+      "name": "NoSuchBucket",
+      "message": "The specified bucket does not exist",
+      "status": 404,
+      "code": "NoSuchBucket"
+    }
+  },
+  "is_enabled": true,
+  "initialized_bucket_status": 200,
+  "after": {
+    "status": 200,
+    "object_count": 0,
+    "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "finished_at": "2026-12-01T02:07:42.798Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "ab264dffd0f33a1b1f1d19cb27952909263396dbf2833c95499b4551d17e902f",
+  "new_objects": [],
+  "input": {
+    "name": "01-initialize-new-bucket",
+    "mode": "init",
+    "config": {}
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "filename-trailing-dot",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 194,
+    "body_sha256": "bac2474b7918dad23a9cfbc182879e38580ebbea771678d5c1d12333e30feb72",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c3ludGhldGljLg==",
+            "length": 10,
+            "sha256": "8a9fa51d4795847785edc14a6fffcfdb6c570c7854e529b9fe657c4fe063dd75"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "SGVsbG8gc3ludGhldGljIFJBRwo=",
+            "length": 20,
+            "sha256": "4fc0d9af1cd11329e0503207ad6bce4cb71160cf2ed4f9e8d32a8afebe6f1044"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 27,
+    "mongo": 27
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "129"
+      ],
+      [
+        "etag",
+        "W/\"81-SFzqA5edBDYBLoguiH6Q0XMsAL0\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "\u4e0d\u652f\u6301\u7684\u6587\u4ef6\u683c\u5f0f: \uff0c\u652f\u6301\u7684\u683c\u5f0f: pdf, docx, xlsx, pptx, txt, md",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "8c6f9eafb1649926b0df78777e8a532f2e6c0ddb5bb6fbbbd1724e2c0da157f1"
+  },
+  "after_counts": {
+    "postgres": 27,
+    "mongo": 27
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "dd19b61b629aa24708f7db2ab0ab56dd4fb7f40da27d38f37b36563d788ecf12"
+}

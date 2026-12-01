@@ -1,0 +1,9 @@
+{
+  "fixtureId": "docx-format",
+  "inputSha256": "141258a222fc8a1e03dd72a4e00d54e9c8f170f314b106e099605c066003c906",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "# Document title\n\n## Subtitle\n\n# English heading\n\n## 中文标题\n\n**Bold** _italic_ ~strike~ literal \\[x\\] \\* star \\_ x 1.  \nafter break\n\n-   First list\n    1.  Nested ordered\n-   Second list\n\n| \nHead A\n\n | \n\nHead B\n\n |\n| --- | --- |\n| \n\nA|B\n\n | \n\nC\n\n |\n\n<table><tbody><tr><td><p>No header</p></td><td><p>Two</p></td></tr><tr><td><p>3</p></td><td><p>4</p></td></tr></tbody></table>\n\n[Synthetic link](https://example.test/a\\(b\\)?x=1&y=2)\n\n![Alt \\[x\\]](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAHElEQVR4nGMQOaHx/4SGyAkNBpEAjf8BGiIBGgBJtgaHP4DpvAAAAABJRU5ErkJggg==)",
+  "utf16Length": 583
+}

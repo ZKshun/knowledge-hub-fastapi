@@ -1,0 +1,115 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "20-invalid-bucket",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:08:01.914Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:08:01.952Z",
+      "input": {
+        "Bucket": "INVALID_BUCKET"
+      },
+      "error": {
+        "name": "Unknown",
+        "message": "UnknownError",
+        "status": 400
+      },
+      "completed_at": "2026-12-01T02:08:01.962Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:08:01.953Z",
+      "input": {
+        "Bucket": "INVALID_BUCKET"
+      },
+      "error": {
+        "name": "Unknown",
+        "message": "UnknownError",
+        "status": 400
+      },
+      "completed_at": "2026-12-01T02:08:01.966Z"
+    },
+    {
+      "command": "CreateBucketCommand",
+      "started_at": "2026-12-01T02:08:01.962Z",
+      "input": {
+        "Bucket": "INVALID_BUCKET"
+      },
+      "error": {
+        "name": "InvalidBucketName",
+        "message": "The specified bucket is not valid.",
+        "status": 400,
+        "code": "InvalidBucketName"
+      },
+      "completed_at": "2026-12-01T02:08:01.971Z"
+    },
+    {
+      "command": "CreateBucketCommand",
+      "started_at": "2026-12-01T02:08:01.966Z",
+      "input": {
+        "Bucket": "INVALID_BUCKET"
+      },
+      "error": {
+        "name": "InvalidBucketName",
+        "message": "The specified bucket is not valid.",
+        "status": 400,
+        "code": "InvalidBucketName"
+      },
+      "completed_at": "2026-12-01T02:08:01.972Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "error": {
+        "name": "InvalidBucketName",
+        "message": "The specified bucket is not valid.",
+        "status": 400,
+        "code": "InvalidBucketName"
+      }
+    }
+  ],
+  "before": {
+    "error": {
+      "name": "InvalidBucketName",
+      "message": "The specified bucket is not valid.",
+      "status": 400,
+      "code": "InvalidBucketName"
+    }
+  },
+  "is_enabled": true,
+  "after": {
+    "error": {
+      "name": "InvalidBucketName",
+      "message": "The specified bucket is not valid.",
+      "status": 400,
+      "code": "InvalidBucketName"
+    }
+  },
+  "finished_at": "2026-12-01T02:08:01.977Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "06cd7a564ed7f499412220c0722d43a921d9e661da70b8094347c8f1206d1bfc",
+  "new_objects": [],
+  "input": {
+    "name": "20-invalid-bucket",
+    "config": {
+      "RUSTFS_BUCKET": "INVALID_BUCKET"
+    },
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ]
+  }
+}

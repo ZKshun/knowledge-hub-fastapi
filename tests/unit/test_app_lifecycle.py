@@ -61,7 +61,7 @@ async def test_injected_store_does_not_construct_real_clients(monkeypatch):
 
     monkeypatch.setattr(lifespan, "PostgresDatabase", forbidden)
     monkeypatch.setattr(lifespan, "MongoDatabase", forbidden)
-    app = create_app(Settings(_env_file=None), document_store=MemoryStore())
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
     with pytest.raises(RuntimeError, match="application interrupted"):
         async with app.router.lifespan_context(app):
             assert app.state.document_services.store is not None
@@ -74,7 +74,7 @@ async def test_request_logging_correlates_errors_without_private_body(caplog):
         async def get(self, document_id):
             raise RuntimeError("PRIVATE_BODY_SENTINEL")
 
-    app = create_app(Settings(_env_file=None), document_store=FailingStore())
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=FailingStore())
     caplog.set_level(logging.INFO, logger="knowledge_hub")
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(

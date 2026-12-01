@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pptx-format",
+  "inputSha256": "a2edade9d97847ec8d6f1debb95636d8b9377039b78a8d6ae6ed6b323fe18893",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "## 幻灯片 1\n\n### Slide one\n\n## 幻灯片 2\n\n| H\\|A | H2 |\n| --- | --- |\n| Row 1 Line 2 | Cell |\n\n\n### Subtitle treated title\n\n### Multi one\nMulti two\n\nMulti one\nMulti two\nMulti one\n&lt; < > & \" ' &#65; &#x42;\nafter break\n\n\n## 幻灯片 3\n\n### Slide ten",
+  "utf16Length": 237
+}

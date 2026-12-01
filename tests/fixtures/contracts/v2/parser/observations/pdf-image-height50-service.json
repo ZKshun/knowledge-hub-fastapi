@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-image-height50",
+  "inputSha256": "11f4938a5caa257da1f5964e0e22f822db1b5bd59a2890e0f294a679f59bcd6a",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "height50",
+  "utf16Length": 8
+}

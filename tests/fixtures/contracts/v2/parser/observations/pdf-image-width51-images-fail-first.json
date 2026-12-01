@@ -1,0 +1,19 @@
+{
+  "fixtureId": "pdf-image-width51",
+  "inputSha256": "da504d57b9c679d02f2ba9faeb69d3cf745858ee1a25a621746e8a5be6b3cc2e",
+  "mode": "images-fail-first",
+  "uploads": [
+    {
+      "order": 0,
+      "fileName": "pdf_img_p1_0.png",
+      "contentType": "image/png",
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "bytesFile": "uploads/pdf-image-width51-images-fail-first-0.png",
+      "error": "synthetic upload failure"
+    }
+  ],
+  "ok": true,
+  "content": "width51",
+  "utf16Length": 7
+}

@@ -1,0 +1,76 @@
+{
+  "name": "non-multipart-json-invalid-meta",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_length": 19,
+    "body_sha256": "8ef86afae0f0eaffc14c017d3d064aeeacfe527f6c3a8eb394c79ec2b9c00096",
+    "builder": {
+      "kind": "raw",
+      "body": {
+        "kind": "base64",
+        "value": "eyJpc1B1YmxpYyI6IlRSVUUifQ==",
+        "length": 19,
+        "sha256": "8ef86afae0f0eaffc14c017d3d064aeeacfe527f6c3a8eb394c79ec2b9c00096"
+      }
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "87"
+      ],
+      [
+        "etag",
+        "W/\"57-Mv+4OxZZnQp6RLiRDopl9aSakY8\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:20 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": [
+        "isPublic must be a boolean value"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "27e2ffae4b315626ccf3b581ae395329fa5003c3b17125f38fc2485f24d365d8"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "760d081c46196a6791ee54237bf30d5b19ca1a100fd6733ef49b72fbfcbdcab0"
+}

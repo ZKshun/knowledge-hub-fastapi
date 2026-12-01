@@ -7,6 +7,7 @@ from types import MappingProxyType
 from typing import Protocol
 
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.core.text import JS_WHITESPACE as _JS_WHITESPACE
 from knowledge_hub.modules.documents.errors import InvalidDocumentChange
 
 
@@ -142,11 +143,6 @@ class DocumentQuery:
             raise ValueError("status must be an integer")
 
 
-# ECMAScript whitespace excludes Python's NEL/control separators, and includes BOM.
-_JS_WHITESPACE = (
-    "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006"
-    "\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
-)
 _WHITESPACE_RUN = re.compile(f"[{_JS_WHITESPACE}]+")
 _CJK = re.compile("[\u4e00-\u9fff]")
 

@@ -1,0 +1,28 @@
+{
+  "fixtureId": "pdf-images-distinct-two-pages",
+  "inputSha256": "828cd64b53cba17f0199083c153d23d20b148dadfb08bb2ff0942209b8972949",
+  "mode": "images-fail-first",
+  "uploads": [
+    {
+      "order": 0,
+      "fileName": "pdf_img_p1_0.png",
+      "contentType": "image/png",
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "bytesFile": "uploads/pdf-images-distinct-two-pages-images-fail-first-0.png",
+      "error": "synthetic upload failure"
+    },
+    {
+      "order": 1,
+      "fileName": "pdf_img_p2_0.png",
+      "contentType": "image/png",
+      "size": 243,
+      "sha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11",
+      "bytesFile": "uploads/pdf-images-distinct-two-pages-images-fail-first-1.png",
+      "url": "https://synthetic.invalid/pdf-images-distinct-two-pages/1/pdf_img_p2_0.png"
+    }
+  ],
+  "ok": true,
+  "content": "First page\n\n\nSecond page\n\n![](https://synthetic.invalid/pdf-images-distinct-two-pages/1/pdf_img_p2_0.png)",
+  "utf16Length": 105
+}

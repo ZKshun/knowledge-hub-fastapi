@@ -1,0 +1,31 @@
+{
+  "upstream": "https://chromium.googlesource.com/chromium/src/third_party/zlib/",
+  "commit": "646b7f569718921d7d4b5b8e22572ff6c76f2596",
+  "version": "1.3.0.1-motley",
+  "files": {
+    "adler32.c": "d7f0232114895066851dbace5a0ccf2deb7e3473305263ffba26add6ab47ff50",
+    "crc32.c": "962c691f905bda5cf91a2d04e400fa211dac6835fdd169d190f01a987efd6cd3",
+    "deflate.c": "fa9d602f7ba5c0b2be0bb54fca4434c95a46bf2d88947eeba1015291b5246f64",
+    "trees.c": "3062eaf9b2415cc8956d2b8ad2551584514fd8e5bcd5639279a2ed6d7b2fafdd",
+    "zutil.c": "8ced40d8c88588811edd2bdb35b7439983d5e1f8e9e32b8a3b244731f3c317b7",
+    "LICENSE": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+    "README.chromium": "fe9fe30ca3776e4ed9e2bdde015e0cb03f26f32c42640955d213de2df7ff8669",
+    "adler32_simd.h": "8c1362d66be00e4ee75a303b8b67a36b128786666386d090ebd2cac8cbacd9ea",
+    "chromeconf.h": "52d0220bf96954d07af195a953c46c4568bcf1f85dc196b0175892c44b37f314",
+    "cpu_features.h": "a3746f6fa6ece0fd7039185b259af68420fe61c2a240baea060952010c29c424",
+    "crc32.h": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e",
+    "crc32_simd.h": "80688abed37fbff1b49079050954749f0a694b5b9998abdbf59019f65401208a",
+    "deflate.h": "48503fea8e06e1db1e0ddd9ae7fbaaa9f736f9fc856652c6d1e326dd496f1cce",
+    "gzguts.h": "c91befb36345470349d9e9c8069511933168711cb08260d2bedce4ab09d38bca",
+    "inffast.h": "8fd2fe697f951e8508b98e8e4017faa0027e47e340cc62b9e4ae1a672af5cd04",
+    "inffixed.h": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0",
+    "inflate.h": "e8d4a51b07694bf48cb91979c19974cf6a5ab0b8a09d26ec0d14df349230673e",
+    "inftrees.h": "f4d65649be4b44106d1c2974315131f7492fe114d5afa53ddcec6c84e7f93dd0",
+    "slide_hash_simd.h": "0524fd845c79ac31bf7e23436e68aa9eb20d21a849088f4ec3250d460214284c",
+    "trees.h": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+    "zconf.h": "79405b41def1cef0f30fa068137aa44075cd4aeb83c8ecf5b3bebd11ef9f35b0",
+    "zlib.h": "d6e12754edb0c019107c7560902c741eab10c15ced7e5f249e642b82c007c0bf",
+    "zutil.h": "b8d30462b1125d2bb24fc7f20bd3c979f94415c1b0065addf898b7c5898630c4",
+    "contrib/optimizations/insert_string.h": "ff03fe98a4dcaa22022a44340f8fe62f4820c64cd1f326bd710fa5d37f8a2897"
+  }
+}

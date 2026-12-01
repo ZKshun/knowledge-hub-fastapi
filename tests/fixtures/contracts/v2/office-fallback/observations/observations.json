@@ -1,0 +1,4899 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "officeparser": "7.3.0",
+  "config": {
+    "fileType": "xlsx|pptx"
+  },
+  "sourceFiles": [
+    {
+      "file": "parsers/ExcelParser.js",
+      "sha256": "d267587a781bb4f9e529c12792eaef2e24acb3aa02253086f4f73a93301db04f"
+    },
+    {
+      "file": "parsers/PowerPointParser.js",
+      "sha256": "6e76c443455bf16d985fe5c382dc708a677de9d91737f6a39b9a7659a0ea0a39"
+    },
+    {
+      "file": "utils/zipUtils.js",
+      "sha256": "7d4b44e15c314d459115db927d9576dbeb8777bb26f76e0c6b4170cbff29bfd5"
+    },
+    {
+      "file": "utils/xmlUtils.js",
+      "sha256": "675414d5f4c9138f770689f7c3ae70c32e29e03cd5c6dcb9a54e322d93796497"
+    },
+    {
+      "file": "utils/dateUtils.js",
+      "sha256": "3d9c4fb8c66749d16bbcab8e569f6ef4708e930b768ca4360c20b60381c38868"
+    },
+    {
+      "file": "utils/sanitize.js",
+      "sha256": "4e617e8b1db33177a97815ab1ac803f0bf7e21152d73de2bb715c998e69cca64"
+    },
+    {
+      "file": "generators/MarkdownGenerator.js",
+      "sha256": "a7b0b98c66f3495fc30622d0ecca4d89213f760f090416bf2cb3378d612cc84e"
+    },
+    {
+      "file": "generators/BaseGenerator.js",
+      "sha256": "1695b59ac736cd5cfb31a632cfd43b2c8c96a78ece772d03a821a6e1d68c65e0"
+    }
+  ],
+  "records": [
+    {
+      "name": "xlsx-nonzip",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-nonzip.xlsx",
+      "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "xlsx-zero",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-zero.xlsx",
+      "inputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "文件内容为空，无法解析"
+        }
+      }
+    },
+    {
+      "name": "xlsx-pk",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-pk.xlsx",
+      "inputSha256": "8dcc7e601606217f3b754766511182a916b17e9a26a94c9d887104eba92e9bb2",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "xlsx-emptyzip",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-emptyzip.xlsx",
+      "inputSha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "文件解析结果为空，请确认文件包含可提取的文本内容"
+        }
+      }
+    },
+    {
+      "name": "baseline-xlsx-basic-xlsx",
+      "fileType": "xlsx",
+      "input": "inputs/baseline-xlsx-basic-xlsx.xlsx",
+      "inputSha256": "e4893e24b772571680bb755297f384b8dfb68b15d230a21d19b55c41f6eced59",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\nauthor: \"Unknown\"\ncreated: 2020-01-02T03:04:06.000Z\nmodified: 2020-01-02T03:04:06.000Z\n---\n\n\n---\n\n\n| Name | Value |\n|  ---  |  ---  |\n| Alpha | 42 |",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Microsoft Excel",
+              "DocSecurity": 0,
+              "ScaleCrop": false,
+              "HeadingPairs": "Worksheets1",
+              "TitlesOfParts": "Basic",
+              "Company": "",
+              "Manager": "",
+              "LinksUpToDate": false,
+              "SharedDoc": false,
+              "HyperlinksChanged": false,
+              "AppVersion": 16.03
+            },
+            "author": "Unknown",
+            "lastModifiedBy": "Unknown",
+            "created": "2020-01-02T03:04:06.000Z",
+            "modified": "2020-01-02T03:04:06.000Z"
+          },
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Name",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Value",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Value",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Alpha",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Alpha",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "42",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "42",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Basic"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## Basic\n\n| Name | Value |\n| --- | --- |\n| Alpha | 42 |"
+      }
+    },
+    {
+      "name": "baseline-xlsx-corrupt-xlsx",
+      "fileType": "xlsx",
+      "input": "inputs/baseline-xlsx-corrupt-xlsx.xlsx",
+      "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "baseline-xlsx-empty-sheet-xlsx",
+      "fileType": "xlsx",
+      "input": "inputs/baseline-xlsx-empty-sheet-xlsx.xlsx",
+      "inputSha256": "0aac9f211b0afb3c77a7828d14d21633f0bfc5061d863aa46851f403c79924f2",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\nauthor: \"Unknown\"\ncreated: 2020-01-02T03:04:06.000Z\nmodified: 2020-01-02T03:04:06.000Z\n---\n\n\n---",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Microsoft Excel",
+              "DocSecurity": 0,
+              "ScaleCrop": false,
+              "HeadingPairs": "Worksheets1",
+              "TitlesOfParts": "Empty",
+              "Company": "",
+              "Manager": "",
+              "LinksUpToDate": false,
+              "SharedDoc": false,
+              "HyperlinksChanged": false,
+              "AppVersion": 16.03
+            },
+            "author": "Unknown",
+            "lastModifiedBy": "Unknown",
+            "created": "2020-01-02T03:04:06.000Z",
+            "modified": "2020-01-02T03:04:06.000Z"
+          },
+          "content": [
+            {
+              "type": "sheet",
+              "children": [],
+              "metadata": {
+                "sheetName": "Empty"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## Empty"
+      }
+    },
+    {
+      "name": "baseline-xlsx-explicit-cache-xlsx",
+      "fileType": "xlsx",
+      "input": "inputs/baseline-xlsx-explicit-cache-xlsx.xlsx",
+      "inputSha256": "cdc0260f088b5438b973cf795400f304851c23f5106e533a7773f62b5f9e337d",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\nauthor: \"Unknown\"\ncreated: 2020-01-02T03:04:06.000Z\nmodified: 2020-01-02T03:04:06.000Z\n---\n\n\n---\n\n\n| String | Integer | Float | Boolean | Date | Rich | Link | Error |\n|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |\n| A\\|B<br>C | 42 | 0.1 | 1 | 43832.12783564815 | **Red **Blue | Example | #DIV/0! |\n| Gap row |   |   | 0 |   |   |   |   |\n\n\n\n\n---\n\n\n| A |   | C |\n|  ---  |  ---  |  ---  |\n|   |   | last |\n\n\n\n\n---\n\n\n\n\n---\n\n\n| Zero | False | Empty | Missing | Value | Error | Shared |\n|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |\n| 0 | 0 |   |   | 42 | #DIV/0! | 1 |\n|   |   |   |   |   |   | 2 |\n\n\n\n\n---\n\n\n| Header |   |   |\n|  ---  |  ---  |  ---  |\n| value |   | tail |",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Microsoft Excel",
+              "DocSecurity": 0,
+              "ScaleCrop": false,
+              "HeadingPairs": "Worksheets5",
+              "TitlesOfParts": "TypesSparseEmpty sheetFormulaMerged",
+              "Company": "",
+              "Manager": "",
+              "LinksUpToDate": false,
+              "SharedDoc": false,
+              "HyperlinksChanged": false,
+              "AppVersion": 16.03
+            },
+            "author": "Unknown",
+            "lastModifiedBy": "Unknown",
+            "created": "2020-01-02T03:04:06.000Z",
+            "modified": "2020-01-02T03:04:06.000Z"
+          },
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "String",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "String",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Integer",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Integer",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Float",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Float",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Boolean",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Boolean",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 3
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Date",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Date",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Rich",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Rich",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Link",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Link",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 6
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Error",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Error",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 7
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "A|B\nC",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A|B\nC",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "42",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "42",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0.1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0.1",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 2
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "1",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 3
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "43832.12783564815",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "43832.12783564815",
+                          "formatting": {
+                            "size": "11pt",
+                            "font": "Calibri"
+                          }
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Red Blue",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Red ",
+                          "formatting": {
+                            "bold": true
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "Blue",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Example",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Example",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 6
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "#DIV/0!",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "#DIV/0!",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 7
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Gap row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Gap row",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Types"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "C",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "C",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "last",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "last",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Sparse"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [],
+              "metadata": {
+                "sheetName": "Empty sheet"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Zero",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Zero",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "False",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "False",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Empty",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Empty",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Missing",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Missing",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 3
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Value",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Value",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Error",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Error",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Shared",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Shared",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "42",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "42",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "#DIV/0!",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "#DIV/0!",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "1",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 6
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Formula"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Header",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Header",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "value",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "value",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "tail",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "tail",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Merged"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## Types\n\n| String | Integer | Float | Boolean | Date | Rich | Link | Error |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| A\\|B C | 42 | 0.1 | true | 2020-01-02T03:04:05.000Z | Red Blue | Example | [object Object] |\n| Gap row |  |  | false |  |  |  |  |\n\n\n## Sparse\n\n| A |  | C |\n| --- | --- | --- |\n|  |  | last |\n\n\n## Empty sheet\n\n\n## Formula\n\n| Zero | False | Empty | Missing | Value | Error | Shared |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  | 42 | [object Object] | 1 |\n|  |  |  |  |  |  | 2 |\n\n\n## Merged\n\n| Header | Header | Header |\n| --- | --- | --- |\n| value | value | tail |"
+      }
+    },
+    {
+      "name": "baseline-xlsx-format-xlsx",
+      "fileType": "xlsx",
+      "input": "inputs/baseline-xlsx-format-xlsx.xlsx",
+      "inputSha256": "05aeda8c1f87f0342915fa18107b466e1cd36fac3684f24ac9740e0432731ae4",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\nauthor: \"Unknown\"\ncreated: 2020-01-02T03:04:06.000Z\nmodified: 2020-01-02T03:04:06.000Z\n---\n\n\n---\n\n\n| String | Integer | Float | Boolean | Date | Rich | Link | Error |\n|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |\n| A\\|B<br>C | 42 | 0.1 | 1 | 43832.12783564815 | **Red **Blue | Example | #DIV/0! |\n| Gap row |   |   | 0 |   |   |   |   |\n\n\n\n\n---\n\n\n| A |   | C |\n|  ---  |  ---  |  ---  |\n|   |   | last |\n\n\n\n\n---\n\n\n\n\n---\n\n\n| Zero | False | Empty | Missing | Value | Error | Shared |\n|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |\n| 0 | 0 |   |   | 42 | #DIV/0! | 1 |\n|   |   |   |   |   |   | 2 |\n\n\n\n\n---\n\n\n| Header |   |   |\n|  ---  |  ---  |  ---  |\n| value |   | tail |",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Microsoft Excel",
+              "DocSecurity": 0,
+              "ScaleCrop": false,
+              "HeadingPairs": "Worksheets5",
+              "TitlesOfParts": "TypesSparseEmpty sheetFormulaMerged",
+              "Company": "",
+              "Manager": "",
+              "LinksUpToDate": false,
+              "SharedDoc": false,
+              "HyperlinksChanged": false,
+              "AppVersion": 16.03
+            },
+            "author": "Unknown",
+            "lastModifiedBy": "Unknown",
+            "created": "2020-01-02T03:04:06.000Z",
+            "modified": "2020-01-02T03:04:06.000Z"
+          },
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "String",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "String",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Integer",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Integer",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Float",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Float",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Boolean",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Boolean",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 3
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Date",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Date",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Rich",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Rich",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Link",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Link",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 6
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Error",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Error",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 7
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "A|B\nC",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A|B\nC",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "42",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "42",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0.1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0.1",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 2
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "1",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 3
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "43832.12783564815",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "43832.12783564815",
+                          "formatting": {
+                            "size": "11pt",
+                            "font": "Calibri"
+                          }
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Red Blue",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Red ",
+                          "formatting": {
+                            "bold": true
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "Blue",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Example",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Example",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 6
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "#DIV/0!",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "#DIV/0!",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 7
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Gap row",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Gap row",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 3
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Types"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "C",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "C",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "last",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "last",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Sparse"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [],
+              "metadata": {
+                "sheetName": "Empty sheet"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Zero",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Zero",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "False",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "False",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Empty",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Empty",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Missing",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Missing",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 3
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Value",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Value",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Error",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Error",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "Shared",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Shared",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "42",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "42",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 4
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "#DIV/0!",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "#DIV/0!",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 5
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "1",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 6
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Formula"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Header",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Header",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "value",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "value",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "tail",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "tail",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 1,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "Merged"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## Types\n\n| String | Integer | Float | Boolean | Date | Rich | Link | Error |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| A\\|B C | 42 | 0.1 | true | 2020-01-02T03:04:05.000Z | Red Blue | Example | [object Object] |\n| Gap row |  |  | false |  |  |  |  |\n\n\n## Sparse\n\n| A |  | C |\n| --- | --- | --- |\n|  |  | last |\n\n\n## Empty sheet\n\n\n## Formula\n\n| Zero | False | Empty | Missing | Value | Error | Shared |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  | 42 | [object Object] | 1 |\n|  |  |  |  |  |  | 2 |\n\n\n## Merged\n\n| Header | Header | Header |\n| --- | --- | --- |\n| value | value | tail |"
+      }
+    },
+    {
+      "name": "baseline-xlsx-no-sheets-xlsx",
+      "fileType": "xlsx",
+      "input": "inputs/baseline-xlsx-no-sheets-xlsx.xlsx",
+      "inputSha256": "8b47b3d26f69970172c9e50f813a7747f758f9cf34e2d9bbc05f6721a2250acb",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\nauthor: \"Unknown\"\ncreated: 2020-01-02T03:04:06.000Z\nmodified: 2020-01-02T03:04:06.000Z\n---",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Microsoft Excel",
+              "DocSecurity": 0,
+              "ScaleCrop": false,
+              "HeadingPairs": "Worksheets0",
+              "TitlesOfParts": "",
+              "Company": "",
+              "Manager": "",
+              "LinksUpToDate": false,
+              "SharedDoc": false,
+              "HyperlinksChanged": false,
+              "AppVersion": 16.03
+            },
+            "author": "Unknown",
+            "lastModifiedBy": "Unknown",
+            "created": "2020-01-02T03:04:06.000Z",
+            "modified": "2020-01-02T03:04:06.000Z"
+          },
+          "content": []
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "文件解析结果为空，请确认文件包含可提取的文本内容"
+        }
+      }
+    },
+    {
+      "name": "pptx-nonzip",
+      "fileType": "pptx",
+      "input": "inputs/pptx-nonzip.pptx",
+      "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "pptx-zero",
+      "fileType": "pptx",
+      "input": "inputs/pptx-zero.pptx",
+      "inputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "pptx-pk",
+      "fileType": "pptx",
+      "input": "inputs/pptx-pk.pptx",
+      "inputSha256": "8dcc7e601606217f3b754766511182a916b17e9a26a94c9d887104eba92e9bb2",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "pptx-emptyzip",
+      "fileType": "pptx",
+      "input": "inputs/pptx-emptyzip.pptx",
+      "inputSha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "baseline-pptx-basic-pptx",
+      "fileType": "pptx",
+      "input": "inputs/baseline-pptx-basic-pptx.pptx",
+      "inputSha256": "f0c3c9361af4a144d3091bd3453261d7a1e204456ba280fca8243f65a2999841",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# Basic title {#basic-title}\n\nBasic body",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Basic title",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Basic title",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Basic body",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Basic body",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## 幻灯片 1\n\n### Basic title\n\nBasic body"
+      }
+    },
+    {
+      "name": "baseline-pptx-corrupt-pptx",
+      "fileType": "pptx",
+      "input": "inputs/baseline-pptx-corrupt-pptx.pptx",
+      "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "baseline-pptx-empty-slide-pptx",
+      "fileType": "pptx",
+      "input": "inputs/baseline-pptx-empty-slide-pptx.pptx",
+      "inputSha256": "c40a9d786bae10dadbc7e0ebf4a2d71d4766cbc7aba3f6a0bf5f0e70c74ebb52",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## 幻灯片 1"
+      }
+    },
+    {
+      "name": "baseline-pptx-format-pptx",
+      "fileType": "pptx",
+      "input": "inputs/baseline-pptx-format-pptx.pptx",
+      "inputSha256": "a2edade9d97847ec8d6f1debb95636d8b9377039b78a8d6ae6ed6b323fe18893",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# Slide one {#slide-one}\n\n\n\n\n---\n\nSubtitle treated title\n\n# Multi one {#multi-one}\n\n# Multi two {#multi-two}\n\nMulti one\n\n&lt; < > & \" ' A B\nafter break\n\n\n|  |  |\n|  ---  |  ---  |\n|  |  |\n\n\n\n\n---\n\n# Slide ten {#slide-ten}",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Slide one",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Slide one",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Subtitle treated title",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Subtitle treated title",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "heading",
+                  "text": "Multi one",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Multi one",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "heading",
+                  "text": "Multi two",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Multi two",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Multi one",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Multi one",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "paragraph",
+                  "text": "&lt; < > & \" ' A B\nafter break",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "&lt; < > & \" ' A B",
+                      "formatting": {}
+                    },
+                    {
+                      "type": "text",
+                      "text": "\n"
+                    },
+                    {
+                      "type": "text",
+                      "text": "after break",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "table",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "children": [],
+                          "metadata": {
+                            "row": 0,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "children": [],
+                          "metadata": {
+                            "row": 0,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "children": [],
+                          "metadata": {
+                            "row": 1,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "children": [],
+                          "metadata": {
+                            "row": 1,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "slideNumber": 2
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Slide ten",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Slide ten",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 10
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## 幻灯片 1\n\n### Slide one\n\n## 幻灯片 2\n\n| H\\|A | H2 |\n| --- | --- |\n| Row 1 Line 2 | Cell |\n\n\n### Subtitle treated title\n\n### Multi one\nMulti two\n\nMulti one\nMulti two\nMulti one\n&lt; < > & \" ' &#65; &#x42;\nafter break\n\n\n## 幻灯片 3\n\n### Slide ten"
+      }
+    },
+    {
+      "name": "baseline-pptx-no-slides-pptx",
+      "fileType": "pptx",
+      "input": "inputs/baseline-pptx-no-slides-pptx.pptx",
+      "inputSha256": "3668c7fd6c7e34eb7ac0a7dbfcc612f9a6dd750a580c563e0a5a90ae36915d18",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---",
+        "ast": {
+          "metadata": {},
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---"
+      }
+    },
+    {
+      "name": "xlsx-missing-workbook-recovery",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-missing-workbook-recovery.xlsx",
+      "inputSha256": "bcf81b13b117e35b006ac6fbc93b9bfbf12a9a9da560b234da5e7a1b8f5052e2",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "H|A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "H|A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "B",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "B",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "x\ny",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "x\ny",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet2.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2.500",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2.500",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "hi &amp; raw",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "hi &amp; raw",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |"
+      }
+    },
+    {
+      "name": "xlsx-local-only-recovery",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-local-only-recovery.xlsx",
+      "inputSha256": "ab5fd7ea409f9ba024094b20d8955c40d68ce8e700b0aaee0405ba1edb2a4263",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "H|A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "H|A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "B",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "B",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "x\ny",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "x\ny",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet2.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2.500",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2.500",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "hi &amp; raw",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "hi &amp; raw",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |"
+      }
+    },
+    {
+      "name": "xlsx-descriptor",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-descriptor.xlsx",
+      "inputSha256": "8d6aa9b08ab99c221da0e0ac3785e01e069299a0cb17b1488bab876f049000bb",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "H|A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "H|A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "B",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "B",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "x\ny",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "x\ny",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet2.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2.500",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2.500",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "hi &amp; raw",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "hi &amp; raw",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |"
+      }
+    },
+    {
+      "name": "xlsx-sheet-bzip2-method",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-sheet-bzip2-method.xlsx",
+      "inputSha256": "df3cb0378a8c60a5e383bc6bc501b5e75816ad7bb8ebb2c9ff11871a24a254f3",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unknown compression type 12"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unknown compression type 12"
+        }
+      }
+    },
+    {
+      "name": "xlsx-unused-bzip2-method",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-unused-bzip2-method.xlsx",
+      "inputSha256": "86de467225d824dc0b6347451bdfdb193d1d4fbe620cc6e2a20e0322a4adaa5f",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "H|A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "H|A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "B",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "B",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "x\ny",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "x\ny",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet2.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2.500",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2.500",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "hi &amp; raw",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "hi &amp; raw",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |"
+      }
+    },
+    {
+      "name": "xlsx-formatting",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-formatting.xlsx",
+      "inputSha256": "bbff1cbf47e1e7fab656a234eb1025c1b0319594635b6898ddad23d041009ab1",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |\n\n\n\n\n---\n\n\n| <u>~~***Rich & &lt;tag>***~~</u> tail | <sup><u>~~***value***~~</u></sup> |\n|  ---  |  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "H|A",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "H|A",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "B",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "B",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 2
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "x\ny",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "x\ny",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 1
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 2,
+                        "col": 3
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "0",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "0",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 3,
+                        "col": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet2.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "2.500",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "2.500",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "hi &amp; raw",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "hi &amp; raw",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "Rich & <tag> tail",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Rich & <tag>",
+                          "formatting": {
+                            "bold": true,
+                            "italic": true,
+                            "underline": true,
+                            "strikethrough": true,
+                            "alignment": "center"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": " tail",
+                          "formatting": {
+                            "alignment": "center"
+                          }
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    },
+                    {
+                      "type": "cell",
+                      "text": "value",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "value",
+                          "formatting": {
+                            "bold": true,
+                            "italic": true,
+                            "underline": true,
+                            "strikethrough": true,
+                            "superscript": true,
+                            "alignment": "center"
+                          }
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 1
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet3.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| H\\|A |   | B |   |\n|  ---  |  ---  |  ---  |  ---  |\n|   | x<br>y |   | 0 |\n|   |   | 0 |   |\n\n\n\n\n---\n\n\n| 2.500 | hi &amp; raw |\n|  ---  |  ---  |\n\n\n\n\n---\n\n\n| <u>~~***Rich & &lt;tag>***~~</u> tail | <sup><u>~~***value***~~</u></sup> |\n|  ---  |  ---  |"
+      }
+    },
+    {
+      "name": "xlsx-metadata",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-metadata.xlsx",
+      "inputSha256": "5678eaabfeb6aee80e2f430374f6b340d07cb588c15552fd00147421f47ed8a6",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\ntitle: \"Title \\\"quoted\\\"\\nnext\"\nauthor: \"Synthetic\"\ncreated: 2020-01-01T19:04:05.000Z\ndescription: \"desc\"\nKey One: \"str\\nvalue\"\nReviewed: true\nPriority: 2\nWhen: \"2020-01-01T00:00:00.000Z\"\n---",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Synthetic"
+            },
+            "title": "Title \"quoted\"\nnext",
+            "author": "Synthetic",
+            "created": "2020-01-01T19:04:05.000Z",
+            "description": "desc",
+            "customProperties": {
+              "Key:One": "str\nvalue",
+              "Reviewed": true,
+              "Priority": 2,
+              "When": "2020-01-01T00:00:00.000Z"
+            }
+          },
+          "content": []
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "文件解析结果为空，请确认文件包含可提取的文本内容"
+        }
+      }
+    },
+    {
+      "name": "xlsx-bad-core-xml",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-bad-core-xml.xlsx",
+      "inputSha256": "576fb51aabbcf47fad85d8db06cbd99abbd316cd613356932f0a14d82c0fd1e4",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unclosed xml tag(s): broken"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unclosed xml tag(s): broken"
+        }
+      }
+    },
+    {
+      "name": "pptx-metadata",
+      "fileType": "pptx",
+      "input": "inputs/pptx-metadata.pptx",
+      "inputSha256": "5678eaabfeb6aee80e2f430374f6b340d07cb588c15552fd00147421f47ed8a6",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\ntitle: \"Title \\\"quoted\\\"\\nnext\"\nauthor: \"Synthetic\"\ncreated: 2020-01-01T19:04:05.000Z\ndescription: \"desc\"\nKey One: \"str\\nvalue\"\nReviewed: true\nPriority: 2\nWhen: \"2020-01-01T00:00:00.000Z\"\n---",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "Application": "Synthetic"
+            },
+            "title": "Title \"quoted\"\nnext",
+            "author": "Synthetic",
+            "created": "2020-01-01T19:04:05.000Z",
+            "description": "desc",
+            "customProperties": {
+              "Key:One": "str\nvalue",
+              "Reviewed": true,
+              "Priority": 2,
+              "When": "2020-01-01T00:00:00.000Z"
+            }
+          },
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\ntitle: \"Title \\\"quoted\\\"\\nnext\"\nauthor: \"Synthetic\"\ncreated: 2020-01-01T19:04:05.000Z\ndescription: \"desc\"\nKey One: \"str\\nvalue\"\nReviewed: true\nPriority: 2\nWhen: \"2020-01-01T00:00:00.000Z\"\n---"
+      }
+    },
+    {
+      "name": "pptx-bad-core-xml",
+      "fileType": "pptx",
+      "input": "inputs/pptx-bad-core-xml.pptx",
+      "inputSha256": "576fb51aabbcf47fad85d8db06cbd99abbd316cd613356932f0a14d82c0fd1e4",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unclosed xml tag(s): broken"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unclosed xml tag(s): broken"
+        }
+      }
+    },
+    {
+      "name": "pptx-prefix-recovery",
+      "fileType": "pptx",
+      "input": "inputs/pptx-prefix-recovery.pptx",
+      "inputSha256": "afc34656cdef18e66d4bfdf1140df78e4cf34a9869af3ca5456df290b89cf206",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n\n> **Note:** speaker note",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "First",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "First",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Title & <tag>",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Title & <tag>",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "bold",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bold",
+                      "formatting": {
+                        "bold": true,
+                        "italic": true,
+                        "underline": true,
+                        "strikethrough": true,
+                        "subscript": true
+                      }
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "paragraph",
+                  "text": "right",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "right",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "alignment": "right"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "ordered",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "ordered",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "deep",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "deep",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 1,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "back",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "back",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 1,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "normal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "normal",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "list",
+                  "text": "bullet",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bullet",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "unordered",
+                    "indentation": 0,
+                    "listId": "2",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "before\nafter",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "before",
+                      "formatting": {}
+                    },
+                    {
+                      "type": "text",
+                      "text": "\n"
+                    },
+                    {
+                      "type": "text",
+                      "text": "after",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "table",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "H|A",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "H|A",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "H|A",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "Head B",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Head B",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Head B",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "Boldnext",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Bold",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Bold",
+                                  "formatting": {
+                                    "bold": true
+                                  }
+                                }
+                              ],
+                              "metadata": {}
+                            },
+                            {
+                              "type": "paragraph",
+                              "text": "next",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "next",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "value",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "value",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "value",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "slideNumber": 2
+              },
+              "notes": [
+                {
+                  "type": "note",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "speaker note",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "speaker note",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {}
+                    }
+                  ],
+                  "metadata": {
+                    "slideNumber": 2,
+                    "noteId": "slide-note-2"
+                  }
+                }
+              ]
+            }
+          ],
+          "auxiliary": {
+            "slideMasters": [
+              {
+                "type": "slideMaster",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "text": "ignored master",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "ignored master",
+                        "formatting": {}
+                      }
+                    ],
+                    "metadata": {}
+                  }
+                ],
+                "metadata": {
+                  "slideNumber": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n> **Note:** speaker note"
+      }
+    },
+    {
+      "name": "pptx-structured-direct",
+      "fileType": "pptx",
+      "input": "inputs/pptx-structured-direct.pptx",
+      "inputSha256": "2513feeb4e3994b9e78b8f08578919f2a6e856cde62fb51a438c840cbf580dab",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n\n> **Note:** speaker note",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "First",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "First",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Title & <tag>",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Title & <tag>",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "bold",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bold",
+                      "formatting": {
+                        "bold": true,
+                        "italic": true,
+                        "underline": true,
+                        "strikethrough": true,
+                        "subscript": true
+                      }
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "paragraph",
+                  "text": "right",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "right",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "alignment": "right"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "ordered",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "ordered",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "deep",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "deep",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 1,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "back",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "back",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 1,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "normal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "normal",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "list",
+                  "text": "bullet",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bullet",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "unordered",
+                    "indentation": 0,
+                    "listId": "2",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "before\nafter",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "before",
+                      "formatting": {}
+                    },
+                    {
+                      "type": "text",
+                      "text": "\n"
+                    },
+                    {
+                      "type": "text",
+                      "text": "after",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "table",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "H|A",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "H|A",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "H|A",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "Head B",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Head B",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Head B",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "Boldnext",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Bold",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Bold",
+                                  "formatting": {
+                                    "bold": true
+                                  }
+                                }
+                              ],
+                              "metadata": {}
+                            },
+                            {
+                              "type": "paragraph",
+                              "text": "next",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "next",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "value",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "value",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "value",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "slideNumber": 2
+              },
+              "notes": [
+                {
+                  "type": "note",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "speaker note",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "speaker note",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {}
+                    }
+                  ],
+                  "metadata": {
+                    "slideNumber": 2,
+                    "noteId": "slide-note-2"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## 幻灯片 1\n\n### First\n\n## 幻灯片 2\n\n| H\\|A | Head B |\n| --- | --- |\n| Bold next | value |\n\n\n### Title & <tag>\n\nbold\nright\nordered\ndeep\nback\nnormal\nbullet\nbefore\nafter"
+      }
+    },
+    {
+      "name": "pptx-local-only-recovery",
+      "fileType": "pptx",
+      "input": "inputs/pptx-local-only-recovery.pptx",
+      "inputSha256": "77b37aedafb9fec76b1f3bb9a5f22a82f9856d47deb1d3a8b7c0522ee849b7ac",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n\n> **Note:** speaker note",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "First",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "First",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Title & <tag>",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Title & <tag>",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "bold",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bold",
+                      "formatting": {
+                        "bold": true,
+                        "italic": true,
+                        "underline": true,
+                        "strikethrough": true,
+                        "subscript": true
+                      }
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "paragraph",
+                  "text": "right",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "right",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "alignment": "right"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "ordered",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "ordered",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "deep",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "deep",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 1,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "back",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "back",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 1,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "normal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "normal",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "list",
+                  "text": "bullet",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bullet",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "unordered",
+                    "indentation": 0,
+                    "listId": "2",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "before\nafter",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "before",
+                      "formatting": {}
+                    },
+                    {
+                      "type": "text",
+                      "text": "\n"
+                    },
+                    {
+                      "type": "text",
+                      "text": "after",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "table",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "H|A",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "H|A",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "H|A",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "Head B",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Head B",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Head B",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "Boldnext",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Bold",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Bold",
+                                  "formatting": {
+                                    "bold": true
+                                  }
+                                }
+                              ],
+                              "metadata": {}
+                            },
+                            {
+                              "type": "paragraph",
+                              "text": "next",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "next",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "value",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "value",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "value",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "slideNumber": 2
+              },
+              "notes": [
+                {
+                  "type": "note",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "speaker note",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "speaker note",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {}
+                    }
+                  ],
+                  "metadata": {
+                    "slideNumber": 2,
+                    "noteId": "slide-note-2"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n> **Note:** speaker note"
+      }
+    },
+    {
+      "name": "pptx-descriptor",
+      "fileType": "pptx",
+      "input": "inputs/pptx-descriptor.pptx",
+      "inputSha256": "8d1988f8ee620f27818a520c69c2339a3a69c2f0b31eb0114e56b03b5f2e29f8",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n\n> **Note:** speaker note",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "First",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "First",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Title & <tag>",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Title & <tag>",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "bold",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bold",
+                      "formatting": {
+                        "bold": true,
+                        "italic": true,
+                        "underline": true,
+                        "strikethrough": true,
+                        "subscript": true
+                      }
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "paragraph",
+                  "text": "right",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "right",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "alignment": "right"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "ordered",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "ordered",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "deep",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "deep",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 1,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "back",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "back",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 1,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "normal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "normal",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "list",
+                  "text": "bullet",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bullet",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "unordered",
+                    "indentation": 0,
+                    "listId": "2",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "before\nafter",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "before",
+                      "formatting": {}
+                    },
+                    {
+                      "type": "text",
+                      "text": "\n"
+                    },
+                    {
+                      "type": "text",
+                      "text": "after",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "table",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "H|A",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "H|A",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "H|A",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "Head B",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Head B",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Head B",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "Boldnext",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Bold",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Bold",
+                                  "formatting": {
+                                    "bold": true
+                                  }
+                                }
+                              ],
+                              "metadata": {}
+                            },
+                            {
+                              "type": "paragraph",
+                              "text": "next",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "next",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "value",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "value",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "value",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "slideNumber": 2
+              },
+              "notes": [
+                {
+                  "type": "note",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "speaker note",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "speaker note",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {}
+                    }
+                  ],
+                  "metadata": {
+                    "slideNumber": 2,
+                    "noteId": "slide-note-2"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "## 幻灯片 1\n\n### First\n\n## 幻灯片 2\n\n| H\\|A | Head B |\n| --- | --- |\n| Bold next | value |\n\n\n### Title & <tag>\n\nbold\nright\nordered\ndeep\nback\nnormal\nbullet\nbefore\nafter"
+      }
+    },
+    {
+      "name": "pptx-slide-bzip2-method",
+      "fileType": "pptx",
+      "input": "inputs/pptx-slide-bzip2-method.pptx",
+      "inputSha256": "838e884c5c47020306ef3da8802439bb283ff0e55d5e3058a8ca45edf05413b1",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unknown compression type 12"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unknown compression type 12"
+        }
+      }
+    },
+    {
+      "name": "pptx-unused-bzip2-method",
+      "fileType": "pptx",
+      "input": "inputs/pptx-unused-bzip2-method.pptx",
+      "inputSha256": "7f65ade8bd7dad140095b25e18be708b6e98125661365ce8469ebed4a4355c39",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n\n> **Note:** speaker note",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "First",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "First",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            },
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Title & <tag>",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Title & <tag>",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "level": 1
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "bold",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bold",
+                      "formatting": {
+                        "bold": true,
+                        "italic": true,
+                        "underline": true,
+                        "strikethrough": true,
+                        "subscript": true
+                      }
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "paragraph",
+                  "text": "right",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "right",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "alignment": "right"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "ordered",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "ordered",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "deep",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "deep",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 1,
+                    "listId": "1",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "list",
+                  "text": "back",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "back",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "ordered",
+                    "indentation": 0,
+                    "listId": "1",
+                    "itemIndex": 1,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "normal",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "normal",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "list",
+                  "text": "bullet",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "bullet",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {
+                    "listType": "unordered",
+                    "indentation": 0,
+                    "listId": "2",
+                    "itemIndex": 0,
+                    "alignment": "left"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "before\nafter",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "before",
+                      "formatting": {}
+                    },
+                    {
+                      "type": "text",
+                      "text": "\n"
+                    },
+                    {
+                      "type": "text",
+                      "text": "after",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                },
+                {
+                  "type": "table",
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "H|A",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "H|A",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "H|A",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "Head B",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Head B",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Head B",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 0,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "Boldnext",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "Bold",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Bold",
+                                  "formatting": {
+                                    "bold": true
+                                  }
+                                }
+                              ],
+                              "metadata": {}
+                            },
+                            {
+                              "type": "paragraph",
+                              "text": "next",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "next",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 0
+                          }
+                        },
+                        {
+                          "type": "cell",
+                          "text": "value",
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "value",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "value",
+                                  "formatting": {}
+                                }
+                              ],
+                              "metadata": {}
+                            }
+                          ],
+                          "metadata": {
+                            "row": 1,
+                            "col": 1
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "slideNumber": 2
+              },
+              "notes": [
+                {
+                  "type": "note",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "speaker note",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "speaker note",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {}
+                    }
+                  ],
+                  "metadata": {
+                    "slideNumber": 2,
+                    "noteId": "slide-note-2"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n# First {#first}\n\n\n---\n\n# Title & &lt;tag> {#title-tag}\n\n<sub><u>~~***bold***~~</u></sub>\n\n<div style=\"text-align: right\">right</div>\n\n1. ordered\n    1. deep\n2. back\nnormal\n\n- bullet\nbefore\nafter\n\n\n| H\\|A | Head B |\n|  ---  |  ---  |\n| **Bold**<br>next | value |\n\n\n> **Note:** speaker note"
+      }
+    },
+    {
+      "name": "pptx-bad-slide-xml",
+      "fileType": "pptx",
+      "input": "inputs/pptx-bad-slide-xml.pptx",
+      "inputSha256": "8177dada0053e17c784a921f9149a192549f06a9d09ea1483076d2786cdd5d23",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unclosed xml tag(s): broken"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: unclosed xml tag(s): broken"
+        }
+      }
+    },
+    {
+      "name": "pptx-links-images",
+      "fileType": "pptx",
+      "input": "inputs/pptx-links-images.pptx",
+      "inputSha256": "d382c049af3a4306712ad8241d72883ad05cb3d888db03c494d9f367fa276874",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n![Alt x](image1.png)[click](https://example.test/a%28b%29?x=1&y=2)",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "image",
+                  "text": "",
+                  "metadata": {
+                    "attachmentName": "image1.png",
+                    "altText": "Alt [x]"
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "text": "click",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "click",
+                      "formatting": {},
+                      "metadata": {
+                        "link": "https://example.test/a(b)?x=1&y=2",
+                        "linkType": "external"
+                      }
+                    }
+                  ],
+                  "metadata": {}
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n![Alt x](image1.png)[click](https://example.test/a%28b%29?x=1&y=2)"
+      }
+    }
+  ]
+}

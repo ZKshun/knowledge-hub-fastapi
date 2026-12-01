@@ -1,0 +1,132 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "13-public-url-trailing-slashes",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:55.144Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:55.220Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:55.233Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:55.220Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:55.234Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:55.235Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/synthetic-fe37c2fc-8263-4ff5-b52e-9a5cd09da47d.txt",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:55.251Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000///kh-v2-storage-baseline/documents/2026/12/01/synthetic-fe37c2fc-8263-4ff5-b52e-9a5cd09da47d.txt",
+      "key": "documents/2026/12/01/synthetic-fe37c2fc-8263-4ff5-b52e-9a5cd09da47d.txt",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 400,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>InvalidBucketName</Code><Message>The specified bucket is not valid.</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "136"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:55 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "cd21d8bb-77cd-49d4-a729-66a3ffc41b3b"
+          ],
+          [
+            "x-request-id",
+            "cd21d8bb-77cd-49d4-a729-66a3ffc41b3b"
+          ]
+        ]
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 16,
+    "keys_sha256": "05216bc64b512ff7ea614fcc35c32f05d9f4066194e4005eb5d481c73e6833bd"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 17,
+    "keys_sha256": "b6035396e4a515f82ed49a8d1799da8396af74ca75b584ae9b915890f2dd73c0"
+  },
+  "finished_at": "2026-12-01T02:07:55.307Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "535acea60ac29ebcfde2cafc6c8ca57c4ef2552d2d3a41cdd4463839a2c00a9f",
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/synthetic-fe37c2fc-8263-4ff5-b52e-9a5cd09da47d.txt",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    }
+  ],
+  "input": {
+    "name": "13-public-url-trailing-slashes",
+    "config": {
+      "RUSTFS_PUBLIC_URL": "http://127.0.0.1:59000///"
+    },
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ]
+  }
+}

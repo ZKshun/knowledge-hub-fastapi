@@ -1,0 +1,738 @@
+{
+  "sourceSha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "nodeVersion": "v22.23.2",
+  "platform": "win32",
+  "arch": "x64",
+  "timezone": "UTC",
+  "synthetic": true,
+  "networkUsedByHarness": false,
+  "sourceManifestSha256": "064d370d01de0ff9480e38ec6db48266671c82f96162511eb375471d06419f0a",
+  "originalFiles": [
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "c8c6232fa3f87b74cef8a98bdb950216a93ff68bb6abb381aed815b868d48e51"
+    },
+    {
+      "file": "package.json",
+      "sha256": "bf5145a2bb4556a6087d0d8968cd734381f6dd0482cf3dc32042fffc5a1c8c9e"
+    },
+    {
+      "file": "dist/document/parser/file-parser.service.js",
+      "sha256": "7807e8d8c3a2e46995f69370346f51b934c7c9b71878a06150c048c2614295b8"
+    },
+    {
+      "file": "dist/document/parser/utils/markdown.util.js",
+      "sha256": "ce7d520c114c602ba6936bdac6fd9ca05525b17e21e1f013b017cac0bda5c7cd"
+    },
+    {
+      "file": "dist/document/parser/parsers/docx.parser.js",
+      "sha256": "03ae7b8637b17dd5c4048ec42aef8e9df082924dacaba9eff312cdb6e3fe8b98"
+    },
+    {
+      "file": "dist/document/parser/parsers/pdf.parser.js",
+      "sha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11"
+    },
+    {
+      "file": "dist/document/parser/parsers/plain-text.parser.js",
+      "sha256": "003bbc5a5e59cc6ce78828aeab59f769d749393f5c0a9b8a6ac96f744a2f6928"
+    },
+    {
+      "file": "dist/document/parser/parsers/pptx.parser.js",
+      "sha256": "354301eab0a5d3f29ad0b42b2ce39c91534dce6afb7ca7015d96a35177afd342"
+    },
+    {
+      "file": "dist/document/parser/parsers/xlsx.parser.js",
+      "sha256": "a95c1f32104d79ffe0c7eb7ea9b9f861725dc6fea38b504983a2c2b2bdfc92d6"
+    }
+  ],
+  "harnessFiles": [
+    {
+      "file": "generate-fixtures.cjs",
+      "sha256": "931702cfe872163dcbe54a774b26128140faab1a1ccbcb8bb519e4910755aa6f"
+    },
+    {
+      "file": "extend-fixtures.cjs",
+      "sha256": "bd914ba8d909cf6ecee0540a9470bffc2c661f5c6937d128cee6e1f2418c4a07"
+    },
+    {
+      "file": "extend2-fixtures.cjs",
+      "sha256": "9eab4dea1517f4448d73667e22b1ad5bb492d40be6c5c7f906f1981a125969fc"
+    },
+    {
+      "file": "capture-original.cjs",
+      "sha256": "acd52ddb7156f23d7eb46021fe13f5ff4900fb636dd4854e7e7077ec8e815b71"
+    },
+    {
+      "file": "inputs.json",
+      "sha256": "b7e3f1ad870e4be74523e0b26cf6822703f2a4c412e38876a323cf2596eb9e7a"
+    },
+    {
+      "file": "xlsx-cache-diagnostic.json",
+      "sha256": "bcdb9aa3d7ec78c4a652b8a872f6fa4472427f5e9d1f4505fccea33f21eafc5f"
+    },
+    {
+      "file": "pdf-operator-diagnostic.json",
+      "sha256": "4caec2d02414d2d43e5cfca956ebf657f04b0ee4ed95f28d13454a441751582f"
+    }
+  ],
+  "dependencies": {
+    "jszip": "3.10.1",
+    "exceljs": "4.4.0",
+    "mammoth": "1.12.0",
+    "turndown": "7.2.4",
+    "turndown-plugin-gfm": "1.0.2",
+    "officeparser": "7.3.0",
+    "pdf-parse": "2.4.5"
+  },
+  "fixtureCount": 37,
+  "observationCount": 92,
+  "successes": 75,
+  "errors": 13,
+  "harnessTimeouts": 4,
+  "evidence": [
+    {
+      "fixtureId": "text-basic",
+      "mode": "parser",
+      "ok": true,
+      "file": "text-basic-parser.json",
+      "sha256": "897a89d479511925c3945f349dd2c1b2ab2f977e1cc23b3af19bb77e6bd8cd98"
+    },
+    {
+      "fixtureId": "text-basic",
+      "mode": "service",
+      "ok": true,
+      "file": "text-basic-service.json",
+      "sha256": "685ca92342577500015f52377d6d11f2b9f4cf4bb9adf63970a0d1d966d2fdc7"
+    },
+    {
+      "fixtureId": "text-format",
+      "mode": "parser",
+      "ok": true,
+      "file": "text-format-parser.json",
+      "sha256": "934d61cddd75eb615bace4cfed3d3593242a4ac6ab7e42c829880317a737b9f6"
+    },
+    {
+      "fixtureId": "text-format",
+      "mode": "service",
+      "ok": true,
+      "file": "text-format-service.json",
+      "sha256": "7e2fdff5de8ff52e72a5624cb374a40c21f8fd817d7975f653c5cc455f585c32"
+    },
+    {
+      "fixtureId": "text-invalid-utf8",
+      "mode": "parser",
+      "ok": true,
+      "file": "text-invalid-utf8-parser.json",
+      "sha256": "3812df85d9fb0ea19ee0ceea6a24b345fc6b6abd93ae8c43f90b5f2d009958ee"
+    },
+    {
+      "fixtureId": "text-invalid-utf8",
+      "mode": "service",
+      "ok": true,
+      "file": "text-invalid-utf8-service.json",
+      "sha256": "044b867154c152637376ab62b06cc9314688614eaa5ee8034c5924c0ec6bc7aa"
+    },
+    {
+      "fixtureId": "text-utf16",
+      "mode": "parser",
+      "ok": true,
+      "file": "text-utf16-parser.json",
+      "sha256": "4a20a10e5921118b1f63c46f13ac8b1383fb1c62c1db4d3a0f6c9919a85cde6f"
+    },
+    {
+      "fixtureId": "text-utf16",
+      "mode": "service",
+      "ok": true,
+      "file": "text-utf16-service.json",
+      "sha256": "96806b806173cd9552090f1b28cae0091bd2e96a502b07600be64afd60d55059"
+    },
+    {
+      "fixtureId": "text-whitespace",
+      "mode": "parser",
+      "ok": true,
+      "file": "text-whitespace-parser.json",
+      "sha256": "56c2bdbe830b77afc10e61138795d280f53d17f42fb0e3c3512d38c0ca4f9604"
+    },
+    {
+      "fixtureId": "text-whitespace",
+      "mode": "service",
+      "ok": false,
+      "file": "text-whitespace-service.json",
+      "sha256": "16a030a504a98b1f1fc63e4e0c8ca8263132c3018617d4537190a39bfa5b9f7d"
+    },
+    {
+      "fixtureId": "text-empty",
+      "mode": "parser",
+      "ok": true,
+      "file": "text-empty-parser.json",
+      "sha256": "58e9671b7a4d00d1c0ba1cebf32d5952f7cb5fe8e5d2056575ba0af6f98574e8"
+    },
+    {
+      "fixtureId": "text-empty",
+      "mode": "service",
+      "ok": false,
+      "file": "text-empty-service.json",
+      "sha256": "d1efe3a7e6241fba1a550381f5cfc17a352958dff8899d85d181f4c7a1e9126a"
+    },
+    {
+      "fixtureId": "docx-basic",
+      "mode": "parser",
+      "ok": true,
+      "file": "docx-basic-parser.json",
+      "sha256": "2e456be6b166e9bd0bb8402f2ec4a4e4601f27e9c8e98fd1db07366439127caa"
+    },
+    {
+      "fixtureId": "docx-basic",
+      "mode": "service",
+      "ok": true,
+      "file": "docx-basic-service.json",
+      "sha256": "385680f398d7f01a870fb4785f00f705b90eefbce1cf022692bd3a847dceeefe"
+    },
+    {
+      "fixtureId": "docx-format",
+      "mode": "parser",
+      "ok": true,
+      "file": "docx-format-parser.json",
+      "sha256": "ae03657b6b2c4622ce5800152739f42416f4ebb11cee20a0a4357b020fd06c0b"
+    },
+    {
+      "fixtureId": "docx-format",
+      "mode": "service",
+      "ok": true,
+      "file": "docx-format-service.json",
+      "sha256": "b648abfd099e8cf063497194d8cdf29e71b38a6042f747133e58e2fdd5c54dfa"
+    },
+    {
+      "fixtureId": "docx-empty",
+      "mode": "parser",
+      "ok": true,
+      "file": "docx-empty-parser.json",
+      "sha256": "250ef7e5a797e52ed0cdd54763628a40f4e9ddde6a827149446b651c28c01389"
+    },
+    {
+      "fixtureId": "docx-empty",
+      "mode": "service",
+      "ok": false,
+      "file": "docx-empty-service.json",
+      "sha256": "d6954a931c4ce707de92eff1d5a3776f81ca1c74ce2a2a36d5b01e7f5fd91a0f"
+    },
+    {
+      "fixtureId": "docx-corrupt",
+      "mode": "parser",
+      "ok": false,
+      "file": "docx-corrupt-parser.json",
+      "sha256": "1c94bfb7504b6234df94d3d7cc42c48285f17b1a5f3d2faab02a240cd8327221"
+    },
+    {
+      "fixtureId": "docx-corrupt",
+      "mode": "service",
+      "ok": false,
+      "file": "docx-corrupt-service.json",
+      "sha256": "474af53b9b2cc355fced7db611860688b5f54c27334db7b17382c74f73dc2265"
+    },
+    {
+      "fixtureId": "pptx-basic",
+      "mode": "parser",
+      "ok": true,
+      "file": "pptx-basic-parser.json",
+      "sha256": "23f121de895772a2eb3f01d148ce1d57aa4daff677dfad28d30117457b46d380"
+    },
+    {
+      "fixtureId": "pptx-basic",
+      "mode": "service",
+      "ok": true,
+      "file": "pptx-basic-service.json",
+      "sha256": "03869c96a9e5a7d7f83d52a5fba02dfdddf017cfae986a29cac0935f2d48b125"
+    },
+    {
+      "fixtureId": "pptx-format",
+      "mode": "parser",
+      "ok": true,
+      "file": "pptx-format-parser.json",
+      "sha256": "43dc1cd62be3bd9d97abbd58bd665d8608fbfd7d1e4249d2b4a03c18088b3887"
+    },
+    {
+      "fixtureId": "pptx-format",
+      "mode": "service",
+      "ok": true,
+      "file": "pptx-format-service.json",
+      "sha256": "022e5666e71d39014019108568cab8d8905a92cd410577b69e50f9837c963d89"
+    },
+    {
+      "fixtureId": "pptx-empty-slide",
+      "mode": "parser",
+      "ok": true,
+      "file": "pptx-empty-slide-parser.json",
+      "sha256": "b8c800aacf9ab56efc497a46cabadcdb4328f4fef07d98724bf98eb6f807a870"
+    },
+    {
+      "fixtureId": "pptx-empty-slide",
+      "mode": "service",
+      "ok": true,
+      "file": "pptx-empty-slide-service.json",
+      "sha256": "2a5cbd08629e5a51628141f314fe023c93d519f2e8ddd42ee468d48746f86224"
+    },
+    {
+      "fixtureId": "pptx-no-slides",
+      "mode": "parser",
+      "ok": true,
+      "file": "pptx-no-slides-parser.json",
+      "sha256": "91a3355346e5b9ca1d1acfd98fa9a08b635cc38210476bdf41284113c1b871c2"
+    },
+    {
+      "fixtureId": "pptx-no-slides",
+      "mode": "service",
+      "ok": true,
+      "file": "pptx-no-slides-service.json",
+      "sha256": "7aa79c914c561e975d24d78a4db5289740287adaf4b49163a063da4a450fa14a"
+    },
+    {
+      "fixtureId": "pptx-corrupt",
+      "mode": "parser",
+      "ok": true,
+      "file": "pptx-corrupt-parser.json",
+      "sha256": "35fc6843a8851f248903db59d8995112c777685b5369575a4ecd8196c3bc0598"
+    },
+    {
+      "fixtureId": "pptx-corrupt",
+      "mode": "service",
+      "ok": true,
+      "file": "pptx-corrupt-service.json",
+      "sha256": "4313f2de42c3b0ada18074506580aca51e5443d50334dcce44093cf56368b563"
+    },
+    {
+      "fixtureId": "xlsx-basic",
+      "mode": "parser",
+      "ok": true,
+      "file": "xlsx-basic-parser.json",
+      "sha256": "febf34cc0096c38a15614fd509e5cb977a3b2fc6f0c04d3921a6df6a9f291153"
+    },
+    {
+      "fixtureId": "xlsx-basic",
+      "mode": "service",
+      "ok": true,
+      "file": "xlsx-basic-service.json",
+      "sha256": "e86a8f075325ce28a2aeaac2f181be53bff6cefb24549274eaff60c130e969b5"
+    },
+    {
+      "fixtureId": "xlsx-format",
+      "mode": "parser",
+      "ok": true,
+      "file": "xlsx-format-parser.json",
+      "sha256": "974dfdb003b862b3f22e2f25a8fc3b7960e05ffe6f8f394f16eba4f7c0764d51"
+    },
+    {
+      "fixtureId": "xlsx-format",
+      "mode": "service",
+      "ok": true,
+      "file": "xlsx-format-service.json",
+      "sha256": "87a7c908b18bfbb1a1edde6485f528a95c38547159044598e815fa11941c7a24"
+    },
+    {
+      "fixtureId": "xlsx-empty-sheet",
+      "mode": "parser",
+      "ok": true,
+      "file": "xlsx-empty-sheet-parser.json",
+      "sha256": "df87e6d2993ecbb04c1683d82acc44f7aa60a0d65e1ab6e786bb12b444b6269e"
+    },
+    {
+      "fixtureId": "xlsx-empty-sheet",
+      "mode": "service",
+      "ok": true,
+      "file": "xlsx-empty-sheet-service.json",
+      "sha256": "0a82c8206ff6fe22eca0d6a7888e9b1b7625c5f4f848b42d749a30ea86b3d07e"
+    },
+    {
+      "fixtureId": "xlsx-no-sheets",
+      "mode": "parser",
+      "ok": true,
+      "file": "xlsx-no-sheets-parser.json",
+      "sha256": "2109cc1b6d342ee976e7ebd5cdd5dbeebfba57ebeff654c947855f9e7722c357"
+    },
+    {
+      "fixtureId": "xlsx-no-sheets",
+      "mode": "service",
+      "ok": false,
+      "file": "xlsx-no-sheets-service.json",
+      "sha256": "a8cd2025e0c8ad2e3500dffdf87985c99f69789e234d90de20f1d3106dbf5531"
+    },
+    {
+      "fixtureId": "xlsx-corrupt",
+      "mode": "parser",
+      "ok": false,
+      "file": "xlsx-corrupt-parser.json",
+      "sha256": "8655333e6b327fafecc11ce0317e1e038c6cac7e6f830b7edae87c79996b57e1"
+    },
+    {
+      "fixtureId": "xlsx-corrupt",
+      "mode": "service",
+      "ok": true,
+      "file": "xlsx-corrupt-service.json",
+      "sha256": "20ab8d9b9516f7e4ec1923f0d311c1d3fee7a10add3715f98bd743a06d70f6dd"
+    },
+    {
+      "fixtureId": "pdf-basic",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-basic-parser.json",
+      "sha256": "61fbc5c0b5773e73d01810a630f150755532a97028591a804e9bb832eb52fd9d"
+    },
+    {
+      "fixtureId": "pdf-basic",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-basic-service.json",
+      "sha256": "55007e825eef22db72981d785596cd337efe4c5c8d45710a1bfa2e37170b840f"
+    },
+    {
+      "fixtureId": "pdf-two-pages",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-two-pages-parser.json",
+      "sha256": "1f4ed3bef044d71a88958e5b92d16d144f9af3ac32ae9bdcb050e6577946fd05"
+    },
+    {
+      "fixtureId": "pdf-two-pages",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-two-pages-service.json",
+      "sha256": "54d240e1fa73af3334e85c4098d7976619a77fa379b1507525916cba18158888"
+    },
+    {
+      "fixtureId": "pdf-table",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-table-parser.json",
+      "sha256": "154116cb550a47cdf95a23c11fd0cf185edccad20de65e3ed60bebea0264882e"
+    },
+    {
+      "fixtureId": "pdf-table",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-table-service.json",
+      "sha256": "34211a1909a451b63ee9b3a7ff32b0f46defed8400982c9738a621866b4befda"
+    },
+    {
+      "fixtureId": "pdf-table-marker",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-table-marker-parser.json",
+      "sha256": "552f22a25079b43803aff5fcdac3cbd910d4b53c7c56191a93b7cf86d5831bcf"
+    },
+    {
+      "fixtureId": "pdf-table-marker",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-table-marker-service.json",
+      "sha256": "ff163385879fc3b64ea6f694cf2e331d28adc5015ecfcf994ad6e1d79dbd6a9f"
+    },
+    {
+      "fixtureId": "pdf-images",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-images-parser.json",
+      "sha256": "80148bf895292fc7024893fd43584d75badf111b7fb1635f42d748cda281b4eb"
+    },
+    {
+      "fixtureId": "pdf-images",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-images-service.json",
+      "sha256": "deafcb561d8868aeac5d91666a29dbee6f227555187e3c306b9fb8a9c23f43c4"
+    },
+    {
+      "fixtureId": "pdf-images",
+      "mode": "images",
+      "ok": false,
+      "file": "pdf-images-images.json",
+      "sha256": "01ceac37babb9946adfb6b8f533b08f8538116f609bedb8da5746ff52d368850"
+    },
+    {
+      "fixtureId": "pdf-images",
+      "mode": "images-fail-first",
+      "ok": false,
+      "file": "pdf-images-images-fail-first.json",
+      "sha256": "61cc2bf180f2fab4c747e3942df259342c8750a5fc5efd280b2fe34226649a17"
+    },
+    {
+      "fixtureId": "pdf-image-only",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-image-only-parser.json",
+      "sha256": "db396c4968614b3b21aa40b503b9849d8071c9aeb0b2c0ab469e2426794d3d00"
+    },
+    {
+      "fixtureId": "pdf-image-only",
+      "mode": "service",
+      "ok": false,
+      "file": "pdf-image-only-service.json",
+      "sha256": "8f647ce82046d76b8c4b66b1bd63690505ba2f41d836cd82739e11a8fde6156e"
+    },
+    {
+      "fixtureId": "pdf-image-only",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-image-only-images.json",
+      "sha256": "9a1761d0c530c8abeb8e3df49291367c9f35f8e3ba28ca51c4f6ccb0f99af315"
+    },
+    {
+      "fixtureId": "pdf-image-only",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-image-only-images-fail-first.json",
+      "sha256": "03dce266310afdc6ca953b02c65e73495a1d7e18716693587883eb531941b24f"
+    },
+    {
+      "fixtureId": "pdf-blank",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-blank-parser.json",
+      "sha256": "14f880f6e0c90a9a5b76ed76446eb7efccbc1758cf6d5d65ecd8903de0420e7a"
+    },
+    {
+      "fixtureId": "pdf-blank",
+      "mode": "service",
+      "ok": false,
+      "file": "pdf-blank-service.json",
+      "sha256": "ecc74b5183d8376d44a7b851307361d90f71860649bec7714f883e4f31d9079c"
+    },
+    {
+      "fixtureId": "pdf-corrupt",
+      "mode": "parser",
+      "ok": false,
+      "file": "pdf-corrupt-parser.json",
+      "sha256": "a9339d93d301cb9403c8cf6576c3a493a945852213c8ba10c5abbea8d7784d6f"
+    },
+    {
+      "fixtureId": "pdf-corrupt",
+      "mode": "service",
+      "ok": false,
+      "file": "pdf-corrupt-service.json",
+      "sha256": "c598905d4676eaa4ed289743b931c396757b02d696be02674f2f3fce11f505df"
+    },
+    {
+      "fixtureId": "pdf-empty-bytes",
+      "mode": "parser",
+      "ok": false,
+      "file": "pdf-empty-bytes-parser.json",
+      "sha256": "5aba52f83eef9905225dd0d5337c7f00cc97f72bb35a3a193926be599ff5ac7c"
+    },
+    {
+      "fixtureId": "pdf-empty-bytes",
+      "mode": "service",
+      "ok": false,
+      "file": "pdf-empty-bytes-service.json",
+      "sha256": "d90ace1f5f26f837ae14a3059ad526c7d7949055887cc38a084d3f29dca24798"
+    },
+    {
+      "fixtureId": "pdf-image-width49",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-image-width49-parser.json",
+      "sha256": "4dea904bcd66b6cf51bcdbf5e8458433cca04617eaee595d8868a12cc0d82d33"
+    },
+    {
+      "fixtureId": "pdf-image-width49",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-image-width49-service.json",
+      "sha256": "06356f7ea724c47aa41d2a12e2ebbd4f529e8e01092c99b0c6940743802f517e"
+    },
+    {
+      "fixtureId": "pdf-image-width49",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-image-width49-images.json",
+      "sha256": "ae4487c465c638cab3cdd26396b523f23caae1f8446d3133a097b5a42ae2a19d"
+    },
+    {
+      "fixtureId": "pdf-image-width49",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-image-width49-images-fail-first.json",
+      "sha256": "f1c0f0ab1231df7cd147faeb923d4b716a17ef1622ede408351578c3bc797b82"
+    },
+    {
+      "fixtureId": "pdf-image-width50",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-image-width50-parser.json",
+      "sha256": "4db48749f658113a4aafda51edb538025866daa29bbb3f1c0f49f6c94ef3bb21"
+    },
+    {
+      "fixtureId": "pdf-image-width50",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-image-width50-service.json",
+      "sha256": "541db837b5b8fdb26e27ee9690a3d371a26a381fe9a5d988d0cab95a29e72724"
+    },
+    {
+      "fixtureId": "pdf-image-width50",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-image-width50-images.json",
+      "sha256": "00985cd00c4a1eca4dddb32fb8ae3ac7dd1820e02fa90f55101d85b5fe676ea1"
+    },
+    {
+      "fixtureId": "pdf-image-width50",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-image-width50-images-fail-first.json",
+      "sha256": "9dd79f9b7c5f822ffd8eaf1a4c8f418c0082b1eb7af01ab82fb8378018fe6c84"
+    },
+    {
+      "fixtureId": "pdf-image-width51",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-image-width51-parser.json",
+      "sha256": "d42547eb1c7a348750cb4fe4f4d9ba5a008115e1c1bc305404cd044c9ce3501d"
+    },
+    {
+      "fixtureId": "pdf-image-width51",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-image-width51-service.json",
+      "sha256": "1a96fd33f13271f1ab1224d692cde4b15cb591aef518afd054587534584be560"
+    },
+    {
+      "fixtureId": "pdf-image-width51",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-image-width51-images.json",
+      "sha256": "653c5d9c62ffbd566032145881c56343dc78ce52058b0a55e7f87fc8e0510696"
+    },
+    {
+      "fixtureId": "pdf-image-width51",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-image-width51-images-fail-first.json",
+      "sha256": "006c0ede93e540cb168e0ada608988ccd2d30158d394f3d2a2ca2840982a65cc"
+    },
+    {
+      "fixtureId": "pdf-image-height50",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-image-height50-parser.json",
+      "sha256": "4b1b9a9e2a5cda421facd08e3ea4322d2882b2de8d09c43a7d208f7c8f1d8e15"
+    },
+    {
+      "fixtureId": "pdf-image-height50",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-image-height50-service.json",
+      "sha256": "325b7f0d574d7c0f7a1721ad1e2d6ffdac2aeec936c54ece8b1343553b141b57"
+    },
+    {
+      "fixtureId": "pdf-image-height50",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-image-height50-images.json",
+      "sha256": "cf90b083e8a6275ba01f2b72e60a37a7b5471929a040cad924cee057263a96fb"
+    },
+    {
+      "fixtureId": "pdf-image-height50",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-image-height50-images-fail-first.json",
+      "sha256": "507b07f68c0040dcf3e1d6792310314648048de3cfb59527b093eca42c40662d"
+    },
+    {
+      "fixtureId": "pdf-images-two-pages",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-images-two-pages-parser.json",
+      "sha256": "0cb10c067feb7fdca9e7ab488aafffb830b76795da50a193c3cbd632739f8ec4"
+    },
+    {
+      "fixtureId": "pdf-images-two-pages",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-images-two-pages-service.json",
+      "sha256": "471ae06d82b8cfeac486c4a7d9c98be761460c6a23a698b7922a7f92fb9f4ed8"
+    },
+    {
+      "fixtureId": "pdf-images-two-pages",
+      "mode": "images",
+      "ok": false,
+      "file": "pdf-images-two-pages-images.json",
+      "sha256": "f7e6cc39b1d0558eeb7ac27caa2f1362455467b59292a900b43d23dec046fa89"
+    },
+    {
+      "fixtureId": "pdf-images-two-pages",
+      "mode": "images-fail-first",
+      "ok": false,
+      "file": "pdf-images-two-pages-images-fail-first.json",
+      "sha256": "75daff0cefde655c8b04694c677441238a855cccc65a1b8ea3d6b73e3aa92c5d"
+    },
+    {
+      "fixtureId": "xlsx-explicit-cache",
+      "mode": "parser",
+      "ok": true,
+      "file": "xlsx-explicit-cache-parser.json",
+      "sha256": "b8616de5d67f6de9b38353f3b4e53e1f934a8c43e13fa17313b8eb5d814038b0"
+    },
+    {
+      "fixtureId": "xlsx-explicit-cache",
+      "mode": "service",
+      "ok": true,
+      "file": "xlsx-explicit-cache-service.json",
+      "sha256": "1023496668e125c34ed739a26e45e77261098d47e1d6f2451e80998d9ff70f72"
+    },
+    {
+      "fixtureId": "pdf-images-repeat-one-page",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-images-repeat-one-page-parser.json",
+      "sha256": "478a37477dc0ee0221b2ca24c59dbd338703523200f9a33d4af909fcde89d78f"
+    },
+    {
+      "fixtureId": "pdf-images-repeat-one-page",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-images-repeat-one-page-service.json",
+      "sha256": "1fb3c5092e46c85f847e9c3e3bba94923c5857f205185322afd128a08c8f51e1"
+    },
+    {
+      "fixtureId": "pdf-images-repeat-one-page",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-images-repeat-one-page-images.json",
+      "sha256": "a165c11dc0568533d4d776f0dc3e1bd40a79c36bf567a0419cf4babd9efbb448"
+    },
+    {
+      "fixtureId": "pdf-images-repeat-one-page",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-images-repeat-one-page-images-fail-first.json",
+      "sha256": "eead973ecf536f3e4910e1f959343f5cc0020ce11bec4c88e99987264aa394e6"
+    },
+    {
+      "fixtureId": "pdf-images-distinct-two-pages",
+      "mode": "parser",
+      "ok": true,
+      "file": "pdf-images-distinct-two-pages-parser.json",
+      "sha256": "b4a50a355e387869b0c770cd0afc2703a11e74d6dabe6a57633f9cbbc3d19a6a"
+    },
+    {
+      "fixtureId": "pdf-images-distinct-two-pages",
+      "mode": "service",
+      "ok": true,
+      "file": "pdf-images-distinct-two-pages-service.json",
+      "sha256": "06567ff411d0b41684856ec1754f10f39c2efb405ba38d8ac7b55f59bdc0d56f"
+    },
+    {
+      "fixtureId": "pdf-images-distinct-two-pages",
+      "mode": "images",
+      "ok": true,
+      "file": "pdf-images-distinct-two-pages-images.json",
+      "sha256": "e6a5df205953815cd70c3e28ddfdd60e5e028f56ce3337fc2e994b0ba6f0219a"
+    },
+    {
+      "fixtureId": "pdf-images-distinct-two-pages",
+      "mode": "images-fail-first",
+      "ok": true,
+      "file": "pdf-images-distinct-two-pages-images-fail-first.json",
+      "sha256": "1e3066069e7440057a9a17ab745745fb2cc3a9bc190082f6db6f6e533c1040c5"
+    }
+  ]
+}

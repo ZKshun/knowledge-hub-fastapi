@@ -1,0 +1,218 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "03-ascii-repeat-uuid",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:44.625Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:44.661Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:44.670Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:44.662Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:44.671Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:44.672Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/synthetic-e6b85126-e6e0-4ee9-ac0e-e3fd57a922f0.txt",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:44.696Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:44.751Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:44.754Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:44.755Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/synthetic-2ee07ff8-17e4-4ad3-b5a7-cbf3385c7c30.txt",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:44.766Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000/kh-v2-storage-baseline/documents/2026/12/01/synthetic-e6b85126-e6e0-4ee9-ac0e-e3fd57a922f0.txt",
+      "key": "documents/2026/12/01/synthetic-e6b85126-e6e0-4ee9-ac0e-e3fd57a922f0.txt",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 403,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "110"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:44 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "4b795916-b447-4613-a37a-8875106c0a93"
+          ],
+          [
+            "x-request-id",
+            "4b795916-b447-4613-a37a-8875106c0a93"
+          ]
+        ]
+      }
+    },
+    {
+      "options": {
+        "fileName": "synthetic.txt",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000/kh-v2-storage-baseline/documents/2026/12/01/synthetic-2ee07ff8-17e4-4ad3-b5a7-cbf3385c7c30.txt",
+      "key": "documents/2026/12/01/synthetic-2ee07ff8-17e4-4ad3-b5a7-cbf3385c7c30.txt",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 403,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "110"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:44 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "019840fd-ab3b-4cbc-8a9f-8b7a8a5ff890"
+          ],
+          [
+            "x-request-id",
+            "019840fd-ab3b-4cbc-8a9f-8b7a8a5ff890"
+          ]
+        ]
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 0,
+    "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 2,
+    "keys_sha256": "d462e14fc5829a6e7edb56619878e318fe4be51a87406ea6122a5e926f39638b"
+  },
+  "finished_at": "2026-12-01T02:07:44.801Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "d5d82e6925b592ffb3130c3c8a83206cc70b3fc3fe9f1a1efa2d165ac746645b",
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/synthetic-2ee07ff8-17e4-4ad3-b5a7-cbf3385c7c30.txt",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    },
+    {
+      "key": "documents/2026/12/01/synthetic-e6b85126-e6e0-4ee9-ac0e-e3fd57a922f0.txt",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    }
+  ],
+  "input": {
+    "name": "03-ascii-repeat-uuid",
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      },
+      {
+        "options": {
+          "fileName": "synthetic.txt",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ],
+    "config": {}
+  }
+}

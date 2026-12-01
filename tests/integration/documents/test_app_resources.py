@@ -11,6 +11,7 @@ from knowledge_hub.integrations.postgres.database import PostgresDatabase
 def settings():
     return Settings(
         _env_file=None,
+        rustfs_enabled=False,
         port=8000,
         postgres_host="127.0.0.1",
         postgres_port=55432,

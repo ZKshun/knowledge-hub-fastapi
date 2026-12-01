@@ -1,0 +1,105 @@
+{
+  "name": "two-files",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 319,
+    "body_sha256": "ed9a373bfbb9202c2808617f40c2903196c3b7a228d853395dd8d58ecf95a109",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "Zmlyc3QudHh0",
+            "length": 9,
+            "sha256": "aab97556cecaa26d836e8f909d66208e47f10f98842760b68016079475cac8d7"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "Zmlyc3Q=",
+            "length": 5,
+            "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+          },
+          "content_type": "text/plain"
+        },
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c2Vjb25kLnR4dA==",
+            "length": 10,
+            "sha256": "2a12e0273d1838442e88cfcf23fa81372295a568ca3df92d0bb6bcbe1cbb285c"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "c2Vjb25k",
+            "length": 6,
+            "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "response": {
+    "status": 400,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "76"
+      ],
+      [
+        "etag",
+        "W/\"4c-vrx3w+JxzHjEaBIEe8q8sRClivo\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "message": "Unexpected field - file",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "body_sha256": "ac6acc2f2c09bd4190d0ecf00710873fa5714c2846761939988ff86a99e1256a"
+  },
+  "after_counts": {
+    "postgres": 33,
+    "mongo": 33
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "raw_observation_sha256": "4b64fbe6eba6c07e8c380e8b8476a0e3260b08e1c9c3af3e6a20d2addbcb263f"
+}

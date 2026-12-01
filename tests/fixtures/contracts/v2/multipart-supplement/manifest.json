@@ -1,0 +1,27 @@
+{
+  "kind": "later-added-reproducibility-manifest-for-original-direct-tool-observations",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "busboy": "1.6.0",
+  "append_field": "1.0.0",
+  "provenance": "Source DTO/package/lock hashes match the fixed-source HTTP manifest; compiled DTO matches the separately audited original compiled tree. Tool hashes bind the installed original dependencies used by the direct probes. Added after observation; not an original capture-time full dependency-tree manifest.",
+  "source_guards": {
+    "package.json": "bf5145a2bb4556a6087d0d8968cd734381f6dd0482cf3dc32042fffc5a1c8c9e",
+    "pnpm-lock.yaml": "c8c6232fa3f87b74cef8a98bdb950216a93ff68bb6abb381aed815b868d48e51",
+    "src/document/dto/upload-parse.dto.ts": "70f6aebc6afaa32caa6e33cec497239aaa27bd5be27025df1d8bb0398ee816e2",
+    "dist/document/dto/upload-parse.dto.js": "1a776ac8c8c7f0f4f3d60aee64611153d80976e5e8c00a49ea82e1923eb3511d",
+    "node_modules/.pnpm/busboy@1.6.0/node_modules/busboy/lib/utils.js": "32df95b2d52d7f1c3f7afe9ebd03ca4780b418c17b7bb540548167f2ac14f975",
+    "node_modules/.pnpm/append-field@1.0.0/node_modules/append-field/index.js": "7936bb3a4f3ddd2777cdd9c8a66262d13b8666654e76ea49a005442466d0a341",
+    "node_modules/.pnpm/append-field@1.0.0/node_modules/append-field/lib/parse-path.js": "2ecbacf8bb8141a9de8e2d206fe061395bfa340134165847d536c1e4e13450ad",
+    "node_modules/.pnpm/append-field@1.0.0/node_modules/append-field/lib/set-value.js": "1b2beb3a462895e8c206caf209d0d323a4c4d97b67313c8b2dd4ee8d977ea793"
+  },
+  "files": {
+    "original.json": "64c3a7d6d77e35a01ab51f8766f18316ab8583fd1b0417ee44910237c6834382",
+    "capture.py": "90191c1bbe08329d575af991606ea7b51161ac47999c3b56b2d5d7c0ebd934f5",
+    "charsets.json": "fc8cd846089b6cb19c6abda4fe88388b7f8534653ca6e72b0a361ff2cdf1dd20",
+    "parameters.json": "3e255ad8c20f3b2474171d6d55992610f2dc2f65e85fd76e4e951c00b8194404",
+    "fields.json": "03504f1cca6c652147c63f99931930585a1fd497fadad56114dd98036acf1c45",
+    "capture-tools.cjs": "bbf72d84920fe981b2f6093e36cfc51ff798ec5a6daad9f09e818be5ccbd1779",
+    "README.md": "2fad67430cf39d337a5fcc30855d5a37a4c7e87a098ab11e662d91465a1cf480"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-table",
+  "inputSha256": "ef8825d44c868bd82e2641ac5031098581c7e0ab8786c9edd318e8951ceaa0bf",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "Head A Head B\nRow 1 Value 1\nRow 2 Value 2\n\n## 检测到的表格\n\n### 表格 1\n\n| Head A | Head B |\n| --- | --- |\n| Row 1 | Value 1 |\n| Row 2 | Value 2 |",
+  "utf16Length": 137
+}

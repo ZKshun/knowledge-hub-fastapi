@@ -1,0 +1,105 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "files": [
+    {
+      "file": "capture-original.cjs",
+      "size": 5421,
+      "sha256": "826895b1070b949ccbe95964ab8d7d08064288f1b96c21d07ffc65c707b48062"
+    },
+    {
+      "file": "controls-0.png",
+      "size": 1087,
+      "sha256": "f16a6b6baeeb7f04f7aff294290c3c789ff83d7dc4f12dc7affe4d8ea36cd268"
+    },
+    {
+      "file": "controls-1.png",
+      "size": 14349,
+      "sha256": "2ccf3f8b450d9e957ada97f9231490e9621fc5a7c612211df269d181210c7b53"
+    },
+    {
+      "file": "controls-2.png",
+      "size": 14154,
+      "sha256": "563d5f8721aca9181b76dff19c2554fe361e123f1d0e3eaa0572f171ed2b685e"
+    },
+    {
+      "file": "controls-3.png",
+      "size": 48890,
+      "sha256": "77f4c05325216c6ec95cb43d486303f7d8229ca3c74925fa3e5b3e9a0bc42799"
+    },
+    {
+      "file": "controls-4.png",
+      "size": 169851,
+      "sha256": "d9025f6aff2ae9f440937b6796972c6c0ceb7a63bbacfdc341d7d3c528e47ce4"
+    },
+    {
+      "file": "controls-5.png",
+      "size": 262727,
+      "sha256": "a6705729083266a354d29daf845894087d14f0d835698c7dbff73943569f7378"
+    },
+    {
+      "file": "controls.pdf",
+      "size": 458308,
+      "sha256": "4cb61054deb3ccdfb8d92fd96914e184c39957564ec68071da931316db872e0a"
+    },
+    {
+      "file": "native-versions.json",
+      "size": 149,
+      "sha256": "31aefb849178e2c3db50912f1d2b6d4b5ab1a1a8c44bc0ba3d9178430f8ca3e2"
+    },
+    {
+      "file": "original-linux-existing.json",
+      "size": 11539,
+      "sha256": "89369e4e30f79517b52a43aeb12d3522754dceb73c95330f746abc126433ae80"
+    },
+    {
+      "file": "original-linux.json",
+      "size": 2216,
+      "sha256": "6541f14daa31b269feabb176880846e6fca6afc57316abea98c2320e7079fb5e"
+    },
+    {
+      "file": "original-windows.json",
+      "size": 2216,
+      "sha256": "beeafabb0dcdfe9b629a3968e75a7740e1855fc909b10b27353e057a140b9d70"
+    },
+    {
+      "file": "private-native-provenance.json",
+      "size": 604,
+      "sha256": "a0a59bed0da4b7f1ae6cdfc1ece1da4c81bfb34238c36c09197ded67431f17ff"
+    },
+    {
+      "file": "provenance.json",
+      "size": 471,
+      "sha256": "94e9330fb1a9f8902c936c1248938928d683e87a18ebddeb582dfa7fcf8209d2"
+    },
+    {
+      "file": "python-linux-after.json",
+      "size": 5161,
+      "sha256": "87d27f8a1f1292358b42820de80a7bb00645915ff166ae84be98a941e10912ed"
+    },
+    {
+      "file": "python-linux-before.json",
+      "size": 5167,
+      "sha256": "fb0d926495a06ecb9d9cb9a0acd4d9b038b7ce0dd62d6998210bb98a9f1c266d"
+    },
+    {
+      "file": "README.md",
+      "size": 3158,
+      "sha256": "204f064036c3124f22fb0c70a4b55919fc65497dfb3085a2a19481626813357e"
+    },
+    {
+      "file": "skia-ldd.txt",
+      "size": 2086,
+      "sha256": "c2b7e97bd4bbcb11aa63e73c378083566962691e6d2bce1011cb3eb14d8821e1"
+    },
+    {
+      "file": "streaming-equivalence.json",
+      "size": 5686,
+      "sha256": "c90100674f98565007feb395a522509ed0e182eb9ef9c687670902db40df83ec"
+    },
+    {
+      "file": "verify.py",
+      "size": 1426,
+      "sha256": "7c6cb770957499e310a1e3ca44aebb764d5a0480236c203072700679cf474373"
+    }
+  ]
+}

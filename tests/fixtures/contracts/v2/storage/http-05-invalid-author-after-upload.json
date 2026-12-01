@@ -1,0 +1,99 @@
+{
+  "kind": "observed-real-http-and-three-stores",
+  "name": "05-invalid-author-after-upload",
+  "request": {
+    "filename": "synthetic-invalid-author.txt",
+    "mime": "text/plain",
+    "fields": [
+      [
+        "authorId",
+        "not-a-number"
+      ]
+    ],
+    "file_size": 33,
+    "file_sha256": "782a53a6a536f7b5e1fddf474fc2f774e6ea7b04a5a1a6a95ffe695d933dca29",
+    "body_sha256": "fdf9da8bb804fed9d547a1266c191da5dcb2f596bf7d233951a2a328dcd12201",
+    "body_recipe": {
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [
+        [
+          "authorId",
+          "not-a-number"
+        ]
+      ],
+      "filename_utf8": "synthetic-invalid-author.txt",
+      "mime": "text/plain",
+      "file_base64": "T2JqZWN0IHN1cnZpdmVzIGZhaWxlZCBTUUwgaW5zZXJ0"
+    }
+  },
+  "before_counts": {
+    "postgres": 6,
+    "mongo": 6
+  },
+  "before_objects": {
+    "bucket": "kh-v2-http-storage",
+    "count": 9
+  },
+  "response": {
+    "status": 500,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "52"
+      ],
+      [
+        "etag",
+        "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 02:11:55 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    },
+    "body_sha256": "fcbda2e2660dbbff82ba8df76212f3d4ab9ced3b9b9a8b8700621f45fb5ce006"
+  },
+  "after_counts": {
+    "postgres": 6,
+    "mongo": 6
+  },
+  "count_delta": {
+    "postgres": 0,
+    "mongo": 0
+  },
+  "after_objects": {
+    "bucket": "kh-v2-http-storage",
+    "count": 10
+  },
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/synthetic-invalid-author-3c67d5ff-d6e8-4995-bcd3-4187b43c4085.txt",
+      "size": 33,
+      "etag": "\"2edcb559d29ce4644d4ef8a553ad74c9\"",
+      "content_type": "text/plain",
+      "content_length": 33,
+      "body_sha256": "782a53a6a536f7b5e1fddf474fc2f774e6ea7b04a5a1a6a95ffe695d933dca29",
+      "body_base64": "T2JqZWN0IHN1cnZpdmVzIGZhaWxlZCBTUUwgaW5zZXJ0"
+    }
+  ],
+  "raw_observation_sha256": "7b4e12eefdb9d41619533c9b4202a5a0d5431d1ebae61cbdfafa222be96c6bf5"
+}

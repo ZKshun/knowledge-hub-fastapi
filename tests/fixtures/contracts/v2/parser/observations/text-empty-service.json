@@ -1,0 +1,17 @@
+{
+  "fixtureId": "text-empty",
+  "inputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "mode": "service",
+  "uploads": [],
+  "ok": false,
+  "error": {
+    "name": "BadRequestException",
+    "message": "文件内容为空，无法解析",
+    "status": 400,
+    "response": {
+      "message": "文件内容为空，无法解析",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  }
+}

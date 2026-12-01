@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-two-pages",
+  "inputSha256": "9ce495f4b223864889cb9466a9115ccd6d1d33ff0f61488a6eeebeaa865037d5",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "Left Right\nNext line\n\n\nPage two\nClose line",
+  "utf16Length": 42
+}

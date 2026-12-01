@@ -1,0 +1,200 @@
+{
+  "name": "normal-md",
+  "kind": "derived-observation-not-inference",
+  "request": {
+    "method": "POST",
+    "path": "/documents/upload/parse",
+    "headers": {
+      "content-type": "multipart/form-data; boundary=kh-v2-synthetic-evidence-boundary"
+    },
+    "body_length": 211,
+    "body_sha256": "e485ee386de1860c8776638a1176bb51c35904c6416df09458fd578812eb638f",
+    "builder": {
+      "kind": "multipart",
+      "boundary": "kh-v2-synthetic-evidence-boundary",
+      "fields": [],
+      "files": [
+        {
+          "field": "file",
+          "filename_bytes": {
+            "kind": "base64",
+            "value": "c3ludGhldGljLm1k",
+            "length": 12,
+            "sha256": "c4c16429b42b01b7934c9227cf639523605ab9e9de3f573849ff77314e1da224"
+          },
+          "content": {
+            "kind": "base64",
+            "value": "IyBIZWFkaW5nCgoqKkJvbGQqKiBhbmQgfCB0YWJsZSB8DQo=",
+            "length": 35,
+            "sha256": "963632bf44a44f6c5f23cdc0d33b1f2562cb62bb049855348dab42be9dcf2c26"
+          },
+          "content_type": "text/plain"
+        }
+      ],
+      "ending": true
+    }
+  },
+  "before_counts": {
+    "postgres": 21,
+    "mongo": 21
+  },
+  "response": {
+    "status": 201,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "194"
+      ],
+      [
+        "etag",
+        "W/\"c2-eiqSeGY5Jr0qU+ARu7i/0rWqdKc\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:18 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "documentId": "385971845557559296",
+      "title": "synthetic",
+      "fileUrl": null,
+      "fileSize": 35,
+      "fileExtension": "md",
+      "contentLength": 35,
+      "contentPreview": "# Heading\n\n**Bold** and | table |\r\n",
+      "status": 0
+    },
+    "body_sha256": "ef61402349bcd22253e6b952c10e089599b110c6f54d75472fad04d8726e5d04"
+  },
+  "detail_response": {
+    "status": 200,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "496"
+      ],
+      [
+        "etag",
+        "W/\"1f0-mqzezA5wplt/wQP+6JZgGbueM9A\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 01:54:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ],
+    "json": {
+      "id": "385971845557559296",
+      "title": "synthetic",
+      "contentId": "6b0e28caabbb98bb556cb66b",
+      "summary": null,
+      "categoryId": null,
+      "teamId": null,
+      "authorId": null,
+      "coverImage": null,
+      "tags": null,
+      "status": 0,
+      "remark": null,
+      "viewCount": 0,
+      "likeCount": 0,
+      "commentCount": 0,
+      "favouriteCount": 0,
+      "wordCount": 7,
+      "publishTime": null,
+      "isPublic": false,
+      "createdAt": "2026-12-01T01:54:18.996Z",
+      "updatedAt": "2026-12-01T01:54:18.996Z",
+      "createBy": null,
+      "updateBy": null,
+      "deleted": false
+    },
+    "body_sha256": "5170088d42e84d0ca2a4a0f0aff40b521a75a44fd43a00121e66f425530cb32a",
+    "content_facts": {
+      "utf8_sha256": "963632bf44a44f6c5f23cdc0d33b1f2562cb62bb049855348dab42be9dcf2c26",
+      "utf8_length": 35,
+      "utf16_length": 35,
+      "preview_utf16_200": "# Heading\n\n**Bold** and | table |\r\n"
+    }
+  },
+  "postgres_row": {
+    "id": 385971845557559296,
+    "tags": null,
+    "title": "synthetic",
+    "remark": null,
+    "status": 0,
+    "deleted": false,
+    "summary": null,
+    "team_id": null,
+    "author_id": null,
+    "create_by": null,
+    "is_public": false,
+    "update_by": null,
+    "content_id": "6b0e28caabbb98bb556cb66b",
+    "created_at": "2026-12-01T01:54:18.996629",
+    "like_count": 0,
+    "updated_at": "2026-12-01T01:54:18.996629",
+    "view_count": 0,
+    "word_count": 7,
+    "category_id": null,
+    "cover_image": null,
+    "publish_time": null,
+    "comment_count": 0,
+    "favourite_count": 0
+  },
+  "mongo_row": {
+    "_id": "6b0e28caabbb98bb556cb66b",
+    "documentId": "385971845557559296",
+    "contentLength": 35,
+    "contentSummary": "# Heading **Bold** and | table |",
+    "version": 1,
+    "deleted": false,
+    "createdAt": "2026-12-01 01:54:18.991000",
+    "updatedAt": "2026-12-01 01:54:18.991000"
+  },
+  "after_counts": {
+    "postgres": 22,
+    "mongo": 22
+  },
+  "count_delta": {
+    "postgres": 1,
+    "mongo": 1
+  },
+  "raw_observation_sha256": "009496db28bdde5508c468d5d551bcd5be16e7338f240472b28991db0d8c79b2",
+  "mongo_content_facts": {
+    "utf8_sha256": "963632bf44a44f6c5f23cdc0d33b1f2562cb62bb049855348dab42be9dcf2c26",
+    "utf8_length": 35,
+    "utf16_length": 35,
+    "preview_utf16_200": "# Heading\n\n**Bold** and | table |\r\n"
+  }
+}

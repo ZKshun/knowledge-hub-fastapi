@@ -30,6 +30,25 @@ class Settings(BaseSettings):
     )
     snowflake_offset: int = Field(default=1704067200000, ge=0, validation_alias="SNOWFLAKE_OFFSET")
 
+    rustfs_enabled: bool = Field(default=True, validation_alias="RUSTFS_ENABLED")
+    rustfs_endpoint: str = Field(
+        default="http://localhost:9000", validation_alias="RUSTFS_ENDPOINT"
+    )
+    rustfs_public_url: str = Field(default="", validation_alias="RUSTFS_PUBLIC_URL")
+    rustfs_access_key: SecretStr = Field(
+        default=SecretStr("rustfsadmin"), validation_alias="RUSTFS_ACCESS_KEY"
+    )
+    rustfs_secret_key: SecretStr = Field(
+        default=SecretStr("rustfsadmin"), validation_alias="RUSTFS_SECRET_KEY"
+    )
+    rustfs_bucket: str = Field(default="knowledge-hub", validation_alias="RUSTFS_BUCKET")
+    rustfs_region: str = Field(default="us-east-1", validation_alias="RUSTFS_REGION")
+
+    @field_validator("rustfs_enabled", mode="before")
+    @classmethod
+    def legacy_storage_enabled(cls, value: object) -> object:
+        return value.lower() != "false" if isinstance(value, str) else value
+
     @field_validator("mongo_uri")
     @classmethod
     def validate_mongo_scheme(cls, value: SecretStr) -> SecretStr:

@@ -1,0 +1,130 @@
+{
+  "kind": "observed-compiled-original-service-real-s3",
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "input_case": "06-multiple-dots",
+  "node": "v22.23.2",
+  "started_at": "2026-12-01T02:07:47.718Z",
+  "source_calls": [
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:47.760Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:47.777Z"
+    },
+    {
+      "command": "HeadBucketCommand",
+      "started_at": "2026-12-01T02:07:47.761Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:47.771Z"
+    },
+    {
+      "command": "PutObjectCommand",
+      "started_at": "2026-12-01T02:07:47.771Z",
+      "input": {
+        "Bucket": "kh-v2-storage-baseline",
+        "Key": "documents/2026/12/01/synthetic.report-505bf26c-03a0-49de-b323-e72e1b9e3dc2.TXT",
+        "ContentType": "text/plain",
+        "ContentLength": 21,
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb"
+      },
+      "status": 200,
+      "completed_at": "2026-12-01T02:07:47.786Z"
+    }
+  ],
+  "uploads": [
+    {
+      "options": {
+        "fileName": "synthetic.report.TXT",
+        "contentType": "text/plain"
+      },
+      "input_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+      "input_size": 21,
+      "url": "http://127.0.0.1:59000/kh-v2-storage-baseline/documents/2026/12/01/synthetic.report-505bf26c-03a0-49de-b323-e72e1b9e3dc2.TXT",
+      "key": "documents/2026/12/01/synthetic.report-505bf26c-03a0-49de-b323-e72e1b9e3dc2.TXT",
+      "authenticated_get": {
+        "status": 200,
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K",
+        "body_sha256": "0b79a024dcf6fa5506260288112be009a9468d6edbd9e3b986750256cb7abdeb",
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "head": {
+        "status": 200,
+        "content_type": "text/plain",
+        "content_length": 21,
+        "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+      },
+      "anonymous_get": {
+        "status": 403,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
+        "headers": [
+          [
+            "content-length",
+            "110"
+          ],
+          [
+            "content-type",
+            "application/xml"
+          ],
+          [
+            "date",
+            "Tue, 01 Dec 2026 02:07:47 GMT"
+          ],
+          [
+            "vary",
+            "Origin"
+          ],
+          [
+            "x-amz-request-id",
+            "c3549f65-960c-42ae-82de-2526040d86b1"
+          ],
+          [
+            "x-request-id",
+            "c3549f65-960c-42ae-82de-2526040d86b1"
+          ]
+        ]
+      }
+    }
+  ],
+  "before": {
+    "status": 200,
+    "object_count": 4,
+    "keys_sha256": "10dff411e873c29b2be33d08c72433ec6548f66487037b7c4783a019ef4869ff"
+  },
+  "is_enabled": true,
+  "after": {
+    "status": 200,
+    "object_count": 5,
+    "keys_sha256": "bcfcdb66d66b54bd5b02056bc2b15c1b8a094555bda99126fffef1accf608c13"
+  },
+  "finished_at": "2026-12-01T02:07:47.852Z",
+  "process_returncode": 0,
+  "raw_observation_sha256": "d3cae075deed1a0d2ff9e1a514a2891479c7e08edbc36557929a3757be2ecd9b",
+  "new_objects": [
+    {
+      "key": "documents/2026/12/01/synthetic.report-505bf26c-03a0-49de-b323-e72e1b9e3dc2.TXT",
+      "size": 21,
+      "etag": "\"ada177b6608f5e9310e4d0f9cfe774b2\""
+    }
+  ],
+  "input": {
+    "name": "06-multiple-dots",
+    "uploads": [
+      {
+        "options": {
+          "fileName": "synthetic.report.TXT",
+          "contentType": "text/plain"
+        },
+        "body_base64": "U3ludGhldGljIFMzIGJ5dGVzAP8K"
+      }
+    ],
+    "config": {}
+  }
+}

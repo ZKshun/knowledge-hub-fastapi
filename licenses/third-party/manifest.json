@@ -1,0 +1,92 @@
+{
+  "pdf-parse-2.4.5.txt": {
+    "source": ".local/legacy-v2/node_modules/pdf-parse/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "extraction": "full original license file"
+  },
+  "pdfjs-dist-5.4.296.txt": {
+    "source": ".local/legacy-v2/node_modules/.pnpm/pdfjs-dist@5.4.296/node_modules/pdfjs-dist/LICENSE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "extraction": "full original license file"
+  },
+  "turndown-7.2.4.txt": {
+    "source": ".local/legacy-v2/node_modules/turndown/LICENSE",
+    "sha256": "a055e3a15db4b4cbb5af381230eba085603126d7d5d8c4dae45ee85b877a9729",
+    "extraction": "full original license file"
+  },
+  "turndown-plugin-gfm-1.0.2.txt": {
+    "source": ".local/legacy-v2/node_modules/turndown-plugin-gfm/LICENSE",
+    "sha256": "a055e3a15db4b4cbb5af381230eba085603126d7d5d8c4dae45ee85b877a9729",
+    "extraction": "full original license file"
+  },
+  "mammoth-js-1.12.0.txt": {
+    "source": ".local/legacy-v2/node_modules/mammoth/LICENSE",
+    "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+    "extraction": "full original license file"
+  },
+  "mammoth-python-1.13.0.txt": {
+    "source": ".venv/Lib/site-packages/mammoth-1.13.0.dist-info/licenses/LICENSE",
+    "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+    "extraction": "full original license file"
+  },
+  "xmldom-0.8.13.txt": {
+    "source": ".local/legacy-v2/node_modules/.pnpm/@xmldom+xmldom@0.8.13/node_modules/@xmldom/xmldom/LICENSE",
+    "sha256": "4da724fc305d81606b245b324d4d2586916b9d248b23d82183df753ace0fdf71",
+    "extraction": "full original license file"
+  },
+  "xmldom-0.9.10.txt": {
+    "source": ".local/legacy-v2/node_modules/.pnpm/@xmldom+xmldom@0.9.10/node_modules/@xmldom/xmldom/LICENSE",
+    "sha256": "4da724fc305d81606b245b324d4d2586916b9d248b23d82183df753ace0fdf71",
+    "extraction": "full original license file"
+  },
+  "officeparser-7.3.0.txt": {
+    "source": ".local/legacy-v2/node_modules/officeparser/LICENSE",
+    "sha256": "f7b176a1baf2fc244f24078764a89919d1a01208fa98507997c041e7f6062649",
+    "extraction": "full original license file"
+  },
+  "fflate-0.8.3.txt": {
+    "source": ".local/legacy-v2/node_modules/.pnpm/fflate@0.8.3/node_modules/fflate/LICENSE",
+    "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+    "extraction": "full original license file"
+  },
+  "busboy-1.6.0.txt": {
+    "source": ".local/legacy-v2/node_modules/.pnpm/busboy@1.6.0/node_modules/busboy/LICENSE",
+    "sha256": "d06b5d27bbbbe22c36b1fd88406b1208876e2d37d795f5b8eaed951a459a3111",
+    "extraction": "full original license file"
+  },
+  "jszip-3.10.1-MIT.txt": {
+    "source": ".local/legacy-v2/node_modules/jszip/LICENSE.markdown",
+    "sha256": "6adc57e6e6603ae60fddeac2298736b97344e8408c8ce00b46a166daf846844d",
+    "extraction": "original dual-license introduction and full MIT option; MIT selected"
+  },
+  "collapse-whitespace.txt": {
+    "source": ".local/legacy-v2/node_modules/turndown/lib/turndown.cjs.js",
+    "sha256": "17f24c8e5af1daecae997e8f83eeccab5000ad6d9334e195f36a36a91a6b59ca",
+    "extraction": "complete copyright/license comment for collapseWhitespace"
+  },
+  "exceljs-4.4.0.txt": {
+    "source": ".local/legacy-v2/node_modules/exceljs/LICENSE",
+    "sha256": "2ed526b7e7c7681dc2347995b5036ddf73dc27d0539cdea59b6d4a72b63a57a0",
+    "extraction": "full original license file"
+  },
+  "pdfminer-six-20260107.txt": {
+    "source": ".venv/Lib/site-packages/pdfminer_six-20260107.dist-info/licenses/LICENSE",
+    "sha256": "f01e5d699a33766b5caf4a5099f2856aba4f3f75ea1df05dc0572b34b4bea8f2",
+    "extraction": "full original license file"
+  },
+  "chromium-zlib-646b7f5.txt": {
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/646b7f569718921d7d4b5b8e22572ff6c76f2596/LICENSE?format=TEXT",
+    "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+    "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
+  },
+  "chromium-2f39ac8-BSD.txt": {
+    "source": "https://chromium.googlesource.com/chromium/src/+/2f39ac8d0a414dd65c0e1d5aae38c8f97aa06ae9/LICENSE?format=TEXT",
+    "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+    "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
+  },
+  "libpng-ed217e3.txt": {
+    "source": "https://skia.googlesource.com/third_party/libpng/+/ed217e3e601d8e462f7fd1e04bed43ac42212429/LICENSE?format=TEXT",
+    "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
+    "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
+  }
+}

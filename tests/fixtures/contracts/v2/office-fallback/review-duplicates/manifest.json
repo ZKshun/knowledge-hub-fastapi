@@ -1,0 +1,24 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "officeparser": "7.3.0",
+  "node": "v22.23.2",
+  "kind": "supplemental-original-independent-review-probes-copied-unchanged",
+  "files": [
+    {
+      "file": "duplicate-sharedStrings.xlsx",
+      "sha256": "25fa6d6a059996a680b1ea9b6e2a79d13db49e308484f3e8fa1e584d3fd91ae3"
+    },
+    {
+      "file": "duplicate-styles.xlsx",
+      "sha256": "26bd3c8fd11c8071d32a68e39836b220e0858c2b793c22da73cf68350098887c"
+    },
+    {
+      "file": "node.json",
+      "sha256": "f6a184cb4a638d568a995d816f60357315109d19b82759339e3cadbd0542afdf"
+    },
+    {
+      "file": "probe.cjs",
+      "sha256": "c850c15bd322df104695face5ebc829b1980ea5f7ee78406d733c84841a1f2f8"
+    }
+  ]
+}

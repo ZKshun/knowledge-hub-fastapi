@@ -1,0 +1,9 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "nodeVersion": "v22.23.2",
+  "compiledParserSha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11",
+  "fixtureId": "pdf-bidi",
+  "inputSha256": "c7f6926b08381fa398c54bfcd3d80e3a34f72a662ca584c063f23d52be601435",
+  "content": "גבא 123 גבא\n0123456789 גבא\n\n\n99.5 12,34+ ١٢ ملا%\n١٢، لّا\n\n\n中文 😀 undefined\nمل اגאבא",
+  "uploads": []
+}

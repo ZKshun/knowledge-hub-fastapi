@@ -8,6 +8,8 @@
 
 ## 当前状态
 
+2026-12-01：**v2 上传/六格式解析/RustFS 已验收，PR集成待完成**。最终代码[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999) **1006项全部通过、覆盖92.82%**，静态检查和源码包/平台包构建通过。正式 CLI 的六格式/CRUD/三存储实测见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)，完整范围与限制见[v2验收](docs/versions/v2/acceptance.md)和[实现学习讲义](docs/versions/v2/implementation-flow-report.md)。最终集成状态以[重构状态](docs/refactor/status.md)为准；下列 v1 数值为历史结果。
+
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
 **v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。业务闭环图描述最终目标，后续版本功能尚未实现。
@@ -74,34 +76,65 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v1 的具体工作 | [规格](docs/versions/v1/spec.md)、[实施计划](docs/superpowers/plans/2026-10-28-v1.md) |
 | 本阶段做了哪些需求、如何完成 | [Task 6 需求与实现报告](docs/versions/v1/task-6-report.md)、[Task 5](docs/versions/v1/task-5-report.md)、[Task 4](docs/versions/v1/task-4-report.md)、[Task 3](docs/versions/v1/task-3-report.md)、[Task 2](docs/versions/v1/task-2-report.md)、[Task 1](docs/versions/v1/task-1-report.md) |
 | v1 全部需求如何实现、如何验收 | [v1 验收记录](docs/versions/v1/acceptance.md) |
+| v2 正式启动、上传与三存储实测 | [CLI 验证与保留资源](docs/versions/v2/cli-verification.md)、[v2 规格](docs/versions/v2/spec.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
 
-需 Python 3.12、uv 和 Docker Compose。以下 PowerShell 步骤只使用`kh-fastapi-v1-test`专用容器、回环端口55432/57017和合成数据；先确认端口未被其他服务占用。旧版PostgreSQL表由[已核验原版SQL夹具](tests/fixtures/legacy_v1/postgresql/init.sql)在新测试卷初始化，用于契约比较；正式FastAPI运行另建空数据库：
+Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get install build-essential libegl1 libfontconfig1`。构建时将原版固定的 Chromium zlib 编译为包内私有 PNG 依赖，以保持跨平台图片字节一致；Windows 使用现有 Skia 内置依赖，无需编译器。来源、安装包方式和平台验证范围见[固定依赖说明](vendor/chromium-zlib/README.md)。
+
+需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 步骤，只使用合成数据。先确认 55432/57017/59000/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
+
+从空闲环境新建专用服务时使用下方 `kh-fastapi-v2-test` 项目。PostgreSQL 的[旧版 SQL 夹具](tests/fixtures/legacy_v1/postgresql/init.sql)仅用于原版契约库；FastAPI 自身另建全新命名的空库，迁移不接管已有无版本业务表。环境文件显式生成在 `.local/`，不读取真实 `.env`：
 
 ```powershell
 uv sync --locked --all-groups --link-mode=copy
-docker compose -p kh-fastapi-v1-test -f deploy/compose.test.yml up -d --wait
-docker compose -p kh-fastapi-v1-test -f deploy/compose.test.yml exec -T postgres psql -U kh_test -d postgres -c 'CREATE DATABASE knowledge_hub_fastapi_app_test'
-@'
-PORT=38121
+docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml up -d --wait --wait-timeout 120
+$runTag = (Get-Date -Format 'yyyyMMddHHmmss') + [guid]::NewGuid().ToString('N').Substring(0, 6)
+$cliDb = "knowledge_hub_fastapi_v2_cli_$runTag"
+$cliBucket = "kh-v2-cli-$runTag"
+$cliEnv = ".local/v2-cli-$runTag.env"
+New-Item -ItemType Directory -Force .local | Out-Null
+$env:KH_CLI_DATABASE = $cliDb
+uv run --locked python -c "import os, psycopg; from psycopg import sql; c = psycopg.connect(host='127.0.0.1', port=55432, user='kh_test', password='local-contract-only', dbname='postgres', autocommit=True); c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(os.environ['KH_CLI_DATABASE']))); c.close()"
+@"
+PORT=38122
 POSTGRES_HOST=127.0.0.1
 POSTGRES_PORT=55432
 POSTGRES_USER=kh_test
 POSTGRES_PASSWORD=local-contract-only
-POSTGRES_DB=knowledge_hub_fastapi_app_test
-MONGO_URI=mongodb://127.0.0.1:57017/knowledge_hub_fastapi_app_test
-SNOWFLAKE_WORKER_ID=33
+POSTGRES_DB=$cliDb
+MONGO_URI=mongodb://127.0.0.1:57017/$cliDb
+SNOWFLAKE_WORKER_ID=939
 SNOWFLAKE_OFFSET=1704067200000
-'@ | Set-Content .env.local -Encoding ascii
-uv run --locked --env-file .env.local alembic upgrade head
-uv run --locked python scripts/init_mongo_indexes.py --env-file .env.local
-uv run --locked python scripts/recover_document_operations.py --env-file .env.local --limit 100
-uv run --locked python -m knowledge_hub.main --env-file .env.local
+RUSTFS_ENABLED=true
+RUSTFS_ENDPOINT=http://127.0.0.1:59000
+RUSTFS_PUBLIC_URL=http://127.0.0.1:59000
+RUSTFS_ACCESS_KEY=khstorageadmin
+RUSTFS_SECRET_KEY=local-storage-contract-only
+RUSTFS_BUCKET=$cliBucket
+RUSTFS_REGION=us-east-1
+"@ | Set-Content $cliEnv -Encoding ascii
+uv run --locked --env-file $cliEnv alembic upgrade head
+uv run --locked python scripts/init_mongo_indexes.py --env-file $cliEnv
+uv run --locked python scripts/recover_document_operations.py --env-file $cliEnv --limit 100
+uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 ```
 
-此处`CREATE DATABASE`仅对新测试卷执行一次；再次运行应使用已有的专用库，不能在有业务数据的库上盲目重建。服务默认绑定127.0.0.1；示例监听38121，`GET /docs`与`GET /openapi.json`可检查接口，五个业务路径是`POST/GET /documents`和`GET/PATCH/DELETE /documents/{id}`。本轮已按此顺序对另一个全新验收Compose项目实测：迁移升级→降级→升级、索引初始化两次、恢复计数全0、正式模块启动及五接口HTTP与两库状态关联。默认PORT为8000；`knowledge_hub.main:app`可作为ASGI入口。启动只检查连接，不自动迁移、初始化索引或恢复；已有无版本业务表会明确拒绝迁移。
+`CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
+
+业务共六项：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
+
+```powershell
+curl.exe -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse
+curl.exe http://127.0.0.1:38122/documents
+```
+
+支持扩展名 `pdf/docx/xlsx/pptx/txt/md`，单文件字段为`file`，必须小于50 MiB；七个可选元数据字段见OpenAPI。上传依次解析、可选上传原文件、创建草稿，返回字符串documentId及UTF-16长度/前200单元预览。PDF图片上传至`pdf-images/`；原文件在`documents/`；DOCX图片仍为内联data URI。`fileUrl`只在上传响应返回，不写入数据库。删除文档为双库软删除，已有对象保留。
+
+RustFS使用S3 path style；`RUSTFS_PUBLIC_URL`为空时使用endpoint，返回URL直接拼接bucket/key，不自动设置公开读策略。CLI实测通过带签名的S3 GET核对字节、ContentType和ContentLength；浏览器匿名读取依部署的bucket策略。只有配置值`false`（忽略大小写）关闭存储，空串或`0`仍开启。关闭时原文件不上传、PDF不抽图，`fileUrl=null`。Linux PDF图像运行依赖见[质量工作流](.github/workflows/quality.yml)中的`libegl1/libfontconfig1`；Linux验证结果以实际CI记录为准。
+
+本轮全新库实测：head→base→head、索引初始化两次、恢复前后全0、正式模块启动、六格式上传及详情/列表/创建/修改/删除、双库关联与8个对象读回/保留，详见[CLI验证](docs/versions/v2/cli-verification.md)。降级仅在该空测试库首次迁移后执行，不能用于已有业务数据的环境。
 
 恢复命令输出`completed/compensated/failed`计数；failed>0退出1，配置/连接异常退出2。支持`--schema`、`--collection`指定资源；真实故障与重试演练见[Task5报告](docs/versions/v1/task-5-report.md)。内部创建标记不会被自动清除。
 
@@ -113,10 +146,11 @@ uv run --locked ruff check .
 uv run --locked mypy src scripts migrations tests/contract/comparison.py
 $env:KH_RUN_STORAGE_DB_TESTS='1'
 $env:KH_RUN_LEGACY_DB_TESTS='1'
+$env:KH_RUN_OBJECT_STORAGE_TESTS='1'
 uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
-docker compose -p kh-fastapi-v1-test -f deploy/compose.test.yml stop
+docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml stop
 ```
 
-Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`，先建父目录；不开两个DB开关会跳过真实库用例，不能算完整验收。[质量工作流](.github/workflows/quality.yml)复用这些命令，在推送`main`或`v*`分支时运行；实际云端结果记录在[当前状态](docs/refactor/status.md)。原版75项HTTP/双库证据、71项传输证据和文本编码证据已版本化，无需构建Nest服务即可重放；重新采集原版的隔离流程见[基线复现](docs/versions/v1/contract-baseline.md)。`stop`保留本项目测试卷和数据。
+Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`，先建父目录；三个开关分别启用真实应用双库、原版双库探针、真实RustFS，缺任一项造成的跳过不能算完整v2验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1及v2证据均已版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)和[v2基线](docs/versions/v2/contract-baseline.md)。
 
-JSON与表单的展开正文上限是100KB；兼容gzip/deflate/br及UTF-8/16/32，失败按原400/413/415返回。请求日志只记录ID、方法、状态、耗时和异常类型。配置名称与占位示例见[.env.example](.env.example)，不会隐式读取本地.env；每个活动进程须分配唯一Snowflake worker ID并共享相同epoch，时间回拨或单毫秒超过4096个ID时明确失败，见[Task2报告](docs/versions/v1/task-2-report.md)。
+JSON与URL编码表单的展开正文上限是100KB；兼容gzip/deflate/br及UTF-8/16/32，失败按原400/413/415返回。上传multipart使用独立的文件/字段限制，不受100KB正文门禁替代。请求日志只记录ID、方法、状态、耗时和异常类型。配置名称与占位示例见[.env.example](.env.example)，不会隐式读取本地.env；每个活动进程须共享相同Snowflake epoch，时间回拨或单毫秒超过4096个ID时明确失败，见[Task2报告](docs/versions/v1/task-2-report.md)。

@@ -1,0 +1,137 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "evidence_kind": "real_node_path_builtin_probe_not_object_upload",
+  "node_version": "v22.23.2",
+  "host_platform": "win32",
+  "source_entry": "src/storage/rustfs.service.ts: extname(options.fileName)",
+  "win32_function_sha256": "c87889a05060fd4f0e1e37d83b9b84f6afea1eac33478e71381bd00e40d5ca6e",
+  "posix_function_sha256": "20870ea5be8472ff9305949b1dfa10c6988a74659710529361b5a29486cfb970",
+  "cases": [
+    {
+      "file_name": "1:.txt",
+      "host": ".txt",
+      "win32": ".txt",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "0:.pdf",
+      "host": ".pdf",
+      "win32": ".pdf",
+      "posix": ".pdf"
+    },
+    {
+      "file_name": "_:.png",
+      "host": ".png",
+      "win32": ".png",
+      "posix": ".png"
+    },
+    {
+      "file_name": "//server/share.txt",
+      "host": ".txt",
+      "win32": ".txt",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "C:.txt",
+      "host": "",
+      "win32": "",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "c:.png",
+      "host": "",
+      "win32": "",
+      "posix": ".png"
+    },
+    {
+      "file_name": "\\\\server\\share.txt",
+      "host": ".txt",
+      "win32": ".txt",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "\\\\server\\share\\.txt",
+      "host": "",
+      "win32": "",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "C:\\dir\\file.TXT",
+      "host": ".TXT",
+      "win32": ".TXT",
+      "posix": ".TXT"
+    },
+    {
+      "file_name": "C:..",
+      "host": "",
+      "win32": "",
+      "posix": "."
+    },
+    {
+      "file_name": "..",
+      "host": "",
+      "win32": "",
+      "posix": ""
+    },
+    {
+      "file_name": "...",
+      "host": ".",
+      "win32": ".",
+      "posix": "."
+    },
+    {
+      "file_name": ".txt",
+      "host": "",
+      "win32": "",
+      "posix": ""
+    },
+    {
+      "file_name": "file.",
+      "host": ".",
+      "win32": ".",
+      "posix": "."
+    },
+    {
+      "file_name": "dir.ext\\file",
+      "host": "",
+      "win32": "",
+      "posix": ".ext\\file"
+    },
+    {
+      "file_name": "dir.ext/file",
+      "host": "",
+      "win32": "",
+      "posix": ""
+    },
+    {
+      "file_name": "dir\\.hidden",
+      "host": "",
+      "win32": "",
+      "posix": ".hidden"
+    },
+    {
+      "file_name": "//server/share.txt/",
+      "host": ".txt",
+      "win32": ".txt",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "1:.txt\\",
+      "host": ".txt",
+      "win32": ".txt",
+      "posix": ".txt\\"
+    },
+    {
+      "file_name": "中:.txt",
+      "host": ".txt",
+      "win32": ".txt",
+      "posix": ".txt"
+    },
+    {
+      "file_name": "",
+      "host": "",
+      "win32": "",
+      "posix": ""
+    }
+  ]
+}

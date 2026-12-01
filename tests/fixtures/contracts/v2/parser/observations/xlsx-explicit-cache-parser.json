@@ -1,0 +1,9 @@
+{
+  "fixtureId": "xlsx-explicit-cache",
+  "inputSha256": "cdc0260f088b5438b973cf795400f304851c23f5106e533a7773f62b5f9e337d",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "## Types\n\n| String | Integer | Float | Boolean | Date | Rich | Link | Error |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| A\\|B C | 42 | 0.1 | true | 2020-01-02T03:04:05.000Z | Red Blue | Example | [object Object] |\n| Gap row |  |  | false |  |  |  |  |\n\n\n## Sparse\n\n| A |  | C |\n| --- | --- | --- |\n|  |  | last |\n\n\n## Empty sheet\n\n\n## Formula\n\n| Zero | False | Empty | Missing | Value | Error | Shared |\n| --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  | 42 | [object Object] | 1 |\n|  |  |  |  |  |  | 2 |\n\n\n## Merged\n\n| Header | Header | Header |\n| --- | --- | --- |\n| value | value | tail |",
+  "utf16Length": 608
+}

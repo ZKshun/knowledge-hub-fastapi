@@ -1,0 +1,426 @@
+{
+  "synthetic": true,
+  "generator": "generate-fixtures.cjs",
+  "fixtures": [
+    {
+      "id": "text-basic",
+      "extension": "txt",
+      "file": "fixtures/text-basic.txt",
+      "size": 30,
+      "sha256": "3272f3724c11ba0cfde8966fed344abe58d617c7457fbb34d4d88a58b1050afc",
+      "features": [
+        "utf8",
+        "cjk",
+        "emoji",
+        "trailing-newline"
+      ]
+    },
+    {
+      "id": "text-format",
+      "extension": "md",
+      "file": "fixtures/text-format.md",
+      "size": 31,
+      "sha256": "216770dbf0324ca717306b225236470404bc57e416746ca1cfadbda4901385b4",
+      "features": [
+        "bom",
+        "crlf",
+        "four-newlines",
+        "lone-cr",
+        "whitespace"
+      ]
+    },
+    {
+      "id": "text-invalid-utf8",
+      "extension": "txt",
+      "file": "fixtures/text-invalid-utf8.txt",
+      "size": 9,
+      "sha256": "6fc638402f716330787ea4694ca67c69291c47d9105cd243d56dc0ef9fc7da56",
+      "features": [
+        "invalid-utf8"
+      ]
+    },
+    {
+      "id": "text-utf16",
+      "extension": "txt",
+      "file": "fixtures/text-utf16.txt",
+      "size": 16,
+      "sha256": "e8b76ed506920183b58cf4857efda68ed262b878d142d5afd7ed2b4469a35372",
+      "features": [
+        "utf16-as-utf8"
+      ]
+    },
+    {
+      "id": "text-whitespace",
+      "extension": "txt",
+      "file": "fixtures/text-whitespace.txt",
+      "size": 7,
+      "sha256": "07eeda97fc68ae6dbe4e2420048ac93098804434d74a189282a3202888897dbd",
+      "features": [
+        "whitespace"
+      ]
+    },
+    {
+      "id": "text-empty",
+      "extension": "txt",
+      "file": "fixtures/text-empty.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "features": [
+        "empty-bytes"
+      ]
+    },
+    {
+      "id": "docx-basic",
+      "extension": "docx",
+      "file": "fixtures/docx-basic.docx",
+      "size": 2386,
+      "sha256": "6aeff7cd89503f64ef4d45b037f02693bf986187f1d0412453ddd5f1830eb41a",
+      "features": [
+        "paragraph",
+        "cjk",
+        "emoji"
+      ]
+    },
+    {
+      "id": "docx-format",
+      "extension": "docx",
+      "file": "fixtures/docx-format.docx",
+      "size": 3205,
+      "sha256": "141258a222fc8a1e03dd72a4e00d54e9c8f170f314b106e099605c066003c906",
+      "features": [
+        "headings",
+        "chinese-style",
+        "lists",
+        "nested-list",
+        "tables",
+        "inline-image",
+        "hyperlink",
+        "inline-format"
+      ]
+    },
+    {
+      "id": "docx-empty",
+      "extension": "docx",
+      "file": "fixtures/docx-empty.docx",
+      "size": 2306,
+      "sha256": "5d0e0fc788c2b9fc4043d8624b7db5be9dce97c1abb1b81a985e5ff0d03d8a94",
+      "features": [
+        "empty-document"
+      ]
+    },
+    {
+      "id": "docx-corrupt",
+      "extension": "docx",
+      "file": "fixtures/docx-corrupt.docx",
+      "size": 19,
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "features": [
+        "invalid-archive"
+      ]
+    },
+    {
+      "id": "pptx-basic",
+      "extension": "pptx",
+      "file": "fixtures/pptx-basic.pptx",
+      "size": 1927,
+      "sha256": "f0c3c9361af4a144d3091bd3453261d7a1e204456ba280fca8243f65a2999841",
+      "features": [
+        "title",
+        "body"
+      ]
+    },
+    {
+      "id": "pptx-format",
+      "extension": "pptx",
+      "file": "fixtures/pptx-format.pptx",
+      "size": 2810,
+      "sha256": "a2edade9d97847ec8d6f1debb95636d8b9377039b78a8d6ae6ed6b323fe18893",
+      "features": [
+        "numeric-slide-order",
+        "presentation-order-opposite",
+        "subtitle",
+        "multiline-title",
+        "duplicate-body",
+        "entities",
+        "br",
+        "table"
+      ]
+    },
+    {
+      "id": "pptx-empty-slide",
+      "extension": "pptx",
+      "file": "fixtures/pptx-empty-slide.pptx",
+      "size": 1821,
+      "sha256": "c40a9d786bae10dadbc7e0ebf4a2d71d4766cbc7aba3f6a0bf5f0e70c74ebb52",
+      "features": [
+        "empty-slide"
+      ]
+    },
+    {
+      "id": "pptx-no-slides",
+      "extension": "pptx",
+      "file": "fixtures/pptx-no-slides.pptx",
+      "size": 1386,
+      "sha256": "3668c7fd6c7e34eb7ac0a7dbfcc612f9a6dd750a580c563e0a5a90ae36915d18",
+      "features": [
+        "fallback-no-slides"
+      ]
+    },
+    {
+      "id": "pptx-corrupt",
+      "extension": "pptx",
+      "file": "fixtures/pptx-corrupt.pptx",
+      "size": 19,
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "features": [
+        "fallback-invalid-archive"
+      ]
+    },
+    {
+      "id": "xlsx-basic",
+      "extension": "xlsx",
+      "file": "fixtures/xlsx-basic.xlsx",
+      "size": 6428,
+      "sha256": "e4893e24b772571680bb755297f384b8dfb68b15d230a21d19b55c41f6eced59",
+      "features": [
+        "header",
+        "string",
+        "number"
+      ]
+    },
+    {
+      "id": "xlsx-format",
+      "extension": "xlsx",
+      "file": "fixtures/xlsx-format.xlsx",
+      "size": 9867,
+      "sha256": "05aeda8c1f87f0342915fa18107b466e1cd36fac3684f24ac9740e0432731ae4",
+      "features": [
+        "sparse",
+        "empty-sheet",
+        "boolean",
+        "date",
+        "formula-cached-values",
+        "hyperlink",
+        "rich-text",
+        "merged",
+        "error",
+        "pipe",
+        "newline"
+      ]
+    },
+    {
+      "id": "xlsx-empty-sheet",
+      "extension": "xlsx",
+      "file": "fixtures/xlsx-empty-sheet.xlsx",
+      "size": 6041,
+      "sha256": "0aac9f211b0afb3c77a7828d14d21633f0bfc5061d863aa46851f403c79924f2",
+      "features": [
+        "empty-sheet"
+      ]
+    },
+    {
+      "id": "xlsx-no-sheets",
+      "extension": "xlsx",
+      "file": "fixtures/xlsx-no-sheets.xlsx",
+      "size": 5329,
+      "sha256": "8b47b3d26f69970172c9e50f813a7747f758f9cf34e2d9bbc05f6721a2250acb",
+      "features": [
+        "no-sheets"
+      ]
+    },
+    {
+      "id": "xlsx-corrupt",
+      "extension": "xlsx",
+      "file": "fixtures/xlsx-corrupt.xlsx",
+      "size": 19,
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "features": [
+        "fallback-invalid-archive"
+      ]
+    },
+    {
+      "id": "pdf-basic",
+      "extension": "pdf",
+      "file": "fixtures/pdf-basic.pdf",
+      "size": 623,
+      "sha256": "ecf7deb925ea13b1d7ebe063e7b5bef27f89dc09adf2eb8a4f0380584ca0b15c",
+      "features": [
+        "text"
+      ]
+    },
+    {
+      "id": "pdf-two-pages",
+      "extension": "pdf",
+      "file": "fixtures/pdf-two-pages.pdf",
+      "size": 1009,
+      "sha256": "9ce495f4b223864889cb9466a9115ccd6d1d33ff0f61488a6eeebeaa865037d5",
+      "features": [
+        "two-pages",
+        "horizontal-gap",
+        "line-gap"
+      ]
+    },
+    {
+      "id": "pdf-table",
+      "extension": "pdf",
+      "file": "fixtures/pdf-table.pdf",
+      "size": 958,
+      "sha256": "ef8825d44c868bd82e2641ac5031098581c7e0ab8786c9edd318e8951ceaa0bf",
+      "features": [
+        "line-table"
+      ]
+    },
+    {
+      "id": "pdf-table-marker",
+      "extension": "pdf",
+      "file": "fixtures/pdf-table-marker.pdf",
+      "size": 1010,
+      "sha256": "59e61e2c18ff05a71dc4dfad5409f93dceb63cd9cf39f4b81bc57b2ec8318ce0",
+      "features": [
+        "table-suppression-marker"
+      ]
+    },
+    {
+      "id": "pdf-images",
+      "extension": "pdf",
+      "file": "fixtures/pdf-images.pdf",
+      "size": 4089,
+      "sha256": "ddeb4d169a4e320dee887649e5982b0e258cf52fa913b7c69e9bd998e4bd0bd9",
+      "features": [
+        "49-50-51-pixels",
+        "height50",
+        "same-image-repeat",
+        "two-page-images"
+      ]
+    },
+    {
+      "id": "pdf-image-only",
+      "extension": "pdf",
+      "file": "fixtures/pdf-image-only.pdf",
+      "size": 1336,
+      "sha256": "dde1eb694a03dd1e31a48b8279b5580aea9b7408af19a712eb63ef362999f26c",
+      "features": [
+        "scan-like-image-only"
+      ]
+    },
+    {
+      "id": "pdf-blank",
+      "extension": "pdf",
+      "file": "fixtures/pdf-blank.pdf",
+      "size": 571,
+      "sha256": "92423fe3ec74dac3cc1dd42bda398928e93fbb39c8c273d4603f6622fe679f5c",
+      "features": [
+        "blank-page"
+      ]
+    },
+    {
+      "id": "pdf-corrupt",
+      "extension": "pdf",
+      "file": "fixtures/pdf-corrupt.pdf",
+      "size": 19,
+      "sha256": "42c055193da3a69fa534398488769be17faf23f2f41ddd3f2d4138a59db1ae31",
+      "features": [
+        "invalid-pdf"
+      ]
+    },
+    {
+      "id": "pdf-empty-bytes",
+      "extension": "pdf",
+      "file": "fixtures/pdf-empty-bytes.pdf",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "features": [
+        "empty-bytes"
+      ]
+    },
+    {
+      "id": "pdf-image-width49",
+      "extension": "pdf",
+      "file": "fixtures/pdf-image-width49.pdf",
+      "size": 1369,
+      "sha256": "571a59a135fe449e6ce6808ebb36212b56a64c5047365186d354f03c1ef94ca5",
+      "features": [
+        "image-single",
+        "width49"
+      ]
+    },
+    {
+      "id": "pdf-image-width50",
+      "extension": "pdf",
+      "file": "fixtures/pdf-image-width50.pdf",
+      "size": 1368,
+      "sha256": "de6f3ed16a9a726c7c4207e17725348945f45e243c49d35e9cce6ffd3475f02e",
+      "features": [
+        "image-single",
+        "width50"
+      ]
+    },
+    {
+      "id": "pdf-image-width51",
+      "extension": "pdf",
+      "file": "fixtures/pdf-image-width51.pdf",
+      "size": 1371,
+      "sha256": "da504d57b9c679d02f2ba9faeb69d3cf745858ee1a25a621746e8a5be6b3cc2e",
+      "features": [
+        "image-single",
+        "width51"
+      ]
+    },
+    {
+      "id": "pdf-image-height50",
+      "extension": "pdf",
+      "file": "fixtures/pdf-image-height50.pdf",
+      "size": 1369,
+      "sha256": "11f4938a5caa257da1f5964e0e22f822db1b5bd59a2890e0f294a679f59bcd6a",
+      "features": [
+        "image-single",
+        "height50"
+      ]
+    },
+    {
+      "id": "pdf-images-two-pages",
+      "extension": "pdf",
+      "file": "fixtures/pdf-images-two-pages.pdf",
+      "size": 1691,
+      "sha256": "709321f2fdb1e8abcb472cc844131dfaff9a3594173c8f7e49f32199051f6e7c",
+      "features": [
+        "image-shared-two-pages"
+      ]
+    },
+    {
+      "id": "xlsx-explicit-cache",
+      "extension": "xlsx",
+      "file": "fixtures/xlsx-explicit-cache.xlsx",
+      "size": 9860,
+      "sha256": "cdc0260f088b5438b973cf795400f304851c23f5106e533a7773f62b5f9e337d",
+      "features": [
+        "formula-cache-zero",
+        "formula-cache-false",
+        "formula-cache-empty",
+        "writer-reader-separation"
+      ]
+    },
+    {
+      "id": "pdf-images-repeat-one-page",
+      "extension": "pdf",
+      "file": "fixtures/pdf-images-repeat-one-page.pdf",
+      "size": 1413,
+      "sha256": "7465377effb9f48c94ff0e054c5f8a43309138e44dbbdba11f5d7802b36c24d8",
+      "features": [
+        "image-repeat-one-page"
+      ]
+    },
+    {
+      "id": "pdf-images-distinct-two-pages",
+      "extension": "pdf",
+      "file": "fixtures/pdf-images-distinct-two-pages.pdf",
+      "size": 2443,
+      "sha256": "828cd64b53cba17f0199083c153d23d20b148dadfb08bb2ff0942209b8972949",
+      "features": [
+        "image-distinct-two-pages"
+      ]
+    }
+  ],
+  "extensionGenerator": "extend-fixtures.cjs",
+  "extensionGenerator2": "extend2-fixtures.cjs"
+}

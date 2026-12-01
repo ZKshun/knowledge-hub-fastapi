@@ -1,0 +1,176 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "skia": "144.1",
+  "zlib": "1.2.13",
+  "results": [
+    {
+      "case": "pdf-image-only-images-fail-first",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-image-only-images",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-image-width51-images-fail-first",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-image-width51-images",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-distinct-two-pages-images-fail-first",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-distinct-two-pages-images-fail-first",
+      "index": 1,
+      "size": 243,
+      "sha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-distinct-two-pages-images",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-distinct-two-pages-images",
+      "index": 1,
+      "size": 243,
+      "sha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-repeat-one-page-images-fail-first",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-repeat-one-page-images-fail-first",
+      "index": 1,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-repeat-one-page-images",
+      "index": 0,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-images-repeat-one-page-images",
+      "index": 1,
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-pixels",
+      "index": 0,
+      "size": 267,
+      "sha256": "a1fcfa7f371132b664cb5b81e8579c7b1df162d656127722c004f155bde239de",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-pixels",
+      "index": 1,
+      "size": 35298,
+      "sha256": "baa5d08fa31faedfc0c73ff5cefa8be6d2b9b1e698d4ec1d7beb160ef3152fbf",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "pdf-pixels",
+      "index": 2,
+      "size": 990,
+      "sha256": "c043a3b08e4f5832f9d7f9636c437c1831cbdfb27dbc86e898a1034f04a9ad7e",
+      "windowsExact": false,
+      "linuxOriginalExact": false
+    },
+    {
+      "case": "controls",
+      "index": 0,
+      "size": 1085,
+      "sha256": "c4401353b3f7ff01923a8b3008e393b39817d1e0d55a865786209be819a40442",
+      "windowsExact": false,
+      "linuxOriginalExact": false
+    },
+    {
+      "case": "controls",
+      "index": 1,
+      "size": 14349,
+      "sha256": "2ccf3f8b450d9e957ada97f9231490e9621fc5a7c612211df269d181210c7b53",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "controls",
+      "index": 2,
+      "size": 14154,
+      "sha256": "563d5f8721aca9181b76dff19c2554fe361e123f1d0e3eaa0572f171ed2b685e",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "controls",
+      "index": 3,
+      "size": 48964,
+      "sha256": "0297e2b10e7a20e085bbb99569d151dcc2d0a28aebdbc025bfffc58a1a945937",
+      "windowsExact": false,
+      "linuxOriginalExact": false
+    },
+    {
+      "case": "controls",
+      "index": 4,
+      "size": 169851,
+      "sha256": "d9025f6aff2ae9f440937b6796972c6c0ceb7a63bbacfdc341d7d3c528e47ce4",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    },
+    {
+      "case": "controls",
+      "index": 5,
+      "size": 262727,
+      "sha256": "a6705729083266a354d29daf845894087d14f0d835698c7dbff73943569f7378",
+      "windowsExact": true,
+      "linuxOriginalExact": true
+    }
+  ]
+}

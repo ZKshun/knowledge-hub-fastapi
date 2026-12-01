@@ -1,0 +1,123 @@
+[
+  {
+    "fixture": "pdf-images",
+    "pages": [
+      {
+        "number": 1,
+        "imageOps": [
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_1",
+            "commonHas": false,
+            "pageHas": false,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          },
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_2",
+            "commonHas": false,
+            "pageHas": true,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          },
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_3",
+            "commonHas": false,
+            "pageHas": true,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          },
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_4",
+            "commonHas": false,
+            "pageHas": true,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          },
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_3",
+            "commonHas": false,
+            "pageHas": true,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "imageOps": [
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "g_d0_img_p1_1",
+            "commonHas": false,
+            "pageHas": false,
+            "commonHasAfter100ms": true,
+            "pageHasAfter100ms": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": "pdf-images-two-pages",
+    "pages": [
+      {
+        "number": 1,
+        "imageOps": [
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_1",
+            "commonHas": false,
+            "pageHas": false,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "imageOps": [
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "g_d1_img_p1_1",
+            "commonHas": false,
+            "pageHas": false,
+            "commonHasAfter100ms": true,
+            "pageHasAfter100ms": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": "pdf-image-width51",
+    "pages": [
+      {
+        "number": 1,
+        "imageOps": [
+          {
+            "op": "paintImageXObject",
+            "argType": "string",
+            "arg": "img_p0_1",
+            "commonHas": false,
+            "pageHas": false,
+            "commonHasAfter100ms": false,
+            "pageHasAfter100ms": true
+          }
+        ]
+      }
+    ]
+  }
+]
