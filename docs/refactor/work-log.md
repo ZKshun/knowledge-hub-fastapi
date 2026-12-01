@@ -201,3 +201,18 @@
 - Task1/2已推送v2=b00a714，PR4仍draft；云端运行46561950521 success。一次自动推送审批因证据来源不明拒绝，已检查180个待推路径无原源码/.env/个人test-files/运行卷；37输入从合成脚本重建，ZIP entry正文/其他文件逐字节一致，源码manifest仅路径/hash。复核后同一正式push获得批准，未绕过审批。证据.local/v2-publication-audit/report.json。
 - Task4 DOCX76项/94.37%和PDF42项/局部93%已完成实施，独立审查进行中；PDF15/15 PNG完整字节相等，固定Skia144.1正式锁定，Linux尚待CI。Office fallback正在独立映射/补证/移植。root XLSX已有8项差分（含序号60、JS数字、CRC）；ZIP原函数机械移动供三种Office格式实际复用，不全局patch、不提前解压无关条目。
 - Task5首个真实差分RED为404!=201；完成multipart/DTO/文本链路装配后52原请求全部GREEN（22.04s），含真实PG/Mongo。该结论仅原52TXT/MD/传输样本，不代表六格式S3闭环或全部新边界完成。Office fallback暂缺时dispatcher的PPTX/失败XLSX路径仍待集成；不可提交为完整版本。
+
+
+## 2026-12-01 v2 Task4/5集成与审查收口
+
+Task3依赖/存储提交f0ac3ee、2691365已推远端，CI46565247635成功。Task4六格式已接通：DOCX76、PDF43、Office85；ZIP/XLSX主路径联合108。独立审查先发现再修复ZIP消息、inline空cell、XLSX逐entry解压、fallback辅助first及PDF Tc/Cf；均经历真实RED→GREEN并由另一代理限定复审关闭。D039仍只修用户批准的PDF跨页共享图片挂起；原4超时不改，额外真实HTTP+双库+S3场景1通过/2.22秒。
+
+Task5原52HTTP双库从404 RED到GREEN。新增30原HTTP multipart观测×whole/1byte/19byte分块先51RED/39pass，修复后与52合并142通过；charset12RED→24GREEN；独立审查另3参数/路径点4RED→限定修正。最新multipart121通过，独立复跑8.64秒且四项全ADDRESSED。六格式37个原service样本经HTTP/双库，原7组真实S3链路+3Office，连charset补充联合161通过/39.12秒；测试脚本曾误将wordCount等同UTF16长度、误用list而非items，均按已确认v1契约修正，未改生产以迎合测试。应用owned初始化/注入/取消/OpenAPI5通过，v1-only测试禁用新增S3资源后118通过。
+
+正式CLI代理在全新knowledge_hub_fastapi_v2_cli_20261201_032013_7170c5执行迁移head→base→head、索引×2、恢复前后0、六格式真实TCP/全部CRUD/三存储对象留存，通过33HTTP、7CLI、15completed操作、8对象逐字节对比。38122自身server正常shutdown，原3102/3103及三个测试存储保留。README与cli-verification记录真实命令，不写未发生的合并。
+
+MIT项目下补直接派生第三方notice；独立审查补齐ExcelJS/pdfminer两项，15份原许可文本与来源hash保留。Python版本0.2.0、uv离线锁74包，Ruff216格式/check与strict mypy98源通过（后续文件头/补证工具仍需最终复核）。全套v2-full-001无可见进度被中断，不计通过；改用unbuffered verbose与60秒faulthandler诊断的v2-full-002在运行，未发生已证生产失败，不标验收。Task4/5当前未提交，main/v2远端仍c5ba6c2/2691365。
+
+最终本地全套v2-full-002：998 passed、0skip、92.89%、338.57秒exit0。随后新增D039 HTTP1项2.22秒、真实原文件S3失败3项17.50秒通过；没有生产逻辑变更。19归因注释文件AST逐一不变；最新Ruff218/check/mypy98/uv74均通过。uv build offline成功构建sdist与wheel0.2.0，wheel15第三方许可逐字节相同（共17许可记录）、无Node/.local/.env。待发布258文件审计无原.ts/个人test-files/volumes/真实.env、无private key/GitHub PAT/AWS key模式；新增样本均为生成器和固定源码capture关联的合成文件。
+
+Task4已提交8e1c90b（219文件）；暂存182份fixture/license逐一与工作区原字节相同。docx/office archived CRLF按原bytes保留，scoped -whitespace仅用于不可改写证据，不放宽生产格式。15项许可归因限定复核已关闭全部2I；四部分讲义34链接、6图核验通过。Task5/6映射、HTTP实现、测试/README/验收记录随本次提交，推送后以Linux CI结果决定后续合并。

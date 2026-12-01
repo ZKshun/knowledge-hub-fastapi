@@ -40,3 +40,21 @@ HEAD任何错误后尝试CREATE；CREATE错误消息匹配BucketAlreadyOwnedByYo
 
 六格式成功；空/损坏/无文本；中文/Latin-1/emoji/隐藏文件/无后缀；七字段及未知/重复/嵌套字段；bool窄转换；50MiB边界；原版multipart异常；200 UTF-16截断；开启/关闭RustFS及对象上传失败；真实SQL/Mongo/S3关联；已有v1契约、恢复、并发全部回归。非确定字段仅归一化ID/UUID/时间，保留类型、格式和跨对象关联。
 
+# Multipart 补充映射（2026-12-01，先于兼容修正）
+
+固定来源 Busboy 1.6.0 `lib/types/multipart.js`/`lib/utils.js` 与 Multer 2.2.0。
+原服务3102真实30请求补证位于 `tests/fixtures/contracts/v2/multipart-supplement/`。
+
+| 原规则 | Python 对应 | 观测/待验证 |
+| --- | --- | --- |
+| Busboy StreamSearch 从 CRLF--boundary 搜索，允许 MIME preamble 和超过200字节的 boundary | ingestion multipart 流读取 | preamble/long-boundary；增加逐字节分块重放 |
+| HeaderParser 16KiB按状态计数，折叠行保留空白；只保留前1999对，继续验证其余头 | multipart header parser | headers-16380..16385、header-count-before-1998..2001、folded-disposition |
+| disposition参数首值优先，filename*先于filename，UTF8百分号解码 | multipart parameter parser | duplicate-name、filename-star 两例 |
+| Multer无/空name先报Field name missing；basename点/双点变空并忽略文件 | multipart Parts | empty-name/no-name、filename-dot/dotdot |
+| 非法头字段/控制字符和空header报Malformed part header | multipart header parser | header-lf、empty-header |
+| getDecoder仅显式UTF8/Latin1别名/UTF16LE/base64有效；other箭头函数的this使TextDecoder失败而返回undefined | multipart_headers.decode_field仅原白名单，其余None | charsets.json固定源码24条原Node观测；12RED后兼容修正，不修原依赖缺陷 |
+| 顶层Content-Type与disposition参数同样取首值；filename* raw字符按EXTENDED_VALUE，不接受raw括号但允许%28/%29 | read_upload复用严格参数规则、_extended原字符集 | parameters.json原工具3条；实路由重复boundary额外回归 |
+| append-field1.0.0 parsePath中[]仅允许结尾，否则完整键名按literal保存 | _append_field无效中间[]不截根 | fields.json原DTO三条；新增4RED后限定修正 |
+
+python-multipart默认解析在上述已实证边界不同，改为按原规则的局部解析适配；
+保持文件50MiB/字段1MiB原临界值、DTO顺序、原52条HTTP合同和存储编排。

@@ -15,7 +15,11 @@
 - Task1证据工具已提交`d5d2268`，Task2文本/PPTX主路径随当前变更提交；联合真实双库回归**483 passed、0 skipped、覆盖93.89%**，159.04秒，日志`.local/v2-task12-full1.log`。后续审查4项Important全部经RED→GREEN及限定复审关闭：证据19项、文本/PPTX58项、第二轮PPTX10项分别通过，Ruff/mypy通过。修复后完整集成仍待后续统一运行，不标v2验收。
 - 原版parser归档37输入/92观测/12PNG；4个PDF共享跨页图像超时已确认为依赖缺陷，用户明确允许仅修复此缺陷，见D039。保留超时golden并另测修复，不扩展授权到其他行为。
 - 原版S3直连22+HTTP7证据已完成，21成功对象直接GET一致；HTTP4成功/1数据库失败保留对象/2解析失败无对象。新服务3103/PID29220、库knowledge_hub_legacy_v2_storage、RustFS59000（kh-fastapi-v2-storage-test）保持运行，3102不变。原版返回URL匿名403，不增设public policy。
-- 下一步：Task3 S3适配、Task4 DOCX/PDF并行实现中；root负责XLSX（5份原样本已匹配，日期序号60补证差异待修）及office fallback/分发，再完成Task5 HTTP闭环；最后全量真实集成、独立审查与CI通过后才合并PR4。
+- Task3依赖锁与RustFS实现已提交/推送`f0ac3ee`、`2691365`；[CI 46565247635](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46565247635) success。48单元+5真实S3通过，模块95.60%，原2项审查问题已复审关闭。
+- Task4六格式解析、共享ZIP与Office fallback已实现并提交`8e1c90b`，DOCX76/PDF43/Office85等限定测试通过；独立审查的ZIP错误/XLSX empty inlineStr/unused坏deflate、Office重复辅助entry首值语义已修复并限定复审关闭。PDF Tc/Cf间距一项已修复，限定复审进行中。所有变更均按原证据保持行为；D039仍是唯一新授权缺陷修复。
+- Task5上传HTTP/生命周期已接入（随本次提交）：原52真实双库用例、30新增multipart原HTTP样本×三种分块、24原charset观测已通过；37种格式样本HTTP/双库+10真实S3/E2E联合含边界集共161通过。5应用资源/取消/OpenAPI测试通过。v1-only测试明确关闭新S3以保持其隔离范围，118受影响测试通过。
+- 本地完整v1/v2真实三存储回归998 passed、0 skipped、92.89%，338.57秒（`.local/v2-full-002.log`）；后增D039 HTTP1项与真实原文件上传失败3项定向通过。Ruff218格式/check、strict mypy98、uv离线74包通过。HTTP四项/PDF一项审查已独立关闭；正式CLI六格式与CRUD/33HTTP/8对象通过，README已同步。19派生文件仅归因注释（AST不变）；15第三方原许可+sdist/wheel打包核验通过。当前verifying，等待最终提交、Linux CI与PR合并。
+- 下一步：关闭HTTP审查差异与PDF复审，补第三方notice并验证打包；完成正式CLI/README和全门禁，提交Task4/5与验收记录后更新PR4，CI成功才合并；之后从更新main开v3，不需用户逐步确认。
 
 > 2026-10-30 补充：用户确认的 V1 功能模块整理已完成并以 `3f1a626` 合入本地 main；代码提交 `e7df960`，维护分支 `v1-modularization` 保留。隔离双库完整测试 441 passed、0 skipped、覆盖 94.31%；独立审查的两处文档偏差已修正，合并后关键回归 223 passed。当前规则不再设单文件行数硬门禁；详细方案和证据见[设计](../superpowers/specs/2026-10-30-v1-modularization-design.md)及[计划](../superpowers/plans/2026-10-30-v1-modularization.md)。本次尚未推送 GitHub，v2 尚未开始。
 

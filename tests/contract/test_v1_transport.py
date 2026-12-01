@@ -20,7 +20,7 @@ SUPPLEMENT = json.loads((FIXTURES / "v1-http-boundaries.json").read_text(encodin
 )
 async def test_real_legacy_transport_behavior_is_preserved(case):
     store = MemoryStore()
-    app = create_app(Settings(_env_file=None), document_store=store)
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
     body = case["rawBody"]
     if "rawBodyHex" in case:
         body = bytes.fromhex(case["rawBodyHex"])

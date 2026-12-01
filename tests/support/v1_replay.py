@@ -46,7 +46,7 @@ async def replay_case(storage, name, case, previous):
     expected = {"response": deepcopy(case["response"]), "state": deepcopy(case["state"])}
     _reliability_expectation(name, expected["state"], before)
     store = PostgresMongoDocumentStore(storage.postgres, storage.collection)
-    app = create_app(Settings(_env_file=None), document_store=store)
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
     async with app.router.lifespan_context(app):
         app.state.document_services = replace(
             app.state.document_services, ids=ReplayIds(_identifier(case, before, name))

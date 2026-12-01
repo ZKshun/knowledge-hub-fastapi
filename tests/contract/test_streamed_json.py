@@ -15,7 +15,7 @@ async def test_chunked_json_is_replayed_once_without_losing_fields():
         for part in [b'{"title":', b'"T","content":', b'"body"}']:
             yield part
 
-    app = create_app(Settings(_env_file=None), document_store=MemoryStore())
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app), base_url="http://test"
@@ -40,7 +40,7 @@ async def test_streaming_over_limit_stops_consuming_before_unbounded_body():
             sent += 1
             yield b" " * 8192
 
-    app = create_app(Settings(_env_file=None), document_store=MemoryStore())
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app), base_url="http://test"

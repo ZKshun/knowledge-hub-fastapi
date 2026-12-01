@@ -19,7 +19,7 @@ VALIDATION = [
 
 @pytest.fixture
 async def client():
-    app = create_app(Settings(_env_file=None), document_store=MemoryStore())
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),

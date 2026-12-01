@@ -25,7 +25,7 @@ FIELDS = {
 
 async def test_postgres_node_utf8_encoding_preserves_create_response_and_readback(storage):
     store = PostgresMongoDocumentStore(storage.postgres, storage.collection)
-    app = create_app(Settings(_env_file=None), document_store=store)
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),

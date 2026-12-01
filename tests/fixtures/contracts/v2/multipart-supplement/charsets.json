@@ -1,0 +1,212 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "busboy": "1.6.0",
+  "source_utils_sha256": "32df95b2d52d7f1c3f7afe9ebd03ca4780b418c17b7bb540548167f2ac14f975",
+  "cases": [
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "utf-8",
+      "result": {
+        "kind": "string",
+        "value": "abc"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "utf-16be",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "shift_jis",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "utf-16",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "windows-1252",
+      "result": {
+        "kind": "string",
+        "value": "abc"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "base64",
+      "result": {
+        "kind": "string",
+        "value": "YWJj"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "iso-2022-jp",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "ascii",
+      "input_base64": "YWJj",
+      "charset": "utf-16le",
+      "result": {
+        "kind": "string",
+        "value": "扡"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "utf-8",
+      "result": {
+        "kind": "string",
+        "value": "A�B"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "utf-16be",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "shift_jis",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "utf-16",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "windows-1252",
+      "result": {
+        "kind": "string",
+        "value": "AÿB"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "base64",
+      "result": {
+        "kind": "string",
+        "value": "Qf9C"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "iso-2022-jp",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "invalid-utf8",
+      "input_base64": "Qf9C",
+      "charset": "utf-16le",
+      "result": {
+        "kind": "string",
+        "value": "ａ"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "utf-8",
+      "result": {
+        "kind": "string",
+        "value": "=�"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "utf-16be",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "shift_jis",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "utf-16",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "windows-1252",
+      "result": {
+        "kind": "string",
+        "value": "=Ø"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "base64",
+      "result": {
+        "kind": "string",
+        "value": "Pdg="
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "iso-2022-jp",
+      "result": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "sample": "utf16-high-surrogate",
+      "input_base64": "Pdg=",
+      "charset": "utf-16le",
+      "result": {
+        "kind": "string",
+        "value": "\ud83d"
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ from tests.support.storage import Databases
 
 async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases) -> None:
     store = PostgresMongoDocumentStore(storage.postgres, storage.collection)
-    app = create_app(Settings(_env_file=None), document_store=store)
+    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
