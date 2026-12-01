@@ -1,0 +1,3 @@
+# Captured recipe hashes bind these exact CRLF bytes.
+extraction_review.cjs -text -whitespace
+pipeline_capture.py -text -whitespace

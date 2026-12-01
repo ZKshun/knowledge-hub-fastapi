@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "bb867d5e75d1c62d0d25243dd2f636492663b0fa",
+  "node": "v22.23.2",
+  "buildManifestSha256": "996534ac211610df6291670c9b8046d667e54971e71bd7a9971bc514e2856266",
+  "gitSourceSha256": {
+    "src/mq/document-pipeline.publisher.ts": "b43bd194bfa6aa51460093fc8122004c4dcbd532c3233cc6a378b82ea57cce9c",
+    "src/mq/document-pipeline.consumer.ts": "2d276c9966abd32fc4a5cac045d5400d0c2709af0dd0f31a4b81a6bc39d79d16",
+    "src/mq/rabbitmq.service.ts": "b1072e09b2d7d2dfe4c92492b7e801524f845686be0a86ad9c1ee4667c094a5f",
+    "src/pipeline/pipeline.orchestrator.ts": "38f367c6f8566490b07fc39c585528db6a98bc7738b1301e269393d412a48137"
+  },
+  "evidenceSha256": "53612ab9a892316fe5e3563b9449325ea1896cea3d054d9bf9b4b6775b59236b",
+  "scripts": [
+    {
+      "file": "mq_capture.cjs",
+      "sha256": "47af948a317732010c0ead878bbf989232f7a613c5f20d41fd6008b420d092ac"
+    },
+    {
+      "file": "mq_source.cjs",
+      "sha256": "d72003dc26bb95d8b5d57728b601ba6e198eab721bfd37954ef4a3caa0e1e21d"
+    }
+  ],
+  "inputs": [
+    {
+      "file": "tests/fixtures/contracts/v4/mq/consumer.json",
+      "sha256": "653c6b8a31e29104c5d17c990bcca8d491af5bb361c2b046f78a90b3e991e957"
+    }
+  ]
+}

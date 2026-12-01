@@ -1,10 +1,10 @@
 # v5 三路发布、KG消息与读取编排映射
 
-2026-12-01；**正式实现前映射，尚未实现或运行v5**。Python起点为已验收v4合并后的main `da60d315e888c7ba800b0b0fda9c9bcc1d051889`，活动分支已核为v5，[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)。固定原v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`，对照固定原v4 `3199525bd11e7ea78de1c20217bb0b2ebab44420`的最终树，不混用其另一个parent v4。
+2026-12-01；**先行映射已随905be97提交，Task2已实施并完成范围验证，整版待验收**。Python起点为已验收v4合并后的main `da60d315e888c7ba800b0b0fda9c9bcc1d051889`，活动分支已核为v5，[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)。固定原v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`，对照固定原v4 `3199525bd11e7ea78de1c20217bb0b2ebab44420`的最终树，不混用其另一个parent v4。
 
 **这是移植不是重写，不许顺便优化；先映射再代码；不确定先查固定原项目。** 本文承接[总映射](source-mapping.md)和[规格](spec.md)，负责R5.1三路publisher、R5.2三队列六binding/raw consumer/KG分发、R5.3 BUILD_ALL reader，并保护R5.6旧入口无触发边界；抽取及建图失败细节见[图谱映射](graph-mapping.md)。
 
-下列均为**S（固定应用源码）/D（锁定依赖及既有Python基线静态阅读）推导**，R（运行）尚待正式采证。没有v5导出/安装、服务或原版probe，没有生产代码、测试或依赖锁改动；不得把v4 CI或本文接口候选视作v5通过。后续原观测若推翻静态结论，先保存证据、修订映射，再实现。
+第1–8节保留先行映射的S（固定应用源码）/D（锁定依赖及既有Python基线）依据与初始采证矩阵；原映射提交时未运行v5。后续正式R证据、实际实现和边界见第9节及[实施报告](publish-mq-implementation.md)。不以局部验证或v4 CI视作v5整版验收。
 
 ## 1. 源增量与Python落点
 
@@ -75,7 +75,7 @@ DELETE与BUILD_BY_IDS同样需保留“length真但不可迭代”错误阶段�
 
 Graph build的“空正文保留旧图、先清后建、抽取错置空继续、写错当前文档中止但batch继续、全局孤儿清理”不由MQ层改写；图谱不是可恢复事务。详细Cypher、Neo4j错误和生命周期由[图谱映射](graph-mapping.md)冻结，不依据旧roadmap新增恢复或幂等保证。
 
-## 5. DocumentReader.list与GraphBuilder候选签名
+## 5. DocumentReader.list与GraphBuilder共享签名
 
 已与根及Graph专题作者对齐以下拟实施协议，放在`modules/pipeline/models.py`；不泄漏ORM/Mongo/Neo4j SDK类型，不引入万能仓储：
 
@@ -115,7 +115,7 @@ v3/v4 golden/hash保持原字节，v5证据另归档；不是把历史输出改�
 | app生命周期 | Graph/Extractor构造、第三consumer预注册、Graph独立降级/清理及reader接口补齐 | 缺Embedding key、MQ失败阻断、原两个ES独立状态和部分启动退出保持，不能拿Neo4j disabled隐式跳过原构造 |
 | E2E/正式CLI | 三队列消息及Neo4j节点/关系新预期，新资源/新golden | create/upload/PATCH/GET零投递、原S3/双库/两索引行为与v1恢复保留；旧v4测试数字仍属历史，不宣称已覆盖KG |
 
-## 7. 分层采证矩阵（全部R待运行）
+## 7. 初始分层采证矩阵（历史计划，实际范围见第9节）
 
 | 编号/层 | 固定原合成样例 | 必须保留的观测 |
 | --- | --- | --- |
@@ -127,7 +127,7 @@ v3/v4 golden/hash保持原字节，v5证据另归档；不是把历史输出改�
 | M06 HTTP/三管线端到端 | saved与requestID区别、发布/重复、空正文/构造错误、删除、PATCH/GET/create/upload、暂停KG后改库 | 原HTTP/PG/Mongo、三路bytes/副作用、Search快照与KG当前库分歧、失败成败分离；不新增状态/版本拦截 |
 | M07 生命周期/回归 | MQ/Neo4j/两个ES各自失效、部分启动、close pending、缺reader/新增fake接口 | 原provider实际时序及资源归属；只在隔离服务/本地合成模型下观察，不把静态列表当运行保证 |
 
-证据目录拟为`tests/fixtures/contracts/v5/{mq,orchestrator,publish,reader}/`及分层采集器`scripts/legacy_v5/`，正式计划可按真实职责协调；此刻尚无这些运行证据。manifest应绑定固定Git blob、实际export/compiled、原lock/SDK文件、捕获recipe及raw输出hash；UUID/生成时刻仅在比较副本按显式规则归一化，不改golden。
+证据目录拟为`tests/fixtures/contracts/v5/{mq,orchestrator,publish,reader}/`及分层采集器`scripts/legacy_v5/`，该先行计划时尚无运行证据，现有记录见第9节。manifest应绑定固定Git blob、实际export/compiled、原lock/SDK文件、捕获recipe及raw输出hash；UUID/生成时刻仅在比较副本按显式规则归一化，不改golden。
 
 真实broker新建v5专属vhost；双库新schema/库；Graph验证需独立Neo4j实例/数据库，因为源有全局孤儿清理，不能仅按自己documentId删除就假定共享图安全。禁止真实.env、个人PDF/运行卷、收费远程模型。不得用Python生成expected冒充原观测，或由v4已通过倒推出v5三路行为通过。
 
@@ -145,4 +145,13 @@ SHA256针对Git blob原LF字节，不是未来可能CRLF导出；正式构建另
 | src/pipeline/pipeline.orchestrator.ts | 31364acb2453cf3d94ffef6acbca2707f416a95c | 38f367c6f8566490b07fc39c585528db6a98bc7738b1301e269393d412a48137 |
 | pnpm-lock.yaml | 2ff1cecececddd473b2bf8c71a459ff719a02267 | 35f774c455a5ac96a34d58b773ade096b6ad2133ea04ce8faf82edb766d1b959 |
 
-本轮仅冻结正式映射与待采证出口，不创建空模块或测试占位。接口在根统一确认和独立映射审查后随先行提交冻结；未经后续实施授权不写生产或运行源环境。
+先行阶段只冻结正式映射与待采证出口；接口经根确认及独立映射审查后随905be97提交，再获Task2实施授权。以下补充不改先行映射的历史身份。
+
+
+## 9. Task2原采证与实施补充
+
+固定原锁构建46源/121编译，Node22.23.2/pnpm12.5.1，原Git LF hash与实际export/compiled分开保存。五份原record分别是publisher65+4并发、consumer96+12声明、orchestrator68、真实broker12KG确认+6binding+4并发、真实双库3场景/10seed行。所有manifest绑定raw输出与构建清单、recipe和guard；[证据说明](../../../tests/fixtures/contracts/v5/mq/README.md)明确SDK补充盘点与真实/记录DI边界。
+
+生产最小增量为publisher/topology/consumer/orchestrator/pipeline_reader五文件；Rabbit通用client无需改动。共享GraphBuilder和DocumentReader协议由根实现。三消息及三个UUID、Search失败不取消KG/RAG、raw consumer日志求值、DELETE不读库且顺序失败传播、ALL一次无order PG列表后逐Mongo，均有对应原trace/真实边界验证。原v3/v4golden未改，历史回归先明确断言KG增量再比较旧RAG/Search字节，不把新branch静默过滤掉。
+
+M01/M02/M03与M04的三拓扑/确认/并发部分已在Task2覆盖；M04通用重连/确认/关闭/无prefetch沿用并实跑旧transport原契约。M05仅验证Graph端口拒绝的consumer传播，真实Graph内部catch/Bolt由Graph scope负责；M06完整HTTP/三管线和M07实际装配/生命周期由根统一，不能从本scope结果推定。全部实际命令、数字与尚待边界见[实施报告](publish-mq-implementation.md)。

@@ -1,6 +1,6 @@
 # v5 原版 → Python 总映射
 
-日期：2026-12-01。**先映射后代码；这是移植，不重写、不顺便优化；疑问先查原项目。** 本稿是实施依据，尚无 v5 运行通过结论。固定源 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`，Python 分支起点 `da60d315e888c7ba800b0b0fda9c9bcc1d051889`。版本与验收边界见[规格](spec.md)。
+日期：2026-12-01。**先映射后代码；这是移植，不重写、不顺便优化；疑问先查原项目。** 本稿已先行提交为实施依据；分层原证据、Python实现及独审完成，整版门禁见验收记录。固定源 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`，Python 分支起点 `da60d315e888c7ba800b0b0fda9c9bcc1d051889`。版本与验收边界见[规格](spec.md)。
 
 ## 两棵固定树的变化
 
@@ -18,7 +18,7 @@
 | `src/pipeline/graph-build.service.ts` | `modules/pipeline/graph_build.py`；必要 `integrations/neo4j` 窄适配 | 七条原 Cypher/参数、原会话/错误、独立 driver 状态、应用 Clock 与 DB datetime 各保留 | [图谱映射](graph-mapping.md) R5.5 |
 | `src/pipeline/pipeline.module.ts` | `app/pipeline.py`、既有 factory/lifespan 接入 | 构造 Extraction→Graph，注入 orchestrator；初始化/关闭并发与失败阶段先原 probe 后实现 | R5.6，见下文 |
 | `.env.example` | `core/config.py`、`.env.example`、README | 原 KG/Neo4j 配置与默认；secret 不进入日志；不改既有 Embedding 优先级 | 三份专门映射 |
-| `docker-compose.yml` | `deploy/compose.test.yml`、CI 必要服务 | 独立原/Python Neo4j；固定实际 digest，真实查询；不挂源 volumes | R5.6 |
+| `docker-compose.yml` | `deploy/compose.graph.test.yml`、CI 必要服务 | 独立原/Python Neo4j；固定实际 digest，真实查询；不挂源 volumes | R5.6；独立文件避免其他测试默认启动图服务 |
 | `package.json`、`pnpm-lock.yaml` | `pyproject.toml`、`uv.lock`、许可清单 | Node neo4j-driver/core/bolt 6.2.0、zod4.4.3；Python SDK先核默认与真实协议再锁；不升级无关包 | 依赖原源/原 wire |
 | `src/document/document.service.ts`（仅注释） | 既有文档用例不为本版改语义 | PUT/DELETE 旧 hook 不扩充；v1 恢复不触发发布 | v4 原契约及新三路证据 |
 

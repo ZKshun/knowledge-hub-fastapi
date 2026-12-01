@@ -72,3 +72,27 @@ amqp-connection-manager. No copyright year for amqp-connection-manager has been
 invented. The original TypeORM npm distribution likewise omits LICENSE, so its
 complete notice is copied from the exact 0.3.27 source tag and recorded in the
 manifest.
+
+## v5 structured extraction and graph compatibility
+
+The original v5 lock retains LangChain Core 1.2.5, LangChain OpenAI 1.5.6 and
+OpenAI Node 6.49.0. The notices above also cover their structured-output routing,
+request encoding, parser and error behavior adapted in
+`integrations/llm/structured_chat*.py`. Business prompts and KG rules come from the
+fixed application source recorded in the v5 mapping.
+
+| Upstream | Used or adapted portions | Original notices |
+| --- | --- | --- |
+| Zod 4.4.3 | `modules/pipeline/extraction_schema.py`: object traversal, optional/unknown fields, numeric checks and English diagnostics corresponding to v4/core and v4/locales/en | [MIT](licenses/third-party/zod-4.4.3.txt) |
+| Neo4j JavaScript Driver, driver-core and driver-bolt-connection 6.2.0 | `integrations/neo4j/uri.py` and `client.py`: core `url-util` URI rules, Bolt `packstream-v1` parameter representation, connection and result/error semantics; the Node runtime is used only for evidence collection | [Apache-2.0](licenses/third-party/neo4j-node-6.2.0.txt) |
+| Neo4j Python Driver 6.2.0 | Independently installed Bolt driver; its original notices are retained without relicensing the distribution | [License](licenses/third-party/neo4j-python-6.2.0-LICENSE.txt), [Apache-2.0](licenses/third-party/neo4j-python-6.2.0-LICENSE.APACHE2.txt), [Python license](licenses/third-party/neo4j-python-6.2.0-LICENSE.PYTHON.txt), [NOTICE](licenses/third-party/neo4j-python-6.2.0-NOTICE.txt) |
+| pytz 2026.6 | Independently installed Neo4j transitive dependency | [Original license](licenses/third-party/pytz-python-2026.6-LICENSE.txt) |
+
+The seven new files are complete, unmodified distribution license/notice bytes.
+Their exact paths and SHA256 values join the existing manifest; previous notices
+are unchanged. Neo4j server and APOC run as separately distributed test images
+and plugins; neither is bundled into the Python package.
+
+The three fixed Neo4j Node distributions contain byte-identical LICENSE files
+(SHA256 `c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08`);
+the linked full notice covers all three adapted components.

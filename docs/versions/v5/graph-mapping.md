@@ -398,3 +398,40 @@ blob hash，再绑定完整compiled树，不把目录名legacy-v5当成版本证
 
 本文件只冻结已核定源规则、职责接口和取证出口。当前没有v5运行结果、依赖安装或实现通过；
 先行映射审核提交后，才按根统一计划进入固定原采证和代码工作。
+
+## 10. Task4 原运行补证（2026-12-01）
+
+映射提交 `905be97f45cdc2552dd7c2e55e8b645baf717471` 后已获实施授权。固定导出/编译树
+由 `v5-source-build-manifest.json` 绑定；以下新原记录位于
+`tests/fixtures/contracts/v5/graph/`，各有独立 manifest，不能把本节读成整版验收。
+
+- `calls.json`：51 个原服务调用/故障场景，七条 query 完整字节、参数、session与日志顺序。
+  初次替身误绑定 CommonJS 顶层 driver 的失败记录留在 `diagnostics/unintercepted/`；
+  正式记录绑定 default.driver，normal 必须实际执行 Q7，否则采集器拒绝成功。
+- `driver-bolt.json`：真实固定 Node6.2 对合成 Bolt5.7 的六个场景。await Result等待summary；
+  RUN错误且diagnostic._idempotent=true才重试一次，PULL错误与断链没有业务重试。
+  固定 Python neo4j6.2.0 AsyncSession.run 的 attach_failed/一次retry条件与之对应；适配器
+  每条 await run 后 consume，保持默认 auto-commit retry，不用managed transaction。
+- `real.json`：独立 Neo4j2026.08.1（同digest原57687/Python57688）十步图状态与7种参数类型。
+  JS number均为Neo4j FLOAT，Python仅在Bolt参数边界递归转float，bool保持；undefined对象键
+  省略、数组元素为null。原await run后另一session能在写session关闭前读到已提交节点。
+- `config.json`、`uri.json`、`uri-query.json`：源driver默认WRITE/home DB、fetch1000、pool100、
+  建连30秒/获取60秒/寿命3600秒、无共享bookmark；实际18个URI解析结果已采。
+  固定url-util先JS trim，保留scheme大小写；空host先报Illegal host，未知scheme报Unknown
+  scheme。端口用parseInt前缀，无数字回7687；path不进入寻址。query键值按原字节trim，不
+  percent decode，重复/空键值/不恰一个等号报源错误；bolt的非空query在构造期拒绝。
+  Python URI参数校验/解码更严格之处由integrations/neo4j局部适配，不能提前改变失败阶段。
+
+neo4j==6.2.0由根统一锁定安装；Neo4j与APOC实际2026.08.1，镜像digest为
+`sha256:d8f4c156caa3af76499134947deb11d13042e471d9733060449f2a01eb7a248e`。
+应用两处Clock和Q7服务端datetime仍分离。验证结果与未测范围见graph-implementation.md；
+本节不声称全部G01–G12、CLI或CI已经通过。
+
+### 独审M1：已归档TCP EOF错误消息
+
+独审补证`drop-batch.json`使用未改原GraphBuildService/Node6.2 driver，合成Bolt peer在Q1
+RUN后发送FIN；原batch resolved，失败日志为`Connection was closed by server`。旧六项
+`driver-bolt.json`不变。Node固定`channel/node/node-channel.js:244–250`的end事件生成此文案；
+Python6.2 `_async/io/_common.py`读到零字节抛`OSError('No data')`，再由`_bolt.py`包装为
+read-defunct `ServiceUnavailable`。窄adapter只对这一已证原因链/读取错误形态还原原message，
+保留异常传播与次数，不将DNS/TLS、write failure、服务器返回错误或取消统一改写。

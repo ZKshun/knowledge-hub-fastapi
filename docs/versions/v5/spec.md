@@ -1,6 +1,6 @@
 # v5 实体关系抽取与 Neo4j 建图规格
 
-日期：2026-12-01。状态：**planned，正式映射阶段；v5 原运行、实现与验证均未开始**。
+日期：2026-12-01。状态：**verifying；先行映射905be97已推送后完成逐模块原采证/移植及独审，整版尚未验收**。
 
 **这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目。压缩上下文必须保留。** 用户已授权持续完成 v1–v21、每版 Issue/关联 PR、验收合并与推送，无需逐任务确认。D039 仍只授权 PDF 跨页共享图片挂起修复。
 
@@ -29,7 +29,7 @@
 
 ## 文档与验证门槛
 
-先读[总映射](source-mapping.md)、[发布/MQ 映射](publish-mq-mapping.md)、[抽取映射](extraction-mapping.md)、[图谱映射](graph-mapping.md)、[契约](../../contracts/v5.md)、[实施计划](../../superpowers/plans/2026-12-01-v5.md)。S 为固定应用源码，D 为固定依赖源码，R 为真实原运行；当前只有 S/D，不把推导冒充 R。
+先读[总映射](source-mapping.md)、[发布/MQ 映射](publish-mq-mapping.md)、[抽取映射](extraction-mapping.md)、[图谱映射](graph-mapping.md)、[契约](../../contracts/v5.md)、[实施计划](../../superpowers/plans/2026-12-01-v5.md)。S 为固定应用源码，D 为固定依赖源码，R 为真实原运行；先行稿区分S/D推导；后续R原证据已在各专题补证节归档，不混称推导。
 
 1. 先行映射提交后，隔离导出固定源/原锁并构建，保存 Git blob 与实际构建输入/产物 hash；不复制真实 `.env`、个人 PDF 或运行卷。
 2. 原版与 Python 使用相同已记录 digest/版本的独立 Neo4j 实例与新卷。源 `neo4j:latest` 不是版本证明；记录实际镜像、server/driver 版本和必要插件，不能声称复现未知历史部署。
@@ -37,4 +37,4 @@
 4. 原证据→有意义的 RED→最小移植→受影响验证→独立审查。原 v1–v4 golden 不改；变更的应用路径新增 v5 golden，不能删 KG 断言让旧测试通过。
 5. 全套真实集成无关键跳过、覆盖≥85%、Ruff/mypy/锁/源码与平台包/第三方许可、正式 CLI、Linux CI 全部通过才 accepted。之后通过 PR 合并，核对 Issue 关闭及 main/v5 远端，保留用户改动同步 main，再创建 v6。
 
-尚未运行：v5 源构建、任何 v5 probe、Python 实现/测试、Neo4j 服务、完整 CLI/CI。没有待用户决策事项；依赖默认值/协议歧义继续从固定源和原运行找答案。
+原锁构建、独立Neo4j与分层probe已开始；原5场Nest生命周期、配置97项和装配/旧生命周期31项已验证，详见[运行依据](lifecycle-evidence.md)。三模块scope、独审、全链路和正式CLI002已通过；完整回归、包和CI尚未收口，见[验收](acceptance.md)。没有待用户决策事项；依赖默认值/协议歧义继续从固定源和原运行找答案。

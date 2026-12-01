@@ -1,0 +1,52 @@
+{
+  "@langchain/openai": {
+    "version": "1.5.6",
+    "files": {
+      "dist/chat_models/base.js": "521f9f1f1fe1ba98c9327eda30b74133955126eeeb7751e5f5fbdc0825c35066",
+      "dist/chat_models/completions.js": "d0da9f2f27e7539f7d604b88d352a48ecc70d4134ce0ffc0abe8d13e120cf01c",
+      "dist/chat_models/responses.js": "0e9035d85490a51577a74d1c328f30787fc49df69b54ca970d8f91251ecbbf8a",
+      "dist/chat_models/index.js": "93c036a536424c93c734830738d2420b542c2c78f7b6d4f9c9f2c5b8b90d11d8",
+      "dist/converters/completions.js": "9984d1ccb85e94161d4eaec96f4cdb9ea3d637e0c7c80594e825206df2541b2a",
+      "dist/converters/responses.js": "ccc076c9172b702c271e11e28df08f399ea07ab59addce6e55a0185c440fb3f2",
+      "dist/utils/output.js": "abc04814fdad62dcf8942474f3f78a08e11ecaea3f873d167492ede76f345a98",
+      "dist/utils/misc.js": "cac2d04d6ca2bef4ebb516b6cc836fd228c87ff775a4c8406c277eb31cc6018d",
+      "package.json": "ef2cf19e63bd9ec0c60dc851b0973dff37db2e8b222219b3b3c1c9cc73d14009",
+      "LICENSE": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478"
+    }
+  },
+  "@langchain/core": {
+    "version": "1.2.5",
+    "files": {
+      "dist/output_parsers/structured.js": "93ad579eeb7565464c42975b9ad526c18d9c02e53d0629ac5c6a8351159fe36a",
+      "dist/output_parsers/openai_tools/json_output_tools_parsers.js": "8890b41b1ff2463aae4aee26abd9701ac54acda0eb1f0b57fa25eb39d818838a",
+      "dist/utils/types/zod.js": "25b550801b274fe84c22fd14cfb984e6ff615ab72f9c9e3c5d7378f03b8c5a47",
+      "dist/utils/json_schema.js": "f95f5ab2ed0c05e9163309daef8123aaa099e2586e0a44038a526d5baa6c5153",
+      "dist/utils/async_caller.js": "7bea36b597fc869845560414aa443a717980b9386992cbd5719ba83cf4b3ee2f",
+      "package.json": "ff72ee9e4b58292f202dec65851dd6dc9f4ac3598018ac23e6f01474d2162b5d",
+      "LICENSE": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478"
+    }
+  },
+  "openai": {
+    "version": "6.49.0",
+    "files": {
+      "client.mjs": "9d4d9dea8292ecb184279344845826997474326dd4e0956cc2ec1a7d547b1877",
+      "lib/parser.mjs": "5051eac8e5e9442f6c87657d7a205e76a28c41fbf0ad0711513311005ee6d9b4",
+      "lib/ResponsesParser.mjs": "6fd66ba682896850c8d9a474e40454af0d475a4e3b52c1e155f5a30ff049f774",
+      "internal/utils/query.mjs": "2ab1927d898345a5f54ff02b3f7e6a553e2f78c22d0a4765f0e3077ac9380b7b",
+      "package.json": "3e84370c189c41e745700f55aa5535e38f6437a48d539d0e9ce02d0554863d9f",
+      "LICENSE": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4"
+    }
+  },
+  "zod": {
+    "version": "4.4.3",
+    "files": {
+      "v4/core/schemas.js": "09da9b0cb9b9d2d795c349bc47c7521d5aaffe241885f0c9728f2aa7de3834c9",
+      "v4/core/checks.js": "5a33a20dcad372b4d18ead8d1e58b1950454f136a2216e62f247e0e5601ac838",
+      "v4/core/parse.js": "2578b8d1341c3882a6c089f9ec57ce1c1a16b8b2b477721d4d89ba3d3ee50c9c",
+      "v4/core/errors.js": "bdd0ed8fd4a6e9d04fe6423b0f9df3a0b403939bc7dcedd8930a4b8df1fb118c",
+      "v4/locales/en.js": "232a0828d64df8e410b23ac9825a667bd9d485fd70acdc4b4d0870539faef0a4",
+      "package.json": "c630bd10b52dcf71c112a2bf78dbf2734b9db58d62de663b8d86c2ec2c8cda2e",
+      "LICENSE": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  }
+}

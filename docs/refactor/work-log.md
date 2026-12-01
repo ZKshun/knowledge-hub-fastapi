@@ -287,3 +287,21 @@ v4最终资料4f4808e7d0b091f5230bc38a4969111a59b201b3的CI46604702113/job142494
 v5严格以git switch -c v5 main从最新已验收main创建，Issue9建立。固定原bb867d5e75d1c62d0d25243dd2f636492663b0fa，正式规格/总表/发布MQ/抽取/图谱映射、契约与计划已写，交叉独立审查中。D042纠正旧路线图自动恢复/幂等泛称；源latest Neo4j须实际digest/version采证，模型仅合成loopback。此时无v5源导出/安装/运行/生产/tests/依赖变更。映射审查提交推送及草稿PR后才允许进入原证据→RED→最小移植。
 
 v5先行映射独立审查完成：A审抽取、B审Graph、C审总表、根审发布MQ；Graph M1补非Date且JS falsy日期→null分支及G03，B限定复核关闭，未关闭C/I/M均0。structured_chat.py文件名统一；18文档203本地链接/3Python fence AST、Git暂存diff检查通过。全部改动为正式文档，无生产/tests/锁变化，v5运行仍未开始。先行映射准备提交推送。
+
+v5映射905be97f45cdc2552dd7c2e55e8b645baf717471已push，PR10草稿Closes#9建立，Issue更新；映射PR CI46607974611已success（不作为v5实现验收）。之后固定源46文件/原锁install17.5s/Nest编译121产物完成，排除DS_Store/env/PDF/volumes。两个新Neo4j同digest d8f4c156…且真实Kernel/APOC2026.08.1；新PG knowledge_hub_legacy_v5和Rabbit legacy-v5/python-v5创建，原HTTP3106尚未启动。Neo4j数据面暂A独占，根只读。
+
+根共享models/config完成，18配置RED后97相关GREEN；依实际Node driver/Bolt证据锁neo4j6.2.0+pytz2026.6，其他包未升级，uv90包。原Nest生命周期002五场真实PG/Mongo/Neo4j+受控ES通过，001仅PYTHONPATH导入失败保留。原three hooks并发init/close且先于Rabbit，Python按此接线；1缺Graph RED后中间4fail/4pass因并行第6参数未落盘，接口齐后31生命周期/旧回归/取消/close-failure GREEN，Ruff通过。版本升0.5.0并更新锁，CI增加固定Neo4j服务及KH_RUN_GRAPH_NEO4J_TESTS=1，尚未运行实现CI。
+
+7新增Zod/Neo4j Node/Python/pytz许可原文和NOTICE归档，全部41 manifest SHA匹配；NOTICES补直接派生归属，不代表最终包已验证。A/B/C scope仍在采证/实现/限定回归，未完成全链路/CLI/完整回归/独审，不标accepted。
+
+
+v5三个scope实现与原证据完成：发布/MQ/reader701/0skip/94.84%，抽取143/96.77%，Graph原80范围与后补EOF84单元；五项生产独审偏差（抽取3、Graph1、KG日志1）按原记录RED→最小修正→限定复核全部关闭。根独审最初漏MQ管理env造成2setup错误，补env仅重跑2通过，另310通过不冒充一次完整312。KG日志根68独立复核通过；配置/生命周期独审通过。
+
+原v5 HTTP3106已启动，完整14steps/20msgs/5chat归档，Python2项E2E通过；后补消息type/CLI IDs严格断言。CLI001业务图已成功却因Windows GBK日志被UTF8等待器误读超时，仅harness指定UTF8后002通过。有效.local/v5-cli-20261201_090926_193d87实测19HTTP/23msg/七admin/六存储/3embedding+5chat/37byte对象，130文件三时刻-current digest96e6345508d61ff53983e089c93a1e2877d9fe8140104e6c44d354725811c8f3一致；正常关闭exit3，自有4PID/3端口已结束。独立证据复核PASS，首失败证据/DB保留仅清自有索引。
+
+公开准备独审41许可/Node三包同LICENSE/90包仅Neo4j+pytz新增/CI隔离7开关通过；两份已绑定recipe CRLF用精确属性保护，原bytes不改。Ruff396/mypy163/锁check及安装0.5.0通过。根完整v5-full-001正在运行，已有失败待完整trace，不标accepted；后续源码包/Windows wheel、最终资料与exact-head Linux CI后才能PR10合并并进入v6。
+
+
+完整v5-full-001结束2400passed/1failed/0skip/93.14%/743.83秒。唯一request-eof收到502；同授权环境查明Windows urllib从系统代理注册表取值（proxy环境键为空），HTTPX选AsyncHTTPProxy；仅NO_PROXY=127.0.0.1,localhost后直连同用例pass，普通沙箱与固定原Node前后均原Connection error。没有生产或golden变更；README/CI明确测试环境直连，全套002七真实switch复跑中。根补抽取独立范围测试的首次自动审批超时未执行，正式允许一次重试后启动，没有用户阻塞。
+
+源码包/Windows wheel001构建通过：1560/167文件、121生产Python和41原许可bytes、RECORD完整，.local/dist-v5-001/audit.json。暂存155文件/88证据recipe许可blob完全同bytes，旧v1–v4 fixture未改，无用户资料/运行数据混入；26Markdown252本地链接/3Python围栏通过。Ruff400/mypy163静态通过。当前仅verifying，准备实现push触发Linux CI；不把本地002或CI尚未完成写为通过。v6只读预盘点及独审存.local，两固定树/9新HTTP/审核状态与失败顺序已核，尚无v6分支/Issue/正式代码。

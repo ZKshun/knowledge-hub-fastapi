@@ -1,0 +1,12 @@
+{
+  "outcome": "resolved",
+  "trace": [
+    "RUN"
+  ],
+  "logs": [
+    [
+      "error",
+      "KG 构建失败：documentId=synthetic-drop, Connection was closed by server"
+    ]
+  ]
+}

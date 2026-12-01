@@ -81,7 +81,21 @@ class Settings(BaseSettings):
     rag_chunk_size: float = Field(default=512, validation_alias="RAG_CHUNK_SIZE")
     rag_chunk_overlap: float = Field(default=64, validation_alias="RAG_CHUNK_OVERLAP")
 
-    @field_validator("rabbitmq_enabled", "elasticsearch_enabled", mode="before")
+    llm_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="LLM_API_KEY")
+    llm_base_url: str = Field(default="", validation_alias="LLM_BASE_URL")
+    model_name: str = Field(default="", validation_alias="MODEL_NAME")
+    llm_model: str = Field(default="", validation_alias="LLM_MODEL")
+    kg_llm_timeout_ms: float = Field(default=60000, validation_alias="KG_LLM_TIMEOUT_MS")
+    kg_max_entities: float = Field(default=12, validation_alias="KG_MAX_ENTITIES")
+    kg_max_relations: float = Field(default=15, validation_alias="KG_MAX_RELATIONS")
+    neo4j_enabled: bool = Field(default=True, validation_alias="NEO4J_ENABLED")
+    neo4j_uri: str = Field(default="bolt://localhost:7687", validation_alias="NEO4J_URI")
+    neo4j_user: str = Field(default="neo4j", validation_alias="NEO4J_USER")
+    neo4j_password: SecretStr = Field(
+        default=SecretStr("password"), validation_alias="NEO4J_PASSWORD"
+    )
+
+    @field_validator("rabbitmq_enabled", "elasticsearch_enabled", "neo4j_enabled", mode="before")
     @classmethod
     def legacy_pipeline_enabled(cls, value: object) -> object:
         return value != "false" if isinstance(value, str) else value
@@ -92,6 +106,9 @@ class Settings(BaseSettings):
         "embedding_batch_size",
         "rag_chunk_size",
         "rag_chunk_overlap",
+        "kg_llm_timeout_ms",
+        "kg_max_entities",
+        "kg_max_relations",
         mode="before",
     )
     @classmethod

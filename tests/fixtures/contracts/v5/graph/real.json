@@ -1,0 +1,1125 @@
+{
+  "uri": "bolt://127.0.0.1:57687",
+  "clock": "2026-12-01T00:00:00.123Z",
+  "prefix": "v5-graph-real-",
+  "operations": [
+    {
+      "name": "build_A",
+      "result": 2
+    },
+    {
+      "name": "empty_keeps_A",
+      "result": 0
+    },
+    {
+      "name": "build_B",
+      "result": 2
+    },
+    {
+      "name": "rebuild_A_shared",
+      "result": 2
+    },
+    {
+      "name": "delete_A_keeps_B_shared",
+      "result": {
+        "$js": "undefined"
+      }
+    },
+    {
+      "name": "delete_missing_still_sweeps",
+      "result": {
+        "$js": "undefined"
+      }
+    },
+    {
+      "name": "invalid_date_leaves_document",
+      "error": {
+        "name": "RangeError",
+        "message": "Invalid time value"
+      }
+    },
+    {
+      "name": "extract_failure_leaves_chunk",
+      "result": 0
+    },
+    {
+      "name": "delete_B_sweeps_entities",
+      "result": {
+        "$js": "undefined"
+      }
+    },
+    {
+      "name": "delete_A",
+      "result": {
+        "$js": "undefined"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "build_A",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-A",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-A:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-A",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-A:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty_keeps_A",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-A",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-A:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-A",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-A:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "build_B",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-A",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-A:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-B",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-B:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-B",
+            "title": "Synthetic graph B",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-A",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-A:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-B:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "rebuild_A_shared",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-A",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-A:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-B",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-B:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-B",
+            "title": "Synthetic graph B",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "PRODUCT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-A",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-A:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-A:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-B:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0.75,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete_A_keeps_B_shared",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-B",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-B:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-B",
+            "title": "Synthetic graph B",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "PRODUCT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-B",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-B:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0.75,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete_missing_still_sweeps",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-B",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-B:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-B",
+            "title": "Synthetic graph B",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "PRODUCT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-B",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-B:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0.75,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "invalid_date_leaves_document",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-B",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-B:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-B",
+            "title": "Synthetic graph B",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "PRODUCT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-B",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-B:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0.75,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "extract_failure_leaves_chunk",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-A",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-A:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-B",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-B:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-B",
+            "title": "Synthetic graph B",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [
+              "first alias"
+            ],
+            "name": "v5-graph-real-shared",
+            "description": "first description",
+            "type": "PRODUCT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeEntity"
+          ],
+          "properties": {
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "aliases": [],
+            "name": "v5-graph-real-target",
+            "description": "target",
+            "type": "CONCEPT",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-A",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-A:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-B:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-shared",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-B:0",
+          "type": "MENTIONS",
+          "target": "v5-graph-real-target",
+          "properties": {}
+        },
+        {
+          "source": "v5-graph-real-shared",
+          "type": "RELATED_TO",
+          "target": "v5-graph-real-target",
+          "properties": {
+            "createdAt": {
+              "$neo4j": "DateTime",
+              "value": "2026-12-01T08:39:24.721000000Z"
+            },
+            "weight": 0.75,
+            "relation": "USES"
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete_B_sweeps_entities",
+      "nodes": [
+        {
+          "labels": [
+            "DocumentChunk"
+          ],
+          "properties": {
+            "totalChunks": 1,
+            "documentId": "v5-graph-real-A",
+            "chunkIndex": 0,
+            "chunkId": "v5-graph-real-A:0",
+            "content": "synthetic chunk",
+            "updatedAt": "2026-12-01T00:00:00.123Z"
+          }
+        },
+        {
+          "labels": [
+            "KnowledgeDocument"
+          ],
+          "properties": {
+            "summary": "",
+            "createdAt": "2026-12-01T00:00:00.123Z",
+            "id": "v5-graph-real-A",
+            "title": "Synthetic graph A",
+            "updatedAt": "2026-12-01T00:00:00.123Z",
+            "status": 1
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "v5-graph-real-A",
+          "type": "HAS_CHUNK",
+          "target": "v5-graph-real-A:0",
+          "properties": {
+            "chunkIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete_A",
+      "nodes": [],
+      "edges": []
+    }
+  ],
+  "logs": [
+    {
+      "level": "log",
+      "message": "Neo4j 已连接：bolt://127.0.0.1:57687"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-A"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱构建完成：documentId=v5-graph-real-A, chunks=1, entities=2"
+    },
+    {
+      "level": "log",
+      "message": "文档内容为空，跳过 KG：documentId=v5-graph-real-A"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-B"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱构建完成：documentId=v5-graph-real-B, chunks=1, entities=2"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-A"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱构建完成：documentId=v5-graph-real-A, chunks=1, entities=2"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-A"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-missing"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-A"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-A"
+    },
+    {
+      "level": "error",
+      "message": "KG 抽取失败，跳过该块：documentId=v5-graph-real-A, chunk=0, synthetic extraction failure"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱构建完成：documentId=v5-graph-real-A, chunks=1, entities=0"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-B"
+    },
+    {
+      "level": "log",
+      "message": "KG 图谱已删除：documentId=v5-graph-real-A"
+    }
+  ],
+  "numberTypes": [
+    {
+      "input": 1,
+      "output": {
+        "type": "FLOAT NOT NULL",
+        "value": 1
+      }
+    },
+    {
+      "input": 0,
+      "output": {
+        "type": "FLOAT NOT NULL",
+        "value": 0
+      }
+    },
+    {
+      "input": 0.5,
+      "output": {
+        "type": "FLOAT NOT NULL",
+        "value": 0.5
+      }
+    },
+    {
+      "input": false,
+      "output": {
+        "type": "BOOLEAN NOT NULL",
+        "value": false
+      }
+    },
+    {
+      "input": null,
+      "output": {
+        "type": "NULL",
+        "value": null
+      }
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "output": {
+        "type": "LIST<FLOAT NOT NULL> NOT NULL",
+        "value": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "input": {
+        "nested": 1
+      },
+      "output": {
+        "type": "MAP NOT NULL",
+        "value": {
+          "nested": 1
+        }
+      }
+    }
+  ],
+  "commitBeforeClose": 1
+}

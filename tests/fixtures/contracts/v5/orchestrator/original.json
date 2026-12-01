@@ -1,0 +1,7795 @@
+{
+  "observations": [
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-0",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "$js": "undefined"
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-1",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": null
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-2",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": false
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-3",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": 0
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-4",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": ""
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-5",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": []
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-6",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {}
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-7",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-8",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": [
+          0,
+          false,
+          null,
+          {},
+          []
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "delete",
+          0
+        ],
+        [
+          "delete",
+          false
+        ],
+        [
+          "delete",
+          null
+        ],
+        [
+          "delete",
+          {}
+        ],
+        [
+          "delete",
+          []
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-9",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": "1😀"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "delete",
+          "😀"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-10",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": 1
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "documentIds is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-11",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": 0
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-12",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": []
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "documentIds is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-13",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": {
+          "length": {}
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "documentIds is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "DELETE_BY_DOC_IDS-14",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": 42
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=DELETE_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-0",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": {
+          "$js": "undefined"
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-1",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": null
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-2",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": false
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-3",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": 0
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-4",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": ""
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-5",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": []
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-6",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": {}
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-7",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-id",
+          {
+            "id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "1",
+              "title": "Draft",
+              "content": "first",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 0,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            },
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            },
+            {
+              "id": "1",
+              "title": "Draft",
+              "content": "first",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 0,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_BY_DOC_IDS, total=3"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-8",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": [
+          0,
+          false,
+          null,
+          {},
+          []
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-id",
+          {
+            "id": 0,
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": false,
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": null,
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": {},
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": [],
+            "deleted": false
+          }
+        ]
+      ],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-9",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": "1😀"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-id",
+          {
+            "id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": "😀",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "1",
+              "title": "Draft",
+              "content": "first",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 0,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_BY_DOC_IDS, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-10",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": {
+          "length": 1
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "ids is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-11",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": {
+          "length": 0
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-12",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": {
+          "length": []
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "ids is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-13",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": {
+          "length": {}
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "ids is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-14",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": 42
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=BUILD_BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-0",
+        "type": "BUILD_ALL",
+        "ids": {
+          "$js": "undefined"
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-1",
+        "type": "BUILD_ALL",
+        "ids": null
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-2",
+        "type": "BUILD_ALL",
+        "ids": false
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-3",
+        "type": "BUILD_ALL",
+        "ids": 0
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-4",
+        "type": "BUILD_ALL",
+        "ids": ""
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-5",
+        "type": "BUILD_ALL",
+        "ids": []
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-6",
+        "type": "BUILD_ALL",
+        "ids": {}
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-7",
+        "type": "BUILD_ALL",
+        "ids": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-8",
+        "type": "BUILD_ALL",
+        "ids": [
+          0,
+          false,
+          null,
+          {},
+          []
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-9",
+        "type": "BUILD_ALL",
+        "ids": "1😀"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-10",
+        "type": "BUILD_ALL",
+        "ids": {
+          "length": 1
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-11",
+        "type": "BUILD_ALL",
+        "ids": {
+          "length": 0
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-12",
+        "type": "BUILD_ALL",
+        "ids": {
+          "length": []
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-13",
+        "type": "BUILD_ALL",
+        "ids": {
+          "length": {}
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-14",
+        "type": "BUILD_ALL",
+        "ids": 42
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-0",
+        "type": "OTHER",
+        "ids": {
+          "$js": "undefined"
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-1",
+        "type": "OTHER",
+        "ids": null
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-2",
+        "type": "OTHER",
+        "ids": false
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-3",
+        "type": "OTHER",
+        "ids": 0
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-4",
+        "type": "OTHER",
+        "ids": ""
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-5",
+        "type": "OTHER",
+        "ids": []
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-6",
+        "type": "OTHER",
+        "ids": {}
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-7",
+        "type": "OTHER",
+        "ids": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-8",
+        "type": "OTHER",
+        "ids": [
+          0,
+          false,
+          null,
+          {},
+          []
+        ]
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-9",
+        "type": "OTHER",
+        "ids": "1😀"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-10",
+        "type": "OTHER",
+        "ids": {
+          "length": 1
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-11",
+        "type": "OTHER",
+        "ids": {
+          "length": 0
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-12",
+        "type": "OTHER",
+        "ids": {
+          "length": []
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-13",
+        "type": "OTHER",
+        "ids": {
+          "length": {}
+        }
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "OTHER-14",
+        "type": "OTHER",
+        "ids": 42
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持或空的 KG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "id": "delete-middle-failure",
+        "type": "DELETE_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2",
+          "3"
+        ],
+        "failure": "delete"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "delete",
+          "2"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic delete failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-pg",
+        "type": "BUILD_ALL",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "failure": "pg"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic PG failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-mongo",
+        "type": "BUILD_ALL",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "failure": "mongo"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic Mongo failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_ALL-batch",
+        "type": "BUILD_ALL",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "failure": "batch"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-all",
+          {
+            "where": {
+              "deleted": false,
+              "status": 1
+            }
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_ALL, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic batch failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-pg",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "failure": "pg"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-id",
+          {
+            "id": "1",
+            "deleted": false
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic PG failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-mongo",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "failure": "mongo"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-id",
+          {
+            "id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "1",
+            "deleted": false
+          }
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic Mongo failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "BUILD_BY_DOC_IDS-batch",
+        "type": "BUILD_BY_DOC_IDS",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "failure": "batch"
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [
+        [
+          "pg-id",
+          {
+            "id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "1",
+            "deleted": false
+          }
+        ],
+        [
+          "pg-id",
+          {
+            "id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "mongo",
+          {
+            "_id": "2",
+            "deleted": false
+          }
+        ],
+        [
+          "batch",
+          [
+            {
+              "id": "1",
+              "title": "Draft",
+              "content": "first",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 0,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            },
+            {
+              "id": "2",
+              "title": "Published",
+              "content": "second",
+              "summary": null,
+              "categoryId": null,
+              "authorId": null,
+              "teamId": null,
+              "status": 1,
+              "tags": null,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "publishTime": null,
+              "createdAt": null,
+              "updatedAt": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "KG 开始建图：type=BUILD_BY_DOC_IDS, total=2"
+        ]
+      ],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic batch failure"
+      }
+    },
+    {
+      "recipe": {
+        "id": "unknown-bad-type",
+        "type": {
+          "toString": 1
+        },
+        "ids": []
+      },
+      "docs": [
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "1",
+          "title": "Draft",
+          "status": 0,
+          "content": "first",
+          "contentId": "1",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "2",
+          "title": "Published",
+          "status": 1,
+          "content": "second",
+          "contentId": "2",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "3",
+          "title": "Archived",
+          "status": 2,
+          "content": null,
+          "contentId": "3",
+          "deleted": false
+        },
+        {
+          "summary": null,
+          "categoryId": null,
+          "authorId": null,
+          "teamId": null,
+          "tags": null,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "publishTime": null,
+          "createdAt": null,
+          "updatedAt": null,
+          "id": "4",
+          "title": "Deleted",
+          "status": 1,
+          "content": "old",
+          "contentId": "4",
+          "deleted": true
+        }
+      ],
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    }
+  ]
+}

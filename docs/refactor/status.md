@@ -1,17 +1,21 @@
 # 当前重构状态
 
-## 2026-12-01 v5 映射（当前，优先于下方历史）
+## 2026-12-01 v5 最终验证（当前，优先于下方历史）
 
-**当前：v4 merged；v5 planned，正式映射独立审查通过，准备先行提交；尚未写v5代码或运行原版。** 活动工作树 `../knowledge-hub-fastapi-port`、分支v5；严格从最新已验收main `da60d315e888c7ba800b0b0fda9c9bcc1d051889` 创建。[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)已建立；映射提交/push及关联草稿PR尚未完成，实际HEAD先查Git。
+**当前：v4 merged；v5 verifying，先行映射905be97已提交push后才开始原采证/代码。** 活动工作树 `../knowledge-hub-fastapi-port`、分支v5；严格从最新已验收main `da60d315e888c7ba800b0b0fda9c9bcc1d051889` 创建。[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)、[草稿PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)，关联Closes #9。mapping exact head=`905be97f45cdc2552dd7c2e55e8b645baf717471`，实现准备推送，实际head以Git为准，不把映射SHA当实现指纹。
 
 - **移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成v1–v21、逐版Issue/PR/验收合并推送；不以小阶段结束停下来询问。D039只允许已确认PDF跨页共享图片挂起修复。
 - 固定源v5=`bb867d5e75d1c62d0d25243dd2f636492663b0fa`。入口：[规格](../versions/v5/spec.md)、[总映射](../versions/v5/source-mapping.md)、[发布/MQ](../versions/v5/publish-mq-mapping.md)、[抽取](../versions/v5/extraction-mapping.md)、[图谱](../versions/v5/graph-mapping.md)、[契约](../contracts/v5.md)、[计划](../superpowers/plans/2026-12-01-v5.md)。三路发布/KG消费/抽取/Neo4j，无新HTTP/PG-Mongo迁移/Outbox/任务表/独立worker/DLQ/业务重试/自动恢复；v1恢复保留但不重发新消息。
 - v4 [PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)已合并、Issue7 closed completed。最终资料head=`4f4808e7d0b091f5230bc38a4969111a59b201b3`，[最终CI46604702113](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113)/job142494411302 success：**1897 passed/0skip/93.23%/157.00秒**，14步骤全部成功；不是仅实现CI。merge/main=`da60d315e888c7ba800b0b0fda9c9bcc1d051889`，main/v4同树`40b058722065634f0a7154bb137d1cf556d6c90a`，两个远端分支均核对。
 - 原Python main已FF并恢复用户四文件为未暂存：status3+/1-、work-log6+、factory5+、lifespan6+；两个Python AST等于新main，study两hash不变，无暂存/冲突。保留新stash`f6b91ca4f461bae94c547ae1604deef9cc2dbcb6`、旧55fd15d3/b68897ea/f9236086及所有patch/完整备份。v4同步前patch SHA`8d4b1b9313d42331289f502608ce166671687b0517f7b3601f63183a52d644ad`；审计`.local/v4-user-restore-audit.json`。不要提交或删除用户资料/备份。
-- 当前所有权：A=graph-mapping、B=extraction-mapping、C=publish-mq-mapping；根=总表/规格/契约/计划/状态/导航与v4合并收口。交叉只读审查已通过：Graph一项M1（日期falsy→null）修正并独立复核关闭，其余C/I/M为0；18文档/203本地链接/3Python围栏及暂存diff检查通过。先提交映射再允许导出/安装/采证/代码。
-- 待采证：Node6.2 Neo4j driver消费/重试/Bolt参数与真实图副作用；Chat固定wire/schema两阶段解析/配置模型路由/期限；Nest新provider生命周期。源Neo4j latest需记录实际digest/server版本，原/Python独立新卷；模型只用loopback合成，不调用收费API。当前无v5Neo4j、无v5原构建/测试/依赖变更，不能把v4结果算作v5通过。
+- 当前所有权：A=Graph/Neo4j适配与原图证据/专用tests；B=Extraction/schema/structured_chat及原模型证据/专用tests；C=三路publisher/consumer/topology/orchestrator/document reader及所列旧fake测试；根=models/config/app/lifecycle/锁/compose/CI/E2E/CLI/公共文档。映射独审C0/I0/M0，Graph日期M1已修并独立关闭；18文档/203本地链接/3Python围栏通过。共享文件不并发改。
+- 固定v5已隔离原锁构建：46源/121编译，Node22.23.2/pnpm12.5.1，`.local/v5-source-build-manifest.json`记录Git LF与导出hash。新PG库knowledge_hub_legacy_v5、新Rabbit vhost legacy-v5/python-v5已建，原HTTP3106已运行（Node46844/launcher43472）。所有模型均loopback合成。原5场真实Nest hook已归档，三index并发init/close，关闭先于Rabbit；[运行依据](../versions/v5/lifecycle-evidence.md)。首启动器因PYTHONPATH缺失失败留日志，002成功。
+- Neo4j专用Compose kh-fastapi-v5-graph-test：原57687/57474、Python57688/57475，四新卷，digest`d8f4c156caa3af76499134947deb11d13042e471d9733060449f2a01eb7a248e`；两server/APOC实测2026.08.1。源latest没有历史部署版本，本轮不作该推断。两图数据面已交根，完整原/Python链路及CLI已运行；完整套件独占Python实例，勿并发图写入。Python锁neo4j6.2.0+pytz2026.6、uv90包，无无关升级。
+- 配置新增18RED→与旧配置97GREEN；app缺Graph真实RED后接三index与Extractor，接口暂缺第6参数造成中间4fail/4pass已保留，接口齐后新增取消/关闭故障及旧生命周期合计31passed/6.40秒。三个scope代码冻结，独审五项生产偏差及E2E消息断言缺口已全部修复/独立关闭，C0/I0/M0；尚未全套/包/CI验收。
 - 保留专用PG55432/Mongo57017/RustFS59000/Rabbit55672-admin55673/ES59200-59201；原v2 HTTP3102/3103、v3 3104、v4 3105及合成embedding58103按前版记录保留。v4正式CLI进程已停止。只操作本项目合成资源，不删共享索引/其他项目卷。
-- **下一步：独立审查并提交push v5映射，创建Closes #9草稿PR；随后固定源导出/原锁构建/记录新Neo4j实际版本，按原证据→RED→最小移植并行推进。** v5验收合并后自动进入v6，直到v21。
+- 原完整14步骤/20消息/5Chat已归档，PythonE2E2passed/15.64秒；其后增强type断言，完整套件覆盖。正式CLI002`.local/v5-cli-20261201_090926_193d87` PASS且独审：19HTTP/23消息/七admin、六存储/3Embedding+5Chat/37bytes对象保留/Graph0；130文件启动-ready-结束-current指纹`96e6345508d61ff53983e089c93a1e2877d9fe8140104e6c44d354725811c8f3`一致。正常shutdown，Windowslauncher exit3，四自有PID/三端口已停止。001仅采证GBK/UTF8等待失败，未改生产，证据/数据库保留，清理仅自有ID。
+- 发布scope701/0skip/94.84%及日志修正201，抽取143/96.77%，Graph原80+限定13复核，配置97/生命周期31均有真实日志，详见[验收](../versions/v5/acceptance.md)。41许可hash/原bytes、锁90包/版本0.5.0、CI七开关、两recipe原CRLF保护已独审通过；Ruff400/mypy163/离线锁通过。完整001为2400passed/1failed/0skip/93.14%/743.83秒，唯一EOF因Windows系统代理转502；已同授权环境证实NO_PROXY回环直连后原样通过，固定Node也返回原Connection error。生产/golden不改，README/CI仅测试环境设置NO_PROXY。完整002七真实switch直连复跑中，不能提前标通过。源码1560文件/Windows wheel167文件，121生产PY/41许可bytes+RECORD通过；155暂存/88原证据recipe许可字节通过。
+- **下一步：完成本地完整回归诊断/修正、源码与wheel及文档/字节审计，提交push后确认exact-head Linux CI，再PR合并。** v5验收合并后自动进入v6，直到v21；不要阶段性停下询问是否继续。
 
 ## 2026-12-01 v4 最终验证（当前，优先于下方历史）
 

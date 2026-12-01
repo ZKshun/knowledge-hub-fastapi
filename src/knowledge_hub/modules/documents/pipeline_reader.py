@@ -63,6 +63,41 @@ class PostgresMongoDocumentReader:
             updated_at=as_utc(row.updated_at),
         )
 
+    async def list_published_documents(self) -> list[PipelineDocument]:
+        query = select(DocumentRow).where(DocumentRow.deleted.is_(False), DocumentRow.status == 1)
+        async with self.postgres.sessions() as session:
+            rows = (await session.scalars(query)).all()
+        collection = self.collection.with_options(
+            codec_options=self.collection.codec_options.with_options(
+                datetime_conversion=DatetimeConversion.DATETIME_AUTO
+            )
+        )
+        documents = []
+        for row in rows:
+            content = await collection.find_one({"_id": ObjectId(row.content_id), "deleted": False})
+            body = content.get("content") if content is not None else None
+            documents.append(
+                PipelineDocument(
+                    id=DocumentId(str(row.id)),
+                    title=row.title,
+                    content=cast(JsonValue, body) if body is not None else "",
+                    summary=row.summary,
+                    category_id=optional_id(row.category_id),
+                    author_id=optional_id(row.author_id),
+                    team_id=optional_id(row.team_id),
+                    status=row.status,
+                    tags=row.tags,
+                    is_public=row.is_public,
+                    view_count=row.view_count,
+                    like_count=row.like_count,
+                    comment_count=row.comment_count,
+                    publish_time=as_utc(row.publish_time) if row.publish_time is not None else None,
+                    created_at=as_utc(row.created_at),
+                    updated_at=as_utc(row.updated_at),
+                )
+            )
+        return documents
+
 
 def _pg_parameter(value: JsonValue) -> str:
     """node-postgres prepareValue for the JSON shapes delivered by the consumer."""

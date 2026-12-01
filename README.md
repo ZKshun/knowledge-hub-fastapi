@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v4 发布/删除双管线与全文索引已通过 [PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8) 合并 main**，Issue7关闭，main与保留的v4远端同树。[最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113) **1897项通过、0跳过、覆盖93.23%**；本地1897项/92.56%、正式CLI及独立审查通过。详情见[v4验收](docs/versions/v4/acceptance.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)和[CLI验证](docs/versions/v4/cli-verification.md)。v5已从新main创建，正在先行映射实体关系抽取、KG消息与Neo4j，尚未实现或运行验证，见[v5规格](docs/versions/v5/spec.md)。下文旧版数值保留为历史记录。
+2026-12-01：**v4 已合并 main，v5 实体关系抽取、KG消息与Neo4j正在最终验证**。[PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)关联Issue9，先行映射提交905be97后才实施；分层原版差分及独立审查已完成，完整真实链路已重放，正式CLI和全套/CI验收结果见[v5验收](docs/versions/v5/acceptance.md)。本版尚未合并。学习入口为[v5讲义](docs/versions/v5/implementation-flow-report.md)、[规格](docs/versions/v5/spec.md)和[CLI记录](docs/versions/v5/cli-verification.md)。前版[v4最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113)为1897项/0跳过/93.23%，不作为v5验收结果；下文旧版数值保留为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -79,7 +79,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v2 正式启动、上传与三存储实测 | [CLI 验证与保留资源](docs/versions/v2/cli-verification.md)、[v2 规格](docs/versions/v2/spec.md) |
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
-| v5 KG消息、抽取与Neo4j（映射阶段） | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[计划](docs/superpowers/plans/2026-12-01-v5.md) |
+| v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
@@ -119,6 +119,7 @@ RUSTFS_BUCKET=$cliBucket
 RUSTFS_REGION=us-east-1
 RABBITMQ_ENABLED=false
 ELASTICSEARCH_ENABLED=false
+NEO4J_ENABLED=false
 EMBEDDING_API_KEY=synthetic-disabled-pipeline
 "@ | Set-Content $cliEnv -Encoding ascii
 uv run --locked --env-file $cliEnv alembic upgrade head
@@ -129,7 +130,7 @@ uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 
 `CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
 
-上传/CRUD六项为：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。v3另新增`PUT /documents/{id}/publish`，v4仍共七项；上面关闭MQ的演示不会生成索引。启用v4管线后，PUT发布并行投递RAG与全文快照，DELETE正常完成后投递两路清理；create、upload、PATCH（含归档）不触发索引。HTTP成功不承诺两索引都成功，快照/失败/乱序边界见[v4契约](docs/contracts/v4.md)。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
+上传/CRUD六项为：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。v3另新增`PUT /documents/{id}/publish`，v5仍共七项；上面关闭MQ的演示不会生成索引。v5在RAG与Search之外增加KG第三路：PUT发布分别投递三条消息，DELETE正常完成后投递三路清理；create、upload、PATCH（含归档）不触发索引。KG按消费时的库内容分块、调用结构化模型、写Neo4j；Search使用发布时快照。HTTP成功不承诺三索引都成功，失败/乱序边界见[v5契约](docs/contracts/v5.md)。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
 
 ```powershell
 curl.exe -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse
@@ -150,20 +151,26 @@ RustFS使用S3 path style；`RUSTFS_PUBLIC_URL`为空时使用endpoint，返回U
 uv run --locked ruff format --check .
 uv run --locked ruff check .
 uv run --locked mypy src scripts migrations tests/contract/comparison.py
+$env:NO_PROXY='127.0.0.1,localhost'
 $env:KH_RUN_STORAGE_DB_TESTS='1'
 $env:KH_RUN_LEGACY_DB_TESTS='1'
 $env:KH_RUN_OBJECT_STORAGE_TESTS='1'
 $env:KH_RUN_MQ_TESTS='1'
 $env:KH_RUN_VECTOR_ES_TESTS='1'
 $env:KH_RUN_PIPELINE_TESTS='1'
+$env:KH_RUN_GRAPH_NEO4J_TESTS='1'
 $env:KH_MQ_MANAGEMENT_USER='kh_pipeline'
 $env:KH_MQ_MANAGEMENT_PASSWORD='local-pipeline-contract-only'
 docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml up -d --wait --wait-timeout 240 rabbitmq elasticsearch-python
+docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml up -d --wait --wait-timeout 240 neo4j-python
 uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
+docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml stop
 docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml stop
 docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml stop
 ```
 
-Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`，先建父目录。前三个开关启用真实应用双库、原版双库探针、真实RustFS，后三个启用RabbitMQ、ES及完整管线；MQ凭据仅属于专用合成测试broker。缺少服务或开关造成的跳过不能算完整v3验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1及v2证据均已版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)和[v2基线](docs/versions/v2/contract-baseline.md)；v3分层证据位于`tests/fixtures/contracts/v3/`，范围见[v3验收](docs/versions/v3/acceptance.md)。
+Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`及`-o cache_dir=.local/pytest-caches/<标识>`，先建父目录。七个开关分别启用真实应用双库、原版双库探针、RustFS、RabbitMQ、ES、完整管线和Neo4j；MQ凭据仅属于专用合成测试broker。模型全部由loopback合成服务响应，不使用付费模型。缺少服务或开关造成的跳过不能算完整验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1–v5证据均在`tests/fixtures/contracts/`版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)、[v2基线](docs/versions/v2/contract-baseline.md)及各版验收。
+
+测试进程明确设置`NO_PROXY=127.0.0.1,localhost`，避免Windows系统代理将合成断链转换成502；这不修改生产网络设置。
 
 JSON与URL编码表单的展开正文上限是100KB；兼容gzip/deflate/br及UTF-8/16/32，失败按原400/413/415返回。上传multipart使用独立的文件/字段限制，不受100KB正文门禁替代。请求日志只记录ID、方法、状态、耗时和异常类型。配置名称与占位示例见[.env.example](.env.example)，不会隐式读取本地.env；每个活动进程须共享相同Snowflake epoch，时间回拨或单毫秒超过4096个ID时明确失败，见[Task2报告](docs/versions/v1/task-2-report.md)。

@@ -1,0 +1,3015 @@
+{
+  "sourceCommit": "bb867d5e75d1c62d0d25243dd2f636492663b0fa",
+  "node": "v22.23.2",
+  "source": {
+    "dist/pipeline/extraction.service.js": "4a7c6c209a44f5844cd43c44dfbcf606026d8b57377c71e572bcce9c24d89e3c"
+  },
+  "recipes": {
+    "extraction_supplement.cjs": "dc8b724d0feafb1f0071233674f5885ad747cd85e3613ff71fa4ad50f3d7100c",
+    "extraction_cases.cjs": "fae52f489829d1d320f8be40e64cc1888d250e86a5dcf3355db354af4e63cc0f"
+  },
+  "observations": [
+    {
+      "recipe": {
+        "name": "responses-function",
+        "config": {
+          "MODEL_NAME": "gpt-4-codex"
+        },
+        "responseOutput": [
+          {
+            "id": "fc_synthetic",
+            "type": "function_call",
+            "call_id": "call_0",
+            "name": "extract_knowledge_graph",
+            "arguments": "{\"entities\":[{\"name\":\"A\"}],\"relations\":[]}"
+          }
+        ]
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"gpt-4-codex\",\"temperature\":0.1,\"stream\":false,\"tools\":[{\"type\":\"function\",\"name\":\"extract_knowledge_graph\",\"parameters\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"别名\"}},\"required\":[\"name\"],\"additionalProperties\":false},\"description\":\"实体列表\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false},\"description\":\"关系列表\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"strict\":null}],\"tool_choice\":{\"type\":\"function\",\"name\":\"extract_knowledge_graph\"},\"text\":{}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "gpt-4-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "tools": [
+              {
+                "type": "function",
+                "name": "extract_knowledge_graph",
+                "parameters": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "别名"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "实体列表"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "关系列表"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "strict": null
+              }
+            ],
+            "tool_choice": {
+              "type": "function",
+              "name": "extract_knowledge_graph"
+            },
+            "text": {}
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"gpt-4-codex\",\"output\":[{\"id\":\"fc_synthetic\",\"type\":\"function_call\",\"call_id\":\"call_0\",\"name\":\"extract_knowledge_graph\",\"arguments\":\"{\\\"entities\\\":[{\\\"name\\\":\\\"A\\\"}],\\\"relations\\\":[]}\"}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=106ms, chars=12, entities=1"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [
+            {
+              "name": "A",
+              "type": "CONCEPT",
+              "description": "",
+              "aliases": []
+            }
+          ],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-function-wrong",
+        "config": {
+          "MODEL_NAME": "gpt-4-codex"
+        },
+        "responseOutput": [
+          {
+            "id": "fc_synthetic",
+            "type": "function_call",
+            "call_id": "call_0",
+            "name": "wrong",
+            "arguments": "{\"entities\":[{\"name\":\"A\"}],\"relations\":[]}"
+          }
+        ]
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"gpt-4-codex\",\"temperature\":0.1,\"stream\":false,\"tools\":[{\"type\":\"function\",\"name\":\"extract_knowledge_graph\",\"parameters\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"别名\"}},\"required\":[\"name\"],\"additionalProperties\":false},\"description\":\"实体列表\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false},\"description\":\"关系列表\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"strict\":null}],\"tool_choice\":{\"type\":\"function\",\"name\":\"extract_knowledge_graph\"},\"text\":{}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "gpt-4-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "tools": [
+              {
+                "type": "function",
+                "name": "extract_knowledge_graph",
+                "parameters": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "别名"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "实体列表"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "关系列表"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "strict": null
+              }
+            ],
+            "tool_choice": {
+              "type": "function",
+              "name": "extract_knowledge_graph"
+            },
+            "text": {}
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"gpt-4-codex\",\"output\":[{\"id\":\"fc_synthetic\",\"type\":\"function_call\",\"call_id\":\"call_0\",\"name\":\"wrong\",\"arguments\":\"{\\\"entities\\\":[{\\\"name\\\":\\\"A\\\"}],\\\"relations\\\":[]}\"}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'entities')"
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-function-bad",
+        "config": {
+          "MODEL_NAME": "gpt-4-codex"
+        },
+        "responseOutput": [
+          {
+            "id": "fc_synthetic",
+            "type": "function_call",
+            "call_id": "call_0",
+            "name": "extract_knowledge_graph",
+            "arguments": "{"
+          }
+        ]
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"gpt-4-codex\",\"temperature\":0.1,\"stream\":false,\"tools\":[{\"type\":\"function\",\"name\":\"extract_knowledge_graph\",\"parameters\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"别名\"}},\"required\":[\"name\"],\"additionalProperties\":false},\"description\":\"实体列表\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false},\"description\":\"关系列表\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"strict\":null}],\"tool_choice\":{\"type\":\"function\",\"name\":\"extract_knowledge_graph\"},\"text\":{}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "gpt-4-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "tools": [
+              {
+                "type": "function",
+                "name": "extract_knowledge_graph",
+                "parameters": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "别名"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "实体列表"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "关系列表"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "strict": null
+              }
+            ],
+            "tool_choice": {
+              "type": "function",
+              "name": "extract_knowledge_graph"
+            },
+            "text": {}
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"gpt-4-codex\",\"output\":[{\"id\":\"fc_synthetic\",\"type\":\"function_call\",\"call_id\":\"call_0\",\"name\":\"extract_knowledge_graph\",\"arguments\":\"{\"}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'entities')"
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-primitive-0",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": false
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"false\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=23ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-primitive-1",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": 0
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"0\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=18ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-primitive-2",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": "a"
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"\\\"a\\\"\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=14ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-primitive-3",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": []
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"[]\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=23ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-primitive-4",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": {
+          "entities": "AB",
+          "relations": []
+        }
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"{\\\"entities\\\":\\\"AB\\\",\\\"relations\\\":[]}\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=16ms, chars=12, entities=2"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-primitive-5",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": {
+          "entities": [
+            {
+              "name": "A"
+            }
+          ],
+          "relations": [
+            null
+          ]
+        }
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"{\\\"entities\\\":[{\\\"name\\\":\\\"A\\\"}],\\\"relations\\\":[null]}\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=18ms, chars=12, entities=1"
+      ],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'source')"
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-entity-length",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "output": {
+          "entities": {
+            "length": "synthetic"
+          },
+          "relations": []
+        }
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"resp_synthetic\",\"object\":\"response\",\"created_at\":0,\"status\":\"completed\",\"model\":\"fixture-codex\",\"output\":[{\"id\":\"msg_synthetic\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"{\\\"entities\\\":{\\\"length\\\":\\\"synthetic\\\"},\\\"relations\\\":[]}\",\"annotations\":[]}]}],\"usage\":{\"input_tokens\":1,\"output_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=11ms, chars=12, entities=synthetic"
+      ],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "(parsed.entities ?? []).slice is not a function or its return value is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "name": "responses-error",
+        "config": {
+          "MODEL_NAME": "fixture-codex"
+        },
+        "rawResponse": {
+          "output": [],
+          "error": {
+            "code": "synthetic_code",
+            "message": "synthetic response failure"
+          }
+        }
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/responses",
+          "raw": "{\"input\":[{\"type\":\"message\",\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"type\":\"message\",\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}],\"model\":\"fixture-codex\",\"temperature\":0.1,\"stream\":false,\"text\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"},\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true}}}",
+          "body": {
+            "input": [
+              {
+                "type": "message",
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "type": "message",
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ],
+            "model": "fixture-codex",
+            "temperature": 0.1,
+            "stream": false,
+            "text": {
+              "format": {
+                "type": "json_schema",
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                },
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true
+              }
+            }
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"output\":[],\"error\":{\"code\":\"synthetic_code\",\"message\":\"synthetic response failure\"}}"
+        }
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "synthetic_code",
+        "message": "synthetic response failure"
+      }
+    },
+    {
+      "recipe": {
+        "name": "choices-missing",
+        "rawResponse": {
+          "id": "x"
+        }
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"x\"}"
+        }
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'map')"
+      }
+    },
+    {
+      "recipe": {
+        "name": "choice-message-missing",
+        "rawResponse": {
+          "choices": [
+            {
+              "index": 0,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"choices\":[{\"index\":0,\"finish_reason\":\"stop\"}]}"
+        }
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'tool_calls')"
+      }
+    },
+    {
+      "recipe": {
+        "name": "schema-overflow",
+        "text": "{\"entities\":[{\"name\":\"A\"}],\"relations\":[{\"source\":\"A\",\"target\":\"A\",\"weight\":1e309}]}"
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"chatcmpl-synthetic\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"entities\\\":[{\\\"name\\\":\\\"A\\\"}],\\\"relations\\\":[{\\\"source\\\":\\\"A\\\",\\\"target\\\":\\\"A\\\",\\\"weight\\\":1e309}]}\",\"refusal\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "$ZodError",
+        "message": "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"received\": \"Infinity\",\n    \"path\": [\n      \"relations\",\n      0,\n      \"weight\"\n    ],\n    \"message\": \"Invalid input: expected number, received number\"\n  }\n]"
+      }
+    },
+    {
+      "recipe": {
+        "name": "base-suffix-0",
+        "baseSuffix": "/"
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"chatcmpl-synthetic\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"entities\\\":[],\\\"relations\\\":[]}\",\"refusal\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=10ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "base-suffix-1",
+        "baseSuffix": "?q=fixture"
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1?q=fixture%2Fchat%2Fcompletions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"chatcmpl-synthetic\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"entities\\\":[],\\\"relations\\\":[]}\",\"refusal\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=13ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "base-suffix-2",
+        "baseSuffix": "#fragment"
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"chatcmpl-synthetic\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"entities\\\":[],\\\"relations\\\":[]}\",\"refusal\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=11ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "base-suffix-3",
+        "baseSuffix": " "
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1%20/chat/completions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"chatcmpl-synthetic\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"entities\\\":[],\\\"relations\\\":[]}\",\"refusal\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=8ms, chars=12, entities=0"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [],
+          "relations": []
+        }
+      }
+    },
+    {
+      "recipe": {
+        "name": "refusal-newline",
+        "refusal": "synthetic",
+        "text": "{\"entities\":[{\"name\":\"a\nb\"}],\"relations\":[]}"
+      },
+      "wire": [
+        {
+          "method": "POST",
+          "path": "/v1/chat/completions",
+          "raw": "{\"model\":\"qwen-plus\",\"temperature\":0.1,\"stream\":false,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"description\":\"从文档片段抽取的知识实体与关系\",\"name\":\"extract_knowledge_graph\",\"strict\":true,\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"entities\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"description\":\"文中原文实体名\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"实体类型\",\"title\":\"extract_knowledge_graph\"},\"description\":{\"type\":\"string\",\"description\":\"简短描述，可空\",\"title\":\"extract_knowledge_graph\"},\"aliases\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"title\":\"extract_knowledge_graph\"},\"description\":\"别名\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"name\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"实体列表\",\"title\":\"extract_knowledge_graph\"},\"relations\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"source\":{\"type\":\"string\",\"description\":\"起点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"target\":{\"type\":\"string\",\"description\":\"终点实体 name，必须是已抽取实体\",\"title\":\"extract_knowledge_graph\"},\"relation\":{\"type\":\"string\",\"description\":\"关系类型，字段名必须是 relation\",\"title\":\"extract_knowledge_graph\"},\"type\":{\"type\":\"string\",\"description\":\"兼容：模型误把关系类型写成 type 时读取\",\"title\":\"extract_knowledge_graph\"},\"weight\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1,\"description\":\"置信度 0-1\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"source\",\"target\"],\"additionalProperties\":false,\"title\":\"extract_knowledge_graph\"},\"description\":\"关系列表\",\"title\":\"extract_knowledge_graph\"}},\"required\":[\"entities\",\"relations\"],\"additionalProperties\":false,\"description\":\"从文档片段抽取的知识实体与关系\",\"title\":\"extract_knowledge_graph\"}}},\"messages\":[{\"role\":\"system\",\"content\":\"你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\\n\\n## 抽取规则\\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\\n3. 实体名使用文中原文；别名放入 aliases\\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\\n5. 每个片段最多 12 个实体、15 个关系\\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\\n\\n## 实体类型\\n- PERSON: 人物、角色（如 张三、审核员）\\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\\n- DOCUMENT: 文档、规范（如 《员工手册》）\\n- PROCESS: 流程、活动（如 入职流程、发布流程）\\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\\n- LOCATION: 地点（如 北京、会议室 A）\\n- TIME: 时间、周期（如 2026-Q1、每周一）\\n- POLICY: 政策、制度条款\\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\\n\\n## 关系类型\\n- HAS_PART: 组成、包含\\n- BELONGS_TO: 归属\\n- RELATED_TO: 泛关联（兜底）\\n- DEFINES: 定义、解释\\n- REQUIRES: 前置条件、依赖\\n- USES: 使用\\n- RESPONSIBLE_FOR: 负责\\n- PARTICIPATES_IN: 参与\\n- LOCATED_IN: 位于\\n- OCCURS_AT: 发生于（时间）\\n- CAUSES: 导致、因果\\n- CONFLICTS_WITH: 冲突、例外\\n\\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\\n{\\\"entities\\\":[{\\\"name\\\":\\\"财务部\\\",\\\"type\\\":\\\"ORGANIZATION\\\",\\\"description\\\":\\\"\\\",\\\"aliases\\\":[]}],\\\"relations\\\":[{\\\"source\\\":\\\"财务部\\\",\\\"target\\\":\\\"差旅报销\\\",\\\"relation\\\":\\\"RESPONSIBLE_FOR\\\",\\\"weight\\\":0.8}]}\"},{\"role\":\"user\",\"content\":\"文档标题: 合成制度\\n章节: 无\\n\\n内容:\\n合成财务部负责差旅报销。\"}]}",
+          "body": {
+            "model": "qwen-plus",
+            "temperature": 0.1,
+            "stream": false,
+            "response_format": {
+              "type": "json_schema",
+              "json_schema": {
+                "description": "从文档片段抽取的知识实体与关系",
+                "name": "extract_knowledge_graph",
+                "strict": true,
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "entities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "文中原文实体名",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "实体类型",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "简短描述，可空",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "aliases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "title": "extract_knowledge_graph"
+                            },
+                            "description": "别名",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "实体列表",
+                      "title": "extract_knowledge_graph"
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "起点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "target": {
+                            "type": "string",
+                            "description": "终点实体 name，必须是已抽取实体",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "relation": {
+                            "type": "string",
+                            "description": "关系类型，字段名必须是 relation",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "兼容：模型误把关系类型写成 type 时读取",
+                            "title": "extract_knowledge_graph"
+                          },
+                          "weight": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "置信度 0-1",
+                            "title": "extract_knowledge_graph"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "title": "extract_knowledge_graph"
+                      },
+                      "description": "关系列表",
+                      "title": "extract_knowledge_graph"
+                    }
+                  },
+                  "required": [
+                    "entities",
+                    "relations"
+                  ],
+                  "additionalProperties": false,
+                  "description": "从文档片段抽取的知识实体与关系",
+                  "title": "extract_knowledge_graph"
+                }
+              }
+            },
+            "messages": [
+              {
+                "role": "system",
+                "content": "你是知识图谱构建专家。请严格从文档片段中抽取知识实体和关系。\n\n## 抽取规则\n1. 只抽取文中明确提到的、有实际意义的实体，不要臆测\n2. 不要抽取过于泛化的词（如「系统」「功能」「数据」「问题」）\n3. 实体名使用文中原文；别名放入 aliases\n4. 关系必须有文中依据（同句或相邻句），且 source/target 必须是已抽取实体的 name\n5. 每个片段最多 12 个实体、15 个关系\n6. 无法归类时用实体类型 CONCEPT、关系类型 RELATED_TO\n\n## 实体类型\n- PERSON: 人物、角色（如 张三、审核员）\n- ORGANIZATION: 组织、部门（如 研发中心、财务部）\n- CONCEPT: 术语、概念（如 分布式事务、试用期）\n- DOCUMENT: 文档、规范（如 《员工手册》）\n- PROCESS: 流程、活动（如 入职流程、发布流程）\n- PRODUCT: 产品、系统（如 知识库、CRM、Redis）\n- LOCATION: 地点（如 北京、会议室 A）\n- TIME: 时间、周期（如 2026-Q1、每周一）\n- POLICY: 政策、制度条款\n- RESOURCE: 文件、工具、设备（如 Docker、培训课件）\n\n## 关系类型\n- HAS_PART: 组成、包含\n- BELONGS_TO: 归属\n- RELATED_TO: 泛关联（兜底）\n- DEFINES: 定义、解释\n- REQUIRES: 前置条件、依赖\n- USES: 使用\n- RESPONSIBLE_FOR: 负责\n- PARTICIPATES_IN: 参与\n- LOCATED_IN: 位于\n- OCCURS_AT: 发生于（时间）\n- CAUSES: 导致、因果\n- CONFLICTS_WITH: 冲突、例外\n\n只返回 JSON，不要 markdown 或其它说明。关系对象的字段名是 relation（不要写成 type）。示例：\n{\"entities\":[{\"name\":\"财务部\",\"type\":\"ORGANIZATION\",\"description\":\"\",\"aliases\":[]}],\"relations\":[{\"source\":\"财务部\",\"target\":\"差旅报销\",\"relation\":\"RESPONSIBLE_FOR\",\"weight\":0.8}]}"
+              },
+              {
+                "role": "user",
+                "content": "文档标题: 合成制度\n章节: 无\n\n内容:\n合成财务部负责差旅报销。"
+              }
+            ]
+          },
+          "headers": {
+            "authorization": "Bearer synthetic-local-key",
+            "content-type": "application/json",
+            "x-stainless-helper-method": "chat.completions.parse"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "raw": "{\"id\":\"chatcmpl-synthetic\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"qwen-plus\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"entities\\\":[{\\\"name\\\":\\\"a\\nb\\\"}],\\\"relations\\\":[]}\",\"refusal\":\"synthetic\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1,\"completion_tokens\":1,\"total_tokens\":2}}"
+        }
+      ],
+      "logs": [
+        "KG 抽取完成：title=合成制度, elapsed=7ms, chars=12, entities=1"
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "entities": [
+            {
+              "name": "a\nb",
+              "type": "CONCEPT",
+              "description": "",
+              "aliases": []
+            }
+          ],
+          "relations": []
+        }
+      }
+    }
+  ]
+}

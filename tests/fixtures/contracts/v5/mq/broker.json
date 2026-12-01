@@ -1,0 +1,973 @@
+{
+  "vhost": "mq-probe-v5-original-1796114584143",
+  "topology": [
+    {
+      "source": "kg.graph.exchange",
+      "destination": "kh.kg.graph.queue",
+      "routing_key": "kg.graph.build.by_ids"
+    },
+    {
+      "source": "kg.graph.exchange",
+      "destination": "kh.kg.graph.queue",
+      "routing_key": "kg.graph.delete"
+    },
+    {
+      "source": "rag.reindex.exchange",
+      "destination": "kh.rag.reindex.queue",
+      "routing_key": "rag.reindex.by_ids"
+    },
+    {
+      "source": "rag.reindex.exchange",
+      "destination": "kh.rag.reindex.queue",
+      "routing_key": "rag.reindex.delete"
+    },
+    {
+      "source": "search.index.exchange",
+      "destination": "kh.search.index.queue",
+      "routing_key": "search.index.delete"
+    },
+    {
+      "source": "search.index.exchange",
+      "destination": "kh.search.index.queue",
+      "routing_key": "search.index.document"
+    }
+  ],
+  "observations": [
+    {
+      "id": "by-ids",
+      "value": {
+        "type": "BUILD_BY_DOC_IDS",
+        "documentIds": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "bodyHex": "7b2274797065223a224255494c445f42595f444f435f494453222c22646f63756d656e74496473223a5b2231222c2232222c2231225d7d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "batch",
+          [
+            [
+              "1",
+              0
+            ],
+            [
+              "2",
+              1
+            ],
+            [
+              "1",
+              0
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "all-ignores-ids",
+      "value": {
+        "type": "BUILD_ALL",
+        "documentIds": {
+          "length": {
+            "toString": 1
+          }
+        }
+      },
+      "bodyHex": "7b2274797065223a224255494c445f414c4c222c22646f63756d656e74496473223a7b226c656e677468223a7b22746f537472696e67223a317d7d7d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "trace": [
+        [
+          "all-pg"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "batch",
+          [
+            [
+              "2",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "delete",
+      "value": {
+        "type": "DELETE_BY_DOC_IDS",
+        "documentIds": [
+          "1",
+          "2"
+        ]
+      },
+      "bodyHex": "7b2274797065223a2244454c4554455f42595f444f435f494453222c22646f63756d656e74496473223a5b2231222c2232225d7d",
+      "routingKey": "kg.graph.delete",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "trace": [
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "delete",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "value": {
+        "type": "BUILD_BY_DOC_IDS",
+        "documentIds": []
+      },
+      "bodyHex": "7b2274797065223a224255494c445f42595f444f435f494453222c22646f63756d656e74496473223a5b5d7d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "trace": []
+    },
+    {
+      "id": "unknown",
+      "value": {
+        "type": "UNKNOWN"
+      },
+      "bodyHex": "7b2274797065223a22554e4b4e4f574e227d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 80,
+        "flags": 0
+      },
+      "trace": []
+    },
+    {
+      "id": "load-failure",
+      "value": {
+        "type": "BUILD_BY_DOC_IDS",
+        "documentIds": [
+          "1",
+          "2"
+        ]
+      },
+      "failure": "load",
+      "bodyHex": "7b2274797065223a224255494c445f42595f444f435f494453222c22646f63756d656e74496473223a5b2231222c2232225d7d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "batch-failure",
+      "value": {
+        "type": "BUILD_ALL"
+      },
+      "failure": "batch",
+      "bodyHex": "7b2274797065223a224255494c445f414c4c227d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": [
+        [
+          "all-pg"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "batch",
+          [
+            [
+              "2",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "delete-failure",
+      "value": {
+        "type": "DELETE_BY_DOC_IDS",
+        "documentIds": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "failure": "delete",
+      "bodyHex": "7b2274797065223a2244454c4554455f42595f444f435f494453222c22646f63756d656e74496473223a5b2231222c2232222c2233225d7d",
+      "routingKey": "kg.graph.delete",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": [
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "delete",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "bad-log",
+      "value": {
+        "type": {
+          "toString": 1
+        }
+      },
+      "bodyHex": "7b2274797065223a7b22746f537472696e67223a317d7d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": []
+    },
+    {
+      "id": "bad-length",
+      "value": {
+        "type": "BUILD_BY_DOC_IDS",
+        "documentIds": {
+          "length": 1
+        }
+      },
+      "bodyHex": "7b2274797065223a224255494c445f42595f444f435f494453222c22646f63756d656e74496473223a7b226c656e677468223a317d7d",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": []
+    },
+    {
+      "id": "null-root",
+      "body": "null",
+      "bodyHex": "6e756c6c",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": []
+    },
+    {
+      "id": "bad-json",
+      "body": "{",
+      "bodyHex": "7b",
+      "routingKey": "kg.graph.build.by_ids",
+      "terminal": {
+        "methodId": 120,
+        "flags": 0
+      },
+      "trace": []
+    }
+  ],
+  "concurrency": {
+    "startsBeforeRelease": [
+      "rag",
+      "search",
+      "kg1",
+      "kg2"
+    ],
+    "finishesBeforeRelease": []
+  },
+  "methods": [
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 118,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 123
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 127
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 128
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 130
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 132
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 140
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 142
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 182
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 184
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 201
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 202
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 208
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 210
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 215
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 216
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 226
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 227
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 235
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 236
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 243
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 243
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 249
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 250
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 262
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 263
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 268
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 268
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 275
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 276
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 281
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 282
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 285
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 285
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 287
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 346
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 349,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 355
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 357,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 363
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 364,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 371
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 372,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 377
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 378,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 383
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 385,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 388
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 389,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 394
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 395,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 402
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 404,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 408
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 410,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 414
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 415,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 422
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 422,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 40,
+      "atMs": 427
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 41,
+      "atMs": 432
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 450,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 453
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 456
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 457
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 459
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 459
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 461
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 462
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 464
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 465
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 467
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 468
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 469
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 470
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 471
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 472
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 473
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 474
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 476
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 477
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 478
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 479
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 480
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 481
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 483
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 483
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 486
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 486
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 489
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 489
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 491
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 492
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 494
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 494
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 496
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 500
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 501
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 501
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 501
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 512,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 512,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 512,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 512,
+      "flags": 0
+    }
+  ]
+}

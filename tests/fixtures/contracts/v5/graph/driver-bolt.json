@@ -1,0 +1,127 @@
+{
+  "protocol": "5.7",
+  "observations": [
+    {
+      "scenario": "normal",
+      "runs": 1,
+      "pulls": 1,
+      "trace": [
+        "RESULT_RETURNED",
+        "RUN:1",
+        "PULL:1",
+        "SUMMARY",
+        "AWAIT_COMPLETED"
+      ],
+      "outcome": {
+        "kind": "success"
+      }
+    },
+    {
+      "scenario": "run_idempotent_once",
+      "runs": 2,
+      "pulls": 1,
+      "trace": [
+        "RESULT_RETURNED",
+        "RUN:1",
+        "RESET",
+        "RUN:2",
+        "PULL:1",
+        "SUMMARY",
+        "AWAIT_COMPLETED"
+      ],
+      "outcome": {
+        "kind": "success"
+      }
+    },
+    {
+      "scenario": "run_idempotent_twice",
+      "runs": 2,
+      "pulls": 0,
+      "trace": [
+        "RESULT_RETURNED",
+        "RUN:1",
+        "RESET",
+        "RUN:2",
+        "RESET"
+      ],
+      "outcome": {
+        "kind": "error",
+        "name": "Neo4jError",
+        "code": "N/A",
+        "message": "synthetic graph unavailable",
+        "diagnostic": {
+          "OPERATION": "",
+          "OPERATION_CODE": "0",
+          "CURRENT_SCHEMA": "/",
+          "_idempotent": true
+        }
+      }
+    },
+    {
+      "scenario": "run_not_idempotent",
+      "runs": 1,
+      "pulls": 0,
+      "trace": [
+        "RESULT_RETURNED",
+        "RUN:1",
+        "RESET"
+      ],
+      "outcome": {
+        "kind": "error",
+        "name": "Neo4jError",
+        "code": "N/A",
+        "message": "synthetic graph unavailable",
+        "diagnostic": {
+          "OPERATION": "",
+          "OPERATION_CODE": "0",
+          "CURRENT_SCHEMA": "/",
+          "_idempotent": false
+        }
+      }
+    },
+    {
+      "scenario": "pull_idempotent",
+      "runs": 1,
+      "pulls": 1,
+      "trace": [
+        "RESULT_RETURNED",
+        "RUN:1",
+        "PULL:1",
+        "RESET"
+      ],
+      "outcome": {
+        "kind": "error",
+        "name": "Neo4jError",
+        "code": "N/A",
+        "message": "synthetic graph unavailable",
+        "diagnostic": {
+          "OPERATION": "",
+          "OPERATION_CODE": "0",
+          "CURRENT_SCHEMA": "/",
+          "_idempotent": true
+        }
+      }
+    },
+    {
+      "scenario": "drop_run",
+      "runs": 1,
+      "pulls": 1,
+      "trace": [
+        "RESULT_RETURNED",
+        "RUN:1",
+        "PULL:1"
+      ],
+      "outcome": {
+        "kind": "error",
+        "name": "Neo4jError",
+        "code": "ServiceUnavailable",
+        "message": "Connection was closed by server",
+        "diagnostic": {
+          "OPERATION": "",
+          "OPERATION_CODE": "0",
+          "CURRENT_SCHEMA": "/"
+        }
+      }
+    }
+  ]
+}

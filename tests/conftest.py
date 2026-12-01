@@ -9,10 +9,12 @@ __all__ = ["databases", "storage"]
 def isolate_prior_version_pipeline(
     request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """V1/v2 contracts explicitly disable new external resources, keeping production defaults."""
+    """Historical contracts disable later external services, keeping production defaults."""
     path = request.node.path.as_posix()
+    if not request.node.path.name.startswith("test_v5"):
+        monkeypatch.setenv("NEO4J_ENABLED", "false")
     if "/pipeline/" in path or request.node.path.name.startswith(
-        ("test_v3", "test_v4", "test_pipeline")
+        ("test_v3", "test_v4", "test_v5", "test_pipeline")
     ):
         return
     monkeypatch.setenv("RABBITMQ_ENABLED", "false")

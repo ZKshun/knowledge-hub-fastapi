@@ -1,0 +1,344 @@
+{
+  "source_commit": "bb867d5e75d1c62d0d25243dd2f636492663b0fa",
+  "source_build_manifest_sha256": "996534ac211610df6291670c9b8046d667e54971e71bd7a9971bc514e2856266",
+  "recipe_sha256": "cce38f3b4dfeac2bb90e44f5cf97e8da11cfda7e4bcf23305d7d1b00d1736dd8",
+  "scope": "Real original Nest AppModule, PostgreSQL/MongoDB/Neo4j connections; controlled ES HTTP; RabbitMQ/RustFS disabled. No graph writes or model calls. Hook wrappers record and delegate.",
+  "scenarios": [
+    {
+      "name": "all-ready",
+      "enabled": true,
+      "fail_path": null,
+      "graph_available": true,
+      "available": {
+        "vector": true,
+        "search": true,
+        "graph": true,
+        "extraction": true
+      },
+      "events": [
+        "register:kh.rag.reindex.queue",
+        "register:kh.search.index.queue",
+        "register:kh.kg.graph.queue",
+        "app.created",
+        "rabbit.onModuleInit.start",
+        "rabbit.onModuleInit.end",
+        "storage.onModuleInit.start",
+        "storage.onModuleInit.end",
+        "vector.onModuleInit.start",
+        "search.onModuleInit.start",
+        "graph.onModuleInit.start",
+        "graph.onModuleInit.end",
+        "vector.onModuleInit.end",
+        "search.onModuleInit.end",
+        "app.ready",
+        "operations.done",
+        "vector.onModuleDestroy.start",
+        "search.onModuleDestroy.start",
+        "graph.onModuleDestroy.start",
+        "search.onModuleDestroy.end",
+        "vector.onModuleDestroy.end",
+        "graph.onModuleDestroy.end",
+        "rabbit.onModuleDestroy.start",
+        "rabbit.onModuleDestroy.end",
+        "app.closed"
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_chunk",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_document",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "POST",
+          "path": "/kh_chunk/_delete_by_query?refresh=true",
+          "body": "{\"query\":{\"term\":{\"document_id\":\"v5-lifecycle-all-ready\"}}}",
+          "sha256": "0d4fbf6e285014c51400a0c159701f2a98d0c9e210df303b8d3b56ad0ab2f136"
+        },
+        {
+          "method": "PUT",
+          "path": "/kh_document/_doc/v5-lifecycle-all-ready?refresh=true",
+          "body": "{\"id\":\"v5-lifecycle-all-ready\",\"title\":\"all-ready\",\"indexedAt\":\"2026-12-01T08:41:02.249Z\"}",
+          "sha256": "2163c37f3fbd1dd0ccf818fb3a7d1419f160d4c64703e64993c9162188fb26d8"
+        }
+      ]
+    },
+    {
+      "name": "vector-unavailable",
+      "enabled": true,
+      "fail_path": "/kh_chunk",
+      "graph_available": true,
+      "available": {
+        "vector": false,
+        "search": true,
+        "graph": true,
+        "extraction": true
+      },
+      "events": [
+        "register:kh.rag.reindex.queue",
+        "register:kh.search.index.queue",
+        "register:kh.kg.graph.queue",
+        "app.created",
+        "rabbit.onModuleInit.start",
+        "rabbit.onModuleInit.end",
+        "storage.onModuleInit.start",
+        "storage.onModuleInit.end",
+        "vector.onModuleInit.start",
+        "search.onModuleInit.start",
+        "graph.onModuleInit.start",
+        "graph.onModuleInit.end",
+        "vector.onModuleInit.end",
+        "search.onModuleInit.end",
+        "app.ready",
+        "operations.done",
+        "vector.onModuleDestroy.start",
+        "search.onModuleDestroy.start",
+        "graph.onModuleDestroy.start",
+        "vector.onModuleDestroy.end",
+        "search.onModuleDestroy.end",
+        "graph.onModuleDestroy.end",
+        "rabbit.onModuleDestroy.start",
+        "rabbit.onModuleDestroy.end",
+        "app.closed"
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_chunk",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_document",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "PUT",
+          "path": "/kh_document/_doc/v5-lifecycle-vector-unavailable?refresh=true",
+          "body": "{\"id\":\"v5-lifecycle-vector-unavailable\",\"title\":\"vector-unavailable\",\"indexedAt\":\"2026-12-01T08:41:02.357Z\"}",
+          "sha256": "d9eee5c75d18efb7662ee402e24414ef2750074df22ea3a09885155d33f11814"
+        }
+      ]
+    },
+    {
+      "name": "search-unavailable",
+      "enabled": true,
+      "fail_path": "/kh_document",
+      "graph_available": true,
+      "available": {
+        "vector": true,
+        "search": false,
+        "graph": true,
+        "extraction": true
+      },
+      "events": [
+        "register:kh.rag.reindex.queue",
+        "register:kh.search.index.queue",
+        "register:kh.kg.graph.queue",
+        "app.created",
+        "rabbit.onModuleInit.start",
+        "rabbit.onModuleInit.end",
+        "storage.onModuleInit.start",
+        "storage.onModuleInit.end",
+        "vector.onModuleInit.start",
+        "search.onModuleInit.start",
+        "graph.onModuleInit.start",
+        "vector.onModuleInit.end",
+        "search.onModuleInit.end",
+        "graph.onModuleInit.end",
+        "app.ready",
+        "operations.done",
+        "vector.onModuleDestroy.start",
+        "search.onModuleDestroy.start",
+        "graph.onModuleDestroy.start",
+        "search.onModuleDestroy.end",
+        "vector.onModuleDestroy.end",
+        "graph.onModuleDestroy.end",
+        "rabbit.onModuleDestroy.start",
+        "rabbit.onModuleDestroy.end",
+        "app.closed"
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_chunk",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_document",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "POST",
+          "path": "/kh_chunk/_delete_by_query?refresh=true",
+          "body": "{\"query\":{\"term\":{\"document_id\":\"v5-lifecycle-search-unavailable\"}}}",
+          "sha256": "1571b1f5342d3e79199841b3f40c3acbe8f35595d5bbc05c21700d321d05e825"
+        }
+      ]
+    },
+    {
+      "name": "graph-unavailable",
+      "enabled": true,
+      "fail_path": null,
+      "graph_available": false,
+      "available": {
+        "vector": true,
+        "search": true,
+        "graph": false,
+        "extraction": true
+      },
+      "events": [
+        "register:kh.rag.reindex.queue",
+        "register:kh.search.index.queue",
+        "register:kh.kg.graph.queue",
+        "app.created",
+        "rabbit.onModuleInit.start",
+        "rabbit.onModuleInit.end",
+        "storage.onModuleInit.start",
+        "storage.onModuleInit.end",
+        "vector.onModuleInit.start",
+        "search.onModuleInit.start",
+        "graph.onModuleInit.start",
+        "graph.onModuleInit.end",
+        "vector.onModuleInit.end",
+        "search.onModuleInit.end",
+        "app.ready",
+        "operations.done",
+        "vector.onModuleDestroy.start",
+        "search.onModuleDestroy.start",
+        "graph.onModuleDestroy.start",
+        "graph.onModuleDestroy.end",
+        "search.onModuleDestroy.end",
+        "vector.onModuleDestroy.end",
+        "rabbit.onModuleDestroy.start",
+        "rabbit.onModuleDestroy.end",
+        "app.closed"
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "GET",
+          "path": "/_cluster/health",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_chunk",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "HEAD",
+          "path": "/kh_document",
+          "body": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "method": "POST",
+          "path": "/kh_chunk/_delete_by_query?refresh=true",
+          "body": "{\"query\":{\"term\":{\"document_id\":\"v5-lifecycle-graph-unavailable\"}}}",
+          "sha256": "7ff14bfa08c5ffdbfd2bd49b69c01d17eb9040b22aaa8468e01d54a34d2b0476"
+        },
+        {
+          "method": "PUT",
+          "path": "/kh_document/_doc/v5-lifecycle-graph-unavailable?refresh=true",
+          "body": "{\"id\":\"v5-lifecycle-graph-unavailable\",\"title\":\"graph-unavailable\",\"indexedAt\":\"2026-12-01T08:41:02.575Z\"}",
+          "sha256": "8d0aa5c550dc43d763049cd88f97516621073df48425d73ef6d8cc76ec698ad7"
+        }
+      ]
+    },
+    {
+      "name": "disabled",
+      "enabled": false,
+      "fail_path": null,
+      "graph_available": true,
+      "available": {
+        "vector": false,
+        "search": false,
+        "graph": false,
+        "extraction": true
+      },
+      "events": [
+        "register:kh.rag.reindex.queue",
+        "register:kh.search.index.queue",
+        "register:kh.kg.graph.queue",
+        "app.created",
+        "rabbit.onModuleInit.start",
+        "rabbit.onModuleInit.end",
+        "storage.onModuleInit.start",
+        "storage.onModuleInit.end",
+        "vector.onModuleInit.start",
+        "search.onModuleInit.start",
+        "graph.onModuleInit.start",
+        "vector.onModuleInit.end",
+        "search.onModuleInit.end",
+        "graph.onModuleInit.end",
+        "app.ready",
+        "operations.done",
+        "vector.onModuleDestroy.start",
+        "search.onModuleDestroy.start",
+        "graph.onModuleDestroy.start",
+        "vector.onModuleDestroy.end",
+        "search.onModuleDestroy.end",
+        "graph.onModuleDestroy.end",
+        "rabbit.onModuleDestroy.start",
+        "rabbit.onModuleDestroy.end",
+        "app.closed"
+      ],
+      "requests": []
+    }
+  ]
+}

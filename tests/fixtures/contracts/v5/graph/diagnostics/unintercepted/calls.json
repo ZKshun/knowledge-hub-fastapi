@@ -1,0 +1,3485 @@
+{
+  "clock": "2026-12-01T00:00:00.123Z",
+  "observations": [
+    {
+      "recipe": {
+        "name": "normal",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "two_chunks",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "no_chunks",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "chunkCount": 0
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "disabled",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "config": {
+          "NEO4J_ENABLED": "false"
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "false"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 已禁用（NEO4J_ENABLED=false）"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "disabled_bad_uri",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "config": {
+          "NEO4J_ENABLED": "false",
+          "NEO4J_URI": ""
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "false"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 已禁用（NEO4J_ENABLED=false）"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "enabled_empty",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "config": {
+          "NEO4J_ENABLED": ""
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": ""
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "enabled_upper",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "config": {
+          "NEO4J_ENABLED": "FALSE"
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "FALSE"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "driver_construct_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "driver"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "verify_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "verify"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "verify_and_close_fail",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "verify",
+          "driver.close"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "destroy_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "driver.close"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_session_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "session:1"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "build_session_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "session:2"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_close_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "close:1"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "build_close_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "close:2"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "query_and_close_fail",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q3",
+          "close:2"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "chunk_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "chunk"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "extract_first_fails",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "chunkCount": 2,
+        "failures": [
+          "extract:1"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "empty_extraction",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "extraction": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "duplicates",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "extraction": {
+          "entities": [
+            {
+              "name": "shared",
+              "type": "CONCEPT",
+              "description": "description",
+              "aliases": [
+                "alias"
+              ]
+            },
+            {
+              "name": "shared",
+              "type": "CONCEPT",
+              "description": "description",
+              "aliases": [
+                "alias"
+              ]
+            }
+          ],
+          "relations": []
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "empty_chunk_id",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "chunkId": ""
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "batch_continues",
+        "operation": "batch",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q3:1"
+        ]
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-B"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "batch",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_disabled",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "config": {
+          "NEO4J_ENABLED": "false"
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "false"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 已禁用（NEO4J_ENABLED=false）"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q1",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q1"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q2",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q2"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q3",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q3"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q4",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q4"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q5",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q5"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q6",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q6"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "fail_Q7",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "failures": [
+          "Q7"
+        ],
+        "chunkCount": 2
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_null",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": null,
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_empty",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_whitespace",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": " \t\n﻿",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_false",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": false,
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_zero",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": 0,
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_array",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": [],
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "content_object",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": {},
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_null",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_empty",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": ""
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_date",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": {
+            "$js": "date",
+            "value": "2024-03-04T05:06:07.890Z"
+          }
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_iso",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": "2024-03-04T05:06:07+08:00"
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_bad",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": "not-a-date"
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_invalid_date",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": {
+            "$js": "date",
+            "value": "invalid"
+          }
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_zero",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": 0
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "date_false",
+        "operation": "build",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": false
+        }
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "跳过 KG 构建（Neo4j 不可用）：documentId=v5-graph-A"
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "build",
+          "value": 0
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_null",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "deleteId": null
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_zero",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "deleteId": 0
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_false",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "deleteId": false
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_array",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "deleteId": []
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "delete_object",
+        "operation": "delete",
+        "doc": {
+          "id": "v5-graph-A",
+          "title": "合成图谱 🦊",
+          "content": "first\nsecond",
+          "status": 1,
+          "summary": null,
+          "categoryId": null,
+          "authorId": "author-A",
+          "teamId": "team-A",
+          "publishTime": null
+        },
+        "deleteId": {}
+      },
+      "trace": [
+        {
+          "name": "config",
+          "key": "NEO4J_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_URI",
+          "value": "bolt://localhost:7687"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_USER",
+          "value": "neo4j"
+        },
+        {
+          "name": "config",
+          "key": "NEO4J_PASSWORD",
+          "value": "password"
+        },
+        {
+          "name": "log",
+          "level": "warn",
+          "message": "Neo4j 不可用，KG 写入将跳过：Failed to connect to server. Please ensure that your database is listening on the correct host and port and that you have compatible encryption settings both on Neo4j server and driver. Note that the default encryption setting has changed in Neo4j 4.0."
+        }
+      ],
+      "outcomes": [
+        {
+          "name": "initialize",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "delete",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "name": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,9 @@ ORIGINAL = json.loads(Path("tests/fixtures/contracts/v4/mq/consumer.json").read_
 
 
 def test_v4_two_ordered_topologies_have_all_original_routes():
-    groups = topology.DOCUMENT_PIPELINE_TOPOLOGY
+    groups = topology.DOCUMENT_PIPELINE_TOPOLOGY[
+        :2
+    ]  # Immutable v4 subset; v5 tests assert all three.
     assert isinstance(groups, tuple)
     assert [(item.exchange, item.queue, item.routing_keys) for item in groups] == [
         (
@@ -50,7 +52,9 @@ async def test_v4_declaration_sequence_matches_fixed_original():
             trace.append(["assertQueue", name, {"durable": durable}])
             return Queue(name)
 
-    client = RabbitMqClient(Settings(rabbitmq_enabled=False), topology.DOCUMENT_PIPELINE_TOPOLOGY)
+    client = RabbitMqClient(
+        Settings(rabbitmq_enabled=False), topology.DOCUMENT_PIPELINE_TOPOLOGY[:2]
+    )
     await client._setup(Channel())
     assert trace == ORIGINAL["topology"]
 
@@ -80,7 +84,8 @@ async def test_v4_consumer_fields_and_log_conversion_before_dispatch(case, caplo
             calls.append(["search", *tag(list(args))])
 
     DocumentPipelineConsumer(Rabbit(), Handler())
-    assert list(callbacks) == case["registrations"]
+    assert list(callbacks)[:2] == case["registrations"]
+    assert list(callbacks)[2:] == ["kh.kg.graph.queue"]
     callback = callbacks[case["registrations"][0 if case["route"] == "rag" else 1]]
     if case["result"]["kind"] == "success":
         await callback(bytes.fromhex(case["bodyHex"]))

@@ -168,5 +168,40 @@
     "source": ".venv/Lib/site-packages/elastic_transport-8.17.1.dist-info/NOTICE",
     "sha256": "d018ed16600a32cad3d8b84916df83efe903550aab2f5ebbea4f0aabd4ad283d",
     "extraction": "full original license/notice file; no text normalization"
+  },
+  "zod-4.4.3.txt": {
+    "source": ".local/legacy-v5/node_modules/zod/LICENSE",
+    "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "extraction": "full original license or notice file"
+  },
+  "neo4j-node-6.2.0.txt": {
+    "source": ".local/legacy-v5/node_modules/neo4j-driver/LICENSE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "extraction": "full original license or notice file"
+  },
+  "neo4j-python-6.2.0-LICENSE.APACHE2.txt": {
+    "source": ".venv/Lib/site-packages/neo4j-6.2.0.dist-info/licenses/LICENSE.APACHE2.txt",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+    "extraction": "full original license or notice file"
+  },
+  "neo4j-python-6.2.0-LICENSE.PYTHON.txt": {
+    "source": ".venv/Lib/site-packages/neo4j-6.2.0.dist-info/licenses/LICENSE.PYTHON.txt",
+    "sha256": "446c521e1564fd762c7c519ef2e771b3d67c78a32d3c7adf4ddf4501eed11610",
+    "extraction": "full original license or notice file"
+  },
+  "neo4j-python-6.2.0-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/neo4j-6.2.0.dist-info/licenses/LICENSE.txt",
+    "sha256": "b5af49080affa3f5cbf3ff6ba560f59f3fbc3a00544cc270ab216a5e0e114f5b",
+    "extraction": "full original license or notice file"
+  },
+  "neo4j-python-6.2.0-NOTICE.txt": {
+    "source": ".venv/Lib/site-packages/neo4j-6.2.0.dist-info/licenses/NOTICE.txt",
+    "sha256": "8330e453a9d045a51366d2b8822f96e8e4f3ed5305276b004c3062ffbccdcf00",
+    "extraction": "full original license or notice file"
+  },
+  "pytz-python-2026.6-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/pytz-2026.6.dist-info/LICENSE.txt",
+    "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8",
+    "extraction": "full original license or notice file"
   }
 }

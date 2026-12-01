@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "bb867d5e75d1c62d0d25243dd2f636492663b0fa",
+  "node": "v22.23.2",
+  "observations": 117,
+  "files": {
+    "observed.json": "e6526327242e9c8ad3d72f6095baa91d6230aea25b81a8d92ae6782694d08237",
+    "supplement.json": "f924acff37042d863592bec71fe97bd167d821dd3632bdc08b748af37c25ba2e",
+    "dependencies.json": "bb7d6ecdce15e8ffdee105e2f74c3fad93682eea57cc61293cca753b6983fd8e",
+    "review.json": "e674b017f2e0077e4b0f6f76ea26c17ec806f1ac9a4fa36e0b588bd6be2511ce"
+  },
+  "recipes": {
+    "extraction_capture.cjs": "c5d001fce81168464664b7e1a434f8930a2bfc1fd44fa4c1cbb76340b6a6c77f",
+    "extraction_cases.cjs": "fae52f489829d1d320f8be40e64cc1888d250e86a5dcf3355db354af4e63cc0f",
+    "extraction_supplement.cjs": "dc8b724d0feafb1f0071233674f5885ad747cd85e3613ff71fa4ad50f3d7100c",
+    "extraction_review.cjs": "26e76ad679639431678bf5c000d638098401a56e708a375320be8a5d63290931",
+    "graph_source.cjs": "01fbd9d64d485747179ef9d7b223f2b1bba5a68b3a592b822daa5020388ad906"
+  },
+  "source": {
+    "dist/pipeline/extraction.service.js": "4a7c6c209a44f5844cd43c44dfbcf606026d8b57377c71e572bcce9c24d89e3c",
+    "dist/pipeline/kg-extraction.schema.js": "260602f1a5d3fafa00530f080317adc8f761f7949925a4d3bb666260fe38becd",
+    "pnpm-lock.yaml": "22c3ee1732df385f8a16808372ef05ffeaccc778d484797f076511a300a3ee41",
+    "node_modules/@langchain/openai/dist/chat_models/base.js": "521f9f1f1fe1ba98c9327eda30b74133955126eeeb7751e5f5fbdc0825c35066",
+    "node_modules/@langchain/openai/dist/chat_models/completions.js": "d0da9f2f27e7539f7d604b88d352a48ecc70d4134ce0ffc0abe8d13e120cf01c",
+    "node_modules/@langchain/openai/dist/chat_models/responses.js": "0e9035d85490a51577a74d1c328f30787fc49df69b54ca970d8f91251ecbbf8a",
+    "node_modules/@langchain/openai/dist/chat_models/index.js": "93c036a536424c93c734830738d2420b542c2c78f7b6d4f9c9f2c5b8b90d11d8",
+    "node_modules/@langchain/core/dist/output_parsers/structured.js": "93ad579eeb7565464c42975b9ad526c18d9c02e53d0629ac5c6a8351159fe36a",
+    "node_modules/@langchain/core/dist/utils/types/zod.js": "25b550801b274fe84c22fd14cfb984e6ff615ab72f9c9e3c5d7378f03b8c5a47"
+  },
+  "supplementObservations": 19,
+  "reviewObservations": 4
+}

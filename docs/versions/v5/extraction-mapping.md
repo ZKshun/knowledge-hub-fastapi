@@ -1,13 +1,13 @@
 # v5 单块知识抽取与结构化模型调用映射
 
-2026-12-01，**实现前映射，全部运行证据待采**。v4 已经 PR8 合并，活动 v5 从已验收
+2026-12-01，**先行映射已提交；后续原运行补证见第13节**。v4 已经 PR8 合并，活动 v5 从已验收
 main `da60d315e888c7ba800b0b0fda9c9bcc1d051889` 创建；本轮已核 Git 分支和 HEAD。
 固定原 v5 为 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`，跟踪
-[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)。本文仅定义映射；未导出、
-安装、编译或运行 v5，没有抽取实现、测试通过或真实模型调用结论。
+[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)。第1–12节保留实现前映射，
+第13节记录先行提交后的固定原运行证据；实际实现/限定验证见[实施报告](extraction-implementation.md)。
 
 **这是移植不是重写，不顺便优化；先映射再写代码；不确定先查固定原项目。** S 表示
-固定应用源码，D 表示锁定依赖源码，R 表示原版运行。本文件只有 S/D；所有 R 在正式
+固定应用源码，D 表示锁定依赖源码，R 表示原版运行。先行映射只有S/D；后续R在正式
 隔离采证后另行归档，不把 TypeScript 类型、SDK 注释或当前官方 API 文档当作原运行结果。
 
 本文负责 ExtractionService、抽取 schema、prompt、结果归一化及调用到的 Chat SDK
@@ -288,7 +288,7 @@ Graph无driver/空文档可在调用Extractor前返回；缺KG key不等于图�
 Graph在已写chunk后catch extract错误→空结果继续，是其业务契约；移植时不能把该catch
 提前，从而掩盖原资源、日志或部分写入顺序。
 
-## 10. 原运行证据矩阵与实施前置（全未运行）
+## 10. 原运行证据矩阵与实施前置（先行提交时全未运行）
 
 采集器拟置 `scripts/legacy_v5/extraction_*`，原观测置
 `tests/fixtures/contracts/v5/extraction/`，测试按抽取/Chat命名；当前均未创建。
@@ -339,9 +339,59 @@ LangChain core/openai为MIT、LangChain；zod4.4.3为MIT、Colin McDonnell。直
 
 ## 12. 当前待核与冻结边界
 
-尚无任何R结论：完整provider schema/headers、原Zodunknown/optional与strict发送schema
+先行提交时尚无任何R结论：完整provider schema/headers、原Zodunknown/optional与strict发送schema
 的相互关系、双parse/refusal错误、function错名、多模型路由、SDK环境与期限/错误均待
 真实原采证。以上都是具体技术待证项，先查原版，不因不确定而新增用户审批或改变功能。
 
 本文提交前只冻结职责、业务端口和源码映射；传输细节允许按新增R纠正D推导，必须先
 补证/映射再实现。源缺陷或奇怪结果也按原行为保留；D039不授权任何新的抽取或图谱优化。
+
+## 13. 实施前原运行补证（2026-12-01）
+
+先行映射已提交905be97，再使用根固定导出/构建的v5与原锁运行
+`scripts/legacy_v5/extraction_capture.cjs`。117项仅合成loopback观测已冻结于
+`tests/fixtures/contracts/v5/extraction/observed.json`及manifest；原方法/SDK未改，实例logger
+仅收集原文字，动态elapsed保留原值，HTTP期限未虚拟化。前两次诊断输出留在.local，正式
+采集器/输入配方/编译/锁/关键SDK的hash绑定于归档。本节R先于Python实现。
+
+- 默认qwen Completions先JSON.parse+原Zod，随后LangChain再解析原content；unknown字段strip。
+  refusal跳过第一轮：refusal+fenced JSON成功，refusal+坏schema转OutputParserException；无refusal
+  的相同fenced JSON在首轮SyntaxError。多个choices先逐个SDK parse，第二choice坏JSON也使整体失败。
+- **Responses路径不同**：原response.text.format不携带Zod的自动解析回调，OpenAI只JSON.parse；
+  LangChain读取additional_kwargs.parsed并直接返回，跳过Zod。因此name数字在应用成功日志之后
+  于trim报错；缺两数组的object可归一为空，数字/对象alias走String、越界数值weight保持。
+  不能将第5节Zod规则套用到该真实路由。parsed缺失/null时回到第二轮文本parser；原null场景
+  报OutputParserException，而不是默认为空。普通jsonSchema路径仍完整保留Zod检查。
+- functionCalling先由converter收集可解析tool_calls；只要有合法call，坏JSON call被排除，随后
+  选第一个同名并校验。全坏JSON时parser回到raw tool_calls并抛原格式错误；无匹配返回undefined，
+  应用日志读取entities才抛TypeError。不得把一个坏call统一视为全请求失败。
+- 429/insufficient_quota只有一次HTTP，但AsyncCaller仍执行错误分类，分别为
+  RateLimitCapacityError/InsufficientQuotaError；不代表有重试。500ms期限/1500ms延迟确认headers
+  超时报TimeoutError、headers及时而body晚到成功。307真实第二次POST跟随；EOF错误分阶段保留。
+- 实际wire保留jsonSchema strict=true且可选字段仍非required；function schema没有title/strict，
+  Responses使用text.format。模型/系统role分支及API key优先级均有具体原请求，不升级或强制路由。
+
+实现据此使用业务schema/validator与窄StructuredChat分工；继续复用既有JS JSON/UTF16工具，
+无需新增依赖或修改Embedding。上述只证明原观测，Python RED/GREEN与平台验收另记实施报告。
+
+第二份独立supplement归档19项，保留首117项：gpt-4-codex同时选functionCalling和Responses，
+工具变为Responses扁平shape、strict:null、text:{}；坏arguments在converter丢弃，没有效匹配
+仍undefined。Responses解析false/0/字符串/数组直接进入应用，不把falsy当null。原日志读取
+entities.length（包括object自有length）；HTTP成功error对象由converter按code/message抛出。
+SDK先拼base与path，再按URL/searchParams重编码query；base内尾随空格成为路径%20而非先trim。
+数值1e309首轮JSON成功但Zod报含received:Infinity的number错误。上述19项先产生9个真实
+Python差分失败再修对应窄分支，不改原model/prompt或既有golden。
+
+
+### 独立审查补证映射（I1/I2/M1，2026-12-01）
+
+固定依赖源码复核确认三处遗漏，先补此映射再实施；原117+19观察不修改。
+
+| 原路径与规则 | Python落点 | 新原运行证据 |
+| --- | --- | --- |
+| OpenAI6.49.0 `lib/parser.mjs:88,145–150`：Completions在正文parse前遍历`toolCalls || []`，每项type须为function；truthy非迭代对象抛TypeError。此处无params.tools时`function:null`不会被额外拒绝 | `structured_chat.py`的choice首轮，保留JS真值/迭代/type读取与顺序；不是自定义响应schema | 独审原loopback的tool_calls对象失败、function:null成功控制；正式`review.json`已独立保存 |
+| LangChainOpenAI1.5.6 `converters/responses.js:208–255`：SDK JSON parse后、response.error检查后，所有message的output_text仍执行annotations.map；parsed存在不能提前跳过转换 | `structured_chat.py`在返回parsed或function parser前执行该内容转换的可观察属性读取/失败；不为缺annotations补数组 | 独审与正式`review.json`均为missing annotations失败；原JSON有效/无成功日志，不将此当模型抽取质量问题 |
+| LangChainCore1.2.5 `json_output_tools_parsers.js:148–156`：schema失败Text为`JSON.stringify(result,null,2)` | `structured_chat_schema.py`复用已有JS JSON编码（数字/键顺序/转义）后仅插入2空格缩进；不改变共享codec | 原1e20显示完整整数，Python原pretty指数为诊断偏差；原错误issues与成败均保持 |
+
+只修移植差异，不更换模型、prompt、schema、路由、超时或重试。以上SDK文件已在
+`dependencies.json`锁定；新增正式采集器`extraction_review.cjs`、`review.json`及manifest已记录同源、实际请求与原错误；4项补证先产生3RED/1通过，再修复，旧golden保持。

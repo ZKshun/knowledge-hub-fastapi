@@ -76,6 +76,7 @@ async def test_real_bson_code_and_date_publication_reader_boundaries(storage, ca
         None,
         SimpleNamespace(delete_by_doc_id=delete),
         SimpleNamespace(index_document=unexpected_search, delete_document=unexpected_search),
+        object(),  # Historical RAG failure must never enter KG.
     )
     assert original_pipeline["ok"] is False
     with pytest.raises(TypeError) as error:

@@ -1,0 +1,119 @@
+{
+  "observations": [
+    {
+      "uri": "",
+      "error": {
+        "name": "Error",
+        "message": "Illegal host "
+      }
+    },
+    {
+      "uri": "not-a-uri",
+      "parsed": {
+        "scheme": null,
+        "host": "not-a-uri",
+        "port": 7687,
+        "hostAndPort": "not-a-uri:7687",
+        "query": {}
+      },
+      "error": {
+        "name": "Error",
+        "message": "Unknown scheme: null"
+      }
+    },
+    {
+      "uri": "http://127.0.0.1:57687",
+      "parsed": {
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "port": 57687,
+        "hostAndPort": "127.0.0.1:57687",
+        "query": {}
+      },
+      "error": {
+        "name": "Error",
+        "message": "Unknown scheme: http"
+      }
+    },
+    {
+      "uri": "bolt://localhost:not-a-port",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "localhost",
+        "port": 7687,
+        "hostAndPort": "localhost:7687",
+        "query": {}
+      },
+      "result": "created"
+    },
+    {
+      "uri": " bolt://127.0.0.1:57687 ",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "127.0.0.1",
+        "port": 57687,
+        "hostAndPort": "127.0.0.1:57687",
+        "query": {}
+      },
+      "result": "created"
+    },
+    {
+      "uri": "bolt://localhost:57687tail",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "localhost",
+        "port": 57687,
+        "hostAndPort": "localhost:57687",
+        "query": {}
+      },
+      "result": "created"
+    },
+    {
+      "uri": "bolt://localhost",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "localhost",
+        "port": 7687,
+        "hostAndPort": "localhost:7687",
+        "query": {}
+      },
+      "result": "created"
+    },
+    {
+      "uri": "bolt://[::1]:57687",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "::1",
+        "port": 57687,
+        "hostAndPort": "[::1]:57687",
+        "query": {}
+      },
+      "result": "created"
+    },
+    {
+      "uri": "BOLT://LOCALHOST:57687",
+      "parsed": {
+        "scheme": "BOLT",
+        "host": "LOCALHOST",
+        "port": 57687,
+        "hostAndPort": "LOCALHOST:57687",
+        "query": {}
+      },
+      "error": {
+        "name": "Error",
+        "message": "Unknown scheme: BOLT"
+      }
+    },
+    {
+      "uri": "bolt://localhost:57687/path",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "localhost",
+        "port": 57687,
+        "hostAndPort": "localhost:57687",
+        "query": {}
+      },
+      "result": "created"
+    }
+  ]
+}

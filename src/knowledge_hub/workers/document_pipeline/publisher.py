@@ -3,11 +3,15 @@ import logging
 from uuid import uuid4
 
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.core.js_values import js_string
 from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.integrations.rabbitmq.models import MessagePublisher
 from knowledge_hub.modules.documents.models import Document
 from knowledge_hub.workers.document_pipeline.publisher_snapshot import message_json, search_snapshot
 from knowledge_hub.workers.document_pipeline.topology import (
+    KG_GRAPH_EXCHANGE,
+    KG_RK_BUILD_BY_IDS,
+    KG_RK_DELETE,
     RAG_REINDEX_EXCHANGE,
     RAG_RK_BY_IDS,
     RAG_RK_DELETE,
@@ -29,6 +33,7 @@ class DocumentPipelinePublisher:
         await asyncio.gather(
             self._rag_reindex(getattr(document, "id", UNDEFINED)),
             self._search_index(document, content),
+            self._kg_build(getattr(document, "id", UNDEFINED)),
         )
 
     async def after_unpublish(self, document_id: DocumentId) -> None:
@@ -42,6 +47,11 @@ class DocumentPipelinePublisher:
                 SEARCH_INDEX_EXCHANGE,
                 SEARCH_RK_DELETE,
                 {"taskId": str(uuid4()), "type": "DELETE", "documentId": document_id},
+            ),
+            self._publish(
+                KG_GRAPH_EXCHANGE,
+                KG_RK_DELETE,
+                {"taskId": str(uuid4()), "type": "DELETE_BY_DOC_IDS", "documentIds": [document_id]},
             ),
         )
 
@@ -76,6 +86,20 @@ class DocumentPipelinePublisher:
             "ES 搜索索引%s：documentId=%s, taskId=%s",
             "已投递" if succeeded else "投递失败",
             document_id,
+            task_id,
+        )
+
+    async def _kg_build(self, document_id: object) -> None:
+        task_id = str(uuid4())
+        succeeded = await self._publish(
+            KG_GRAPH_EXCHANGE,
+            KG_RK_BUILD_BY_IDS,
+            {"taskId": task_id, "type": "BUILD_BY_DOC_IDS", "documentIds": [document_id]},
+        )
+        _LOGGER.info(
+            "KG 建图%s：documentId=%s, taskId=%s",
+            "已投递" if succeeded else "投递失败",
+            js_string(document_id),
             task_id,
         )
 
