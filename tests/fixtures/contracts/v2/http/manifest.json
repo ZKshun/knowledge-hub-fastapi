@@ -205,7 +205,7 @@
     {
       "name": "normal-seven-metadata",
       "file": "normal-seven-metadata.json",
-      "file_sha256": "a3624330458cf9493b4b8a791666f834354cbbb68a9066aa9f00295a820c2639",
+      "file_sha256": "9dcf9d256550ec9614694f859e4fa2dc847043bfc4b64c85a362533b79619f07",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -215,7 +215,7 @@
     {
       "name": "normal-md",
       "file": "normal-md.json",
-      "file_sha256": "0d2709ce6f2b6c5c4d0e6e63fedbe257ea84d6b183565731763ff6c3d6801e47",
+      "file_sha256": "21ba3a4ec06c358f4e05dfda626697fe4a691242f19d39e16fcb5ebc9e361197",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -225,7 +225,7 @@
     {
       "name": "filename-chinese-utf8",
       "file": "filename-chinese-utf8.json",
-      "file_sha256": "2dbaa1d15ff65337fa490ee475f20c70af79c04cd88648f02874f8c5c2390f92",
+      "file_sha256": "56a4aa84a2df310e97335fbb14a077ce58b6fdf4a297eca35687f8749ccb5c2f",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -235,7 +235,7 @@
     {
       "name": "filename-latin1",
       "file": "filename-latin1.json",
-      "file_sha256": "fabe5d2574840647db1a3d547307a5ac1c1f7a79687ad5f74ffc621ce9cf9253",
+      "file_sha256": "f8efad56d35794056ae59f66c5ab81458d51ef35b484e00e5a4a5ed63fc6fe51",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -245,7 +245,7 @@
     {
       "name": "filename-emoji",
       "file": "filename-emoji.json",
-      "file_sha256": "857a14806d9a92ecaeecb8881a377792747ab98aeb23c1e69a87fa44ca89e168",
+      "file_sha256": "22ff9e0e1c5ff7f48d1db9f09f7a246e84a7d3be1a7dc5880d5e3088ecd7724a",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -255,7 +255,7 @@
     {
       "name": "filename-dot-txt",
       "file": "filename-dot-txt.json",
-      "file_sha256": "c8531585a8c5c88d14cc76a32839b0473ae74568f4a519c07910a5ee273f2721",
+      "file_sha256": "56368390d0adceb40eb9e89bf451cd7dc2ece4b6baebdf74ad410d75207c7865",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -265,7 +265,7 @@
     {
       "name": "filename-multiple-dots",
       "file": "filename-multiple-dots.json",
-      "file_sha256": "658ef9f190ac287d2ed5c3f413e53375ead9d45dfe18995f2f36bea49a6beb35",
+      "file_sha256": "bd715f4b85093ea10e363ebe6417edd2d14b069608c63f013df1befcc99d56e5",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -275,7 +275,7 @@
     {
       "name": "filename-trailing-dot",
       "file": "filename-trailing-dot.json",
-      "file_sha256": "d39fb5447f17e18547bfa77e4f9fd87c23737ce4e56beda59bca9778050ee832",
+      "file_sha256": "fca3455494237730e1e44d8350fb1117163ff86f49294d0988c91af57e70f3c7",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -285,7 +285,7 @@
     {
       "name": "filename-no-extension",
       "file": "filename-no-extension.json",
-      "file_sha256": "da6329db39947dbe4675c284f30530b2bca524d52b478ea94dd736972267b207",
+      "file_sha256": "8cbdcae08f02735a8a06bc12ea004596a784c4ffa2ea05f72aa09396352a882c",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -295,7 +295,7 @@
     {
       "name": "filename-empty",
       "file": "filename-empty.json",
-      "file_sha256": "e4fefb2ed56de061a0f2a695b2360bc46f68be5db26cb4ac710db4fde1679b98",
+      "file_sha256": "3ed3b61e2ac1bb238b1e7847cc5afea20a57a044595ebd5789c4ce384fec7571",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -305,7 +305,7 @@
     {
       "name": "utf16-preview-boundary",
       "file": "utf16-preview-boundary.json",
-      "file_sha256": "a21b91c7e7a241991c8a4b474a99478a25af5efdd14be745e5a06ddc119b0689",
+      "file_sha256": "a17b1a015b2e8d10ccb16b1c57fa5447bf56a1007fc7a397e0deb0a13f44eaa4",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -315,7 +315,7 @@
     {
       "name": "ispublic-00-true",
       "file": "ispublic-00-true.json",
-      "file_sha256": "dbdd4f0eb74f578807640bbb6fef3f204774bbdb68949b3b45d64b1acbf8804f",
+      "file_sha256": "856c9f0d34f15456a9ce229af2faaf7d25ebfae41a7d73c2a9a64c6d003a1232",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -325,7 +325,7 @@
     {
       "name": "ispublic-01-false",
       "file": "ispublic-01-false.json",
-      "file_sha256": "f6aa9b16b375e0a9450b9295d9172d96be5918ca7d8ee323b064ed15a60ff04f",
+      "file_sha256": "f2ef846de6ec5fb43466450ecf2e5923fb3951844b7f60e721acd6b2859c729d",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -335,7 +335,7 @@
     {
       "name": "ispublic-02-1",
       "file": "ispublic-02-1.json",
-      "file_sha256": "59f43ea85ae9e203539870f18386301b4db4a738707fb3c9a245acdcbaab2ecd",
+      "file_sha256": "edb8da8f02a535a433e627077bfd18ede7f3727ebb19d4d85482036f7a9510a3",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -345,7 +345,7 @@
     {
       "name": "ispublic-03-0",
       "file": "ispublic-03-0.json",
-      "file_sha256": "7eed56e905f1a44d8385fce205a5fd049e19e3b518c26b2b9d935b5c64eaf1d1",
+      "file_sha256": "be693dda9e71c875e7e1179d8ff24ae12125817d793c55855c64588a9a024b92",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -355,7 +355,7 @@
     {
       "name": "ispublic-04-TRUE",
       "file": "ispublic-04-TRUE.json",
-      "file_sha256": "71272102a6d1b45b711a40552984d379fe409cc5ffcbad19489f72121709041d",
+      "file_sha256": "39ad9a62e132d83cf8c51cef75ee4bfa414c7cc2a00435f34ed0c68e4382421f",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -365,7 +365,7 @@
     {
       "name": "ispublic-05-False",
       "file": "ispublic-05-False.json",
-      "file_sha256": "a3b6268c734be2a164de7ca5741bfcf585a0bea510b6db67d8cb51d2ee163d2b",
+      "file_sha256": "bf3a91f92a102645301d08b47dc24b6ca7fc5cf5d7ca5b57486b8cf219ec8271",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -375,7 +375,7 @@
     {
       "name": "ispublic-06-yes",
       "file": "ispublic-06-yes.json",
-      "file_sha256": "533b6303d40f28ff5ead539d9c2bf3c6816ac04ffacc775aa9867bbf847b94d0",
+      "file_sha256": "7487c3c0d7365c7c333214d8dad5d97144bd2bbf27990be35dbfd0c4822a0d3f",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -385,7 +385,7 @@
     {
       "name": "ispublic-07-empty",
       "file": "ispublic-07-empty.json",
-      "file_sha256": "2a41db20cf0b6a0a62f335fd93825a291947c864d7cd89642d62b16cf33bab7e",
+      "file_sha256": "0b644c6ef6a366db0d2be7aace8f9292e25415028565cba5e0568897a9e76b4e",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -395,7 +395,7 @@
     {
       "name": "ispublic-08-_true_",
       "file": "ispublic-08-_true_.json",
-      "file_sha256": "419e99e5672c281e9032001aabe4e9ef95b4f939270711935c33a1f94f7c0965",
+      "file_sha256": "9d48aeeeb12eee7e8a51513689285780d5fcd3e7e704f0d2ecf4c6a27d5c9f4b",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -405,7 +405,7 @@
     {
       "name": "ispublic-09-2",
       "file": "ispublic-09-2.json",
-      "file_sha256": "086f001d6546f291ec72ed125730cdec6f99091682942030182e51bf85fba11a",
+      "file_sha256": "3a63f100f2102b7fcb7d260da2e5c4eb9370f7671b44a0f5c138dd5b643439ba",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -415,7 +415,7 @@
     {
       "name": "metadata-empty-text",
       "file": "metadata-empty-text.json",
-      "file_sha256": "53814ff07df47d8c5c12d6f39df8f23d751c77dd29cb97b326d73cdfc93ed563",
+      "file_sha256": "ac78761d59e6f500c968d0775a4120b413f33abb17642cd15deb3843f264cb35",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -425,7 +425,7 @@
     {
       "name": "metadata-empty-id",
       "file": "metadata-empty-id.json",
-      "file_sha256": "cc75207c4d6d1f14898c7ca132bace20b4cecb37b38309360a4f7b6946988d9a",
+      "file_sha256": "d5ced9c2acc5e74b5c784f02542ad8ea423c002515c22499a3f9fd5ecc79db78",
       "status": 500,
       "count_delta": {
         "postgres": 0,
@@ -435,7 +435,7 @@
     {
       "name": "metadata-invalid-id",
       "file": "metadata-invalid-id.json",
-      "file_sha256": "ab15603510740811fea29366faea7f93964088a5d312c47ca05683bdbce4707c",
+      "file_sha256": "f8207692ad572a116f048959d0b48ca12726668d6d534742f8bca68fbe8faebd",
       "status": 500,
       "count_delta": {
         "postgres": 0,
@@ -445,7 +445,7 @@
     {
       "name": "unknown-fields",
       "file": "unknown-fields.json",
-      "file_sha256": "9b462eecfa9520de8ff33baad4966a7b117e94e850c0be22706d8874e7dd871d",
+      "file_sha256": "b606d58e6f44b64023e2480caa9533e93fcc4cc320d7bde016ba0583045283c4",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -455,7 +455,7 @@
     {
       "name": "duplicate-tags",
       "file": "duplicate-tags.json",
-      "file_sha256": "acab143cc5d01d364a56ca7ae02505ee98873650b7f39af17289faa4ac3e846b",
+      "file_sha256": "bfffefa11ad7ee1e82fe63e6f95012c8ded85f4f52b864202b11a42d03b8ff18",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -465,7 +465,7 @@
     {
       "name": "nested-tags",
       "file": "nested-tags.json",
-      "file_sha256": "f420fa1cd19ac2d7953a3f80cfb3f2c6050f01753dd7c5e5f533ce1d894613bb",
+      "file_sha256": "d7cbb8665b5b6b8a2dcfce35f9cc811c76a05996a965fb71d92cb72b97dc1d22",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -475,7 +475,7 @@
     {
       "name": "array-tags",
       "file": "array-tags.json",
-      "file_sha256": "480b573178360febe1ea6e05415a30b1c6eef4a2931b30b13245193dd54193a2",
+      "file_sha256": "b24320ef38167b20072468daf9b4357d80cc93d404bddcfc2a2c02510b0e8d4c",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -485,7 +485,7 @@
     {
       "name": "missing-file",
       "file": "missing-file.json",
-      "file_sha256": "bb314ba63b6895df8b6a24d4fa47ab0da9c550978fe0c048c3f30c2da387a1bd",
+      "file_sha256": "e61e6d9e0f88217d9c83e414098918a5461bea4cefd524bcfd645b38488487cd",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -495,7 +495,7 @@
     {
       "name": "wrong-file-field",
       "file": "wrong-file-field.json",
-      "file_sha256": "b830ba8be0852a94c3e289530c6c23864b7a0b9af167afe745fb8c1ba9e1203d",
+      "file_sha256": "10c80555914cb04ee988130884d7548596b69a6849fbadaf2f015344ccba6d4e",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -505,7 +505,7 @@
     {
       "name": "two-files",
       "file": "two-files.json",
-      "file_sha256": "7db02c5cc3e82d069520637492cb3b1ad8a31540db4d7b70afb43871092d904f",
+      "file_sha256": "f171b91d2aa607282c50109f07c58d6f5ae1f6ffbac9ef2e46edeb5ada6099b7",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -515,7 +515,7 @@
     {
       "name": "empty-file",
       "file": "empty-file.json",
-      "file_sha256": "7c210a36ae502d90273cf6c4a293d4af4ae599c30037a62100da49429db1ad7d",
+      "file_sha256": "3f7be7602b8171667db4bc9d2a1a44ca74e996a91a6696d2e3c7a87009761308",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -525,7 +525,7 @@
     {
       "name": "missing-boundary",
       "file": "missing-boundary.json",
-      "file_sha256": "d89a593bf0479002e74709ea2ebdfe0f5512e844c8d45d6241d63334c074ab7d",
+      "file_sha256": "b57b0e93942c9d189c1d194052b03a54b988ee89f4bcebd7aef313b85e896849",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -535,7 +535,7 @@
     {
       "name": "bad-multipart",
       "file": "bad-multipart.json",
-      "file_sha256": "31ad3c9856d9498182a62134ef1288cd7d1f832e25feef49de24ad1da8eebaab",
+      "file_sha256": "3a642ca0e1ddee5405e18b1260b95db5fe862936aefc336cf3a3d379df6936d8",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -545,7 +545,7 @@
     {
       "name": "missing-final-boundary",
       "file": "missing-final-boundary.json",
-      "file_sha256": "5f8007dd02d0aa6d6de68db079851dfd17e662efbba4ca30aeaf82b1a17d5b61",
+      "file_sha256": "de938143cd894b013a4b715894541a7b39d5a4ead662e91cf44e51f894aace40",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -555,7 +555,7 @@
     {
       "name": "non-multipart-json-empty",
       "file": "non-multipart-json-empty.json",
-      "file_sha256": "37890906c4e5795486bcc8302284c7b0e4760468f3896543f91792656e68dbea",
+      "file_sha256": "3bcd884c5c8a9ef366b3ec8fd2d903e134b7b549b4be2615b001cf4da8d95818",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -565,7 +565,7 @@
     {
       "name": "non-multipart-json-invalid-meta",
       "file": "non-multipart-json-invalid-meta.json",
-      "file_sha256": "b1ede10855e0955068a350e594068d5b0584805a1fbbe7c6779296df882448dd",
+      "file_sha256": "b5a76a2ad8c054a21b4965da9f8109f47e79c6ed2903b6b59d3b317093a1cd07",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -575,7 +575,7 @@
     {
       "name": "uppercase-route",
       "file": "uppercase-route.json",
-      "file_sha256": "2db1ae8316c4dd10070aaa4d9064c58d6a002334187b335451722181bb3702b1",
+      "file_sha256": "963604c58890eb3a317994fa5d3896b5ca94bbc5e93ffc4ac84535f990e1f1d1",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -585,7 +585,7 @@
     {
       "name": "trailing-slash-route",
       "file": "trailing-slash-route.json",
-      "file_sha256": "e9ea6014feef65b149792f7378fede6bf84bb7ad6d3631ed37928884e8bc9851",
+      "file_sha256": "e34434e337299d9d5281f9c0b55d4cfb9672477661ca64223369fbfdb31b97e8",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -595,7 +595,7 @@
     {
       "name": "invalid-utf8-text",
       "file": "invalid-utf8-text.json",
-      "file_sha256": "d4d0e1f081ebcecff6b6cbbcd5001333913f91652f388163019920ed01d22312",
+      "file_sha256": "11127f4db3ddde5c9365e09593d41ec3cac1e93842d587a422534025452656e5",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -605,7 +605,7 @@
     {
       "name": "bom-text",
       "file": "bom-text.json",
-      "file_sha256": "6ef91d7be0c6b5c4872f07c1568ed0efe15b9fbe4609c2aee399211140e7cc29",
+      "file_sha256": "50ca549f1145daf29b10d36c5c9284dacbc6e0edbd99aea678b8c0b103d648f8",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -615,7 +615,7 @@
     {
       "name": "whitespace-text",
       "file": "whitespace-text.json",
-      "file_sha256": "40c18bdae8a5d62f7b85b0764ca6bd7bb86fbe55614673677ad80f4ed1535c54",
+      "file_sha256": "8a64126b9cfbc668507b5699ba0195fbbf3b45ac59deb1668998b08e515b04b1",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -625,7 +625,7 @@
     {
       "name": "bom-only-text",
       "file": "bom-only-text.json",
-      "file_sha256": "1631cdd3418be8ad6e58e44017c79b073963eacc2324b61da759ecb1f99d7250",
+      "file_sha256": "0e44318f0660238074256d242ccfefb29e1ca409738f6b63fec52ad1ec83d875",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -635,7 +635,7 @@
     {
       "name": "unicode-nel-text",
       "file": "unicode-nel-text.json",
-      "file_sha256": "0e5f93bfd299395ac3550d52a661ec860f52746de6ccecfcb23dd7a72ccb1817",
+      "file_sha256": "1a070f893cbe4b9ae6c672eff49aa231819ab0b6f3d3d2d1a9fc83f1124462bb",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -645,7 +645,7 @@
     {
       "name": "null-byte-text",
       "file": "null-byte-text.json",
-      "file_sha256": "f28851dbc51a5a0d82b052fb313dd1b043a0d40f9e21e98035a8687b1326a749",
+      "file_sha256": "f364b386bed0bb312bf6e5e812ea7765e568488c654db2496771e45eda17f102",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -655,7 +655,7 @@
     {
       "name": "wrong-mime-supported-extension",
       "file": "wrong-mime-supported-extension.json",
-      "file_sha256": "d6550f914d61d2cb29aa6ea9a448cece1956a0aba9ba9ec4755c17fe996d3dd6",
+      "file_sha256": "ed167ffd584ce2d0dfa5751f7d010ecd4eb3c7a391824559d72db27a195fd072",
       "status": 201,
       "count_delta": {
         "postgres": 1,
@@ -665,7 +665,7 @@
     {
       "name": "file-50mib-below",
       "file": "file-50mib-below.json",
-      "file_sha256": "07a367282d8da6f7d498282f6f4e4d29687a99783640c284d5e41424e9fbb339",
+      "file_sha256": "b0cfad9d4333dbae0d384310ae0bd578c1708bf26b73041172a7dc794b1349b1",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -675,7 +675,7 @@
     {
       "name": "file-50mib-exact",
       "file": "file-50mib-exact.json",
-      "file_sha256": "2f9643c6d673bbf27f7585fc1a97cef99bc7b553ef9900e4b3bafa9bbd81cee5",
+      "file_sha256": "1703e91f100867184f2526e74c5d49b6779a575f468dc419cbd2a57e4d270660",
       "status": 413,
       "count_delta": {
         "postgres": 0,
@@ -685,7 +685,7 @@
     {
       "name": "file-50mib-above",
       "file": "file-50mib-above.json",
-      "file_sha256": "9947c91b6a12f65bfa8b32d6e5ff5bc080ff78b43bed75f37781d341d0efbfbd",
+      "file_sha256": "79773cc87f2824f68936ecb7dc5f164016861762cb9c50c197d4198db2192af0",
       "status": 413,
       "count_delta": {
         "postgres": 0,
@@ -695,7 +695,7 @@
     {
       "name": "field-1mib-below",
       "file": "field-1mib-below.json",
-      "file_sha256": "30cc750770ab7757c56e0fe94f6ffbbf371b367816caf4b40e250e0a88ab5cea",
+      "file_sha256": "a397631c2ac49edc284a4b0818aeb18a81c22b8599b05d2d5c1afe67061c389a",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -705,7 +705,7 @@
     {
       "name": "field-1mib-exact",
       "file": "field-1mib-exact.json",
-      "file_sha256": "ea2f263db7109682a5f2c80d4eb08fc7cc11c18c33b3c30c4f211d2137c7bce0",
+      "file_sha256": "ee05018066bd72078d7cb5f1759d3cbc7afdcb30da371f97c3b91cc1e93570ad",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -715,7 +715,7 @@
     {
       "name": "field-1mib-above",
       "file": "field-1mib-above.json",
-      "file_sha256": "4decd1fd572906bedbb4d430c7a0f7be32c7a7714adf3a50fb910b232ff9409d",
+      "file_sha256": "2adf6fe1383e78feb63a7ab6e2db5a6ea9bcfc18178469b496c6c1ebd4a5c8ae",
       "status": 400,
       "count_delta": {
         "postgres": 0,
@@ -726,5 +726,5 @@
   "node_version": "v22.23.2",
   "raw_manifest_sha256": "c25fb292597132871bc49dedaa356d274a82b50590df011af38e5c36a198d22f",
   "raw_capture_script_sha256": "69d12801e41ccf92c10623f45e128717b9f1ca15570c38a4c4c28fe24ec0ee1e",
-  "derivation": "Raw observations retained unchanged in .local/v2-http-evidence-002. Request recipes reconstruct exact observed bytes and hashes. Full content copies in detail/Mongo are represented by UTF8 SHA256, byte/UTF16 lengths and 200-unit preview. Values remain observations, not proposed Python expectations."
+  "derivation": "Raw observations retained unchanged in .local/v2-http-evidence-002. Request recipes reconstruct exact observed bytes and hashes. Full content copies in detail/Mongo are represented by UTF8 SHA256, byte/UTF16 lengths and 200-unit preview. Values remain observations, not proposed Python expectations. Versioned JSON uses canonical LF; case-file hashes cover the LF bytes. Original observation/request/response hashes remain unchanged."
 }
