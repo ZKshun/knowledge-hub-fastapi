@@ -1,0 +1,2748 @@
+{
+  "sourceCommit": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+  "sourceBuildManifest": {
+    "source_commit": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+    "source_files": [
+      {
+        "path": "nest-cli.json",
+        "sha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba",
+        "git_blob_sha256": "bcb15e3049ff5d131762d2bfe3a6f917c3c64c83ac772467a4073975cd423b5b"
+      },
+      {
+        "path": "package.json",
+        "sha256": "e949533430dad69ade36e30807c1e253f1e0b2526483a5ba429131cca937d959",
+        "git_blob_sha256": "d952d7b7c30018e1e7246d2c87aac28aaaeae3efef287691aaea7a0c4a4af25b"
+      },
+      {
+        "path": "pnpm-lock.yaml",
+        "sha256": "6b31e5d35d7b4095c8bf7e308da7b878a170cea399c3d97dd60937e2eb05baee",
+        "git_blob_sha256": "4d1b1bafb8d48339d0e27064693f0ab9fbb551867e729bca5063472a92acb731"
+      },
+      {
+        "path": "src/.DS_Store",
+        "sha256": "a7abc87f54cbbaeec63eb2ba02960b16d9fffcae50bf4e4935683479a6e3bd86",
+        "git_blob_sha256": "a7abc87f54cbbaeec63eb2ba02960b16d9fffcae50bf4e4935683479a6e3bd86"
+      },
+      {
+        "path": "src/app.controller.ts",
+        "sha256": "3469c5aa62e1ba5b183d9bb9d40193e91aa761fc5734d332650b0bd49c346266",
+        "git_blob_sha256": "260f889b9e2b69f77be1155348eb345166aec664b3efff6720053c6844a41f28"
+      },
+      {
+        "path": "src/app.module.ts",
+        "sha256": "2409f32e21a3565de8305c43f0b7abcb33ed684459bf1a3fb002f61ee567cfce",
+        "git_blob_sha256": "a92dcf76221de3c5231c427c017fa6b1d91ce8b231a303a550f60eb5e084b8f9"
+      },
+      {
+        "path": "src/app.service.ts",
+        "sha256": "5d4242d50092a353e5ab1f06663a89dbc714c7d9d70072ea03c83c5b14750f05",
+        "git_blob_sha256": "eaf8514ce110fa428a93a27408df4d06d133dbd9ed0a775c315ddfdd507853a9"
+      },
+      {
+        "path": "src/common/snowflake-id.ts",
+        "sha256": "1e4bd301784c23f58f82c9a984a46057f6f5904d2811bcac77c54bd5e01bc03d",
+        "git_blob_sha256": "71080cc54ad9ca7285576a1f807d9d56586bb028197fc8d0c93372755249954f"
+      },
+      {
+        "path": "src/common/transformers/bigint.transformer.ts",
+        "sha256": "d554c7c2bb2e77b2942a5c78b1c8e5fad45007b5084d217eadaed49b5c965265",
+        "git_blob_sha256": "4f88d8fa8351a7ce01351dab617a70ce8e8ee6dcdd342437c66f007994813408"
+      },
+      {
+        "path": "src/document/.DS_Store",
+        "sha256": "45a10d1876c301f530423c779f72db6aa5ce65c2c2dee8d537bfa2469b987aae",
+        "git_blob_sha256": "45a10d1876c301f530423c779f72db6aa5ce65c2c2dee8d537bfa2469b987aae"
+      },
+      {
+        "path": "src/document/document.controller.ts",
+        "sha256": "47c570067d7f151f0af26ac49cc2fd9b2d2a5f7f921e2aa2c449298432c2b46d",
+        "git_blob_sha256": "7eff40656ccb01a9a22b9e175f369c30d7859107f5e4f0c3acaea55a44df6c55"
+      },
+      {
+        "path": "src/document/document.module.ts",
+        "sha256": "c9e8127538799f3db8b7124410564c3ec62afe0778ca2fb17fc2193c946e0a77",
+        "git_blob_sha256": "23bc2c76487483db84f5f54345103723a6775b29c88e53fe430b35dbe30ff7cc"
+      },
+      {
+        "path": "src/document/document.service.ts",
+        "sha256": "f2fee24882d2ef8a59c1e509e5f1e720f1f46bf704bccdd4cecd0e110e98ed6b",
+        "git_blob_sha256": "3ee3d586987233903e670bb9eb630387cd3f5ab505a35c39ba1ff35d0c6f27f9"
+      },
+      {
+        "path": "src/document/dto/create-document.dto.ts",
+        "sha256": "5057416ddd3e6103b915cf68fb2a32945769137a1f65781d3e74a15a40c17012",
+        "git_blob_sha256": "be148059ba3f430ec66aaad27f6fe82f8d18c0302a9c1969f68a21642f427d4d"
+      },
+      {
+        "path": "src/document/dto/query-document.dto.ts",
+        "sha256": "0fa89c852abb8a7fdeeaa60b3e0a0d5e1803034b6413696cb481b8eb970e94e5",
+        "git_blob_sha256": "14546db001b8cf206de43abda1b8294bcb459750186d444b78ff94ccc2e04651"
+      },
+      {
+        "path": "src/document/dto/update-document.dto.ts",
+        "sha256": "d37ccfad1765b4498aed0783e564772f795ef03b4de33b9cd6e98dc4ad590d18",
+        "git_blob_sha256": "73c7e68bd93d4e08631a3b72fdae1977f83ee9b39126faf5457d9a9b4192380a"
+      },
+      {
+        "path": "src/document/dto/upload-parse.dto.ts",
+        "sha256": "f17fbe329da0a8ccd95deaadc40bd0103c0f1ba6b4d60358f93619811c1b7a00",
+        "git_blob_sha256": "70f6aebc6afaa32caa6e33cec497239aaa27bd5be27025df1d8bb0398ee816e2"
+      },
+      {
+        "path": "src/document/entities/document.entity.ts",
+        "sha256": "6416275ffdba0079e866cb507ce00e674b28df18bae69464bfa037facb210f56",
+        "git_blob_sha256": "f5ba77fc111afc840a2647312da63c97fe92fbd447fb2fca64d6922146f3a1da"
+      },
+      {
+        "path": "src/document/parser/file-parser.service.ts",
+        "sha256": "63f617f502b8e741ab3f9b5f3510d4fb86a6b257ae7af31001506bc6cdd950de",
+        "git_blob_sha256": "822b2eda380d1526d1721a411ba8dba3070c7414408d88a5bc3d95446cbeeca6"
+      },
+      {
+        "path": "src/document/parser/parsers/docx.parser.ts",
+        "sha256": "9dc7bf3ba4397564a713debd2ba04c93ee0af64587e78d3f1dbac0ca6a522cfb",
+        "git_blob_sha256": "26aa638b2a040b84f089dfe1a3402cb811a920ac9b7be68fae39e3e1d84d65f3"
+      },
+      {
+        "path": "src/document/parser/parsers/pdf.parser.ts",
+        "sha256": "63402baf808a24b74a438c1fcd705b47dfc5a192ac0d481906a724d1f83fe883",
+        "git_blob_sha256": "ed3b146911e4ff77640eec5f648600e4e0b60571e085bca3621983a60dde3c74"
+      },
+      {
+        "path": "src/document/parser/parsers/plain-text.parser.ts",
+        "sha256": "ef71ff957526233d0c70bfefbc10421a9b53bfd5cf4cd2948134759ecfa05ee9",
+        "git_blob_sha256": "0e4e4a989c7136ae1d1d61607958ff897f122da1afd9e8185691f9f96ef7ecfc"
+      },
+      {
+        "path": "src/document/parser/parsers/pptx.parser.ts",
+        "sha256": "0ad602f04d7209b967fb9389195713e1abac9ce415f5ab5f91d29ed2f8f79343",
+        "git_blob_sha256": "e0b66fa5de713894d13365e630b96e0194a3da62db4d583455a15eb31ec6b914"
+      },
+      {
+        "path": "src/document/parser/parsers/xlsx.parser.ts",
+        "sha256": "0320b741cb43950a0b391ed1a81151456e6e79e200bdb1e1604ec2063b06a502",
+        "git_blob_sha256": "9f34225143b483ede423c279fccb0e9ed106407ea132f612a9ef419c9a979fff"
+      },
+      {
+        "path": "src/document/parser/utils/markdown.util.ts",
+        "sha256": "72d396e63dfdaaa15cf9ef8ff0029c50fe2f554e0ddebc026ac4762fcde29b60",
+        "git_blob_sha256": "38e40595b67cf4e457e1aca1f533e426b9dffe38a2217807b13054e31ab6c31d"
+      },
+      {
+        "path": "src/document/schemas/document-content.schema.ts",
+        "sha256": "39dccc97d4d733ed5e80b9e5e5d7b5283969ead8515ff0436f1230a1767ce329",
+        "git_blob_sha256": "7ea0960d33fd1980f2e69554c974cdd180dd05ad82909c29160d781037cc7bfb"
+      },
+      {
+        "path": "src/main.ts",
+        "sha256": "1e461cbe2b1cc48e8354a12bd8ce1540394b39ec800e5d5f7d27ea0d24ed8ed2",
+        "git_blob_sha256": "9b9f44fb29fc58ba0d06999d10b60705c1d807ec307100cf1aea369ad933a468"
+      },
+      {
+        "path": "src/mq/.DS_Store",
+        "sha256": "139115dc7e74a09dae0c47eca27872bbf8a3cbba58f18535521c7b594a44a234",
+        "git_blob_sha256": "139115dc7e74a09dae0c47eca27872bbf8a3cbba58f18535521c7b594a44a234"
+      },
+      {
+        "path": "src/mq/document-pipeline.consumer.ts",
+        "sha256": "e7eeb66dcf53262fed8e89bd9890e8e928cde411d5b979dd458e978e80459d70",
+        "git_blob_sha256": "96f821975b7c45022c8f1831a8c744d227c523e823e65213c99157ec1068c9f6"
+      },
+      {
+        "path": "src/mq/document-pipeline.publisher.ts",
+        "sha256": "36dcdf9fb3f6b2155ef1ca508cee12c3f25530ea0a30ad9a3c2ab5d9428748d8",
+        "git_blob_sha256": "3e628385b30c40fd68a77d94e16ce5f872896291cf70bd21c98e6247fa000f4b"
+      },
+      {
+        "path": "src/mq/messages/pipeline.messages.ts",
+        "sha256": "a3c9710c42f82824cdba29fc24c1d738cbd226331c0c838471372399e489acf4",
+        "git_blob_sha256": "606dbb8b26ac9fd6a935d4deae05b9f4c421390b7ca07f00780b9d5e5915e3c1"
+      },
+      {
+        "path": "src/mq/mq.constants.ts",
+        "sha256": "2f30db5b80ac027a97a9fd514644cd6ff0e25c68c9d415993a2d298dd8bbdf94",
+        "git_blob_sha256": "d0d2a701148705b1fbc644374cd734cc64427fc5464b9374cdb64f29358c0a2b"
+      },
+      {
+        "path": "src/mq/mq.module.ts",
+        "sha256": "21c45923987a9dc280189616468b7320a17862e4d450d8499237e87f708c0df4",
+        "git_blob_sha256": "a223fbd95556f5dee9ca7b0b2407ddd243209fcba4fb0e47973426dd832ff191"
+      },
+      {
+        "path": "src/mq/rabbitmq.service.ts",
+        "sha256": "e7223de546a9f743e0deec0a1b62a2de47ca53177ab6188b8a4d0df7c0de468b",
+        "git_blob_sha256": "57731f94702601799b701fe92a1c2917652ddb24529f2e005b6ac2a6bf2d8124"
+      },
+      {
+        "path": "src/pipeline/chunking.service.ts",
+        "sha256": "284a28467d49f4b9c6e3fcdded87263bd9a1776e36655e2dfe43bcb4aece7029",
+        "git_blob_sha256": "6e517ba24f07f848d65ddb6b7950c659fe1ea96add7b273d46bdecc71d0a0643"
+      },
+      {
+        "path": "src/pipeline/embedding.service.ts",
+        "sha256": "0db42803a85dbbe2c8bbe7796c2a4746cb5f9feeecb9eb20fe186cabae8eaf19",
+        "git_blob_sha256": "b1be433b092b23d63e07debd4915d2715d8c5ae4863e9ad38614953bf3d0c0a8"
+      },
+      {
+        "path": "src/pipeline/pipeline.module.ts",
+        "sha256": "c0d23a7d8b6e714d81b338334050f4b46d90339efdacffaff0b989cf11a3d3dd",
+        "git_blob_sha256": "42fbbe22e161c479f15336e361325f9e9cec34600af10f563a9865ef07390249"
+      },
+      {
+        "path": "src/pipeline/pipeline.orchestrator.ts",
+        "sha256": "bebfef6ce4efb2e570b30747d3fe98a581ba989ef7f6d16b3336384ee65f58d5",
+        "git_blob_sha256": "42dde77380c1f432a6ac0d0ee396862068ebd72f59d5f8486c1af54d0eea2704"
+      },
+      {
+        "path": "src/pipeline/search-index.service.ts",
+        "sha256": "18c66ab83eb3a8ed28a7bf52842faa124eae85b1eddec97934011f9793614fb3",
+        "git_blob_sha256": "d982600569161d2b51eaea07fb0331ecf18b5967bdd4777f95f011fb9225a74c"
+      },
+      {
+        "path": "src/pipeline/types/pipeline.types.ts",
+        "sha256": "103e716e52f0ea859a5d0fb53da642fa4da970a48b0c744ba58c4c0212e09415",
+        "git_blob_sha256": "69a6ea23b68095570603184f118da8006471d3e2880495e5bbdaac0f83ee71ae"
+      },
+      {
+        "path": "src/pipeline/vector-index.service.ts",
+        "sha256": "109b43850b501f6dc0de4dd19acd1f1c44b63741852920dec0d0fc319ad5deb8",
+        "git_blob_sha256": "5d9a6b4915fad186b293b46a5c101c91fee99ed8efbb41b86d2a77334dea6ab2"
+      },
+      {
+        "path": "src/storage/rustfs.service.ts",
+        "sha256": "3bf96e31df33acffdc73b33bd68f01ad89aad44e0eb39a9f488c32a9022e5c1f",
+        "git_blob_sha256": "4e52fbbc0ea8e78332050011d2255e458ce1f6e300fb7aa96bb0930090d411d0"
+      },
+      {
+        "path": "src/storage/storage.module.ts",
+        "sha256": "bf0d1f87afb6adfb15b666728cb806ab2df139a27d612acc4a37d3d9d34891b5",
+        "git_blob_sha256": "9a63eaf8f2ce0ac9658fbcb17232886c8606e58c7cf4331cdc4070bab75ab7df"
+      },
+      {
+        "path": "src/types/snowflake-id.d.ts",
+        "sha256": "59772c3131b3ff9453c9aa6f49dce36196582c1f3fa74fa862756a791f78f1fa",
+        "git_blob_sha256": "184c9194555decf1cd826cc23c722f6b38abb06e3bec087141db90b4811724f1"
+      },
+      {
+        "path": "tsconfig.build.json",
+        "sha256": "ef5be6c06c3ac6c3eca6c81885a12d03e33059086b4b275cf39f6e9359965378",
+        "git_blob_sha256": "3a016b4ee9713cd16295128bad42e6077e5ecd8c2ed225caa7d1e0e3f1c7f03f"
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "ae005fcab9a8caafd9737bf149bf0b70db33f796f83aeebe2dea9dc5ee4b39db",
+        "git_blob_sha256": "8e755a976490a8c311848a89701feb4472c4b72920f43dd5fa911578d07a6caf"
+      }
+    ],
+    "compiled_files": [
+      {
+        "path": "dist/app.controller.d.ts",
+        "sha256": "ef022c91ea9e75ab4082f2e881f9c4db7b346be2da706e876b253bebce5e6140"
+      },
+      {
+        "path": "dist/app.controller.js",
+        "sha256": "07462734fb4b0c70dd73ccb3606e8faf2f1ac676dabd548df6fc7a6d144201ec"
+      },
+      {
+        "path": "dist/app.controller.js.map",
+        "sha256": "04c36ebafb0dae39b74371736725601486ccc192dd74c955065612c6456180fc"
+      },
+      {
+        "path": "dist/app.module.d.ts",
+        "sha256": "b82491e2990291580288c5602d4c017238977749d52b17391f0e45d9a29be644"
+      },
+      {
+        "path": "dist/app.module.js",
+        "sha256": "444bee2ced05b4a76834c4d04815cf4ef5d4e2e4439305eaf64ab8156c1c0bb4"
+      },
+      {
+        "path": "dist/app.module.js.map",
+        "sha256": "70b7e7c59dd731ef20cb73cb416d92b3efe4092bdcc5b3c531583b00b55cd67a"
+      },
+      {
+        "path": "dist/app.service.d.ts",
+        "sha256": "653711fba8904aa27fd8911b63cf526e7b334e13a292da4cefdbbe179ac3f3f2"
+      },
+      {
+        "path": "dist/app.service.js",
+        "sha256": "f3a277e677e982a185eaddb90c6b29bd5bf8952291c4a8a0f9a01dc9dc5ce746"
+      },
+      {
+        "path": "dist/app.service.js.map",
+        "sha256": "f207e30b819bb138264884f951749d63a733feca9cc9258716e5054608e4a082"
+      },
+      {
+        "path": "dist/common/snowflake-id.d.ts",
+        "sha256": "b6f0e0fd809cfba0154f03922419a8cd1f933a883e018e910e90ee28872b8e71"
+      },
+      {
+        "path": "dist/common/snowflake-id.js",
+        "sha256": "5cd8ae042d3ad07f128ef627a173e4afdc0d154af23115c44d4df222e0321747"
+      },
+      {
+        "path": "dist/common/snowflake-id.js.map",
+        "sha256": "9561ecebdcf0df0a9429a6c11b2c88cfded3bc95ed23257c2540b239fc9b4b88"
+      },
+      {
+        "path": "dist/common/transformers/bigint.transformer.d.ts",
+        "sha256": "521f9af3b9dbf1d46e869e1b18d4c477efc225b9ee539b322ff8f4c47f0b4a74"
+      },
+      {
+        "path": "dist/common/transformers/bigint.transformer.js",
+        "sha256": "cbab61babc373b10243462484b57df21def79c504a1977dfe385fa605b37db8a"
+      },
+      {
+        "path": "dist/common/transformers/bigint.transformer.js.map",
+        "sha256": "e69a41184407aea629e246c7d65a200f532cd360dd76c51e6d7d1b211e6466b5"
+      },
+      {
+        "path": "dist/document/document.controller.d.ts",
+        "sha256": "b4f6d3525ff219d4e5cd87215d9786b336af42c77454ff3122552896e525caed"
+      },
+      {
+        "path": "dist/document/document.controller.js",
+        "sha256": "8b4b84697c6b2a680e6196eca0e4d0556aa79d64bf4fca9d7796d7097aa6ef23"
+      },
+      {
+        "path": "dist/document/document.controller.js.map",
+        "sha256": "1c1b6fb4f5d94928240546464eedd3181e3aed0f2c87aa1ae0154146a48f1806"
+      },
+      {
+        "path": "dist/document/document.module.d.ts",
+        "sha256": "1632f84014b8b93e0cc27b8d54f5d1acd9118cc28732a743802110fc41e4b92a"
+      },
+      {
+        "path": "dist/document/document.module.js",
+        "sha256": "9b3a3b228cf164c48aa926155e1ee822cee457bb6417b982aa743c087412795f"
+      },
+      {
+        "path": "dist/document/document.module.js.map",
+        "sha256": "c6e1ce29aab119bf52218354b2a136d70a3a313a264821e46125c1b7cecde5bc"
+      },
+      {
+        "path": "dist/document/document.service.d.ts",
+        "sha256": "6690c90df9bc9123b25af760ccc5b69bf58d9a79c9b79ae00df5bd4717dc0429"
+      },
+      {
+        "path": "dist/document/document.service.js",
+        "sha256": "9de7b8897f9908bac737598129b51cc9d88d4b1e69dddea868817bae66441e44"
+      },
+      {
+        "path": "dist/document/document.service.js.map",
+        "sha256": "73128fed6dc06aa16900ce418b1633a9f3459adcb8ee5c7923e4694fa2d9da21"
+      },
+      {
+        "path": "dist/document/dto/create-document.dto.d.ts",
+        "sha256": "00ea4fd1b0bf2122b5d9f85cdb8de973d630cc5817ff4965d205ec5b1447b387"
+      },
+      {
+        "path": "dist/document/dto/create-document.dto.js",
+        "sha256": "7e022e3542947a4fd94f1435c44c71e476f935dc5237239b7c48c3814fdeb0c3"
+      },
+      {
+        "path": "dist/document/dto/create-document.dto.js.map",
+        "sha256": "ea8778d35671f1b8c49493628393bcf1ac318a3f9d2c1166711c24d34871a523"
+      },
+      {
+        "path": "dist/document/dto/query-document.dto.d.ts",
+        "sha256": "210cf713d56e9b7595af07a0803cc0ad3294f38424d456b9165405c8f0a35efd"
+      },
+      {
+        "path": "dist/document/dto/query-document.dto.js",
+        "sha256": "b1b5e79c01ec71eb452afc411002f3c559e6f2599d80ccd4ca21b2dc9a3784f4"
+      },
+      {
+        "path": "dist/document/dto/query-document.dto.js.map",
+        "sha256": "3c922efcc73ebdf95505c33c0a53a13e6d6633ede379771846eb241f2adba5d8"
+      },
+      {
+        "path": "dist/document/dto/update-document.dto.d.ts",
+        "sha256": "4088c5692878ed0fe9f371b4642cfb94d6197d40189652bc871804121e83285f"
+      },
+      {
+        "path": "dist/document/dto/update-document.dto.js",
+        "sha256": "0d29a76a8667f1cc2a6bf2ac01d997460adfd89581ae19b1e905a9fe264a7e43"
+      },
+      {
+        "path": "dist/document/dto/update-document.dto.js.map",
+        "sha256": "ea989f9bb2c7ec405a0b7e0b643a054519e366f9b938f80f374f279735906dbe"
+      },
+      {
+        "path": "dist/document/dto/upload-parse.dto.d.ts",
+        "sha256": "59c754fc6c36caf6ce3fb37fa0100c65fffc4da6a9002c8cf65d1dc91583ebac"
+      },
+      {
+        "path": "dist/document/dto/upload-parse.dto.js",
+        "sha256": "1a776ac8c8c7f0f4f3d60aee64611153d80976e5e8c00a49ea82e1923eb3511d"
+      },
+      {
+        "path": "dist/document/dto/upload-parse.dto.js.map",
+        "sha256": "34aeb6624d401f1f8e25d92aba6340686a6192fcb39d0c94c0c82da7b5c9cce3"
+      },
+      {
+        "path": "dist/document/entities/document.entity.d.ts",
+        "sha256": "8edd12461abb376855cedfb1ef6b2594a407c82263e754075c70054716237e9e"
+      },
+      {
+        "path": "dist/document/entities/document.entity.js",
+        "sha256": "7786ed1425dc49f2268c0beed2085de93b19fcc99a1f316270afbd64c68cc927"
+      },
+      {
+        "path": "dist/document/entities/document.entity.js.map",
+        "sha256": "a1832d0dab77888e5adb93b3ed67ac7522112f95bed632aee5ab3132d503400d"
+      },
+      {
+        "path": "dist/document/parser/file-parser.service.d.ts",
+        "sha256": "86cb1c53e0da2ef4b981addcc76b8ab950c1038f7c8a2fb91be1ef174147dfdc"
+      },
+      {
+        "path": "dist/document/parser/file-parser.service.js",
+        "sha256": "7807e8d8c3a2e46995f69370346f51b934c7c9b71878a06150c048c2614295b8"
+      },
+      {
+        "path": "dist/document/parser/file-parser.service.js.map",
+        "sha256": "12f4715377cbe3cd3f4d7974b73f14c9717cf311dad1947efc29ffd4b596f54a"
+      },
+      {
+        "path": "dist/document/parser/parsers/docx.parser.d.ts",
+        "sha256": "4e22ab3dcc727cf89cb981198fc11807992a5770076a925b87e69267b9481c97"
+      },
+      {
+        "path": "dist/document/parser/parsers/docx.parser.js",
+        "sha256": "03ae7b8637b17dd5c4048ec42aef8e9df082924dacaba9eff312cdb6e3fe8b98"
+      },
+      {
+        "path": "dist/document/parser/parsers/docx.parser.js.map",
+        "sha256": "a7d520bceaca60f51f1f65edc510279bae0ad5b31c145fd545e28f983543601c"
+      },
+      {
+        "path": "dist/document/parser/parsers/pdf.parser.d.ts",
+        "sha256": "3edcda31802db87078bedf3dc8b9039bb9aa48931ff4acc96a5cff976bb04a49"
+      },
+      {
+        "path": "dist/document/parser/parsers/pdf.parser.js",
+        "sha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11"
+      },
+      {
+        "path": "dist/document/parser/parsers/pdf.parser.js.map",
+        "sha256": "ba96a3fb53c13db52f2fa411a11fc75b2d0f781e882bf72aa50a2fb76ac7c225"
+      },
+      {
+        "path": "dist/document/parser/parsers/plain-text.parser.d.ts",
+        "sha256": "3aa434d3ecc67209ba941b02cda40507cd2666ab30ff25451ed83ee1641cea5e"
+      },
+      {
+        "path": "dist/document/parser/parsers/plain-text.parser.js",
+        "sha256": "003bbc5a5e59cc6ce78828aeab59f769d749393f5c0a9b8a6ac96f744a2f6928"
+      },
+      {
+        "path": "dist/document/parser/parsers/plain-text.parser.js.map",
+        "sha256": "48eb14fbb4e6ad2fc485b004f795bc1508416bb3d44ddb3e85d7a37dcdab180e"
+      },
+      {
+        "path": "dist/document/parser/parsers/pptx.parser.d.ts",
+        "sha256": "18ae437b5a9c7d5dbe5445f336e02c89dbdfae5393f49e40417ec1ddd2c510d5"
+      },
+      {
+        "path": "dist/document/parser/parsers/pptx.parser.js",
+        "sha256": "354301eab0a5d3f29ad0b42b2ce39c91534dce6afb7ca7015d96a35177afd342"
+      },
+      {
+        "path": "dist/document/parser/parsers/pptx.parser.js.map",
+        "sha256": "e838154e3e1ef22392ff39ef7058ba7230ff764fc5677cedce84f84bf5227f34"
+      },
+      {
+        "path": "dist/document/parser/parsers/xlsx.parser.d.ts",
+        "sha256": "a00d3290f2725175e4afcfb9e94f4944ea9b187fb8f6a4bbd5041991b59b6b42"
+      },
+      {
+        "path": "dist/document/parser/parsers/xlsx.parser.js",
+        "sha256": "a95c1f32104d79ffe0c7eb7ea9b9f861725dc6fea38b504983a2c2b2bdfc92d6"
+      },
+      {
+        "path": "dist/document/parser/parsers/xlsx.parser.js.map",
+        "sha256": "44496f0b34f729541560d6f10de6cfaf2458a843389ab78c75b594f474eb1dfd"
+      },
+      {
+        "path": "dist/document/parser/utils/markdown.util.d.ts",
+        "sha256": "304105d77a27d7b2c527a76c458b481c3038bcb30a547ab6280e3c102b351dcc"
+      },
+      {
+        "path": "dist/document/parser/utils/markdown.util.js",
+        "sha256": "ce7d520c114c602ba6936bdac6fd9ca05525b17e21e1f013b017cac0bda5c7cd"
+      },
+      {
+        "path": "dist/document/parser/utils/markdown.util.js.map",
+        "sha256": "38dbe40c0368c11ed74beea7573b67d8e3bc1174c01b6fb75f516159ebe9f29d"
+      },
+      {
+        "path": "dist/document/schemas/document-content.schema.d.ts",
+        "sha256": "6cde4abb05233fe38c53cee05b99cf7fa5d49edf7a491975402653a978dfe0a9"
+      },
+      {
+        "path": "dist/document/schemas/document-content.schema.js",
+        "sha256": "2b3fd5e7432d895f5023c975f8330d11bc5bd372c8aa0f4810a3698abd5a5d8d"
+      },
+      {
+        "path": "dist/document/schemas/document-content.schema.js.map",
+        "sha256": "25a3aba7ef87d0b57a25a1a2548088cefe03a5df756323a0e24cc3d584f9be64"
+      },
+      {
+        "path": "dist/main.d.ts",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      {
+        "path": "dist/main.js",
+        "sha256": "27f831cb2730a6893afdccb5cf2405ff9138d197025dcccee7dac5902c8202df"
+      },
+      {
+        "path": "dist/main.js.map",
+        "sha256": "f380da607cc8c23cf946dd1483e13c674bc4ca39f2b8f349a6d04977e9ee4391"
+      },
+      {
+        "path": "dist/mq/document-pipeline.consumer.d.ts",
+        "sha256": "b933d10eed6660da0e5db0a668a63d5711d30bf1affa6c36a65e418c11b7c1d8"
+      },
+      {
+        "path": "dist/mq/document-pipeline.consumer.js",
+        "sha256": "bf4f6e495d52c0f7888527ddf817e1d6b50a7308ba134f88396c624875957917"
+      },
+      {
+        "path": "dist/mq/document-pipeline.consumer.js.map",
+        "sha256": "4a95a74f5dd75a7fdb0f14b063881b659f3f0eb5c9bc55bff0e8673e3db0b4af"
+      },
+      {
+        "path": "dist/mq/document-pipeline.publisher.d.ts",
+        "sha256": "8c0226c374853470f21ae216b3162392bf25c49c2c3c81654acb2c190bd6b59a"
+      },
+      {
+        "path": "dist/mq/document-pipeline.publisher.js",
+        "sha256": "bbbc72bfd2a80966aa63b0a936a47e1fbfe2804d777a509b66ee83fa07a4a832"
+      },
+      {
+        "path": "dist/mq/document-pipeline.publisher.js.map",
+        "sha256": "d51f197581e40ef603441ae3228271ffedf9aa5a4c2c5996eec022273ca6f48c"
+      },
+      {
+        "path": "dist/mq/messages/pipeline.messages.d.ts",
+        "sha256": "a09fc38ae7b64dccaa55842a1cd23098f8291e88c2567df7da1ca1b36ac72e0b"
+      },
+      {
+        "path": "dist/mq/messages/pipeline.messages.js",
+        "sha256": "de14123a83219c83eaefd2138a5419f1820956932cf10390be26ab0368dce318"
+      },
+      {
+        "path": "dist/mq/messages/pipeline.messages.js.map",
+        "sha256": "ff66c72ee73278274394bd8016917082c2c19073d4539a09e13cb5004b4b904a"
+      },
+      {
+        "path": "dist/mq/mq.constants.d.ts",
+        "sha256": "2b9bf4faa383e0901920548bf67a0d002fe5664d7a1575f891c86c6062692785"
+      },
+      {
+        "path": "dist/mq/mq.constants.js",
+        "sha256": "943d17fc536300de29ca6ded53e10862c1573cebb76a31bbf09c9427799058c1"
+      },
+      {
+        "path": "dist/mq/mq.constants.js.map",
+        "sha256": "762119de88c85362e7d0ed725ecbdc15e26dd87055c02f3443ff72f7a50060bd"
+      },
+      {
+        "path": "dist/mq/mq.module.d.ts",
+        "sha256": "f32353686198da26de338e795b183be2320c29aeaf6c519470dc07e7c54a87de"
+      },
+      {
+        "path": "dist/mq/mq.module.js",
+        "sha256": "a623ad5f18b3b145bdd4c4fef64e256408639851cd22a3236896c039d879987b"
+      },
+      {
+        "path": "dist/mq/mq.module.js.map",
+        "sha256": "e222e788a480708566310cc83d8e549d2e3f2cbe45bf7ae7c851458d77e2c7a7"
+      },
+      {
+        "path": "dist/mq/rabbitmq.service.d.ts",
+        "sha256": "bcb990b34523d678e96091a28fbd9bceb457e2156e6c489d8d6b50eee07dbc33"
+      },
+      {
+        "path": "dist/mq/rabbitmq.service.js",
+        "sha256": "b612af241496aad71b8f69aba292af6f8ce2f02aa5fdf932926b49eaf6f46362"
+      },
+      {
+        "path": "dist/mq/rabbitmq.service.js.map",
+        "sha256": "54c292722af5af215ba162e47507c28f28f29f545b24e4924f835874c42b1998"
+      },
+      {
+        "path": "dist/pipeline/chunking.service.d.ts",
+        "sha256": "c766eddf589ccddd8d61452eb4eebe1b472c04e52f4addb56e48c6de4464cb32"
+      },
+      {
+        "path": "dist/pipeline/chunking.service.js",
+        "sha256": "6fd4cf2e6543f817d8a9b0b91dcee15213f720536b9f4000745015ce09b2abad"
+      },
+      {
+        "path": "dist/pipeline/chunking.service.js.map",
+        "sha256": "60e8c337a7ad6fb23f3baa965811f6b91427825328800d9b8ec0fa2e39e049e2"
+      },
+      {
+        "path": "dist/pipeline/embedding.service.d.ts",
+        "sha256": "115a1d6358944698b0a5a2350f0acca32c1e0601255b1b09d7c1306cc1c694d4"
+      },
+      {
+        "path": "dist/pipeline/embedding.service.js",
+        "sha256": "f4b87cdcb2312617607e21ad7c9b752f40ad8c34d3d8d0efe27b045c00a16666"
+      },
+      {
+        "path": "dist/pipeline/embedding.service.js.map",
+        "sha256": "7f07026957ceb065d4743bfe22fe40384b2e9c32ad840452ded88b942e866d8d"
+      },
+      {
+        "path": "dist/pipeline/pipeline.module.d.ts",
+        "sha256": "c96562acd2eefe9547e0e44cb12022fc1ca26d325b0f8740e8e1568cc876fe53"
+      },
+      {
+        "path": "dist/pipeline/pipeline.module.js",
+        "sha256": "b20f38d174e2f192947e883770a13bde808b9b7b8243fc93689b0944c596d19d"
+      },
+      {
+        "path": "dist/pipeline/pipeline.module.js.map",
+        "sha256": "4df260e73cac78bcaa75ecb80a8332836ad9dbcabaab26ce0c2c26984fa855df"
+      },
+      {
+        "path": "dist/pipeline/pipeline.orchestrator.d.ts",
+        "sha256": "5237a0c4c3f200b54340d02ec6586795d1c6efecd9e40d72236d1d6f7d98c3c4"
+      },
+      {
+        "path": "dist/pipeline/pipeline.orchestrator.js",
+        "sha256": "034bd2f6b916471a049e6de29a4d05f9825d9b1dc66a79c7a3bfdc31a1af50e6"
+      },
+      {
+        "path": "dist/pipeline/pipeline.orchestrator.js.map",
+        "sha256": "ba6a1c4e2aea256a0dae888858a4ed7993da533bf7c440ab97730565726094a1"
+      },
+      {
+        "path": "dist/pipeline/search-index.service.d.ts",
+        "sha256": "f5bcb3ec82cc0cba72c7069f406d803bccdf75982635bc0460c305b2960c65fa"
+      },
+      {
+        "path": "dist/pipeline/search-index.service.js",
+        "sha256": "15a3902dfc769a2c477e7192015c8127e3e91f38abca4ea06dc2d2fcf13fea0d"
+      },
+      {
+        "path": "dist/pipeline/search-index.service.js.map",
+        "sha256": "11af0e10ae678fe4f187c0ccd12f4874ff6dba396b57f3aba6add712a0dce73b"
+      },
+      {
+        "path": "dist/pipeline/types/pipeline.types.d.ts",
+        "sha256": "227abc136ee18f4d419f5d1870251f9b0de7f46ad76cf64abf74770d8e8e5d54"
+      },
+      {
+        "path": "dist/pipeline/types/pipeline.types.js",
+        "sha256": "aadb81af57c902bd50bcb18fd8af2f73406eb9aac0e065c72b8b3dbc83db99ae"
+      },
+      {
+        "path": "dist/pipeline/types/pipeline.types.js.map",
+        "sha256": "8a51799fadcbbea9c02b72878ba07a151aac7f7705b577bb53a5b069bade92f0"
+      },
+      {
+        "path": "dist/pipeline/vector-index.service.d.ts",
+        "sha256": "56ac5afda9ed4724909b554ffda3ac784061ffbda40698de273345f364eb7a94"
+      },
+      {
+        "path": "dist/pipeline/vector-index.service.js",
+        "sha256": "1b46617216576ee841b004493826f33e77022875a65e7f978bcc88e8c25413e7"
+      },
+      {
+        "path": "dist/pipeline/vector-index.service.js.map",
+        "sha256": "24485221abe1b9b3a3af9decbf46ee3e499117a5f912939d0ad42f6345f59290"
+      },
+      {
+        "path": "dist/storage/rustfs.service.d.ts",
+        "sha256": "0d98201940f0504299eae2f0a4a3c2148b64ae0d79a034d455af38a3c355226c"
+      },
+      {
+        "path": "dist/storage/rustfs.service.js",
+        "sha256": "1e56c18cbaa64a30eff9efbbd05d77aad1e1a63164b48574fe8219a11c54bdd2"
+      },
+      {
+        "path": "dist/storage/rustfs.service.js.map",
+        "sha256": "f664a00f81994ed14ca8efff4aaa8321dee3830b7f828336ee8342e20d72ddd9"
+      },
+      {
+        "path": "dist/storage/storage.module.d.ts",
+        "sha256": "ba84f5ccecfa9a5266331cabd2be71fb35bf4b4ffd43f1b2e5af699df8830501"
+      },
+      {
+        "path": "dist/storage/storage.module.js",
+        "sha256": "b5f7d33a4c9cad1b858ab842bf8a1d90ba9de28314f67d2d82840f3d7f8515c1"
+      },
+      {
+        "path": "dist/storage/storage.module.js.map",
+        "sha256": "0ed5643ab48c78d53b41b47fdecfc6fda12211ff477b336b6b372bddba044841"
+      },
+      {
+        "path": "dist/tsconfig.build.tsbuildinfo",
+        "sha256": "d3845ad2e5b0c2357ac2f7c051197cfcc64ec7c12d8fce2c81f156762e9d2194"
+      }
+    ],
+    "node": "22.23.2",
+    "pnpm": "12.5.1",
+    "installation": "fixed lock; three unrelated build scripts explicitly disabled in export-only workspace; nest build",
+    "archive_sha256": "8c02688887363e23f533c53f48be57ebac3c03d6ea643b22651c8f70522c672f"
+  },
+  "recipeSha256": "73f6749476f5fe87a85b39668c8eb7307c0cc4f88fc39d325b7bacc746895eb2",
+  "kind": "real-original-http-pg-mongo-rabbitmq-controlled-embedding-es",
+  "steps": [
+    {
+      "name": "create-draft",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "POST",
+        "path": "/documents",
+        "body": {
+          "title": "Synthetic v4 lifecycle",
+          "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. ",
+          "categoryId": "11",
+          "tags": "v4",
+          "authorId": "12",
+          "teamId": "13"
+        }
+      },
+      "started": "2026-12-01T07:20:21.987867+00:00",
+      "finished": "2026-12-01T07:20:22.144569+00:00",
+      "status": 201,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Synthetic v4 lifecycle",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 0,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 484,
+        "publishTime": null,
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.099Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. "
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiU3ludGhldGljIHY0IGxpZmVjeWNsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MCwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo0ODQsInB1Ymxpc2hUaW1lIjpudWxsLCJpc1B1YmxpYyI6ZmFsc2UsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMDk5WiIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMDk5WiIsImNyZWF0ZUJ5IjpudWxsLCJ1cGRhdGVCeSI6bnVsbCwiZGVsZXRlZCI6ZmFsc2UsImNvbnRlbnQiOiIjIEZpcnN0IHY0IHNlY3Rpb25cblxu55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiAifQ==",
+      "responseSha256": "efc13ecab18d206f3d81573b18209db8a86066f8c3e69b144482fbdb23a21498",
+      "messages": [],
+      "indexes": {
+        "chunks": [],
+        "document": null
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Synthetic v4 lifecycle",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 0,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 484,
+        "publish_time": null,
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. ",
+        "contentLength": 1780,
+        "contentSummary": "# First v4 section \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 a...",
+        "version": 1,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        }
+      }
+    },
+    {
+      "name": "publish-first",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386053899066294272/publish",
+        "body": null
+      },
+      "started": "2026-12-01T07:20:22.171229+00:00",
+      "finished": "2026-12-01T07:20:22.435895+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Synthetic v4 lifecycle",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 484,
+        "publishTime": "2026-12-01T07:20:22.180Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.183Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. "
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiU3ludGhldGljIHY0IGxpZmVjeWNsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MSwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo0ODQsInB1Ymxpc2hUaW1lIjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4xODBaIiwiaXNQdWJsaWMiOmZhbHNlLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTAxVDA3OjIwOjIyLjA5OVoiLCJ1cGRhdGVkQXQiOiIyMDI2LTEyLTAxVDA3OjIwOjIyLjE4M1oiLCJjcmVhdGVCeSI6bnVsbCwidXBkYXRlQnkiOm51bGwsImRlbGV0ZWQiOmZhbHNlLCJjb250ZW50IjoiIyBGaXJzdCB2NCBzZWN0aW9uXG5cbuefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4gIn0=",
+      "responseSha256": "b8485275fc6bda7ba7225b74ef948cc1c2386a8e4b8948765b1c160235fcbea1",
+      "messages": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyBase64": "eyJ0YXNrSWQiOiJmMGY5ODI2ZS00ZGIxLTRlNzMtOWZmNC0zYTM5MzRjYTE1NGUiLCJ0eXBlIjoiQllfRE9DX0lEUyIsImRvY3VtZW50SWRzIjpbIjM4NjA1Mzg5OTA2NjI5NDI3MiJdfQ==",
+          "bodySha256": "84bbcf09a8a5a329d00b9883e04b174f26c0ed17869d3dd5cbd57b46c1748bd2",
+          "body": {
+            "taskId": "f0f9826e-4db1-4e73-9ff4-3a3934ca154e",
+            "type": "BY_DOC_IDS",
+            "documentIds": [
+              "386053899066294272"
+            ]
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyBase64": "eyJ0YXNrSWQiOiJlOGU2YWI0NS0yYTUxLTRkNzUtYTFlYi1mNmZiNTEyNDc4NzQiLCJ0eXBlIjoiSU5ERVgiLCJkb2N1bWVudElkIjoiMzg2MDUzODk5MDY2Mjk0MjcyIiwiZG9jdW1lbnQiOnsiaWQiOiIzODYwNTM4OTkwNjYyOTQyNzIiLCJ0aXRsZSI6IlN5bnRoZXRpYyB2NCBsaWZlY3ljbGUiLCJzdW1tYXJ5IjpudWxsLCJjb250ZW50IjoiIyBGaXJzdCB2NCBzZWN0aW9uXG5cbuefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJlIiwiY2F0ZWdvcnlJZCI6IjExIiwidGFncyI6InY0Iiwic3RhdHVzIjoxLCJpc1B1YmxpYyI6ZmFsc2UsInZpZXdDb3VudCI6MCwibGlrZUNvdW50IjowLCJjb21tZW50Q291bnQiOjAsImF1dGhvcklkIjoiMTIiLCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgwWiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMDk5WiIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgzWiJ9fQ==",
+          "bodySha256": "0cae3d6c27a08800efbaea744f8b725fe619c3ec84f9cbbcd544094181e74a3c",
+          "body": {
+            "taskId": "e8e6ab45-2a51-4d75-a1eb-f6fb51247874",
+            "type": "INDEX",
+            "documentId": "386053899066294272",
+            "document": {
+              "id": "386053899066294272",
+              "title": "Synthetic v4 lifecycle",
+              "summary": null,
+              "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+              "categoryId": "11",
+              "tags": "v4",
+              "status": 1,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "authorId": "12",
+              "publishTime": "2026-12-01T07:20:22.180Z",
+              "createdAt": "2026-12-01T07:20:22.099Z",
+              "updatedAt": "2026-12-01T07:20:22.183Z"
+            }
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "# First v4 section",
+              "heading": "First v4 section",
+              "chunk_index": 0,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.5078125,
+                0.37109375,
+                0.95703125,
+                0.078125
+              ]
+            }
+          },
+          {
+            "_index": "kh_chunk",
+            "_id": "ba52b7f0ada54bd0f1046b87150d1eaa2e969e7007f14d5ef5cae066aa689593",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "ba52b7f0ada54bd0f1046b87150d1eaa2e969e7007f14d5ef5cae066aa689593",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha",
+              "heading": "First v4 section",
+              "chunk_index": 1,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.52734375,
+                0.0234375,
+                0.640625,
+                0.72265625
+              ]
+            }
+          },
+          {
+            "_index": "kh_chunk",
+            "_id": "e3c31eebd9f0db6a477f147ac5f518797c02e142e0b2fb2ee888bfb80bb761ea",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "e3c31eebd9f0db6a477f147ac5f518797c02e142e0b2fb2ee888bfb80bb761ea",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "First v4 section\n\ngamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma.",
+              "heading": "First v4 section",
+              "chunk_index": 2,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.55078125,
+                0.5,
+                0.24609375,
+                0.65234375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Synthetic v4 lifecycle",
+          "summary": null,
+          "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.180Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.183Z",
+          "indexedAt": "2026-12-01T07:20:22.203Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Synthetic v4 lifecycle",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 484,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.180Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.183Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. ",
+        "contentLength": 1780,
+        "contentSummary": "# First v4 section \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 a...",
+        "version": 1,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        }
+      }
+    },
+    {
+      "name": "patch-archive",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PATCH",
+        "path": "/documents/386053899066294272",
+        "body": {
+          "status": 2,
+          "content": "# Second v4 heading\n\nA replacement synthetic paragraph."
+        }
+      },
+      "started": "2026-12-01T07:20:22.441655+00:00",
+      "finished": "2026-12-01T07:20:22.483928+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Synthetic v4 lifecycle",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 2,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 8,
+        "publishTime": "2026-12-01T07:20:22.180Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.456Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph."
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiU3ludGhldGljIHY0IGxpZmVjeWNsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MiwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo4LCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgwWiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi40NTZaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiMgU2Vjb25kIHY0IGhlYWRpbmdcblxuQSByZXBsYWNlbWVudCBzeW50aGV0aWMgcGFyYWdyYXBoLiJ9",
+      "responseSha256": "4a2315a65c468b03bc2318cf07c7ff02988e3826ca6349972d8b08ca565d949e",
+      "messages": [],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "# First v4 section",
+              "heading": "First v4 section",
+              "chunk_index": 0,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.5078125,
+                0.37109375,
+                0.95703125,
+                0.078125
+              ]
+            }
+          },
+          {
+            "_index": "kh_chunk",
+            "_id": "ba52b7f0ada54bd0f1046b87150d1eaa2e969e7007f14d5ef5cae066aa689593",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "ba52b7f0ada54bd0f1046b87150d1eaa2e969e7007f14d5ef5cae066aa689593",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha",
+              "heading": "First v4 section",
+              "chunk_index": 1,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.52734375,
+                0.0234375,
+                0.640625,
+                0.72265625
+              ]
+            }
+          },
+          {
+            "_index": "kh_chunk",
+            "_id": "e3c31eebd9f0db6a477f147ac5f518797c02e142e0b2fb2ee888bfb80bb761ea",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "e3c31eebd9f0db6a477f147ac5f518797c02e142e0b2fb2ee888bfb80bb761ea",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "First v4 section\n\ngamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma.",
+              "heading": "First v4 section",
+              "chunk_index": 2,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.55078125,
+                0.5,
+                0.24609375,
+                0.65234375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Synthetic v4 lifecycle",
+          "summary": null,
+          "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.180Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.183Z",
+          "indexedAt": "2026-12-01T07:20:22.203Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Synthetic v4 lifecycle",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 2,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 8,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.180Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.456Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+        "contentLength": 55,
+        "contentSummary": "# Second v4 heading A replacement synthetic paragraph.",
+        "version": 2,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.449Z"
+        }
+      }
+    },
+    {
+      "name": "patch-draft",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PATCH",
+        "path": "/documents/386053899066294272",
+        "body": {
+          "status": 0,
+          "title": "Changed title"
+        }
+      },
+      "started": "2026-12-01T07:20:22.487195+00:00",
+      "finished": "2026-12-01T07:20:22.524698+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Changed title",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 0,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 8,
+        "publishTime": "2026-12-01T07:20:22.180Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.495Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph."
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiQ2hhbmdlZCB0aXRsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MCwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo4LCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgwWiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi40OTVaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiMgU2Vjb25kIHY0IGhlYWRpbmdcblxuQSByZXBsYWNlbWVudCBzeW50aGV0aWMgcGFyYWdyYXBoLiJ9",
+      "responseSha256": "abf4becba21f20333c771ffc15aaeaf6a1128248f74b85f7d908b517ea862879",
+      "messages": [],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "# First v4 section",
+              "heading": "First v4 section",
+              "chunk_index": 0,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.5078125,
+                0.37109375,
+                0.95703125,
+                0.078125
+              ]
+            }
+          },
+          {
+            "_index": "kh_chunk",
+            "_id": "ba52b7f0ada54bd0f1046b87150d1eaa2e969e7007f14d5ef5cae066aa689593",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "ba52b7f0ada54bd0f1046b87150d1eaa2e969e7007f14d5ef5cae066aa689593",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha",
+              "heading": "First v4 section",
+              "chunk_index": 1,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.52734375,
+                0.0234375,
+                0.640625,
+                0.72265625
+              ]
+            }
+          },
+          {
+            "_index": "kh_chunk",
+            "_id": "e3c31eebd9f0db6a477f147ac5f518797c02e142e0b2fb2ee888bfb80bb761ea",
+            "_score": 2.2129726,
+            "_source": {
+              "chunk_id": "e3c31eebd9f0db6a477f147ac5f518797c02e142e0b2fb2ee888bfb80bb761ea",
+              "document_id": "386053899066294272",
+              "document_title": "Synthetic v4 lifecycle",
+              "content": "First v4 section\n\ngamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma.",
+              "heading": "First v4 section",
+              "chunk_index": 2,
+              "total_chunks": 3,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.180Z",
+              "indexed_at": "2026-12-01T07:20:22.264Z",
+              "embedding": [
+                0.55078125,
+                0.5,
+                0.24609375,
+                0.65234375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Synthetic v4 lifecycle",
+          "summary": null,
+          "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.180Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.183Z",
+          "indexedAt": "2026-12-01T07:20:22.203Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 0,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 8,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.180Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.495Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+        "contentLength": 55,
+        "contentSummary": "# Second v4 heading A replacement synthetic paragraph.",
+        "version": 2,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.449Z"
+        }
+      }
+    },
+    {
+      "name": "republish",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386053899066294272/publish",
+        "body": null
+      },
+      "started": "2026-12-01T07:20:22.528559+00:00",
+      "finished": "2026-12-01T07:20:22.698749+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Changed title",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 8,
+        "publishTime": "2026-12-01T07:20:22.533Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.536Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph."
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiQ2hhbmdlZCB0aXRsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MSwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo4LCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuNTMzWiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi41MzZaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiMgU2Vjb25kIHY0IGhlYWRpbmdcblxuQSByZXBsYWNlbWVudCBzeW50aGV0aWMgcGFyYWdyYXBoLiJ9",
+      "responseSha256": "6e8387d7c918b6075b63521c0b9a0bc45a743295d3e011f36bf1c4fb0de0ea14",
+      "messages": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyBase64": "eyJ0YXNrSWQiOiIxYmEyYTcxOC1lNjg2LTRlM2QtYWMxYy1hNTMzZDhkZjU4YWIiLCJ0eXBlIjoiQllfRE9DX0lEUyIsImRvY3VtZW50SWRzIjpbIjM4NjA1Mzg5OTA2NjI5NDI3MiJdfQ==",
+          "bodySha256": "77df342fe9c841e45c87439f1cfbdaf494669e4fdee9144262ce4db05b899eea",
+          "body": {
+            "taskId": "1ba2a718-e686-4e3d-ac1c-a533d8df58ab",
+            "type": "BY_DOC_IDS",
+            "documentIds": [
+              "386053899066294272"
+            ]
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyBase64": "eyJ0YXNrSWQiOiI0ZjczMjFkMC1lMWU1LTQ3OTYtOWIxOS1mZjRjYjFhODc1YjUiLCJ0eXBlIjoiSU5ERVgiLCJkb2N1bWVudElkIjoiMzg2MDUzODk5MDY2Mjk0MjcyIiwiZG9jdW1lbnQiOnsiaWQiOiIzODYwNTM4OTkwNjYyOTQyNzIiLCJ0aXRsZSI6IkNoYW5nZWQgdGl0bGUiLCJzdW1tYXJ5IjpudWxsLCJjb250ZW50IjoiIyBTZWNvbmQgdjQgaGVhZGluZ1xuXG5BIHJlcGxhY2VtZW50IHN5bnRoZXRpYyBwYXJhZ3JhcGguIiwiY2F0ZWdvcnlJZCI6IjExIiwidGFncyI6InY0Iiwic3RhdHVzIjoxLCJpc1B1YmxpYyI6ZmFsc2UsInZpZXdDb3VudCI6MCwibGlrZUNvdW50IjowLCJjb21tZW50Q291bnQiOjAsImF1dGhvcklkIjoiMTIiLCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuNTMzWiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMDk5WiIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuNTM2WiJ9fQ==",
+          "bodySha256": "be6737848654d8d3aed296e85e76e39f7d43d76cddab95059dca49fa3a01db2a",
+          "body": {
+            "taskId": "4f7321d0-e1e5-4796-9b19-ff4cb1a875b5",
+            "type": "INDEX",
+            "documentId": "386053899066294272",
+            "document": {
+              "id": "386053899066294272",
+              "title": "Changed title",
+              "summary": null,
+              "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+              "categoryId": "11",
+              "tags": "v4",
+              "status": 1,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "authorId": "12",
+              "publishTime": "2026-12-01T07:20:22.533Z",
+              "createdAt": "2026-12-01T07:20:22.099Z",
+              "updatedAt": "2026-12-01T07:20:22.536Z"
+            }
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 1.9924302,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Changed title",
+              "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+              "heading": "Second v4 heading",
+              "chunk_index": 0,
+              "total_chunks": 1,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.533Z",
+              "indexed_at": "2026-12-01T07:20:22.633Z",
+              "embedding": [
+                0.171875,
+                0.359375,
+                0.125,
+                0.30859375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Changed title",
+          "summary": null,
+          "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.533Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.536Z",
+          "indexedAt": "2026-12-01T07:20:22.546Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 8,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.533Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.536Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+        "contentLength": 55,
+        "contentSummary": "# Second v4 heading A replacement synthetic paragraph.",
+        "version": 2,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.449Z"
+        }
+      }
+    },
+    {
+      "name": "patch-empty",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PATCH",
+        "path": "/documents/386053899066294272",
+        "body": {
+          "content": ""
+        }
+      },
+      "started": "2026-12-01T07:20:22.703467+00:00",
+      "finished": "2026-12-01T07:20:22.747460+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Changed title",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 0,
+        "publishTime": "2026-12-01T07:20:22.533Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.720Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": ""
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiQ2hhbmdlZCB0aXRsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MSwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50IjowLCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuNTMzWiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi43MjBaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiJ9",
+      "responseSha256": "da61dadc7bdb512111fd8cbff747ea18816460915666d6ad9cd3c4d18e33ed43",
+      "messages": [],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 1.9924302,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Changed title",
+              "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+              "heading": "Second v4 heading",
+              "chunk_index": 0,
+              "total_chunks": 1,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.533Z",
+              "indexed_at": "2026-12-01T07:20:22.633Z",
+              "embedding": [
+                0.171875,
+                0.359375,
+                0.125,
+                0.30859375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Changed title",
+          "summary": null,
+          "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.533Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.536Z",
+          "indexedAt": "2026-12-01T07:20:22.546Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 0,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.533Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.720Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "",
+        "contentLength": 0,
+        "contentSummary": "",
+        "version": 3,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.711Z"
+        }
+      }
+    },
+    {
+      "name": "publish-empty",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386053899066294272/publish",
+        "body": null
+      },
+      "started": "2026-12-01T07:20:22.751968+00:00",
+      "finished": "2026-12-01T07:20:22.801528+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Changed title",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 0,
+        "publishTime": "2026-12-01T07:20:22.757Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.759Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": ""
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiQ2hhbmdlZCB0aXRsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MSwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50IjowLCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuNzU3WiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi43NTlaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiJ9",
+      "responseSha256": "3df1ba6eca1f9e96eab60d97168657e7402b2e8814be6660479ff18b7d4a942a",
+      "messages": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyBase64": "eyJ0YXNrSWQiOiI1YzdlODAzZi0wMjUzLTRmNzQtYjRmZC1kYmY3NDY5ODFkNWMiLCJ0eXBlIjoiQllfRE9DX0lEUyIsImRvY3VtZW50SWRzIjpbIjM4NjA1Mzg5OTA2NjI5NDI3MiJdfQ==",
+          "bodySha256": "4964b899f0bb051f2ba02c2831b40ea49787112eafd2983397cbf2b5acbc3006",
+          "body": {
+            "taskId": "5c7e803f-0253-4f74-b4fd-dbf746981d5c",
+            "type": "BY_DOC_IDS",
+            "documentIds": [
+              "386053899066294272"
+            ]
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyBase64": "eyJ0YXNrSWQiOiI3YTI0ZWI5Ni01OGYwLTQ0MGQtODE5NS1mY2FhMWY5MTkxYWMiLCJ0eXBlIjoiSU5ERVgiLCJkb2N1bWVudElkIjoiMzg2MDUzODk5MDY2Mjk0MjcyIiwiZG9jdW1lbnQiOnsiaWQiOiIzODYwNTM4OTkwNjYyOTQyNzIiLCJ0aXRsZSI6IkNoYW5nZWQgdGl0bGUiLCJzdW1tYXJ5IjpudWxsLCJjb250ZW50IjpudWxsLCJjYXRlZ29yeUlkIjoiMTEiLCJ0YWdzIjoidjQiLCJzdGF0dXMiOjEsImlzUHVibGljIjpmYWxzZSwidmlld0NvdW50IjowLCJsaWtlQ291bnQiOjAsImNvbW1lbnRDb3VudCI6MCwiYXV0aG9ySWQiOiIxMiIsInB1Ymxpc2hUaW1lIjoiMjAyNi0xMi0wMVQwNzoyMDoyMi43NTdaIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi43NTlaIn19",
+          "bodySha256": "561839eb249d4be104c9ea91d55fb35e34821a5bca8c7722863a19c088727c13",
+          "body": {
+            "taskId": "7a24eb96-58f0-440d-8195-fcaa1f9191ac",
+            "type": "INDEX",
+            "documentId": "386053899066294272",
+            "document": {
+              "id": "386053899066294272",
+              "title": "Changed title",
+              "summary": null,
+              "content": null,
+              "categoryId": "11",
+              "tags": "v4",
+              "status": 1,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "authorId": "12",
+              "publishTime": "2026-12-01T07:20:22.757Z",
+              "createdAt": "2026-12-01T07:20:22.099Z",
+              "updatedAt": "2026-12-01T07:20:22.759Z"
+            }
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 1.9924302,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Changed title",
+              "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+              "heading": "Second v4 heading",
+              "chunk_index": 0,
+              "total_chunks": 1,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.533Z",
+              "indexed_at": "2026-12-01T07:20:22.633Z",
+              "embedding": [
+                0.171875,
+                0.359375,
+                0.125,
+                0.30859375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Changed title",
+          "summary": null,
+          "content": null,
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.757Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.759Z",
+          "indexedAt": "2026-12-01T07:20:22.772Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 0,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.757Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.759Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "",
+        "contentLength": 0,
+        "contentSummary": "",
+        "version": 3,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.711Z"
+        }
+      }
+    },
+    {
+      "name": "patch-provider-failure",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PATCH",
+        "path": "/documents/386053899066294272",
+        "body": {
+          "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__"
+        }
+      },
+      "started": "2026-12-01T07:20:22.805944+00:00",
+      "finished": "2026-12-01T07:20:22.846005+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Changed title",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 4,
+        "publishTime": "2026-12-01T07:20:22.757Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.817Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__"
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiQ2hhbmdlZCB0aXRsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MSwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo0LCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuNzU3WiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi44MTdaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiMgRmFpbHVyZSBmaXh0dXJlXG5cbl9fS0hfU1lOVEhFVElDX0VNQkVERElOR19FUlJPUl9fIn0=",
+      "responseSha256": "641a8c536d11754b4a3c6fb1d582f51483a37a5e1712cb97090ae3555dfc1df0",
+      "messages": [],
+      "indexes": {
+        "chunks": [
+          {
+            "_index": "kh_chunk",
+            "_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+            "_score": 1.9924302,
+            "_source": {
+              "chunk_id": "646bead5a5366fe03880ff541737fbaa141b9a1111c998f2fc3458f98cc2fda7",
+              "document_id": "386053899066294272",
+              "document_title": "Changed title",
+              "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+              "heading": "Second v4 heading",
+              "chunk_index": 0,
+              "total_chunks": 1,
+              "category_id": "11",
+              "author_id": "12",
+              "team_id": "13",
+              "doc_status": 1,
+              "publish_time": "2026-12-01T07:20:22.533Z",
+              "indexed_at": "2026-12-01T07:20:22.633Z",
+              "embedding": [
+                0.171875,
+                0.359375,
+                0.125,
+                0.30859375
+              ]
+            }
+          }
+        ],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Changed title",
+          "summary": null,
+          "content": null,
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.757Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.759Z",
+          "indexedAt": "2026-12-01T07:20:22.772Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 4,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.757Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.817Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "contentLength": 51,
+        "contentSummary": "# Failure fixture __KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "version": 4,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.811Z"
+        }
+      }
+    },
+    {
+      "name": "publish-provider-failure",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386053899066294272/publish",
+        "body": null
+      },
+      "started": "2026-12-01T07:20:22.849817+00:00",
+      "finished": "2026-12-01T07:20:22.971841+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "title": "Changed title",
+        "contentId": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "categoryId": "11",
+        "teamId": "13",
+        "authorId": "12",
+        "coverImage": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 4,
+        "publishTime": "2026-12-01T07:20:22.855Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:22.099Z",
+        "updatedAt": "2026-12-01T07:20:22.858Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__"
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsInRpdGxlIjoiQ2hhbmdlZCB0aXRsZSIsImNvbnRlbnRJZCI6IjZiMGU3NTM2N2VmMGE0NTUzOGE4MDQ4ZSIsInN1bW1hcnkiOm51bGwsImNhdGVnb3J5SWQiOiIxMSIsInRlYW1JZCI6IjEzIiwiYXV0aG9ySWQiOiIxMiIsImNvdmVySW1hZ2UiOm51bGwsInRhZ3MiOiJ2NCIsInN0YXR1cyI6MSwicmVtYXJrIjpudWxsLCJ2aWV3Q291bnQiOjAsImxpa2VDb3VudCI6MCwiY29tbWVudENvdW50IjowLCJmYXZvdXJpdGVDb3VudCI6MCwid29yZENvdW50Ijo0LCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuODU1WiIsImlzUHVibGljIjpmYWxzZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi44NThaIiwiY3JlYXRlQnkiOm51bGwsInVwZGF0ZUJ5IjpudWxsLCJkZWxldGVkIjpmYWxzZSwiY29udGVudCI6IiMgRmFpbHVyZSBmaXh0dXJlXG5cbl9fS0hfU1lOVEhFVElDX0VNQkVERElOR19FUlJPUl9fIn0=",
+      "responseSha256": "236cb0dd7ed10b8646b5e046972eb49a0e681564e7cb4c35b347fd0ccb4c5751",
+      "messages": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.by_ids",
+          "bodyBase64": "eyJ0YXNrSWQiOiI0OTRmYTJmOC1jNTk2LTRmY2MtYmQzNC05N2ZiYzZmZDUyZWYiLCJ0eXBlIjoiQllfRE9DX0lEUyIsImRvY3VtZW50SWRzIjpbIjM4NjA1Mzg5OTA2NjI5NDI3MiJdfQ==",
+          "bodySha256": "3b038025d7869d9dc013ac9d5cb7e7c8fb9c4a1f44fcbb1247e44ac2424efec2",
+          "body": {
+            "taskId": "494fa2f8-c596-4fcc-bd34-97fbc6fd52ef",
+            "type": "BY_DOC_IDS",
+            "documentIds": [
+              "386053899066294272"
+            ]
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyBase64": "eyJ0YXNrSWQiOiJiN2NhZmM1OC03NTA1LTQ3NzgtOTRjYS0wOWMyMjg5MWQ5N2IiLCJ0eXBlIjoiSU5ERVgiLCJkb2N1bWVudElkIjoiMzg2MDUzODk5MDY2Mjk0MjcyIiwiZG9jdW1lbnQiOnsiaWQiOiIzODYwNTM4OTkwNjYyOTQyNzIiLCJ0aXRsZSI6IkNoYW5nZWQgdGl0bGUiLCJzdW1tYXJ5IjpudWxsLCJjb250ZW50IjoiIyBGYWlsdXJlIGZpeHR1cmVcblxuX19LSF9TWU5USEVUSUNfRU1CRURESU5HX0VSUk9SX18iLCJjYXRlZ29yeUlkIjoiMTEiLCJ0YWdzIjoidjQiLCJzdGF0dXMiOjEsImlzUHVibGljIjpmYWxzZSwidmlld0NvdW50IjowLCJsaWtlQ291bnQiOjAsImNvbW1lbnRDb3VudCI6MCwiYXV0aG9ySWQiOiIxMiIsInB1Ymxpc2hUaW1lIjoiMjAyNi0xMi0wMVQwNzoyMDoyMi44NTVaIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi4wOTlaIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMVQwNzoyMDoyMi44NThaIn19",
+          "bodySha256": "a483a3485d5b8794f5e6a3b3473dfd769387817b668fe8ba94bafd236e2e4dc0",
+          "body": {
+            "taskId": "b7cafc58-7505-4778-94ca-09c22891d97b",
+            "type": "INDEX",
+            "documentId": "386053899066294272",
+            "document": {
+              "id": "386053899066294272",
+              "title": "Changed title",
+              "summary": null,
+              "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+              "categoryId": "11",
+              "tags": "v4",
+              "status": 1,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "authorId": "12",
+              "publishTime": "2026-12-01T07:20:22.855Z",
+              "createdAt": "2026-12-01T07:20:22.099Z",
+              "updatedAt": "2026-12-01T07:20:22.858Z"
+            }
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Changed title",
+          "summary": null,
+          "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.855Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.858Z",
+          "indexedAt": "2026-12-01T07:20:22.871Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 4,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.855Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.858Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "contentLength": 51,
+        "contentSummary": "# Failure fixture __KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "version": 4,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.811Z"
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "kind": "http",
+      "documentId": "386053899066294272",
+      "request": {
+        "method": "DELETE",
+        "path": "/documents/386053899066294272",
+        "body": null
+      },
+      "started": "2026-12-01T07:20:22.976217+00:00",
+      "finished": "2026-12-01T07:20:23.040582+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053899066294272",
+        "deleted": true
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiIsImRlbGV0ZWQiOnRydWV9",
+      "responseSha256": "812b4a92458b4b8f0308291dce0acb942a01fdc3ea12d91c0850bd68d1e26089",
+      "messages": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.delete",
+          "bodyBase64": "eyJ0YXNrSWQiOiI1YjliMDYyOS05NzU3LTQ0OWItODJjYi1kYTAzMzk3NDQ1NWMiLCJ0eXBlIjoiREVMRVRFX0JZX0RPQ19JRFMiLCJkb2N1bWVudElkcyI6WyIzODYwNTM4OTkwNjYyOTQyNzIiXX0=",
+          "bodySha256": "9c0a89c4b19a87514d6cf3c217839d332c612d590486de7d0aff5f29b75940ba",
+          "body": {
+            "taskId": "5b9b0629-9757-449b-82cb-da033974455c",
+            "type": "DELETE_BY_DOC_IDS",
+            "documentIds": [
+              "386053899066294272"
+            ]
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.delete",
+          "bodyBase64": "eyJ0YXNrSWQiOiJkODIzNzJkYy00NjAyLTRjNmItOTAyZC00MmQyOGYyOTExNGEiLCJ0eXBlIjoiREVMRVRFIiwiZG9jdW1lbnRJZCI6IjM4NjA1Mzg5OTA2NjI5NDI3MiJ9",
+          "bodySha256": "c1c181cbc546c2e1ec61af3f997dcff13cdda7d7f4be0c0e6d8ce736f8db106e",
+          "body": {
+            "taskId": "d82372dc-4602-4c6b-902d-42d28f29114a",
+            "type": "DELETE",
+            "documentId": "386053899066294272"
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [],
+        "document": null
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 4,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.855Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.986Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": true
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "contentLength": 51,
+        "contentSummary": "# Failure fixture __KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "version": 4,
+        "deleted": true,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.993Z"
+        }
+      }
+    },
+    {
+      "name": "late-index-after-delete",
+      "kind": "replay-index",
+      "documentId": "386053899066294272",
+      "messages": [
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyBase64": "eyJ0YXNrSWQiOiJlOGU2YWI0NS0yYTUxLTRkNzUtYTFlYi1mNmZiNTEyNDc4NzQiLCJ0eXBlIjoiSU5ERVgiLCJkb2N1bWVudElkIjoiMzg2MDUzODk5MDY2Mjk0MjcyIiwiZG9jdW1lbnQiOnsiaWQiOiIzODYwNTM4OTkwNjYyOTQyNzIiLCJ0aXRsZSI6IlN5bnRoZXRpYyB2NCBsaWZlY3ljbGUiLCJzdW1tYXJ5IjpudWxsLCJjb250ZW50IjoiIyBGaXJzdCB2NCBzZWN0aW9uXG5cbuefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJlIiwiY2F0ZWdvcnlJZCI6IjExIiwidGFncyI6InY0Iiwic3RhdHVzIjoxLCJpc1B1YmxpYyI6ZmFsc2UsInZpZXdDb3VudCI6MCwibGlrZUNvdW50IjowLCJjb21tZW50Q291bnQiOjAsImF1dGhvcklkIjoiMTIiLCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgwWiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMDk5WiIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgzWiJ9fQ==",
+          "bodySha256": "0cae3d6c27a08800efbaea744f8b725fe619c3ec84f9cbbcd544094181e74a3c",
+          "body": {
+            "taskId": "e8e6ab45-2a51-4d75-a1eb-f6fb51247874",
+            "type": "INDEX",
+            "documentId": "386053899066294272",
+            "document": {
+              "id": "386053899066294272",
+              "title": "Synthetic v4 lifecycle",
+              "summary": null,
+              "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+              "categoryId": "11",
+              "tags": "v4",
+              "status": 1,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "authorId": "12",
+              "publishTime": "2026-12-01T07:20:22.180Z",
+              "createdAt": "2026-12-01T07:20:22.099Z",
+              "updatedAt": "2026-12-01T07:20:22.183Z"
+            }
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Synthetic v4 lifecycle",
+          "summary": null,
+          "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.180Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.183Z",
+          "indexedAt": "2026-12-01T07:20:23.049Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 4,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.855Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.986Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": true
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "contentLength": 51,
+        "contentSummary": "# Failure fixture __KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "version": 4,
+        "deleted": true,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.993Z"
+        }
+      }
+    },
+    {
+      "name": "duplicate-index-after-delete",
+      "kind": "replay-index",
+      "documentId": "386053899066294272",
+      "messages": [
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.document",
+          "bodyBase64": "eyJ0YXNrSWQiOiJlOGU2YWI0NS0yYTUxLTRkNzUtYTFlYi1mNmZiNTEyNDc4NzQiLCJ0eXBlIjoiSU5ERVgiLCJkb2N1bWVudElkIjoiMzg2MDUzODk5MDY2Mjk0MjcyIiwiZG9jdW1lbnQiOnsiaWQiOiIzODYwNTM4OTkwNjYyOTQyNzIiLCJ0aXRsZSI6IlN5bnRoZXRpYyB2NCBsaWZlY3ljbGUiLCJzdW1tYXJ5IjpudWxsLCJjb250ZW50IjoiIyBGaXJzdCB2NCBzZWN0aW9uXG5cbuefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJldGEgZ2FtbWEuIOefpeivhuW6kyBhbHBoYSBiZXRhIGdhbW1hLiDnn6Xor4blupMgYWxwaGEgYmV0YSBnYW1tYS4g55+l6K+G5bqTIGFscGhhIGJlIiwiY2F0ZWdvcnlJZCI6IjExIiwidGFncyI6InY0Iiwic3RhdHVzIjoxLCJpc1B1YmxpYyI6ZmFsc2UsInZpZXdDb3VudCI6MCwibGlrZUNvdW50IjowLCJjb21tZW50Q291bnQiOjAsImF1dGhvcklkIjoiMTIiLCJwdWJsaXNoVGltZSI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgwWiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMDk5WiIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjIuMTgzWiJ9fQ==",
+          "bodySha256": "0cae3d6c27a08800efbaea744f8b725fe619c3ec84f9cbbcd544094181e74a3c",
+          "body": {
+            "taskId": "e8e6ab45-2a51-4d75-a1eb-f6fb51247874",
+            "type": "INDEX",
+            "documentId": "386053899066294272",
+            "document": {
+              "id": "386053899066294272",
+              "title": "Synthetic v4 lifecycle",
+              "summary": null,
+              "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+              "categoryId": "11",
+              "tags": "v4",
+              "status": 1,
+              "isPublic": false,
+              "viewCount": 0,
+              "likeCount": 0,
+              "commentCount": 0,
+              "authorId": "12",
+              "publishTime": "2026-12-01T07:20:22.180Z",
+              "createdAt": "2026-12-01T07:20:22.099Z",
+              "updatedAt": "2026-12-01T07:20:22.183Z"
+            }
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [],
+        "document": {
+          "id": "386053899066294272",
+          "title": "Synthetic v4 lifecycle",
+          "summary": null,
+          "content": "# First v4 section\n\n\u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha beta gamma. \u77e5\u8bc6\u5e93 alpha be",
+          "categoryId": "11",
+          "tags": "v4",
+          "status": 1,
+          "isPublic": false,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "authorId": "12",
+          "publishTime": "2026-12-01T07:20:22.180Z",
+          "createdAt": "2026-12-01T07:20:22.099Z",
+          "updatedAt": "2026-12-01T07:20:22.183Z",
+          "indexedAt": "2026-12-01T07:20:23.090Z"
+        }
+      },
+      "postgres": {
+        "id": 386053899066294272,
+        "title": "Changed title",
+        "content_id": "6b0e75367ef0a45538a8048e",
+        "summary": null,
+        "category_id": 11,
+        "team_id": 13,
+        "author_id": 12,
+        "cover_image": null,
+        "tags": "v4",
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 4,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:22.855Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:22.099Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:22.986Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": true
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75367ef0a45538a8048e"
+        },
+        "documentId": "386053899066294272",
+        "content": "# Failure fixture\n\n__KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "contentLength": 51,
+        "contentSummary": "# Failure fixture __KH_SYNTHETIC_EMBEDDING_ERROR__",
+        "version": 4,
+        "deleted": true,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:22.074Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:22.993Z"
+        }
+      }
+    },
+    {
+      "name": "create-published",
+      "kind": "http",
+      "documentId": "386053903503867904",
+      "request": {
+        "method": "POST",
+        "path": "/documents",
+        "body": {
+          "title": "Created published does not index",
+          "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+          "status": 1
+        }
+      },
+      "started": "2026-12-01T07:20:23.125578+00:00",
+      "finished": "2026-12-01T07:20:23.177369+00:00",
+      "status": 201,
+      "response": {
+        "id": "386053903503867904",
+        "title": "Created published does not index",
+        "contentId": "6b0e75377ef0a45538a8048f",
+        "summary": null,
+        "categoryId": null,
+        "teamId": null,
+        "authorId": null,
+        "coverImage": null,
+        "tags": null,
+        "status": 1,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 8,
+        "publishTime": "2026-12-01T07:20:23.134Z",
+        "isPublic": false,
+        "createdAt": "2026-12-01T07:20:23.139Z",
+        "updatedAt": "2026-12-01T07:20:23.139Z",
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false,
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph."
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1MzkwMzUwMzg2NzkwNCIsInRpdGxlIjoiQ3JlYXRlZCBwdWJsaXNoZWQgZG9lcyBub3QgaW5kZXgiLCJjb250ZW50SWQiOiI2YjBlNzUzNzdlZjBhNDU1MzhhODA0OGYiLCJzdW1tYXJ5IjpudWxsLCJjYXRlZ29yeUlkIjpudWxsLCJ0ZWFtSWQiOm51bGwsImF1dGhvcklkIjpudWxsLCJjb3ZlckltYWdlIjpudWxsLCJ0YWdzIjpudWxsLCJzdGF0dXMiOjEsInJlbWFyayI6bnVsbCwidmlld0NvdW50IjowLCJsaWtlQ291bnQiOjAsImNvbW1lbnRDb3VudCI6MCwiZmF2b3VyaXRlQ291bnQiOjAsIndvcmRDb3VudCI6OCwicHVibGlzaFRpbWUiOiIyMDI2LTEyLTAxVDA3OjIwOjIzLjEzNFoiLCJpc1B1YmxpYyI6ZmFsc2UsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjMuMTM5WiIsInVwZGF0ZWRBdCI6IjIwMjYtMTItMDFUMDc6MjA6MjMuMTM5WiIsImNyZWF0ZUJ5IjpudWxsLCJ1cGRhdGVCeSI6bnVsbCwiZGVsZXRlZCI6ZmFsc2UsImNvbnRlbnQiOiIjIFNlY29uZCB2NCBoZWFkaW5nXG5cbkEgcmVwbGFjZW1lbnQgc3ludGhldGljIHBhcmFncmFwaC4ifQ==",
+      "responseSha256": "03835dfb79ff74844b9a846ae865aad45024a496c55013a0e0a8a0316836a54c",
+      "messages": [],
+      "indexes": {
+        "chunks": [],
+        "document": null
+      },
+      "postgres": {
+        "id": 386053903503867904,
+        "title": "Created published does not index",
+        "content_id": "6b0e75377ef0a45538a8048f",
+        "summary": null,
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 8,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:23.134Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:23.139Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:23.139Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75377ef0a45538a8048f"
+        },
+        "documentId": "386053903503867904",
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+        "contentLength": 55,
+        "contentSummary": "# Second v4 heading A replacement synthetic paragraph.",
+        "version": 1,
+        "deleted": false,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:23.130Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:23.130Z"
+        }
+      }
+    },
+    {
+      "name": "delete-published-creation",
+      "kind": "http",
+      "documentId": "386053903503867904",
+      "request": {
+        "method": "DELETE",
+        "path": "/documents/386053903503867904",
+        "body": null
+      },
+      "started": "2026-12-01T07:20:23.180698+00:00",
+      "finished": "2026-12-01T07:20:23.233135+00:00",
+      "status": 200,
+      "response": {
+        "id": "386053903503867904",
+        "deleted": true
+      },
+      "responseBase64": "eyJpZCI6IjM4NjA1MzkwMzUwMzg2NzkwNCIsImRlbGV0ZWQiOnRydWV9",
+      "responseSha256": "687dee2a0e22dbd68c520653dc4cc3bc876b57be1e26e1a845df90b47001652f",
+      "messages": [
+        {
+          "exchange": "rag.reindex.exchange",
+          "routingKey": "rag.reindex.delete",
+          "bodyBase64": "eyJ0YXNrSWQiOiJhM2FkYjZhMC0zOGUwLTRlNDgtODQ1Mi0yNmE4NGVmODg1ZjMiLCJ0eXBlIjoiREVMRVRFX0JZX0RPQ19JRFMiLCJkb2N1bWVudElkcyI6WyIzODYwNTM5MDM1MDM4Njc5MDQiXX0=",
+          "bodySha256": "cdeb6edc659178e43107bfde63ad7b53207742a06053191e21ff84f31686202e",
+          "body": {
+            "taskId": "a3adb6a0-38e0-4e48-8452-26a84ef885f3",
+            "type": "DELETE_BY_DOC_IDS",
+            "documentIds": [
+              "386053903503867904"
+            ]
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        },
+        {
+          "exchange": "search.index.exchange",
+          "routingKey": "search.index.delete",
+          "bodyBase64": "eyJ0YXNrSWQiOiI4NmZlNDczMC1hMDhhLTRlNWQtYTk1Ni1hNmRjYzkxNTFlOWQiLCJ0eXBlIjoiREVMRVRFIiwiZG9jdW1lbnRJZCI6IjM4NjA1MzkwMzUwMzg2NzkwNCJ9",
+          "bodySha256": "eb9ec74ce65b3e6c69441c728d3babb8509fa1f8b7e99fa49dceebf646622e57",
+          "body": {
+            "taskId": "86fe4730-a08a-4e5d-a956-a6dcc9151e9d",
+            "type": "DELETE",
+            "documentId": "386053903503867904"
+          },
+          "contentType": "application/json",
+          "deliveryMode": 2,
+          "headers": {}
+        }
+      ],
+      "indexes": {
+        "chunks": [],
+        "document": null
+      },
+      "postgres": {
+        "id": 386053903503867904,
+        "title": "Created published does not index",
+        "content_id": "6b0e75377ef0a45538a8048f",
+        "summary": null,
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 1,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 8,
+        "publish_time": {
+          "$date": "2026-12-01T07:20:23.134Z"
+        },
+        "is_public": false,
+        "created_at": {
+          "$date": "2026-12-01T07:20:23.139Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-01T07:20:23.190Z"
+        },
+        "create_by": null,
+        "update_by": null,
+        "deleted": true
+      },
+      "mongo": {
+        "_id": {
+          "$oid": "6b0e75377ef0a45538a8048f"
+        },
+        "documentId": "386053903503867904",
+        "content": "# Second v4 heading\n\nA replacement synthetic paragraph.",
+        "contentLength": 55,
+        "contentSummary": "# Second v4 heading A replacement synthetic paragraph.",
+        "version": 1,
+        "deleted": true,
+        "createdAt": {
+          "$date": "2026-12-01T07:20:23.130Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T07:20:23.196Z"
+        }
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import asyncio
+
 import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError
@@ -9,6 +11,14 @@ from knowledge_hub.modules.documents.service import delete_document
 from knowledge_hub.modules.documents.storage_models import DocumentRow
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.mutation_support import change, seeded
+
+
+class RecordingPublisher:
+    def __init__(self) -> None:
+        self.ids = []
+
+    async def after_unpublish(self, document_id):
+        self.ids.append(document_id)
 
 
 @pytest.mark.parametrize(
@@ -47,7 +57,8 @@ async def test_soft_delete_retains_original_body_and_version_and_excludes_reads(
     storage: Databases,
 ) -> None:
     store = await seeded(storage)
-    result = await delete_document(DocumentId("101"), store=store)
+    publisher = RecordingPublisher()
+    result = await delete_document(DocumentId("101"), store=store, publisher=publisher)
     assert result.document_id == "101" and result.deleted
     raw = await storage.collection.find_one({"documentId": "101"})
     assert raw is not None and raw["deleted"] and raw["content"] == "知识库 hello world"
@@ -58,9 +69,54 @@ async def test_soft_delete_retains_original_body_and_version_and_excludes_reads(
         row = await session.get(DocumentRow, 101)
         assert row is not None and row.deleted
     with pytest.raises(DocumentNotFound):
-        await delete_document(DocumentId("101"), store=store)
+        await delete_document(DocumentId("101"), store=store, publisher=publisher)
+    assert publisher.ids == ["101"]
     with pytest.raises(DocumentNotFound):
         await change(store)
+
+
+async def test_delete_delivery_starts_after_lock_release_and_recovery_never_redelivers(
+    storage: Databases,
+) -> None:
+    store = await seeded(storage)
+    calls = []
+
+    class Publisher:
+        async def after_unpublish(self, document_id):
+            async with store.lock.acquire(document_id):
+                calls.append(document_id)
+                async with storage.postgres.sessions() as session:
+                    assert await store.metadata.get(session, document_id) is None
+
+    # Acquiring the same session lock would hang if the new hook moved inside storage.
+    publisher = Publisher()
+    await asyncio.wait_for(
+        delete_document(DocumentId("00101"), store=store, publisher=publisher), 5
+    )
+    assert calls == ["00101"]
+    await store.recover_pending()
+    assert calls == ["00101"]
+
+
+async def test_commit_success_response_loss_and_recovery_do_not_deliver_delete(
+    storage: Databases, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from knowledge_hub.modules.documents import writes
+
+    store = await seeded(storage)
+    publisher = RecordingPublisher()
+
+    async def uncertain_commit(session):
+        await session.commit()
+        raise RuntimeError("synthetic-response-loss-after-commit")
+
+    monkeypatch.setattr(writes, "commit_business", uncertain_commit)
+    with pytest.raises(RuntimeError, match="synthetic-response-loss"):
+        await delete_document(DocumentId("101"), store=store, publisher=publisher)
+    assert await store.get(DocumentId("101")) is None
+    assert publisher.ids == []
+    await store.recover_pending()
+    assert publisher.ids == []
 
 
 async def test_missing_body_allows_metadata_summary_and_delete_but_not_content(

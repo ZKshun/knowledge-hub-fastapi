@@ -15,6 +15,10 @@ from knowledge_hub.integrations.llm import embeddings
 from knowledge_hub.integrations.llm.embeddings import EmbeddingService
 from tests.unit.pipeline.test_embeddings_supplement import RECORD, settings_for
 
+# Preserve the source probe's 3:1 delay/deadline ratio while allowing TCP setup
+# under coverage. The archived 100/300ms recipe and production 600s stay intact.
+_DIAGNOSTIC_TIME_SCALE = 5
+
 
 class LoopbackTransport(httpx.AsyncBaseTransport):
     def __init__(self, base: str) -> None:
@@ -58,7 +62,7 @@ async def test_actual_http_matches_original_sdk(
             }
         )
         if recipe.get("headersDelayMs"):
-            await asyncio.sleep(recipe["headersDelayMs"] / 1000)
+            await asyncio.sleep(recipe["headersDelayMs"] * _DIAGNOSTIC_TIME_SCALE / 1000)
         body = recipe["raw"].encode()
         response = web.StreamResponse(
             status=recipe["status"],
@@ -71,7 +75,7 @@ async def test_actual_http_matches_original_sdk(
         try:
             await response.prepare(request)
             if recipe.get("bodyDelayMs"):
-                await asyncio.sleep(recipe["bodyDelayMs"] / 1000)
+                await asyncio.sleep(recipe["bodyDelayMs"] * _DIAGNOSTIC_TIME_SCALE / 1000)
             if recipe.get("eof"):
                 await response.write(b'{"data":')
                 assert request.transport is not None
@@ -91,7 +95,11 @@ async def test_actual_http_matches_original_sdk(
     assert site._server is not None
     transport = LoopbackTransport(f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}")
     if "timeoutMs" in recipe:
-        monkeypatch.setattr(embeddings, "_REQUEST_TIMEOUT_SECONDS", recipe["timeoutMs"] / 1000)
+        monkeypatch.setattr(
+            embeddings,
+            "_REQUEST_TIMEOUT_SECONDS",
+            recipe["timeoutMs"] * _DIAGNOSTIC_TIME_SCALE / 1000,
+        )
 
     async def sleep(delay: float) -> None:
         delays.append(delay)

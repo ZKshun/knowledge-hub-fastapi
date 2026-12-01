@@ -1,0 +1,44 @@
+{
+  "name": "disabled_null_document",
+  "scenario": "disabled",
+  "document": {
+    "kind": "json",
+    "value": null
+  },
+  "id": {
+    "kind": "json",
+    "value": null
+  },
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'id')"
+      }
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [],
+  "logs": [
+    {
+      "level": "warn",
+      "message": "Elasticsearch 已禁用，搜索索引将跳过写入"
+    },
+    {
+      "level": "warn",
+      "message": "跳过搜索索引删除（ES 不可用）：documentId=null"
+    }
+  ]
+}

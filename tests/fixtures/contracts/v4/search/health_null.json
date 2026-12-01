@@ -1,0 +1,64 @@
+{
+  "name": "health_null",
+  "scenario": "health_null",
+  "document": {
+    "kind": "json",
+    "value": {
+      "id": "v4-search-wire",
+      "title": "标题 🦊",
+      "content": "A\nB",
+      "customCamel": "retained"
+    }
+  },
+  "id": {
+    "kind": "json",
+    "value": "v4-search-wire"
+  },
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": null
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/_cluster/health",
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "headers": {
+        "host": "127.0.0.1:7869",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      }
+    }
+  ],
+  "logs": [
+    {
+      "level": "warn",
+      "message": "Elasticsearch 不可用，搜索索引将跳过写入：Cannot read properties of null (reading 'status')"
+    },
+    {
+      "level": "warn",
+      "message": "跳过搜索索引写入（ES 不可用）：documentId=v4-search-wire"
+    },
+    {
+      "level": "warn",
+      "message": "跳过搜索索引删除（ES 不可用）：documentId=v4-search-wire"
+    }
+  ]
+}

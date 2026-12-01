@@ -58,7 +58,9 @@ class PublishedDocumentDetail:
 
 
 class DocumentPipelinePublisher(Protocol):
-    async def after_publish(self, document_id: DocumentId) -> None: ...
+    async def after_publish(self, document: Document, content: object = None) -> None: ...
+
+    async def after_unpublish(self, document_id: DocumentId) -> None: ...
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

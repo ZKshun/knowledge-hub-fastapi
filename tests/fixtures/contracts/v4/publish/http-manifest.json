@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+  "artifacts": {
+    "tests/fixtures/contracts/v4/publish/http.json": "6f8e0f55a43551cd2c79007defce50115bec8e4c38f6dcf62ea48f7c973a8b39",
+    "tests/fixtures/contracts/v4/publish/direct.json": "6b8e0f806edacfee16f245777ba2458c250a0ac8473a55d14eec38e3d6b17ac3",
+    "tests/fixtures/contracts/v4/publish/build-manifest.json": "6744dfe4a22c8688d8f1c1eaa1c7a1af3c9764808203081d96564f3d8f626829",
+    "scripts/legacy_v4/publish_http_capture.py": "3b59754222a45e9963636ebfec7ecf3bf0f7e1d0c57f1a99316b7df89aba83a3",
+    "tests/support/v4_publish_evidence.py": "3b43cf9a077191313f07be5d254372a042e90a4d280e64d94d5dda84982a1da5"
+  }
+}

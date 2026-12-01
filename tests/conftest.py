@@ -11,7 +11,9 @@ def isolate_prior_version_pipeline(
 ) -> None:
     """V1/v2 contracts explicitly disable new external resources, keeping production defaults."""
     path = request.node.path.as_posix()
-    if "/pipeline/" in path or request.node.path.name.startswith(("test_v3", "test_pipeline")):
+    if "/pipeline/" in path or request.node.path.name.startswith(
+        ("test_v3", "test_v4", "test_pipeline")
+    ):
         return
     monkeypatch.setenv("RABBITMQ_ENABLED", "false")
     monkeypatch.setenv("ELASTICSEARCH_ENABLED", "false")

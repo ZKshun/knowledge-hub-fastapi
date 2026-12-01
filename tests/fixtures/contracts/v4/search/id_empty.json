@@ -1,0 +1,103 @@
+{
+  "name": "id_empty",
+  "scenario": "existing",
+  "document": {
+    "kind": "json",
+    "value": {
+      "id": "",
+      "title": "id probe"
+    }
+  },
+  "id": {
+    "kind": "json",
+    "value": ""
+  },
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": null
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/_cluster/health",
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "headers": {
+        "host": "127.0.0.1:7952",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "/kh_document",
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "headers": {
+        "host": "127.0.0.1:7952",
+        "connection": "close",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      }
+    },
+    {
+      "method": "PUT",
+      "url": "/kh_document/_doc/?refresh=true",
+      "bodyUtf8": "{\"id\":\"\",\"title\":\"id probe\",\"indexedAt\":\"2026-12-01T00:00:00.123Z\"}",
+      "bodyBase64": "eyJpZCI6IiIsInRpdGxlIjoiaWQgcHJvYmUiLCJpbmRleGVkQXQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwLjEyM1oifQ==",
+      "headers": {
+        "host": "127.0.0.1:7952",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "content-type": "application/vnd.elasticsearch+json; compatible-with=8",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+        "content-length": "67"
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "/kh_document/_doc/?refresh=true",
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "headers": {
+        "host": "127.0.0.1:7952",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      }
+    }
+  ],
+  "logs": [
+    {
+      "level": "log",
+      "message": "SearchIndex ES 已连接：<NODE>, status=red"
+    },
+    {
+      "level": "log",
+      "message": "搜索索引已写入 ES：documentId="
+    },
+    {
+      "level": "log",
+      "message": "搜索索引已删除：documentId="
+    }
+  ]
+}

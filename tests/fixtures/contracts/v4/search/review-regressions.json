@@ -1,0 +1,121 @@
+{
+  "source": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+  "node": "v22.23.2",
+  "compiledSha256": "15a3902dfc769a2c477e7192015c8127e3e91f38abca4ea06dc2d2fcf13fea0d",
+  "observations": [
+    {
+      "scenario": "head_302",
+      "requests": [
+        "GET /_cluster/health",
+        "HEAD /kh_document",
+        "PUT /kh_document/_doc/review-owned?refresh=true",
+        "DELETE /kh_document/_doc/review-owned?refresh=true"
+      ],
+      "steps": [
+        {
+          "label": "initialize",
+          "error": null
+        },
+        {
+          "label": "index",
+          "error": null
+        },
+        {
+          "label": "delete",
+          "error": null
+        }
+      ],
+      "logs": [
+        [
+          "info",
+          "SearchIndex ES 已连接：<NODE>, status=green"
+        ],
+        [
+          "info",
+          "搜索索引已写入 ES：documentId=review-owned"
+        ],
+        [
+          "info",
+          "搜索索引已删除：documentId=review-owned"
+        ]
+      ]
+    },
+    {
+      "scenario": "index_redirect",
+      "requests": [
+        "GET /_cluster/health",
+        "HEAD /kh_document",
+        "PUT /kh_document/_doc/review-owned?refresh=true",
+        "DELETE /kh_document/_doc/review-owned?refresh=true"
+      ],
+      "steps": [
+        {
+          "label": "initialize",
+          "error": null
+        },
+        {
+          "label": "index",
+          "error": null
+        },
+        {
+          "label": "delete",
+          "error": null
+        }
+      ],
+      "logs": [
+        [
+          "info",
+          "SearchIndex ES 已连接：<NODE>, status=green"
+        ],
+        [
+          "info",
+          "搜索索引已写入 ES：documentId=review-owned"
+        ],
+        [
+          "info",
+          "搜索索引已删除：documentId=review-owned"
+        ]
+      ]
+    },
+    {
+      "scenario": "cause_array",
+      "requests": [
+        "GET /_cluster/health",
+        "HEAD /kh_document",
+        "PUT /kh_document/_doc/review-owned?refresh=true",
+        "DELETE /kh_document/_doc/review-owned?refresh=true"
+      ],
+      "steps": [
+        {
+          "label": "initialize",
+          "error": null
+        },
+        {
+          "label": "index",
+          "error": {
+            "name": "ResponseError",
+            "message": "false\n\tCaused by:\n\t\tundefined: undefined"
+          }
+        },
+        {
+          "label": "delete",
+          "error": null
+        }
+      ],
+      "logs": [
+        [
+          "info",
+          "SearchIndex ES 已连接：<NODE>, status=green"
+        ],
+        [
+          "warning",
+          "ES 删除失败：documentId=review-owned, false\n\tCaused by:\n\t\tundefined: undefined"
+        ],
+        [
+          "info",
+          "搜索索引已删除：documentId=review-owned"
+        ]
+      ]
+    }
+  ]
+}

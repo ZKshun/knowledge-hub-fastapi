@@ -1,0 +1,1400 @@
+{
+  "topology": [
+    [
+      "assertExchange",
+      "rag.reindex.exchange",
+      "topic",
+      {
+        "durable": true
+      }
+    ],
+    [
+      "assertQueue",
+      "kh.rag.reindex.queue",
+      {
+        "durable": true
+      }
+    ],
+    [
+      "bindQueue",
+      "kh.rag.reindex.queue",
+      "rag.reindex.exchange",
+      "rag.reindex.by_ids"
+    ],
+    [
+      "bindQueue",
+      "kh.rag.reindex.queue",
+      "rag.reindex.exchange",
+      "rag.reindex.delete"
+    ],
+    [
+      "assertExchange",
+      "search.index.exchange",
+      "topic",
+      {
+        "durable": true
+      }
+    ],
+    [
+      "assertQueue",
+      "kh.search.index.queue",
+      {
+        "durable": true
+      }
+    ],
+    [
+      "bindQueue",
+      "kh.search.index.queue",
+      "search.index.exchange",
+      "search.index.document"
+    ],
+    [
+      "bindQueue",
+      "kh.search.index.queue",
+      "search.index.exchange",
+      "search.index.delete"
+    ]
+  ],
+  "observations": [
+    {
+      "id": "rag-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a2244454c4554455f42595f444f435f494453222c227461736b4964223a2273796e746865746963222c22646f63756d656e74496473223a5b2231222c2232225d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          "DELETE_BY_DOC_IDS",
+          [
+            "1",
+            "2"
+          ]
+        ]
+      ],
+      "logs": [
+        "[RAG] type=DELETE_BY_DOC_IDS, taskId=synthetic, documentIds=[\"1\",\"2\"]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "rag-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c4554455f42595f444f435f494453222c227461736b4964223a2273796e746865746963222c22646f63756d656e74496473223a5b2231222c2232225d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          "DELETE_BY_DOC_IDS",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=DELETE_BY_DOC_IDS, taskId=synthetic, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "search-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a22494e444558222c227461736b4964223a2273796e746865746963222c22646f63756d656e744964223a2231222c22646f63756d656e74223a7b226964223a2232227d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          "INDEX",
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=INDEX, taskId=synthetic, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "search-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a22494e444558222c227461736b4964223a2273796e746865746963222c22646f63756d656e744964223a2231222c22646f63756d656e74223a7b226964223a2232227d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          "INDEX",
+          "1",
+          {
+            "id": "2"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=INDEX, taskId=synthetic, documentId=1"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-0-rag",
+      "route": "rag",
+      "bodyHex": "6e756c6c",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'type')"
+      }
+    },
+    {
+      "id": "shape-0-search",
+      "route": "search",
+      "bodyHex": "6e756c6c",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'type')"
+      }
+    },
+    {
+      "id": "shape-1-rag",
+      "route": "rag",
+      "bodyHex": "66616c7365",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-1-search",
+      "route": "search",
+      "bodyHex": "66616c7365",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-2-rag",
+      "route": "rag",
+      "bodyHex": "74727565",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-2-search",
+      "route": "search",
+      "bodyHex": "74727565",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-3-rag",
+      "route": "rag",
+      "bodyHex": "30",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-3-search",
+      "route": "search",
+      "bodyHex": "30",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-4-rag",
+      "route": "rag",
+      "bodyHex": "3432",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-4-search",
+      "route": "search",
+      "bodyHex": "3432",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-5-rag",
+      "route": "rag",
+      "bodyHex": "227465787422",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-5-search",
+      "route": "search",
+      "bodyHex": "227465787422",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-6-rag",
+      "route": "rag",
+      "bodyHex": "5b5d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-6-search",
+      "route": "search",
+      "bodyHex": "5b5d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-7-rag",
+      "route": "rag",
+      "bodyHex": "7b7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-7-search",
+      "route": "search",
+      "bodyHex": "7b7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-8-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a6e756c6c7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          null,
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=null, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-8-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a6e756c6c7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          null,
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=null, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-9-rag",
+      "route": "rag",
+      "bodyHex": "7b22646f63756d656e744964223a6e756c6c7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-9-search",
+      "route": "search",
+      "bodyHex": "7b22646f63756d656e744964223a6e756c6c7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          null,
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=null"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-10-rag",
+      "route": "rag",
+      "bodyHex": "7b22646f63756d656e74223a66616c73657d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-10-search",
+      "route": "search",
+      "bodyHex": "7b22646f63756d656e74223a66616c73657d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          false
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-11-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a7b7d2c227461736b4964223a5b5d2c22646f63756d656e744964223a307d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {},
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=[object Object], taskId=, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-11-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a7b7d2c227461736b4964223a5b5d2c22646f63756d656e744964223a307d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {},
+          0,
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=[object Object], taskId=, documentId=0"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-12-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a7b22746f537472696e67223a317d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-12-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a7b22746f537472696e67223a317d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-13-rag",
+      "route": "rag",
+      "bodyHex": "7b227461736b4964223a7b22746f537472696e67223a6e756c6c7d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-13-search",
+      "route": "search",
+      "bodyHex": "7b227461736b4964223a7b22746f537472696e67223a6e756c6c7d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-14-rag",
+      "route": "rag",
+      "bodyHex": "7b22646f63756d656e744964223a7b22746f537472696e67223a66616c73657d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-14-search",
+      "route": "search",
+      "bodyHex": "7b22646f63756d656e744964223a7b22746f537472696e67223a66616c73657d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-15-rag",
+      "route": "rag",
+      "bodyHex": "7b22646f63756d656e74496473223a7b22746f537472696e67223a317d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          {
+            "$js": "undefined"
+          },
+          {
+            "toString": 1
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=undefined, taskId=undefined, documentIds={\"toString\":1}"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-15-search",
+      "route": "search",
+      "bodyHex": "7b22646f63756d656e74496473223a7b22746f537472696e67223a317d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=undefined, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-16-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a5b6e756c6c2c5b312c325d2c7b7d5d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          [
+            null,
+            [
+              1,
+              2
+            ],
+            {}
+          ],
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=,1,2,[object Object], taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-16-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a5b6e756c6c2c5b312c325d2c7b7d5d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          [
+            null,
+            [
+              1,
+              2
+            ],
+            {}
+          ],
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=,1,2,[object Object], taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-17-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a7b22746f537472696e67223a312c2276616c75654f66223a327d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-17-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a7b22746f537472696e67223a312c2276616c75654f66223a327d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      }
+    },
+    {
+      "id": "shape-18-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a22494e444558222c22646f63756d656e74223a5b5d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          "INDEX",
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=INDEX, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-18-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a22494e444558222c22646f63756d656e74223a5b5d7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          "INDEX",
+          {
+            "$js": "undefined"
+          },
+          []
+        ]
+      ],
+      "logs": [
+        "[Search] type=INDEX, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-19-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a6e756c6c7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          "DELETE",
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=DELETE, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-19-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2244454c455445222c22646f63756d656e744964223a6e756c6c7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          "DELETE",
+          null,
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=DELETE, taskId=undefined, documentId=null"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-20-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a22f09f9880227d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          "BY_DOC_IDS",
+          "😀"
+        ]
+      ],
+      "logs": [
+        "[RAG] type=BY_DOC_IDS, taskId=undefined, documentIds=\"😀\""
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-20-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a22f09f9880227d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          "BY_DOC_IDS",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=BY_DOC_IDS, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "shape-21-rag",
+      "route": "rag",
+      "bodyHex": "4e614e",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "\"NaN\" is not valid JSON"
+      }
+    },
+    {
+      "id": "shape-21-search",
+      "route": "search",
+      "bodyHex": "4e614e",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "\"NaN\" is not valid JSON"
+      }
+    },
+    {
+      "id": "shape-22-rag",
+      "route": "rag",
+      "bodyHex": "7b",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "id": "shape-22-search",
+      "route": "search",
+      "bodyHex": "7b",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "id": "shape-23-rag",
+      "route": "rag",
+      "bodyHex": "",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Unexpected end of JSON input"
+      }
+    },
+    {
+      "id": "shape-23-search",
+      "route": "search",
+      "bodyHex": "",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Unexpected end of JSON input"
+      }
+    },
+    {
+      "id": "shape-24-rag",
+      "route": "rag",
+      "bodyHex": "efbbbf7b7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Unexpected token '﻿', \"﻿{}\" is not valid JSON"
+      }
+    },
+    {
+      "id": "shape-24-search",
+      "route": "search",
+      "bodyHex": "efbbbf7b7d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Unexpected token '﻿', \"﻿{}\" is not valid JSON"
+      }
+    },
+    {
+      "id": "bad-utf8-rag",
+      "route": "rag",
+      "bodyHex": "ff",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Unexpected token '�', \"�\" is not valid JSON"
+      }
+    },
+    {
+      "id": "bad-utf8-search",
+      "route": "search",
+      "bodyHex": "ff",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "SyntaxError",
+        "message": "Unexpected token '�', \"�\" is not valid JSON"
+      }
+    },
+    {
+      "id": "replacement-string-rag",
+      "route": "rag",
+      "bodyHex": "7b2274797065223a22ff227d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "rag",
+          "�",
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[RAG] type=�, taskId=undefined, documentIds=[]"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "id": "replacement-string-search",
+      "route": "search",
+      "bodyHex": "7b2274797065223a22ff227d",
+      "registrations": [
+        "kh.rag.reindex.queue",
+        "kh.search.index.queue"
+      ],
+      "calls": [
+        [
+          "search",
+          "�",
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ],
+      "logs": [
+        "[Search] type=�, taskId=undefined, documentId=undefined"
+      ],
+      "result": {
+        "kind": "success"
+      }
+    }
+  ]
+}

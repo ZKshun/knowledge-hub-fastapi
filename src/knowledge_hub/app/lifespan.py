@@ -81,7 +81,7 @@ async def application_lifespan(
             parser=FileParser(object_storage),
             storage=object_storage,
         )
-        await pipeline.vector.initialize()
+        await pipeline.initialize_indexes()
         app.state.document_services = document_services
         app.state.ingestion_services = ingestion_services
         app.state.pipeline = pipeline

@@ -85,12 +85,14 @@ class OriginalTransport(AsyncTransport):
         raise AssertionError("Unreachable Elasticsearch retry state")
 
 
-def create_client(node: str) -> AsyncElasticsearch:
+def create_client(
+    node: str, *, node_class: type[OriginalHttpNode] = OriginalHttpNode
+) -> AsyncElasticsearch:
     node_config = replace(url_to_node_config(node), request_timeout=600)
     return AsyncElasticsearch(
         [node_config],
         transport_class=OriginalTransport,
-        node_class=OriginalHttpNode,
+        node_class=node_class,
         request_timeout=600,
         connections_per_node=256,
         max_retries=3,

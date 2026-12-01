@@ -114,7 +114,9 @@ async def patch(
 
 @router.delete("/{document_id}")
 async def delete(document_id: str, services: Services) -> DeleteDocumentResponse:
-    result = await delete_document(DocumentId(document_id), store=services.store)
+    result = await delete_document(
+        DocumentId(document_id), store=services.store, publisher=services.publisher
+    )
     return DeleteDocumentResponse(id=result.document_id, deleted=result.deleted)
 
 

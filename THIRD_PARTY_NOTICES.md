@@ -44,17 +44,17 @@ and bundled native-component notices remain applicable and are supplied by their
 distributions. This repository does not relicense those distributions or bundle
 the original Node runtime as an application dependency.
 
-## v3 publishing and indexing compatibility
+## v3/v4 publishing and indexing compatibility
 
 The paths in this table are relative to `src/knowledge_hub/`. Source Node versions
-are fixed by the original v3 lockfile; Python versions are fixed by `uv.lock`.
+are fixed by the original v3/v4 unchanged lockfile; Python versions are fixed by `uv.lock`.
 
 | Upstream | Adapted portions | Copyright / license |
 | --- | --- | --- |
 | @langchain/textsplitters 1.0.1 | `modules/pipeline/chunking.py`: recursive Markdown splitting, merge and UTF-16 boundary rules | [Original MIT notice](licenses/third-party/langchain-textsplitters-MIT.txt) |
 | @langchain/core 1.2.5 and @langchain/openai 1.5.6 | `integrations/llm/`: batching, error classification, retries and embedding result conversion | [Core MIT notice](licenses/third-party/langchain-core-1.2.5.txt), [OpenAI adapter MIT notice](licenses/third-party/langchain-openai-1.5.6.txt) |
 | OpenAI Node SDK 6.49.0 | `integrations/llm/`: request encoding, response parsing, timeout and SDK error compatibility | [Apache-2.0](licenses/third-party/openai-node-6.49.0.txt) |
-| @elastic/transport 8.10.2 | `integrations/elasticsearch/client.py`: original HTTP retry, timeout and serialization rules | [Apache-2.0](licenses/third-party/elastic-transport-8.10.2.txt), [original NOTICE](licenses/third-party/elastic-transport-8.10.2-NOTICE.txt) |
+| @elastic/transport 8.10.2 | `integrations/elasticsearch/client.py` and `search_request.py`: original HTTP retry, timeout, serialization, ResponseError message and product-check rules | [Apache-2.0](licenses/third-party/elastic-transport-8.10.2.txt), [original NOTICE](licenses/third-party/elastic-transport-8.10.2-NOTICE.txt) |
 | elastic-transport-python 8.17.1 | `integrations/elasticsearch/http_node.py`: adapted aiohttp request, TLS, logging and connection-error scaffolding, with original Node timeout phases | [Apache-2.0](licenses/third-party/elastic-transport-python-8.17.1.txt), [original NOTICE](licenses/third-party/elastic-transport-python-8.17.1-NOTICE.txt) |
 | amqp-connection-manager 5.0.0 | `integrations/rabbitmq/client.py`: connection/channel lifecycle and publication result rules | Jason Walton; upstream declares MIT in [original package metadata](licenses/third-party/amqp-connection-manager-5.0.0-metadata.txt) |
 | amqplib 2.0.1 | `integrations/rabbitmq/connection.py`: heartbeat URL coercion and negotiation | [Original copyright and license notice](licenses/third-party/amqplib-2.0.1.txt), [MIT terms](licenses/third-party/amqplib-2.0.1-MIT.txt) |

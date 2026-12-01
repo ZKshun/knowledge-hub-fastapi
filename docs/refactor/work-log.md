@@ -246,3 +246,34 @@ v3完整002最终exit0：1516 passed、0 skipped、0 failed，92.16%，505.60秒
 公开交付审计完成：119本地links有效，README关闭管线示例可构造真实Settings/Embedding且未联网、OpenAPI7ops；5映射/契约过期现状、PublishedDocumentDetail和publisher ID签名、禁止v1锁/pending建议已修正，限定24links/4Python fence AST及Ruff通过。最终final-002源包1299文件/Windows wheel147文件，34许可各自逐字节一致、RECORD和生产源码一致、新E2E命名存在旧名不存在；本地审计器首次README后缀匹配多个同名文档的断言已修正为精确包根路径，包未改、重查通过。暂存534文件，414新增证据/notice的Git blob与工作区bytes一致；无.local/env/volumes/study混入。Ruff310/mypy140/uv88再次通过；本次随后只追加验证记录，准备提交push/CI。
 
 v3实现3361aef已提交push，PR6正文更新Closes #5，Issue5已补实现/验证链接。Linux CI46592348534/job142453013887全success：1516 passed、0 skipped、92.91%、223.99秒；Ruff310、strict mypy140、uv88、源码/Linux平台wheel及真实PG/Mongo/RustFS/RabbitMQ/ES通过。版本实现accepted，最后资料提交CI后再合并。原main四份20增/1删仍不变，study两hash保持，两个注释Python AST与main相同；v3同步前patch SHA06b32e907d0a2ba6dd06ca9a31c17b4ecdf9aeb4a883f33c2c15a9cc42ece699及audit已保存，尚未stash/main同步。v4仅有固定3199525只读盘点，无分支/实现。
+
+## 2026-12-01 v3 合并与 v4 先行映射
+
+v3最终43e401f的CI46593340215/job142456302028成功：1516/0skip/92.90%/193.18秒。PR6 exact head合并main27015aee，Issue5 closed且正文补齐，远端main/v3 tree一致03e9b289。原main同步前保存完整4文件、patch SHA06b32e90和stash55fd15d3；FF后3处上下文冲突按新代码加全部用户注释/日志处理，最终4文件仍20增/1删且未暂存，两Python AST与新main相同，study hash保持，所有备份保留。
+
+活动port从已验收main创建v4，Issue7建立；固定原3199525与v3最终树比较。三份只读草案转正式映射，根补规格/契约/计划与D041，纠正旧路线触发/恢复误述。此阶段没有v4生产实现、导出/安装/原运行采证，所有runtime待验证。随后先核验映射提交push并建关联草稿PR，再进入实现；不提前开v5。
+
+2026-12-01 v4分模块实现：mapping d355729已先提交push，PR8 draft/Closes7。原固定3199525原锁构建46源/112产物，Git blob/export双hash；新HTTP3105 Node37128/launcher67076，knowledge_hub_legacy_v4/legacy-v4独立库与vhost。根真实Nest生命周期4场景先采证，再1RED→独立Search/并发init-close装配；生命周期11passed，旧v3+新v4真实E2E2passed/7.31秒，独审13passed/0skip/7.68秒与3资源失败探针通过。独审仅文档M1已更新，未声明整版验收。首轮集合因MQ常量在并行实现中尚未齐备而导入失败，接口到位后通过。
+
+原完整14步/14消息采集002归档，含两索引正常/空正文/模型失败/归档不触发/DELETE清理/晚到和重复INDEX复活。001采集器要求续块含Markdown井号，原续块标题实际无井号，因而等待超时；只修采集等待条件，新文档重新运行通过，原代码/首轮数据不改。Python v3旧fixture字节不动，仅DELETE断言依据新v4原证据更新并同步清理自有SearchID。项目版本0.4.0，uv88依赖不变，锁仅根元数据更新。正式v4 CLI核验器已准备但待生产冻结后执行。
+
+根MQ独审发现direct orchestrator warn插值的异常求值被省略（消费入口同类值更早抛，不夸大HTTP影响），记录M1；原99不变另采7原样本，实施者RED→GREEN修复后根独立106passed/0skip/0.65秒，M1关闭。真实MQ限定独立验收、发布BSON length补证、Search独审及全套/CLI/CI仍在进行，不能合并或开v5。
+
+## 2026-12-01 v4独审与完整验证进行中
+
+- 发布最终253项/0skip/92.45%；独立审查重新运行原47值+4屏障+18length，对照消息bytes（仅UUID归一）一致，Python77单元+58双库=135通过，C0/I0/M0。Task3最终276项/0skip/95.44%，root独立173项/0skip/2.27秒，warn求值M1已关闭。
+- Search既有92项独立复跑通过，但新增三项原SDK传输边界RED：HEAD302无Location误判、Location导致额外PUT、caused_by数组导致非字符串错误处理不同。已按固定原依赖补证，限域修复中；不属于获准变更原行为。
+- 首次正式CLI .local/v4-cli-20261201_073505_7d42b7通过，实际19业务HTTP、16消息、3合成模型调用，121源码文件三时刻指纹一致；应用正常shutdown，Windows启动器退出码3。独立核验原bytes/hash/14步/双库/对象/队列与关闭记录通过，详见v4/cli-verification.md。该次指纹在Search复审修复之前，后续须再验最终实现。
+- 完整回归v4-full-001仍在执行且已有失败，尚不标通过。共享服务和原main用户文件保持；PR8仍draft，未合并或开v5。
+
+## 2026-12-01 v4本地完整验收与提交准备
+
+最终独跑full002已exit0：1897 passed、0 skipped、0 failed、92.56%、560.56秒；六真实集成开关均开，使用专用coverage文件。Search三项独审全部关闭，原三trace匹配、4正式项通过0.77秒，新增C0/I0/M0。最后日志/embedding诊断测试更改独立复核亦C0/I0/M0，保留原断言/生产/fixture字节与首轮1891pass2fail历史。
+
+CLI002在最终121生产文件指纹05ac3a2e4f774b2492bf68e4e851945bbda49b7cc82b0e915ba1b0974196d026下真实19HTTP/16消息/3合成模型/7运维通过，独立manifest/zip/原bytes/双库ES/正常关闭核验通过，launcher真实exit3。Ruff350格式/check、mypy150、uv88通过，最后两测试文件Ruff另外通过。源码包1434文件/Windows wheel152文件、113生产Python完整集合与bytes/RECORD、34原许可全部匹配；最终资料收口后包再核。
+
+170暂存文件、105新增证据/采集器Git blob与工作区bytes一致；仅work-log和两个普通测试文本有标准LF转换，旧v1–v3 fixture零变动，无.local/env/volumes/study/密钥模式混入。219本地链接和1Python fence AST有效。原backend main b4dc6b2工作树干净。原Python main用户4文件20+/1-和study保持；新v4同步前patch8d4b1b93…、完整4文件与audit已备份但未stash或FF，旧3stash继续保留。
+
+实现准备提交push，PR8保持Closes7；最终Linux CI尚未运行，未合并。仅v5源码预读已完成，无v5分支/Issue/实现。
+
+v4实现9b143d22000c30878d2e4dcaf30d94baf8ce3b16已push，PR8/Issue7已更新。Linux CI46603339675/job142489777798全部success：1897 passed、0 skipped、93.24%、272.47秒；Linux/Python3.12.14，Ruff350/mypy150/uv88、源码和linux_x86_64 wheel构建、真实五服务及清理均通过。这是实际CI日志结果。最后资料包final-002仍1434源文件/152Windowswheel文件，34原许可和源码/RECORD逐字节核验通过，wheel SHAe5598808…与第一次相同，源码包因资料更新hash17a34248…。本次仅补accepted与CI记录，待最终文档head CI后合并并保护用户改动同步main；未提前创建v5。

@@ -22,9 +22,15 @@ from elastic_transport import (
 from elastic_transport._node._base import BUILTIN_EXCEPTIONS, RERAISE_EXCEPTIONS, NodeApiResponse
 from elastic_transport._node._http_aiohttp import RequestKwarg, aiohttp_fingerprint
 from elastic_transport.client_utils import DEFAULT, DefaultType
+from yarl import URL
 
 
 class OriginalHttpNode(AiohttpHttpNode):
+    _allow_redirects: bool = True
+
+    def _request_url(self, target: str) -> str | URL:
+        return self.base_url + target
+
     def _create_aiohttp_session(self) -> None:
         super()._create_aiohttp_session()
         assert self.session is not None and self.session.connector is not None
@@ -99,9 +105,10 @@ class OriginalHttpNode(AiohttpHttpNode):
         async with asyncio.timeout(header_timeout):
             response = await self.session.request(
                 method,
-                self.base_url + target,
+                self._request_url(target),
                 data=body,
                 headers=headers,
+                allow_redirects=self._allow_redirects,
                 timeout=aiohttp.ClientTimeout(total=None, sock_read=self.config.request_timeout),
                 **kwargs,
             )

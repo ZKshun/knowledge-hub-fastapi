@@ -7,6 +7,8 @@ from datetime import UTC, datetime
 from typing import cast
 
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.core.js_values import js_string
+from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.core.text import javascript_trim
 from knowledge_hub.modules.pipeline.models import (
     Chunker,
@@ -14,6 +16,7 @@ from knowledge_hub.modules.pipeline.models import (
     DocumentReader,
     Embedder,
     PipelineDocument,
+    SearchIndex,
     VectorIndex,
 )
 
@@ -21,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 def _truthy(value: object) -> bool:
-    if value is None or value is False:
+    if value is None or value is UNDEFINED or value is False:
         return False
     if isinstance(value, float) and math.isnan(value):
         return False
@@ -58,15 +61,23 @@ class PipelineOrchestrator:
         chunker: Chunker,
         embedder: Embedder,
         vector_index: VectorIndex,
+        search_index: SearchIndex,
     ) -> None:
         self._reader = reader
         self._chunker = chunker
         self._embedder = embedder
         self._vector_index = vector_index
+        self._search_index = search_index
 
     async def handle_rag_reindex(self, message_type: object, document_ids: object = None) -> None:
+        if message_type == "DELETE_BY_DOC_IDS" and _truthy(_ids_length(document_ids)):
+            if not isinstance(document_ids, str | list):
+                raise TypeError("documentIds is not iterable")
+            for document_id in document_ids:
+                await self._vector_index.delete_by_doc_id(cast(DocumentId, document_id))
+            return
         if message_type != "BY_DOC_IDS" or not _truthy(_ids_length(document_ids)):
-            logger.warning("Unsupported or empty RAG message")
+            logger.warning("Unsupported or empty RAG message: type=%s", js_string(message_type))
             return
         if not isinstance(document_ids, str | list):
             raise TypeError("ids is not iterable")
@@ -81,6 +92,26 @@ class PipelineOrchestrator:
                 await self._reindex_one(document)
             except Exception as error:
                 logger.error("RAG indexing failed document_id=%s: %s", document.id, error)
+
+    async def handle_search_index(
+        self,
+        message_type: object,
+        document_id: object = UNDEFINED,
+        document: object = UNDEFINED,
+    ) -> None:
+        if message_type == "DELETE":
+            await self._search_index.delete_document(document_id)
+            return
+        if message_type == "INDEX":
+            if not _truthy(document):
+                logger.warning(
+                    "Search INDEX message has no document snapshot: documentId=%s",
+                    js_string(document_id),
+                )
+                return
+            await self._search_index.index_document(document)
+            return
+        logger.warning("Unsupported Search message: type=%s", js_string(message_type))
 
     async def _reindex_one(self, document: PipelineDocument) -> None:
         if document.content is None:

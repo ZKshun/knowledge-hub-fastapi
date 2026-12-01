@@ -1,0 +1,50 @@
+{
+  "name": "disabled_invalid_url",
+  "scenario": "disabled_invalid_url",
+  "document": {
+    "kind": "json",
+    "value": {
+      "id": "v4-search-wire",
+      "title": "标题 🦊",
+      "content": "A\nB",
+      "customCamel": "retained"
+    }
+  },
+  "id": {
+    "kind": "json",
+    "value": "v4-search-wire"
+  },
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": null
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [],
+  "logs": [
+    {
+      "level": "warn",
+      "message": "Elasticsearch 已禁用，搜索索引将跳过写入"
+    },
+    {
+      "level": "warn",
+      "message": "跳过搜索索引写入（ES 不可用）：documentId=v4-search-wire"
+    },
+    {
+      "level": "warn",
+      "message": "跳过搜索索引删除（ES 不可用）：documentId=v4-search-wire"
+    }
+  ]
+}

@@ -15,6 +15,22 @@ class EmbeddingProbe:
         self.events.append("embedding-close")
 
 
+def index_port(events, name, failure):
+    class Index:
+        def __init__(self, **kwargs):
+            events.append(f"{name}-created")
+
+        async def initialize(self):
+            events.append(f"{name}-initialize")
+            if failure == name:
+                raise RuntimeError(f"synthetic {name} constructor")
+
+        async def close(self):
+            events.append(f"{name}-close")
+
+    return Index
+
+
 def runtime_ports(monkeypatch, failure=None):
     from knowledge_hub.app import pipeline
 
@@ -35,20 +51,9 @@ def runtime_ports(monkeypatch, failure=None):
         async def close(self):
             events.append("rabbit-close")
 
-    class Vector:
-        def __init__(self, **kwargs):
-            events.append("vector-created")
-
-        async def initialize(self):
-            events.append("vector-initialize")
-            if failure == "vector":
-                raise RuntimeError("synthetic vector constructor")
-
-        async def close(self):
-            events.append("vector-close")
-
     monkeypatch.setattr(pipeline, "RabbitMqClient", Rabbit)
-    monkeypatch.setattr(pipeline, "ElasticsearchVectorIndex", Vector)
+    monkeypatch.setattr(pipeline, "ElasticsearchVectorIndex", index_port(events, "vector", failure))
+    monkeypatch.setattr(pipeline, "ElasticsearchSearchIndex", index_port(events, "search", failure))
     monkeypatch.setattr(pipeline, "EmbeddingService", lambda config: EmbeddingProbe(events))
     return events
 
@@ -87,14 +92,14 @@ async def test_original_chunk_constructor_failure_is_not_hidden_by_disabled_mq()
             pytest.fail("Original splitter must reject startup")
 
 
-@pytest.mark.parametrize("failure", ["rabbit", "vector"])
+@pytest.mark.parametrize("failure", ["rabbit", "vector", "search"])
 async def test_startup_failures_close_resources_and_leave_no_ready_services(monkeypatch, failure):
     events = runtime_ports(monkeypatch, failure)
     app = create_app(Settings(rustfs_enabled=False), document_store=MemoryStore())
     with pytest.raises(RuntimeError, match="synthetic"):
         async with app.router.lifespan_context(app):
             pytest.fail("Startup must fail")
-    assert events[-3:] == ["rabbit-close", "vector-close", "embedding-close"]
+    assert events[-4:] == ["vector-close", "search-close", "rabbit-close", "embedding-close"]
     assert not hasattr(app.state, "document_services")
     assert not hasattr(app.state, "ingestion_services")
     assert not hasattr(app.state, "pipeline")
@@ -104,7 +109,10 @@ async def test_injected_publisher_does_not_disable_same_process_consumer(monkeyp
     events = runtime_ports(monkeypatch)
 
     class Publisher:
-        async def after_publish(self, document_id):
+        async def after_publish(self, document, content=None):
+            pass
+
+        async def after_unpublish(self, document_id):
             pass
 
     publisher = Publisher()
@@ -115,4 +123,4 @@ async def test_injected_publisher_does_not_disable_same_process_consumer(monkeyp
         assert app.state.document_services.publisher is publisher
         assert events.index("consumer-registered") < events.index("rabbit-initialize")
         assert events.index("rabbit-initialize") < events.index("vector-initialize")
-    assert events[-3:] == ["rabbit-close", "vector-close", "embedding-close"]
+    assert events[-4:] == ["vector-close", "search-close", "rabbit-close", "embedding-close"]

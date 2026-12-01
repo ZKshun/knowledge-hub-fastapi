@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "3199525bd11e7ea78de1c20217bb0b2ebab44420",
+  "clock": "2026-12-01T00:00:00.123Z",
+  "recipeSha256": "ae32c01a63e0ce51fb66c09efed7978225ad4ff1eb47d3367b98eb092b7509f3",
+  "compiled": [
+    {
+      "path": "dist/pipeline/search-index.service.js",
+      "sha256": "15a3902dfc769a2c477e7192015c8127e3e91f38abca4ea06dc2d2fcf13fea0d"
+    },
+    {
+      "path": "dist/pipeline/vector-index.service.js",
+      "sha256": "1b46617216576ee841b004493826f33e77022875a65e7f978bcc88e8c25413e7"
+    }
+  ],
+  "file": "independence.json",
+  "sha256": "ee59e14af3407035a5803f15aaf0625285fc1abef4ba4153fe26a5cf81f65c57"
+}

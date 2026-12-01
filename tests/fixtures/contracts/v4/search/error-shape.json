@@ -1,0 +1,130 @@
+[
+  {
+    "body": {
+      "error": {
+        "type": {
+          "toString": 1
+        }
+      }
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-error-shape?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-error-shape?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "index",
+        "error": {
+          "name": "ResponseError",
+          "message": {
+            "toString": 1
+          }
+        }
+      },
+      {
+        "label": "delete",
+        "error": {
+          "name": "TypeError",
+          "message": "message.includes is not a function"
+        }
+      }
+    ]
+  },
+  {
+    "body": {
+      "error": {
+        "type": false
+      }
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-error-shape?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-error-shape?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "index",
+        "error": {
+          "name": "ResponseError",
+          "message": false
+        }
+      },
+      {
+        "label": "delete",
+        "error": {
+          "name": "TypeError",
+          "message": "message.includes is not a function"
+        }
+      }
+    ]
+  },
+  {
+    "body": {
+      "error": {
+        "type": "outer",
+        "caused_by": {
+          "type": "inner",
+          "reason": "synthetic"
+        }
+      }
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/_cluster/health"
+      },
+      {
+        "method": "HEAD",
+        "url": "/kh_document"
+      },
+      {
+        "method": "PUT",
+        "url": "/kh_document/_doc/v4-search-error-shape?refresh=true"
+      },
+      {
+        "method": "DELETE",
+        "url": "/kh_document/_doc/v4-search-error-shape?refresh=true"
+      }
+    ],
+    "steps": [
+      {
+        "label": "index",
+        "error": {
+          "name": "ResponseError",
+          "message": "outer\n\tCaused by:\n\t\tinner: synthetic"
+        }
+      },
+      {
+        "label": "delete",
+        "error": null
+      }
+    ]
+  }
+]

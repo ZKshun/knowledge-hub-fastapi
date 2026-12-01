@@ -1,0 +1,123 @@
+{
+  "observations": [
+    {
+      "recipe": {
+        "id": "rag-bad-type",
+        "route": "rag",
+        "type": {
+          "toString": 1
+        },
+        "ids": []
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    },
+    {
+      "recipe": {
+        "id": "rag-bad-array-type",
+        "route": "rag",
+        "type": [
+          {
+            "toString": 1
+          }
+        ],
+        "ids": []
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    },
+    {
+      "recipe": {
+        "id": "search-bad-type",
+        "route": "search",
+        "type": {
+          "toString": 1
+        },
+        "documentId": "x",
+        "document": {}
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    },
+    {
+      "recipe": {
+        "id": "search-missing-bad-id-0",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": {
+          "toString": 1
+        },
+        "document": null
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    },
+    {
+      "recipe": {
+        "id": "search-missing-bad-id-1",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": {
+          "toString": 1
+        },
+        "document": false
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    },
+    {
+      "recipe": {
+        "id": "search-missing-bad-id-2",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": {
+          "toString": 1
+        },
+        "document": 0
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    },
+    {
+      "recipe": {
+        "id": "search-missing-bad-id-3",
+        "route": "search",
+        "type": "INDEX",
+        "documentId": {
+          "toString": 1
+        },
+        "document": ""
+      },
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "Cannot convert object to primitive value"
+      },
+      "trace": []
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
 
@@ -8,6 +9,7 @@ import pytest
 
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.integrations.rabbitmq.json_codec import UNDEFINED, encode_json
+from knowledge_hub.modules.documents.models import Document
 from knowledge_hub.workers.document_pipeline.consumer import DocumentPipelineConsumer
 from knowledge_hub.workers.document_pipeline.publisher import DocumentPipelinePublisher
 
@@ -63,7 +65,8 @@ class RecordingOrchestrator:
 async def test_original_callback_arguments_and_failure_boundary(case):
     rabbit, orchestrator = RecordingRabbit(), RecordingOrchestrator()
     DocumentPipelineConsumer(rabbit, orchestrator)
-    assert list(rabbit.registrations) == case["registrations"]
+    # v4 adds the separately tested Search registration; retain the v3 RAG sub-contract.
+    assert list(rabbit.registrations)[:1] == case["registrations"]
     callback = next(iter(rabbit.registrations.values()))
     if case["ok"]:
         await callback(bytes.fromhex(case["bodyHex"]))
@@ -80,10 +83,16 @@ async def test_original_publisher_shape_uuid_and_false_transport_result(case, ca
     caplog.set_level("INFO", logger="knowledge_hub.workers.document_pipeline.publisher")
     rabbit = RecordingRabbit(case["transportResult"])
     result = await DocumentPipelinePublisher(rabbit).after_publish(
-        DocumentId("18446744073709551615")
+        Document(
+            id=DocumentId("18446744073709551615"),
+            title="Synthetic publication",
+            created_at=datetime(2026, 1, 1, tzinfo=UTC),
+            updated_at=datetime(2026, 1, 1, tzinfo=UTC),
+        ),
+        "Synthetic content",
     )
     assert result is None
-    assert len(rabbit.published) == 1
+    assert len(rabbit.published) == 2
     exchange, routing, payload = rabbit.published[0]
     original_exchange, original_routing, original_payload = case["calls"][0]
     assert (exchange, routing) == (original_exchange, original_routing)

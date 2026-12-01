@@ -11,7 +11,7 @@ type MessageHandler = Callable[[bytes], Awaitable[None]]
 class RabbitTopology:
     exchange: str
     queue: str
-    routing_key: str
+    routing_keys: tuple[str, ...]
 
 
 class MessagePublisher(Protocol):
