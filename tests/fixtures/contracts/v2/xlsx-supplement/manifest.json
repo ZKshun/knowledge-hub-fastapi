@@ -1,0 +1,74 @@
+{
+  "sourceSha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "generatorRuntime": {
+    "python": "3.12.14",
+    "openpyxl": "3.1.5",
+    "zlib": "1.3.2"
+  },
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "d3bc87956e64e65e5e453f9ec3a8f153751b60ac4a640f3696190a1712664370"
+    },
+    {
+      "file": "generate.py",
+      "sha256": "aa531eb093d01c12b9ad78919dbaacf3fa91a750e6e3bda723adea95378b636b"
+    },
+    {
+      "file": "capture.py",
+      "sha256": "e141c2d248f007ff6192ada0cf76102e4295e843ca2b95de0605cc92642117f9"
+    },
+    {
+      "file": "capture-original.cjs",
+      "sha256": "640efbe0746c496abf7a30c56699944ab23e1fab57937ab466b3d089484776e0"
+    },
+    {
+      "file": "original.json",
+      "sha256": "34d1728e91c8bb8479a3b12f2646d0dd065dea2578622b0d2f34c63d012c9be0"
+    },
+    {
+      "file": "observations.json",
+      "sha256": "2a2c5e708806335941d173d52079b344537499f582ed45fc89cd2bcb89f9bf42"
+    },
+    {
+      "file": "values.xlsx",
+      "sha256": "3dc5c9022cfdf52723608f2c6fd3eea0bf4f93d5b5c54d0fed7d7abe87b3be48"
+    },
+    {
+      "file": "inputs/empty-inline.xlsx",
+      "sha256": "7a535dc8b539dc4a17d1acef0a9e4a1d87854ed1b7fcfcf885159892bfeaf1d5"
+    },
+    {
+      "file": "inputs/empty-rich-inline.xlsx",
+      "sha256": "3c5d31351b6b52b8b42328d3d80343b4fa6a7ca1af74ee0f0f3d016af5877dc8"
+    },
+    {
+      "file": "inputs/empty-shared-string.xlsx",
+      "sha256": "f0760de534dfabec4603dc1fd92439bfc2338fd0fa3fec1e10e1330a88e7063d"
+    },
+    {
+      "file": "inputs/empty-str.xlsx",
+      "sha256": "0a5cdcd686e103f7ca1b7d6285f28d20f5444010548cf8a08630572ae9a0ffbe"
+    },
+    {
+      "file": "inputs/formula-zero.xlsx",
+      "sha256": "8a4b68e7a2f4d07605046cada80be9d227062c5a2c22ca60cc60d0cf71933593"
+    },
+    {
+      "file": "inputs/trailing-empty-inline.xlsx",
+      "sha256": "2303c47f4ae96813430de105deb623750a12f5e8c11a8a4b44bdd2c07b23f140"
+    },
+    {
+      "file": "inputs/unused-corrupt-deflate.xlsx",
+      "sha256": "1e419038256ebf54448157926d4ab1a1ecb0129bea95aa43f8dcbc46c3b0812f"
+    },
+    {
+      "file": "inputs/unused-corrupt-directory.xlsx",
+      "sha256": "63526ddb460342e21a4aa6112cc89e98b3e1f1aefb6bd34e123dd5a5b1d4b762"
+    },
+    {
+      "file": "inputs/unused-corrupt-dos-directory.xlsx",
+      "sha256": "2216fed851ee430c00872deece69a30df13b12824f43ac863d97c0401eee333f"
+    }
+  ]
+}

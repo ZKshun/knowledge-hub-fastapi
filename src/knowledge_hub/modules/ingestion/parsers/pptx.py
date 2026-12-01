@@ -1,11 +1,15 @@
 import re
-import struct
-import zlib
 from io import BytesIO
-from zipfile import ZipFile, ZipInfo
+from zipfile import ZipFile
 
 from knowledge_hub.core.text import JS_WHITESPACE, javascript_trim
 from knowledge_hub.modules.ingestion.markdown import clean_markdown, to_markdown_table
+from knowledge_hub.modules.ingestion.parsers.zip_compat import (
+    _entries as _entries,
+)
+from knowledge_hub.modules.ingestion.parsers.zip_compat import (
+    _read_entry as _read_entry,
+)
 
 _SPACE = re.escape(JS_WHITESPACE)
 _SLIDE = re.compile(r"^ppt/slides/slide([0-9]+)\.xml$", re.IGNORECASE | re.ASCII)
@@ -37,74 +41,6 @@ def parse_pptx_zip(data: bytes) -> str:
         if not result:
             raise ValueError("PPTX 提取结果为空")
         return result
-
-
-def _load_entry(data: bytes, entry: ZipInfo) -> tuple[str, bytes]:
-    # JSZip validates each local entry at load time, but only inflates requested files.
-    offset = entry.header_offset
-    if data[offset : offset + 4] != b"PK\x03\x04" or entry.flag_bits & 1:
-        raise ValueError("Invalid or encrypted ZIP entry")
-    name_length, extra_length = struct.unpack_from("<HH", data, offset + 26)
-    start = offset + 30 + name_length + extra_length
-    if start > len(data):
-        raise ValueError("Truncated ZIP entry")
-    block = data[start : start + entry.compress_size]
-    if len(block) != entry.compress_size:
-        raise ValueError("Truncated ZIP entry")
-    if entry.compress_type not in (0, 8):
-        raise ValueError("Unsupported ZIP compression")
-    name = data[offset + 30 : offset + 30 + name_length]
-    return _local_name(name, entry), block
-
-
-def _local_name(name: bytes, entry: ZipInfo) -> str:
-    unicode_path: bytes | None = None
-    if not entry.flag_bits & 0x800:
-        index = 0
-        while index + 4 < len(entry.extra):
-            kind, length = struct.unpack_from("<HH", entry.extra, index)
-            value = entry.extra[index + 4 : index + 4 + length]
-            if kind == 0x7075:
-                unicode_path = value
-            index += length + 4
-    if (
-        unicode_path is not None
-        and len(unicode_path) >= 5
-        and unicode_path[0] == 1
-        and struct.unpack_from("<I", unicode_path, 1)[0] == zlib.crc32(name)
-    ):
-        name = unicode_path[5:]
-    return name.decode("utf-8", errors="replace")
-
-
-def _read_entry(loaded: tuple[ZipInfo, bytes]) -> bytes:
-    entry, block = loaded
-    if entry.compress_type == 0:
-        result = block
-    else:
-        result = zlib.decompress(block, -15)
-    if len(result) != entry.file_size:
-        raise ValueError("Bug : uncompressed data size mismatch")
-    return result
-
-
-def _entries(archive: ZipFile, data: bytes) -> dict[str, tuple[ZipInfo, bytes]]:
-    # JSZip 3.10 resolves relative components and retains the last colliding file.
-    entries: dict[str, tuple[ZipInfo, bytes]] = {}
-    for entry in archive.infolist():
-        name, block = _load_entry(data, entry)
-        parts = name.split("/")
-        resolved: list[str] = []
-        for index, part in enumerate(parts):
-            if part == "." or (part == "" and index not in (0, len(parts) - 1)):
-                continue
-            if part == "..":
-                if resolved:
-                    resolved.pop()
-            else:
-                resolved.append(part)
-        entries["/".join(resolved)] = entry, block
-    return entries
 
 
 def _slide_number(path: str) -> int:
@@ -176,3 +112,14 @@ def _decode_xml(text: str) -> str:
     ):
         text = text.replace(entity, value)
     return text
+
+
+def parse_pptx(data: bytes) -> str:
+    """Retain the original primary ZIP path followed by OfficeParser fallback."""
+    from knowledge_hub.modules.ingestion.parsers.office_fallback import parse_office_fallback
+
+    try:
+        return parse_pptx_zip(data)
+    except Exception:
+        # Original parsePptx catches every primary-path failure before fallback.
+        return clean_markdown(parse_office_fallback(data, "pptx"))

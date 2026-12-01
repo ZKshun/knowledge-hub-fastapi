@@ -75,8 +75,11 @@ def test_loading_checks_non_slide_compression_before_parsing_slides() -> None:
     with ZipFile(stream, "w") as archive:
         archive.writestr("ppt/slides/slide1.xml", "<a:p><a:t>probe</a:t></a:p>")
         archive.writestr("docProps/core.xml", "other", compress_type=ZIP_BZIP2)
-    with pytest.raises(ValueError, match="Unsupported ZIP compression"):
+    with pytest.raises(ValueError) as captured:
         parse_pptx_zip(stream.getvalue())
+    assert str(captured.value) == (
+        "Corrupted zip : compression \\x0C\\x00 unknown (inner file : docProps/core.xml)"
+    )
 
 
 def test_loading_rejects_empty_unused_entry_whose_local_header_overruns_zip() -> None:

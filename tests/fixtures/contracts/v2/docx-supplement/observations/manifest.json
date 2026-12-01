@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "file": "inputs/docx-basic.docx",
+      "sha256": "6aeff7cd89503f64ef4d45b037f02693bf986187f1d0412453ddd5f1830eb41a"
+    },
+    {
+      "file": "inputs/docx-format.docx",
+      "sha256": "141258a222fc8a1e03dd72a4e00d54e9c8f170f314b106e099605c066003c906"
+    },
+    {
+      "file": "inputs/docx-empty.docx",
+      "sha256": "5d0e0fc788c2b9fc4043d8624b7db5be9dce97c1abb1b81a985e5ff0d03d8a94"
+    },
+    {
+      "file": "inputs/docx-corrupt.docx",
+      "sha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4"
+    },
+    {
+      "file": "inputs/inline-boundaries.docx",
+      "sha256": "4736bfeb9730a03bf98a7477f9c7548f8da357fbb683d21b0a3bbac62cee6cb6"
+    },
+    {
+      "file": "inputs/notes-bookmarks.docx",
+      "sha256": "269c2e8537b2826e57b3efd79ae31a1d76e47ab678acb9607f292058216fd0b6"
+    },
+    {
+      "file": "inputs/nested-merged-tables.docx",
+      "sha256": "2973bfd7fa918a2654d0703f1a8f8da3d319e8b0f6b307a4b37c6b01d27eb2e2"
+    },
+    {
+      "file": "inputs/embedded.docx",
+      "sha256": "eea13521ad67e2abeb820e7744568390378606f6835b4317bd6aab66b1f270e6"
+    },
+    {
+      "file": "inputs/missing-main.docx",
+      "sha256": "0dc4b7e1769198c4e04bd1853678b4aed4d80b5ec686463cc90c28b386bc9a10"
+    },
+    {
+      "file": "inputs/malformed-document.docx",
+      "sha256": "5477935772406c5e47d4a0940f4078691c94c678daaf238440b1466ba588a3e4"
+    },
+    {
+      "file": "inputs/zero-bytes.docx",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "inputs/truncated-pk.docx",
+      "sha256": "8dcc7e601606217f3b754766511182a916b17e9a26a94c9d887104eba92e9bb2"
+    },
+    {
+      "file": "observations.json",
+      "sha256": "a39726b14937dc871bd457e990fc5d7523a540bf076a7b4edbd1972e6d4b9b42"
+    }
+  ]
+}

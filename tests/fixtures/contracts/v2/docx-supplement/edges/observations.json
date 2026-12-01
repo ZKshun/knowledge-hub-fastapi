@@ -1,0 +1,218 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "observations": [
+    {
+      "name": "xml-unclosed-p",
+      "kind": "docx",
+      "input": "inputs/xml-unclosed-p.docx",
+      "inputSha256": "82b201d6d4e260dbf45846f0610997ecbf5bc0f58be2eaf67b76ae80be7dcdd1",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "warning: [xmldom warning]\tunclosed xml attribute\n@#[line:undefined,col:undefined]"
+      }
+    },
+    {
+      "name": "xml-unbound-w",
+      "kind": "docx",
+      "input": "inputs/xml-unbound-w.docx",
+      "inputSha256": "7107ad6f2d104094d8d0f0123460fa51660292abdd68af64234dee1e4dedbe9a",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Could not find the body element: are you sure this is a docx file?"
+      }
+    },
+    {
+      "name": "xml-empty",
+      "kind": "docx",
+      "input": "inputs/xml-empty.docx",
+      "inputSha256": "f8a0be3396d4a61eaf9b929ba318eecbc00e1ac6749c0b97ddb1ed576acc9683",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "error: [xmldom error]\tinvalid doc source\n@#[line:undefined,col:undefined]"
+      }
+    },
+    {
+      "name": "xml-text",
+      "kind": "docx",
+      "input": "inputs/xml-text.docx",
+      "inputSha256": "568a5cbd470b004dd571758503fd76a99a555e8605d256ae1e69e722cd13b16e",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'tagName')"
+      }
+    },
+    {
+      "name": "xml-unknown-root",
+      "kind": "docx",
+      "input": "inputs/xml-unknown-root.docx",
+      "inputSha256": "fa73d1c7a3957f155bd00ab2bec81c2cd5155755bc6e17a2639d21b6d83ec76e",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Could not find the body element: are you sure this is a docx file?"
+      }
+    },
+    {
+      "name": "xml-missing-body",
+      "kind": "docx",
+      "input": "inputs/xml-missing-body.docx",
+      "inputSha256": "321a359e5c087daf520ef4b11516c355854c76adf10634d42a3d283433a5e5c3",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Could not find the body element: are you sure this is a docx file?"
+      }
+    },
+    {
+      "name": "xml-unknown-entity",
+      "kind": "docx",
+      "input": "inputs/xml-unknown-entity.docx",
+      "inputSha256": "ce28939c1ea9d6168f1fa706fed1071a96f5489fc6402acd030fc78665b46ed2",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "error: [xmldom error]\tentity not found:&fake;\n@#[line:undefined,col:undefined]"
+      }
+    },
+    {
+      "name": "xml-duplicate-attribute",
+      "kind": "docx",
+      "input": "inputs/xml-duplicate-attribute.docx",
+      "inputSha256": "63feedbd9093be87488349da6aa7f5c98979aa995435e5217b97191e61df9133",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "fatalError: [xmldom fatalError]\tAttribute w:rsidR redefined\n@#[line:undefined,col:undefined]"
+      }
+    },
+    {
+      "name": "xml-mismatched-tag",
+      "kind": "docx",
+      "input": "inputs/xml-mismatched-tag.docx",
+      "inputSha256": "9c1eb8e77cfcadac88a7fe79e5ff39fd64f2c1a4e7f2d6c3483e56e55fbe76b2",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "warning: [xmldom warning]\tunclosed xml attribute\n@#[line:undefined,col:undefined]"
+      }
+    },
+    {
+      "name": "crc-ignored",
+      "kind": "docx",
+      "input": "inputs/crc-ignored.docx",
+      "inputSha256": "4554500e80bb81306646036c1e0cd238b68de2eb956ceb9f2505c29b309eb000",
+      "ok": true,
+      "markdown": "Hello synthetic DOCX\n\n第二段 😀"
+    },
+    {
+      "name": "ordered-empty-start",
+      "kind": "html",
+      "html": "<ol start=\"\"><li>a</li><li>b</li></ol>",
+      "ok": true,
+      "markdown": "1.  a\n2.  b"
+    },
+    {
+      "name": "ordered-space-start",
+      "kind": "html",
+      "html": "<ol start=\" \"><li>a</li></ol>",
+      "ok": true,
+      "markdown": "0.  a"
+    },
+    {
+      "name": "ordered-hex-start",
+      "kind": "html",
+      "html": "<ol start=\"0x10\"><li>a</li><li>b</li></ol>",
+      "ok": true,
+      "markdown": "16.  a\n17.  b"
+    },
+    {
+      "name": "ordered-invalid-start",
+      "kind": "html",
+      "html": "<ol start=\"bad\"><li>a</li></ol>",
+      "ok": true,
+      "markdown": "NaN.  a"
+    },
+    {
+      "name": "ordered-negative-start",
+      "kind": "html",
+      "html": "<ol start=\"-1\"><li>a</li><li>b</li></ol>",
+      "ok": true,
+      "markdown": "-1.  a\n0.  b"
+    },
+    {
+      "name": "raw-table-attrs",
+      "kind": "html",
+      "html": "<table data-x=\"&lt;&gt;&amp;&quot;&nbsp;\"><tr><td><p>x\ny</p></td></tr></table>",
+      "ok": true,
+      "markdown": "<table data-x=\"&lt;&gt;&amp;&quot;&nbsp;\"><tbody><tr><td><p>x y</p></td></tr></tbody></table>"
+    },
+    {
+      "name": "inline-nested",
+      "kind": "html",
+      "html": "<p>a <strong> <em> x </em> b </strong> c <code> z ` </code></p>",
+      "ok": true,
+      "markdown": "a **_x_ b** c `` z ` ``"
+    },
+    {
+      "name": "blank-inline-markers",
+      "kind": "html",
+      "html": "<p>x<em> </em>y<strong> </strong>z</p>",
+      "ok": true,
+      "markdown": "x y z"
+    },
+    {
+      "name": "pre-spaces",
+      "kind": "html",
+      "html": "<pre><code>  x\t y\r\nz\n\n</code></pre>",
+      "ok": true,
+      "markdown": "```\n  x\t y\nz\n\n```"
+    },
+    {
+      "name": "pre-without-code",
+      "kind": "html",
+      "html": "<pre>  a\n b </pre>",
+      "ok": true,
+      "markdown": "  a\n b"
+    },
+    {
+      "name": "pre-code-siblings",
+      "kind": "html",
+      "html": "<pre><code>a</code><span>b</span></pre>",
+      "ok": true,
+      "markdown": "```\na\n```"
+    },
+    {
+      "name": "escaped-line-starts",
+      "kind": "html",
+      "html": "<p>1. test<strong>2. strong</strong><br/># line</p>",
+      "ok": true,
+      "markdown": "1\\. test**2\\. strong**  \n\\# line"
+    },
+    {
+      "name": "raw-table-colgroup",
+      "kind": "html",
+      "html": "<table><colgroup><col width=\"1\"/></colgroup><tr><td>A</td></tr></table>",
+      "ok": true,
+      "markdown": "<table><colgroup><col width=\"1\"></colgroup><tbody><tr><td>A</td></tr></tbody></table>"
+    },
+    {
+      "name": "table-header-multiple-body",
+      "kind": "html",
+      "html": "<table><tbody><tr><th>A</th></tr></tbody><tbody><tr><th>B</th></tr></tbody></table>",
+      "ok": true,
+      "markdown": "| A |\n| --- |\n| B |"
+    },
+    {
+      "name": "table-tfoot-before-body",
+      "kind": "html",
+      "html": "<table><tfoot><tr><td>Z</td></tr></tfoot><tbody><tr><th>A</th></tr><tr><td>B</td></tr></tbody></table>",
+      "ok": true,
+      "markdown": "<table><tfoot><tr><td>Z</td></tr></tfoot><tbody><tr><th>A</th></tr><tr><td>B</td></tr></tbody></table>"
+    }
+  ]
+}

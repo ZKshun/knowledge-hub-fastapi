@@ -1,0 +1,9 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "nodeVersion": "v22.23.2",
+  "compiledParserSha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11",
+  "fixtureId": "pdf-spacing",
+  "inputSha256": "d8557fae2717a5b6ca40b570f92e4ae6a922c311cc698761be0b03ee1fbee18d",
+  "content": "A B C\n\n\nABC\n\n\nA B C\n\n\nA B\n\n\nA B C D\n\n\nAB C\n\n\nA B",
+  "uploads": []
+}

@@ -1,0 +1,97 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "fixtures": [
+    "pdf-geometry",
+    "pdf-pixels",
+    "pdf-bidi",
+    "pdf-strokes",
+    "pdf-spacing"
+  ],
+  "files": [
+    {
+      "file": "generate-and-capture.cjs",
+      "size": 6942,
+      "sha256": "b83fb80df081b60e0808d3ac557cce64d6e90dff5a3c261a02a93f5781edf1fa"
+    },
+    {
+      "file": "pdf-bidi.json",
+      "size": 456,
+      "sha256": "a1586bd2ce7a999d62958c6bb6962d479501e0aad136662135e9cde9ce221a90"
+    },
+    {
+      "file": "pdf-bidi.pdf",
+      "size": 2133,
+      "sha256": "c7f6926b08381fa398c54bfcd3d80e3a34f72a662ca584c063f23d52be601435"
+    },
+    {
+      "file": "pdf-geometry.json",
+      "size": 436,
+      "sha256": "53194c79c78d4b7200b794213c56bc311dd8a9db3ed2bdd4b9b30fa0ef2c5c20"
+    },
+    {
+      "file": "pdf-geometry.pdf",
+      "size": 2081,
+      "sha256": "8283010c89ee1ef5d8d89062fb8512ebe7ca86d81da13a948088d523eacfa0b0"
+    },
+    {
+      "file": "pdf-pixels-0.png",
+      "size": 267,
+      "sha256": "a1fcfa7f371132b664cb5b81e8579c7b1df162d656127722c004f155bde239de"
+    },
+    {
+      "file": "pdf-pixels-1.png",
+      "size": 35298,
+      "sha256": "baa5d08fa31faedfc0c73ff5cefa8be6d2b9b1e698d4ec1d7beb160ef3152fbf"
+    },
+    {
+      "file": "pdf-pixels-2.png",
+      "size": 989,
+      "sha256": "4e3eee7686141ef2871b5d63cd04d7ad9660aee0c4a445a07cb71157c75be1ec"
+    },
+    {
+      "file": "pdf-pixels.json",
+      "size": 1303,
+      "sha256": "4a3fd3ccc0d8d67c6e29c9adaa1399e3647cdc346374c5447c6cae3be1b41f36"
+    },
+    {
+      "file": "pdf-pixels.pdf",
+      "size": 32374,
+      "sha256": "9006770483131659c2ec6e04145c41a8ba63a08e8e031520e0814da023686623"
+    },
+    {
+      "file": "pdf-strokes.json",
+      "size": 418,
+      "sha256": "7b09b981650c8f12e6a84954254326ce6185394d77ba4dab2c75005528c9139a"
+    },
+    {
+      "file": "pdf-strokes.pdf",
+      "size": 880,
+      "sha256": "8a9503fca46dfccc0c7d83adb2c3e780d51bd6a655f258407a102a8f97fdd696"
+    },
+    {
+      "file": "README.md",
+      "size": 3127,
+      "sha256": "67a5a2b03c4627a999381c0477403be5a223ba8ae4021ca5f48a44f5845a576c"
+    },
+    {
+      "file": "verify.py",
+      "size": 1123,
+      "sha256": "6909eb11e2efd459a8da103f66513c1953cb94b99fcfd243c46bf426d07ec363"
+    },
+    {
+      "file": "capture-spacing.cjs",
+      "size": 1951,
+      "sha256": "1381b01cf305486bbffe86b1eb115c76cd2b228451ca2b4c0f7a3976cec649be"
+    },
+    {
+      "file": "pdf-spacing.pdf",
+      "size": 3059,
+      "sha256": "d8557fae2717a5b6ca40b570f92e4ae6a922c311cc698761be0b03ee1fbee18d"
+    },
+    {
+      "file": "pdf-spacing.json",
+      "size": 400,
+      "sha256": "bd76abb5e4c13eebd35e7b536249524137d5bb72f4fab3534bc2c28f50d33d09"
+    }
+  ]
+}

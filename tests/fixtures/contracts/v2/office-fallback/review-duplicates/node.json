@@ -1,0 +1,12 @@
+[
+  {
+    "name": "duplicate-sharedStrings",
+    "sha256": "25fa6d6a059996a680b1ea9b6e2a79d13db49e308484f3e8fa1e584d3fd91ae3",
+    "node": "---\n---\n\n\n---\n\n\n| first |\n|  ---  |"
+  },
+  {
+    "name": "duplicate-styles",
+    "sha256": "26bd3c8fd11c8071d32a68e39836b220e0858c2b793c22da73cf68350098887c",
+    "node": "---\n---\n\n\n---\n\n\n| **value** |\n|  ---  |"
+  }
+]

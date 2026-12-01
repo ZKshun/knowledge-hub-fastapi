@@ -1,0 +1,472 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "officeparser": "7.3.0",
+  "records": [
+    {
+      "name": "xlsx-unknown-shared-entity",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-unknown-shared-entity.xlsx",
+      "inputSha256": "cbf233a6eaf83629bf1f3e60cc068fe93eff11563b954937c4127305736dc7c1",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| A &fake; B |\n|  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "A &fake; B",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A &fake; B",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| A &fake; B |\n|  ---  |"
+      }
+    },
+    {
+      "name": "pptx-unknown-entity",
+      "fileType": "pptx",
+      "input": "inputs/pptx-unknown-entity.pptx",
+      "inputSha256": "4c932453446b4288729e7b01da49d20902345c0011a4b0b51522bbf5e5bb403f",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\nA &fake; B",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "slide",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "A &fake; B",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "A &fake; B",
+                      "formatting": {}
+                    }
+                  ],
+                  "metadata": {}
+                }
+              ],
+              "metadata": {
+                "slideNumber": 1
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\nA &fake; B"
+      }
+    },
+    {
+      "name": "xlsx-malformed-sheet-regex-recovery",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-malformed-sheet-regex-recovery.xlsx",
+      "inputSha256": "189a99dd18c2f52b550e45936e9169e604dcbfcf17919124ad23031190a509a5",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| recovered |\n|  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "recovered",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "recovered",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| recovered |\n|  ---  |"
+      }
+    },
+    {
+      "name": "pptx-mismatched-close",
+      "fileType": "pptx",
+      "input": "inputs/pptx-mismatched-close.pptx",
+      "inputSha256": "2286185116d590b702e09a208940f32756ad3c5b4dc596ddce32ba9bf5057c29",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: Opening and ending tag mismatch: \"p:cSld\" != \"p:wrong\""
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: Opening and ending tag mismatch: \"p:cSld\" != \"p:wrong\""
+        }
+      }
+    },
+    {
+      "name": "metadata-empty",
+      "fileType": "pptx",
+      "input": "inputs/metadata-empty.pptx",
+      "inputSha256": "ed91a3f5b00978aa2fc765aaa459962baa9cce6c62e4d99bcad36c94f35a7c7d",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: missing root element"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: missing root element"
+        }
+      }
+    },
+    {
+      "name": "metadata-plain",
+      "fileType": "pptx",
+      "input": "inputs/metadata-plain.pptx",
+      "inputSha256": "e6fd1ec88bd2f6098847ff628beda7f98f907f37f7cf79f09d96abb7e154b651",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: missing root element"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: missing root element"
+        }
+      }
+    },
+    {
+      "name": "metadata-unknown-entity",
+      "fileType": "pptx",
+      "input": "inputs/metadata-unknown-entity.pptx",
+      "inputSha256": "b4ca8c2b4fc3cac80376d7c8bb189f003a8e898774e576dc2b7efc98785834fb",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\ntitle: \"A &fake; B\"\n---",
+        "ast": {
+          "metadata": {
+            "nativeProperties": {
+              "dc:title": "A &fake; B"
+            },
+            "title": "A &fake; B"
+          },
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\ntitle: \"A &fake; B\"\n---"
+      }
+    },
+    {
+      "name": "metadata-duplicate-attr",
+      "fileType": "pptx",
+      "input": "inputs/metadata-duplicate-attr.pptx",
+      "inputSha256": "64b9dd152e498d878e529ba8e12aa9ef014464bf98de6b5239eac31107fcb572",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: Attribute a redefined"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: Attribute a redefined"
+        }
+      }
+    },
+    {
+      "name": "pptx-unbound-prefix",
+      "fileType": "pptx",
+      "input": "inputs/pptx-unbound-prefix.pptx",
+      "inputSha256": "b701baae2f8f72ffd93911da37bdd70a959d27f2ab143cfb6044c02a175e82e9",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: NamespaceError: prefix is non-null and namespace is null"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: NamespaceError: prefix is non-null and namespace is null"
+        }
+      }
+    },
+    {
+      "name": "xlsx-selected-deflate-corrupt",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-selected-deflate-corrupt.xlsx",
+      "inputSha256": "751915af5766ae42312b2565e92ba19af37ca3f81fb5634bcb50af41b2f396ec",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: invalid block type"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: invalid block type"
+        }
+      }
+    },
+    {
+      "name": "xlsx-unused-deflate-corrupt",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-unused-deflate-corrupt.xlsx",
+      "inputSha256": "d429e41439131f5df0e2b1bc28dc20a0b3058f2cb409abfdc7a503c97ab55af2",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| stream text |\n|  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "stream text",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "stream text",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| stream text |\n|  ---  |"
+      }
+    },
+    {
+      "name": "xlsx-truncated-selected-stream",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-truncated-selected-stream.xlsx",
+      "inputSha256": "cb4ada3ade108beef906c3555745736eb12ad811ab06f8107a7a4ee6e8b5c0b0",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: invalid zip data"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "[OfficeParser]: invalid zip data"
+        }
+      }
+    },
+    {
+      "name": "xlsx-duplicate-local-path",
+      "fileType": "xlsx",
+      "input": "inputs/xlsx-duplicate-local-path.xlsx",
+      "inputSha256": "6c3dbe7ea6f83e2c0653aabe5d215bc3e6b175f8dae96d3af2da9645f22b77b3",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| first |\n|  ---  |\n\n\n\n\n---\n\n\n| second |\n|  ---  |",
+        "ast": {
+          "metadata": {},
+          "content": [
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "first",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "first",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            },
+            {
+              "type": "sheet",
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "cell",
+                      "text": "second",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "second",
+                          "formatting": {}
+                        }
+                      ],
+                      "metadata": {
+                        "row": 0,
+                        "col": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "metadata": {
+                "sheetName": "sheet1.xml"
+              }
+            }
+          ]
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n---\n\n\n---\n\n\n| first |\n|  ---  |\n\n\n\n\n---\n\n\n| second |\n|  ---  |"
+      }
+    },
+    {
+      "name": "metadata-numeric-keys-and-values",
+      "fileType": "pptx",
+      "input": "inputs/metadata-numeric-keys-and-values.pptx",
+      "inputSha256": "21f518e8a17ba4a92fe64a84859d219cce1d4fd4f52e8c0419df400988246156",
+      "fallback": {
+        "ok": true,
+        "markdown": "---\n2: \"two\"\n10: \"ten\"\nInfinity: null\nHex: 16\nSmall: 1e-7\nLarge: 1e+21\n---",
+        "ast": {
+          "metadata": {
+            "customProperties": {
+              "2": "two",
+              "10": "ten",
+              "Infinity": null,
+              "Hex": 16,
+              "Small": 1e-7,
+              "Large": 1e+21
+            }
+          },
+          "content": []
+        }
+      },
+      "public": {
+        "ok": true,
+        "markdown": "---\n2: \"two\"\n10: \"ten\"\nInfinity: null\nHex: 16\nSmall: 1e-7\nLarge: 1e+21\n---"
+      }
+    },
+    {
+      "name": "pptx-negative-list-indent",
+      "fileType": "pptx",
+      "input": "inputs/pptx-negative-list-indent.pptx",
+      "inputSha256": "43200e2c70481076ff66b8f1223e5261634b05e3fe92a6528be36e2f5b9cf1b4",
+      "fallback": {
+        "ok": false,
+        "error": {
+          "name": "RangeError",
+          "message": "Invalid count value: -1"
+        }
+      },
+      "public": {
+        "ok": false,
+        "error": {
+          "name": "RangeError",
+          "message": "Invalid count value: -1"
+        }
+      }
+    }
+  ]
+}

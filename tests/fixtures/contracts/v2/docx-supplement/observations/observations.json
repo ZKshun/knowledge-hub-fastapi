@@ -1,0 +1,340 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "versions": {
+    "mammoth": "1.12.0",
+    "turndown": "7.2.4",
+    "turndown-plugin-gfm": "1.0.2"
+  },
+  "styleMap": [
+    "p[style-name='Title'] => h1:fresh",
+    "p[style-name='Subtitle'] => h2:fresh",
+    "p[style-name='Heading 1'] => h1:fresh",
+    "p[style-name='Heading 2'] => h2:fresh",
+    "p[style-name='Heading 3'] => h3:fresh",
+    "p[style-name='Heading 4'] => h4:fresh",
+    "p[style-name='标题 1'] => h1:fresh",
+    "p[style-name='标题 2'] => h2:fresh",
+    "p[style-name='标题 3'] => h3:fresh",
+    "p[style-name='标题 4'] => h4:fresh"
+  ],
+  "originalFiles": [
+    {
+      "file": "dist/document/parser/parsers/docx.parser.js",
+      "sha256": "03ae7b8637b17dd5c4048ec42aef8e9df082924dacaba9eff312cdb6e3fe8b98"
+    },
+    {
+      "file": "node_modules/turndown/lib/turndown.cjs.js",
+      "sha256": "6c6cd6f7c7093a80c016429f3b5635bec677aba687e09e817ec387ec4cf888ee"
+    },
+    {
+      "file": "node_modules/turndown-plugin-gfm/lib/turndown-plugin-gfm.cjs.js",
+      "sha256": "ce153dc4c15be918bf656de7a78817b4758af121a8b5d1420b6cd5479f5c2ded"
+    }
+  ],
+  "observations": [
+    {
+      "name": "flanking",
+      "kind": "html",
+      "html": "<p>before <strong> bold </strong> after <em> italic </em>end</p>",
+      "ok": true,
+      "markdown": "before **bold** after _italic_ end"
+    },
+    {
+      "name": "non-ascii-whitespace",
+      "kind": "html",
+      "html": "<p>a<strong>  b  </strong> c <em>﻿x﻿</em></p>",
+      "ok": true,
+      "markdown": "a  **b**   c ﻿_x_"
+    },
+    {
+      "name": "void-whitespace",
+      "kind": "html",
+      "html": "<p>a <img src=\"x\"/> b <br/> c <input type=\"checkbox\"/> d</p>",
+      "ok": true,
+      "markdown": "a ![](x) b  \nc  d"
+    },
+    {
+      "name": "blank",
+      "kind": "html",
+      "html": "<p> </p><strong> </strong><p><em>\t</em></p><p><a id=\"bookmark\"></a></p><p><img alt=\"no src\"/></p>",
+      "ok": true,
+      "markdown": ""
+    },
+    {
+      "name": "escapes",
+      "kind": "html",
+      "html": "<p>\\ * _ [x] # h</p><p>- dash</p><p>+ plus</p><p>===equal</p><p>### heading</p><p>~~~ fence</p><p>&gt; quote</p><p>12. ordered</p><p>12) untouched</p>",
+      "ok": true,
+      "markdown": "\\\\ \\* \\_ \\[x\\] # h\n\n\\- dash\n\n\\+ plus\n\n\\===equal\n\n\\### heading\n\n\\~~~ fence\n\n\\> quote\n\n12\\. ordered\n\n12) untouched"
+    },
+    {
+      "name": "code",
+      "kind": "html",
+      "html": "<p><code> `a`` b` </code> <code>   </code> <code> a </code> <code>a\r\nb</code></p>",
+      "ok": true,
+      "markdown": "``` `a`` b` ``` `a` `a b`"
+    },
+    {
+      "name": "fenced",
+      "kind": "html",
+      "html": "<pre><code class=\"language-js\">a\n```\n````\nz\n</code></pre>",
+      "ok": true,
+      "markdown": "`````js\na\n```\n````\nz\n`````"
+    },
+    {
+      "name": "highlighted",
+      "kind": "html",
+      "html": "<div class=\"highlight-source-python\"><pre> x\n</pre></div>",
+      "ok": true,
+      "markdown": "```python\n x\n\n```"
+    },
+    {
+      "name": "blockquote",
+      "kind": "html",
+      "html": "<blockquote><p>a</p><p><strong>b</strong></p><blockquote><p>nested</p></blockquote></blockquote>",
+      "ok": true,
+      "markdown": "> a\n> \n> **b**\n> \n> > nested"
+    },
+    {
+      "name": "lists",
+      "kind": "html",
+      "html": "<ol start=\"9\"><li><p>one</p><p>two</p><ul><li>x</li><li>y</li></ul></li><li>last<br/>line</li></ol>",
+      "ok": true,
+      "markdown": "9.  one\n    \n    two\n    \n    -   x\n    -   y\n10.  last  \n     line"
+    },
+    {
+      "name": "list-trailing-block",
+      "kind": "html",
+      "html": "<ul><li>first<ol start=\"3\"><li>nested</li></ol><p>after</p></li><li>last</li></ul>",
+      "ok": true,
+      "markdown": "-   first\n    \n    3.  nested\n    \n    after\n    \n-   last"
+    },
+    {
+      "name": "task-list",
+      "kind": "html",
+      "html": "<ul><li><input type=\"checkbox\" checked=\"checked\"/>done</li><li><input type=\"checkbox\"/>todo</li></ul>",
+      "ok": true,
+      "markdown": "-   [x] done\n-   [ ] todo"
+    },
+    {
+      "name": "links",
+      "kind": "html",
+      "html": "<p><a href=\"https://e.test/a(b)&lt;x&gt; c\" title=\"a &quot;b&quot;\n c\">label [x]</a><a id=\"only\">anchor</a></p>",
+      "ok": true,
+      "markdown": "[label \\[x\\]](<https://e.test/a\\(b\\)\\<x\\> c> \"a \\\"b\\\"\nc\")anchor"
+    },
+    {
+      "name": "image-attributes",
+      "kind": "html",
+      "html": "<p><img src=\"path (x).png\" alt=\"a [x] * _ \\\" title=\"a &quot;b&quot;\n c\"/></p>",
+      "ok": true,
+      "markdown": "![a \\[x\\] \\* \\_ \\\\](<path \\(x\\).png> \"a \\\"b\\\"\nc\")"
+    },
+    {
+      "name": "headings",
+      "kind": "html",
+      "html": "<h1>a</h1><h2>b</h2><h3>c</h3><h4>d</h4><h5>e</h5><h6>f</h6><hr/>",
+      "ok": true,
+      "markdown": "# a\n\n## b\n\n### c\n\n#### d\n\n##### e\n\n###### f\n\n* * *"
+    },
+    {
+      "name": "strikes",
+      "kind": "html",
+      "html": "<p><s>one</s><del>two</del><strike> three </strike><s> </s></p>",
+      "ok": true,
+      "markdown": "~one~~two~ ~three~"
+    },
+    {
+      "name": "table-header",
+      "kind": "html",
+      "html": "<table><tr><th align=\"left\">a</th><th align=\"center\">b</th><th align=\"right\">c</th></tr><tr><td>x|y</td><td><p>z</p></td><td><strong>b</strong></td></tr></table>",
+      "ok": true,
+      "markdown": "| a | b | c |\n| :-- | :-: | --: |\n| x|y | \nz\n\n | **b** |"
+    },
+    {
+      "name": "table-raw",
+      "kind": "html",
+      "html": "<table class=\"raw\"><tr><td><p>A &amp; &lt; &gt; &nbsp; \"</p></td><td rowspan=\"2\">B<br/>C</td></tr><tr><td></td></tr></table>",
+      "ok": true,
+      "markdown": "<table class=\"raw\"><tbody><tr><td><p>A &amp; &lt; &gt; &nbsp; \"</p></td><td rowspan=\"2\">B<br>C</td></tr><tr><td></td></tr></tbody></table>"
+    },
+    {
+      "name": "table-nested",
+      "kind": "html",
+      "html": "<table><tr><th>head</th></tr><tr><td><table><tr><td>inner</td></tr></table></td></tr></table>",
+      "ok": true,
+      "markdown": "| head |\n| --- |\n| \n<table><tbody><tr><td>inner</td></tr></tbody></table>\n\n |"
+    },
+    {
+      "name": "table-empty-thead",
+      "kind": "html",
+      "html": "<table><thead></thead><tbody><tr><th>A</th></tr><tr><td>B</td></tr></tbody></table>",
+      "ok": true,
+      "markdown": "| A |\n| --- |\n| B |"
+    },
+    {
+      "name": "table-thead-td",
+      "kind": "html",
+      "html": "<table><thead><tr><td>A</td></tr></thead><tbody><tr><td>B</td></tr></tbody></table>",
+      "ok": true,
+      "markdown": "| A |\n| --- |\n| B |"
+    },
+    {
+      "name": "table-caption",
+      "kind": "html",
+      "html": "<table><caption>caption</caption><tr><td>raw</td></tr></table>",
+      "ok": true,
+      "markdown": "<table><caption>caption</caption><tbody><tr><td>raw</td></tr></tbody></table>"
+    },
+    {
+      "name": "table-empty",
+      "kind": "html",
+      "html": "<table></table>",
+      "ok": false,
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'parentNode')"
+      }
+    },
+    {
+      "name": "sup-sub",
+      "kind": "html",
+      "html": "<p>x<sup>2</sup> H<sub>2</sub>O <u>under</u></p>",
+      "ok": true,
+      "markdown": "x2 H2O under"
+    },
+    {
+      "name": "comments",
+      "kind": "html",
+      "html": "<p>a<!-- discarded --> b</p>",
+      "ok": true,
+      "markdown": "a b"
+    },
+    {
+      "name": "paragraph-boundaries",
+      "kind": "html",
+      "html": " <p> a\t\n b </p><p> c </p>\n<p></p>",
+      "ok": true,
+      "markdown": "a b\n\nc\n\n"
+    },
+    {
+      "name": "docx-basic",
+      "kind": "docx",
+      "input": "inputs/docx-basic.docx",
+      "inputSha256": "6aeff7cd89503f64ef4d45b037f02693bf986187f1d0412453ddd5f1830eb41a",
+      "html": "<p>Hello synthetic DOCX</p><p>第二段 😀</p>",
+      "ok": true,
+      "markdown": "Hello synthetic DOCX\n\n第二段 😀"
+    },
+    {
+      "name": "docx-format",
+      "kind": "docx",
+      "input": "inputs/docx-format.docx",
+      "inputSha256": "141258a222fc8a1e03dd72a4e00d54e9c8f170f314b106e099605c066003c906",
+      "html": "<h1>Document title</h1><h2>Subtitle</h2><h1>English heading</h1><h2>中文标题</h2><p><strong>Bold</strong><em> italic </em><s>strike</s> literal [x] * star _ x 1. <br />after break</p><ul><li>First list<ol><li>Nested ordered</li></ol></li><li>Second list</li></ul><table><thead><tr><th><p>Head A</p></th><th><p>Head B</p></th></tr></thead><tbody><tr><td><p>A|B</p></td><td><p>C</p></td></tr></tbody></table><table><tr><td><p>No header</p></td><td><p>Two</p></td></tr><tr><td><p>3</p></td><td><p>4</p></td></tr></table><p><a href=\"https://example.test/a(b)?x=1&amp;y=2\">Synthetic link</a></p><p><img alt=\"Alt [x]\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAHElEQVR4nGMQOaHx/4SGyAkNBpEAjf8BGiIBGgBJtgaHP4DpvAAAAABJRU5ErkJggg==\" /></p>",
+      "ok": true,
+      "markdown": "# Document title\n\n## Subtitle\n\n# English heading\n\n## 中文标题\n\n**Bold** _italic_ ~strike~ literal \\[x\\] \\* star \\_ x 1.  \nafter break\n\n-   First list\n    1.  Nested ordered\n-   Second list\n\n| \nHead A\n\n | \n\nHead B\n\n |\n| --- | --- |\n| \n\nA|B\n\n | \n\nC\n\n |\n\n<table><tbody><tr><td><p>No header</p></td><td><p>Two</p></td></tr><tr><td><p>3</p></td><td><p>4</p></td></tr></tbody></table>\n\n[Synthetic link](https://example.test/a\\(b\\)?x=1&y=2)\n\n![Alt \\[x\\]](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAHElEQVR4nGMQOaHx/4SGyAkNBpEAjf8BGiIBGgBJtgaHP4DpvAAAAABJRU5ErkJggg==)"
+    },
+    {
+      "name": "docx-empty",
+      "kind": "docx",
+      "input": "inputs/docx-empty.docx",
+      "inputSha256": "5d0e0fc788c2b9fc4043d8624b7db5be9dce97c1abb1b81a985e5ff0d03d8a94",
+      "html": "",
+      "ok": true,
+      "markdown": ""
+    },
+    {
+      "name": "docx-corrupt",
+      "kind": "docx",
+      "input": "inputs/docx-corrupt.docx",
+      "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Can't find end of central directory : is this a zip file ? If it is, see https://stuk.github.io/jszip/documentation/howto/read_zip.html"
+      }
+    },
+    {
+      "name": "inline-boundaries",
+      "kind": "docx",
+      "input": "inputs/inline-boundaries.docx",
+      "inputSha256": "4736bfeb9730a03bf98a7477f9c7548f8da357fbb683d21b0a3bbac62cee6cb6",
+      "html": "<p>prefix <strong> bold </strong> suffix [x] * _ \\ ` | &amp; &lt; &gt;\t<br />after</p><p><sup>2</sup><sub>3</sub></p>",
+      "ok": true,
+      "markdown": "prefix **bold** suffix \\[x\\] \\* \\_ \\\\ \\` | & < >  \nafter\n\n23"
+    },
+    {
+      "name": "notes-bookmarks",
+      "kind": "docx",
+      "input": "inputs/notes-bookmarks.docx",
+      "inputSha256": "269c2e8537b2826e57b3efd79ae31a1d76e47ab678acb9607f292058216fd0b6",
+      "html": "<p><a id=\"spot\"></a>bookmark<a href=\"#spot\">jump</a><sup><a href=\"#footnote-1\" id=\"footnote-ref-1\">[1]</a></sup><sup><a href=\"#endnote-2\" id=\"endnote-ref-2\">[2]</a></sup></p><ol><li id=\"footnote-1\"><p>footnote <a href=\"#footnote-ref-1\">↑</a></p></li><li id=\"endnote-2\"><p>endnote <a href=\"#endnote-ref-2\">↑</a></p></li></ol>",
+      "ok": true,
+      "markdown": "bookmark[jump](#spot)[\\[1\\]](#footnote-1)[\\[2\\]](#endnote-2)\n\n1.  footnote [↑](#footnote-ref-1)\n    \n2.  endnote [↑](#endnote-ref-2)"
+    },
+    {
+      "name": "nested-merged-tables",
+      "kind": "docx",
+      "input": "inputs/nested-merged-tables.docx",
+      "inputSha256": "2973bfd7fa918a2654d0703f1a8f8da3d319e8b0f6b307a4b37c6b01d27eb2e2",
+      "html": "<table><thead><tr><th colspan=\"2\"><p>merged</p></th></tr></thead><tbody><tr><td><table><tr><td><p>inner &amp; &lt; &gt;</p></td></tr></table></td><td><p>B</p></td></tr></tbody></table>",
+      "ok": true,
+      "markdown": "| \nmerged\n\n |\n| --- |\n| \n\n<table><tbody><tr><td><p>inner &amp; &lt; &gt;</p></td></tr></tbody></table>\n\n | \n\nB\n\n |"
+    },
+    {
+      "name": "embedded",
+      "kind": "docx",
+      "input": "inputs/embedded.docx",
+      "inputSha256": "eea13521ad67e2abeb820e7744568390378606f6835b4317bd6aab66b1f270e6",
+      "html": "<pre><code>```</code><code> a `code` </code></pre><blockquote><p>quote</p></blockquote>",
+      "ok": true,
+      "markdown": "````\n```\n````\n\n> quote"
+    },
+    {
+      "name": "missing-main",
+      "kind": "docx",
+      "input": "inputs/missing-main.docx",
+      "inputSha256": "0dc4b7e1769198c4e04bd1853678b4aed4d80b5ec686463cc90c28b386bc9a10",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Could not find main document part. Are you sure this is a valid .docx file?"
+      }
+    },
+    {
+      "name": "malformed-document",
+      "kind": "docx",
+      "input": "inputs/malformed-document.docx",
+      "inputSha256": "5477935772406c5e47d4a0940f4078691c94c678daaf238440b1466ba588a3e4",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "error: [xmldom error]\telement parse error: Error: Hierarchy request error: Only one element can be added and only after doctype\n@#[line:undefined,col:undefined]"
+      }
+    },
+    {
+      "name": "zero-bytes",
+      "kind": "docx",
+      "input": "inputs/zero-bytes.docx",
+      "inputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "End of data reached (data length = 0, asked index = 4). Corrupted zip ?"
+      }
+    },
+    {
+      "name": "truncated-pk",
+      "kind": "docx",
+      "input": "inputs/truncated-pk.docx",
+      "inputSha256": "8dcc7e601606217f3b754766511182a916b17e9a26a94c9d887104eba92e9bb2",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Corrupted zip: can't find end of central directory"
+      }
+    }
+  ]
+}

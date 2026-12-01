@@ -179,7 +179,23 @@ Task2 补证：JSZip 默认不校验 ZIP CRC。仅将合成 `slide1.xml` 的 loc
 
 Task2独立审查补证（`.local/v2-task2-review-probes`）：JSZip加载所有条目的local头、压缩方法/范围并取local文件名，不能直接用central名称；名称默认UTF8 replacement，未置UTF8位时优先用版本/名称CRC有效的Unicode Path extra。读取slide解压正文时仍检查central未压缩长度，即使CRC默认不查。三个真实差分已确认：central名称改foo仍读取local ppt；central长度改1原版主路径失败；非slide含BZIP2原版加载失败。Python按这些关系修复，不额外解压未使用条目。
 
+Task4 XLSX补证：`.local/probe-xlsx-values.cjs`调用未修改原版，日期序号0/1/59/60/61分别为1899-12-30、1899-12-31、1900-02-27、1900-02-28、1900-03-01。ExcelJS按`round((serial-25569+1904offset)*86400000)`转换，openpyxl会把59和60合并为同一天，不能只将其datetime再反算。映射为从OOXML `<v>`保留原数值，在同一日期展示入口应用源公式。补证也覆盖科学计数法边界、负零和超过JS安全整数的舍入。
+
+Task4实际共享边界：PPTX主路径、npm Mammoth和ExcelJS均由JSZip读取ZIP。已验收的local名称/不查CRC/按需解压/长度与加载检查移动到`zip_compat.py`共用。Python Mammoth使用每次调用独立的lazy reader；openpyxl通过ExcelReader实例的archive入口注入同一ZIP规则，不使用全局monkeypatch或全解压后重打包。**消费顺序不同**：ExcelJS `lib/xlsx/xlsx.js:279–308`在文件名分发前逐一解压每个非目录条目，因此仅XLSX必须读取全部非目录内容；DOCX仍不解压未使用条目。
+
+Task4主路径独立审查补证（修复前采集，2026-12-01；固定SHA不变）：
+
+| 原版实现/实测 | Python修复映射 | RED 回归边界 |
+| --- | --- | --- |
+| JSZip `zipEntry.js:121` 加密位 → `Encrypted zip are not supported`；`:92–94` 未知压缩 → `Corrupted zip : compression \\x0C\\x00 unknown (inner file : [Content_Types].xml)` | `zip_compat.py` 分别保留加密错误与原始local名字/压缩方法字节消息 | DOCX精确消息；PPTX共用加载仍失败 |
+| ExcelJS `cell-xform.js:343–393` 的无文本inlineStr没有model.value，row排除空cell | XLSX保留原始inlineStr坐标，仅排除对应的空普通字符串；共享空字符串、空richText及公式cache=0不因此删除 | 空inline行/尾列，与共享空串/空richText/公式对照 |
+| ExcelJS `xlsx.js:279–308` 每个非目录entry在dispatch前解压；JSZip `compressedObject.js:37–42` 校验产出长度 | 仅XLSX在读workbook前按原顺序读非目录entry；坏deflate保持原长度错误 | unused坏压缩必须失败，目录跳过，DOCX unused坏压缩仍成功 |
+
+以上三项修复先写真实原版对照回归，再修改生产分支；不触及Office fallback、HTTP或PDF。
+
 2026-12-01更新：4项跨页共享图片超时已定位为原依赖等待错误对象队列，真实HTTP35/45秒不返回；用户明确允许仅修复此缺陷（决策D039）。保留原始超时，Python修复用独立断言证明，不能替换为原版成功golden。S3原版22直连+7完整HTTP证据也已采集，含成功对象GET及失败留存。
 
-未执行：Python PDF/DOCX/XLSX 与差分、Python HTTP 上传全链路、Python真实 RustFS 对比、加密/旋转 PDF、CMYK/alpha mask、进程中断/性能边界。上述证据只用于移植依据，不能声明 v2 验收。
+2026-12-01实现验证更新：Python六格式差分、37样本HTTP/双库、原7组三存储HTTP与3Office原文件上传、15PNG完整字节、几何旋转补证及alpha样本已运行通过；D039另有真实HTTP完成断言。PDF Tc/Cf与ZIP/XLSX/Office独立审查差异均已按原证据修复并由另一代理复核。最终全套/LinuxCI和集成状态以[验收记录](acceptance.md)为准。
+
+未穷尽验证：任意损坏ZIP/XML、ZIP64、任意HTML5非法树、加密/垂直字体PDF、CMYK、机器断电及压力性能边界；不将这些未测边界表述为通过或新增功能。
 

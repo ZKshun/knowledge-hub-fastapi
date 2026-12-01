@@ -1,0 +1,34 @@
+{
+  "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "nodeVersion": "v22.23.2",
+  "compiledParserSha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11",
+  "fixtureId": "pdf-pixels",
+  "inputSha256": "9006770483131659c2ec6e04145c41a8ba63a08e8e031520e0814da023686623",
+  "content": "Pixels\n\n![](https://synthetic.invalid/pdf-pixels/0/pdf_img_p1_0.png)\n\n![](https://synthetic.invalid/pdf-pixels/1/pdf_img_p1_1.png)\n\n![](https://synthetic.invalid/pdf-pixels/2/pdf_img_p1_2.png)",
+  "uploads": [
+    {
+      "fileName": "pdf_img_p1_0.png",
+      "contentType": "image/png",
+      "prefix": "pdf-images",
+      "size": 267,
+      "sha256": "a1fcfa7f371132b664cb5b81e8579c7b1df162d656127722c004f155bde239de",
+      "bytesFile": "pdf-pixels-0.png"
+    },
+    {
+      "fileName": "pdf_img_p1_1.png",
+      "contentType": "image/png",
+      "prefix": "pdf-images",
+      "size": 35298,
+      "sha256": "baa5d08fa31faedfc0c73ff5cefa8be6d2b9b1e698d4ec1d7beb160ef3152fbf",
+      "bytesFile": "pdf-pixels-1.png"
+    },
+    {
+      "fileName": "pdf_img_p1_2.png",
+      "contentType": "image/png",
+      "prefix": "pdf-images",
+      "size": 989,
+      "sha256": "4e3eee7686141ef2871b5d63cd04d7ad9660aee0c4a445a07cb71157c75be1ec",
+      "bytesFile": "pdf-pixels-2.png"
+    }
+  ]
+}

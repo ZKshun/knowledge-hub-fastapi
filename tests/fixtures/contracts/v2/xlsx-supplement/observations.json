@@ -1,0 +1,125 @@
+{
+  "sourceSha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "node": "v22.23.2",
+  "versions": {
+    "exceljs": "4.4.0",
+    "jszip": "3.10.1"
+  },
+  "originalFiles": [
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "c8c6232fa3f87b74cef8a98bdb950216a93ff68bb6abb381aed815b868d48e51"
+    },
+    {
+      "file": "src/document/parser/parsers/xlsx.parser.ts",
+      "sha256": "9f34225143b483ede423c279fccb0e9ed106407ea132f612a9ef419c9a979fff"
+    },
+    {
+      "file": "dist/document/parser/parsers/xlsx.parser.js",
+      "sha256": "a95c1f32104d79ffe0c7eb7ea9b9f861725dc6fea38b504983a2c2b2bdfc92d6"
+    },
+    {
+      "file": "dist/document/parser/utils/markdown.util.js",
+      "sha256": "ce7d520c114c602ba6936bdac6fd9ca05525b17e21e1f013b017cac0bda5c7cd"
+    },
+    {
+      "file": "node_modules/exceljs/lib/xlsx/xlsx.js",
+      "sha256": "0766abd994d57c2da21b9ebd3326bf5772ddc74f1d65e7dcf942a0b0a39516d5"
+    },
+    {
+      "file": "node_modules/exceljs/lib/xlsx/xform/sheet/cell-xform.js",
+      "sha256": "918a4beee95625afe5f350e89796c60dd3486cf60e4cbb4093dbc071901e12a0"
+    },
+    {
+      "file": "node_modules/exceljs/lib/doc/cell.js",
+      "sha256": "e83a9770507ea5d5cefc5ca6bb622d84af01dfa9bdf1990726c45d19577d1155"
+    },
+    {
+      "file": "node_modules/jszip/lib/zipEntry.js",
+      "sha256": "105b8cec00daa3852f92371b3898d6eab52eeb984113ba8958d09bce701e34df"
+    },
+    {
+      "file": "node_modules/jszip/lib/compressedObject.js",
+      "sha256": "b91f823d32f39cda4002bc0954993f20ffea6747d42109253b7d6347b4abb31b"
+    },
+    {
+      "file": "node_modules/jszip/lib/flate.js",
+      "sha256": "57f1452680cf7af6a9659de398d847dd1e870ea3a601662c498b073c640eb547"
+    }
+  ],
+  "observations": [
+    {
+      "name": "values",
+      "input": "values.xlsx",
+      "inputSha256": "3dc5c9022cfdf52723608f2c6fd3eea0bf4f93d5b5c54d0fed7d7abe87b3be48",
+      "ok": true,
+      "content": "## Dates and numbers\n\n| serial | display | number |\n| --- | --- | --- |\n| 0 | 1899-12-30T00:00:00.000Z | 1e-7 |\n| 1 | 1899-12-31T00:00:00.000Z | 0.000001 |\n| 59 | 1900-02-27T00:00:00.000Z | 100000000000000000000 |\n| 60 | 1900-02-28T00:00:00.000Z | 1e+21 |\n| 61 | 1900-03-01T00:00:00.000Z | 9007199254740992 |\n| 0.5 | 1899-12-30T12:00:00.000Z | 0 |\n| -1 | 1899-12-29T00:00:00.000Z | 0.3 |\n| 43832.12783564815 | 2020-01-02T03:04:05.000Z | 1e+23 |"
+    },
+    {
+      "name": "empty-inline",
+      "input": "inputs/empty-inline.xlsx",
+      "inputSha256": "7a535dc8b539dc4a17d1acef0a9e4a1d87854ed1b7fcfcf885159892bfeaf1d5",
+      "ok": true,
+      "content": "## Basic"
+    },
+    {
+      "name": "empty-rich-inline",
+      "input": "inputs/empty-rich-inline.xlsx",
+      "inputSha256": "3c5d31351b6b52b8b42328d3d80343b4fa6a7ca1af74ee0f0f3d016af5877dc8",
+      "ok": true,
+      "content": "## Basic\n\n|  |\n| --- |"
+    },
+    {
+      "name": "empty-shared-string",
+      "input": "inputs/empty-shared-string.xlsx",
+      "inputSha256": "f0760de534dfabec4603dc1fd92439bfc2338fd0fa3fec1e10e1330a88e7063d",
+      "ok": true,
+      "content": "## Basic\n\n|  |\n| --- |"
+    },
+    {
+      "name": "empty-str",
+      "input": "inputs/empty-str.xlsx",
+      "inputSha256": "0a5cdcd686e103f7ca1b7d6285f28d20f5444010548cf8a08630572ae9a0ffbe",
+      "ok": true,
+      "content": "## Basic"
+    },
+    {
+      "name": "formula-zero",
+      "input": "inputs/formula-zero.xlsx",
+      "inputSha256": "8a4b68e7a2f4d07605046cada80be9d227062c5a2c22ca60cc60d0cf71933593",
+      "ok": true,
+      "content": "## Basic\n\n|  |\n| --- |"
+    },
+    {
+      "name": "trailing-empty-inline",
+      "input": "inputs/trailing-empty-inline.xlsx",
+      "inputSha256": "2303c47f4ae96813430de105deb623750a12f5e8c11a8a4b44bdd2c07b23f140",
+      "ok": true,
+      "content": "## Basic\n\n| head |\n| --- |"
+    },
+    {
+      "name": "unused-corrupt-deflate",
+      "input": "inputs/unused-corrupt-deflate.xlsx",
+      "inputSha256": "1e419038256ebf54448157926d4ab1a1ecb0129bea95aa43f8dcbc46c3b0812f",
+      "ok": false,
+      "error": {
+        "name": "Error",
+        "message": "Bug : uncompressed data size mismatch"
+      }
+    },
+    {
+      "name": "unused-corrupt-directory",
+      "input": "inputs/unused-corrupt-directory.xlsx",
+      "inputSha256": "63526ddb460342e21a4aa6112cc89e98b3e1f1aefb6bd34e123dd5a5b1d4b762",
+      "ok": true,
+      "content": "## Basic\n\n| Name | Value |\n| --- | --- |\n| Alpha | 42 |"
+    },
+    {
+      "name": "unused-corrupt-dos-directory",
+      "input": "inputs/unused-corrupt-dos-directory.xlsx",
+      "inputSha256": "2216fed851ee430c00872deece69a30df13b12824f43ac863d97c0401eee333f",
+      "ok": true,
+      "content": "## Basic\n\n| Name | Value |\n| --- | --- |\n| Alpha | 42 |"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {createRequire}=require('node:module');const root=__dirname,legacy=process.env.LEGACY_V2_DIR;
+if(!legacy)throw new Error('Set verified isolated LEGACY_V2_DIR');const req=createRequire(path.join(path.resolve(legacy),'package.json'));
+const JSZip=req('jszip'),{parseOffice}=req('officeparser'),{parsePptx}=req(path.join(path.resolve(legacy),'dist/document/parser/parsers/pptx.parser.js'));
+const {FileParserService}=req(path.join(path.resolve(legacy),'dist/document/parser/file-parser.service.js'));req('@nestjs/common').Logger.overrideLogger(false);
+const hash=data=>crypto.createHash('sha256').update(data).digest('hex');
+const ns='xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"';
+const slide=text=>`<p:sld ${ns}><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>${text}</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>`;
+const sheet=text=>`<worksheet><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>${text}</t></is></c></row></sheetData></worksheet>`;
+async function zip(files){const z=new JSZip();for(const[name,data]of Object.entries(files))z.file(name,data);return z.generateAsync({type:'nodebuffer',compression:'DEFLATE'});}
+function local(bytes){return bytes.subarray(0,bytes.indexOf(Buffer.from('PK\x01\x02')));}
+function corrupt(bytes,name){const value=Buffer.from(bytes);let at=0;while((at=value.indexOf(Buffer.from('PK\x03\x04'),at))>=0){const n=value.readUInt16LE(at+26),extra=value.readUInt16LE(at+28);if(value.subarray(at+30,at+30+n).toString()===name){const start=at+30+n+extra;value.fill(255,start,start+value.readUInt32LE(at+18));break;}at+=4;}return value;}
+async function main(){const out=path.join(root,process.argv[2]||'edges');if(fs.existsSync(out))throw new Error('Refusing overwrite');fs.mkdirSync(out);fs.mkdirSync(path.join(out,'inputs'));const samples=[];const add=(name,fileType,bytes)=>samples.push({name,fileType,bytes});
+ add('xlsx-unknown-shared-entity','xlsx',await zip({'xl/sharedStrings.xml':'<sst><si><t>A &fake; B</t></si></sst>','xl/worksheets/sheet1.xml':'<worksheet><row><c t="s"><v>0</v></c></row></worksheet>'}));
+ add('pptx-unknown-entity','pptx',await zip({'prefix/ppt/slides/slide1.xml':slide('A &fake; B')}));
+ add('xlsx-malformed-sheet-regex-recovery','xlsx',await zip({'xl/worksheets/sheet1.xml':'<worksheet><row><c><v>recovered</v></c></row>'}));
+ add('pptx-mismatched-close','pptx',await zip({'prefix/ppt/slides/slide1.xml':`<p:sld ${ns}><p:cSld></p:wrong></p:sld>`}));
+ for(const [name,xml]of [['empty',''],['plain','text only'],['unknown-entity','<cp:coreProperties xmlns:cp="x" xmlns:dc="y"><dc:title>A &fake; B</dc:title></cp:coreProperties>'],['duplicate-attr','<cp:coreProperties xmlns:cp="x" a="1" a="2"/>']])add('metadata-'+name,'pptx',await zip({'docProps/core.xml':xml}));
+ add('pptx-unbound-prefix','pptx',await zip({'prefix/ppt/slides/slide1.xml':slide('unbound').replace(' '+ns,'')}));
+ const files={'xl/worksheets/sheet1.xml':sheet('stream text'),'unused.bin':'unused'};
+ const regular=await zip(files);add('xlsx-selected-deflate-corrupt','xlsx',corrupt(regular,'xl/worksheets/sheet1.xml'));add('xlsx-unused-deflate-corrupt','xlsx',corrupt(regular,'unused.bin'));
+ const truncated=local(regular);add('xlsx-truncated-selected-stream','xlsx',truncated.subarray(0,truncated.length-3));
+ const duplicate=Buffer.concat([local(await zip({'xl/worksheets/sheet1.xml':sheet('first')})),local(await zip({'xl/worksheets/sheet1.xml':sheet('second')}))]);add('xlsx-duplicate-local-path','xlsx',duplicate);
+ const props='<Properties xmlns:vt="v"><property name="10"><vt:lpwstr>ten</vt:lpwstr></property><property name="2"><vt:lpwstr>two</vt:lpwstr></property><property name="Infinity"><vt:r8>Infinity</vt:r8></property><property name="Hex"><vt:i4>0x10</vt:i4></property><property name="Small"><vt:r8>0.0000001</vt:r8></property><property name="Large"><vt:r8>1e21</vt:r8></property></Properties>';add('metadata-numeric-keys-and-values','pptx',await zip({'docProps/custom.xml':props}));
+ add('pptx-negative-list-indent','pptx',await zip({'prefix/ppt/slides/slide1.xml':`<p:sld ${ns}><p:cSld><p:spTree><p:sp><p:txBody><a:p><a:pPr lvl="-1"><a:buChar char="x"/></a:pPr><a:r><a:t>bad indent</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>`}));
+ const records=[];for(const{name,fileType,bytes}of samples){const input='inputs/'+name+'.'+fileType;fs.writeFileSync(path.join(out,input),bytes);const record={name,fileType,input,inputSha256:hash(bytes)};try{const ast=await parseOffice(bytes,{fileType});record.fallback={ok:true,markdown:(await ast.to('md')).value,ast:{metadata:ast.metadata,content:ast.content}};}catch(error){record.fallback={ok:false,error:{name:error.name,message:error.message}};}try{record.public={ok:true,markdown:fileType==='pptx'?await parsePptx(bytes):await new FileParserService({isEnabled:()=>false}).parse({originalname:name+'.xlsx',buffer:bytes,size:bytes.length})};}catch(error){record.public={ok:false,error:{name:error.name,message:error.message}};}records.push(record);}
+ fs.writeFileSync(path.join(out,'observations.json'),JSON.stringify({source_sha:'4e4610079bf9fe43d7ee3bf9e2765996556a91e1',node:process.version,officeparser:'7.3.0',records},null,2)+'\n');fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({files:[...records.map(item=>item.input),'observations.json'].map(file=>({file,sha256:hash(fs.readFileSync(path.join(out,file)))}))},null,2)+'\n');console.log(JSON.stringify({cases:records.length}));}
+main().catch(error=>{console.error(error);process.exitCode=1;});

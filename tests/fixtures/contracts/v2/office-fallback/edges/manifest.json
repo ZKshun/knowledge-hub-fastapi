@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "file": "inputs/xlsx-unknown-shared-entity.xlsx",
+      "sha256": "cbf233a6eaf83629bf1f3e60cc068fe93eff11563b954937c4127305736dc7c1"
+    },
+    {
+      "file": "inputs/pptx-unknown-entity.pptx",
+      "sha256": "4c932453446b4288729e7b01da49d20902345c0011a4b0b51522bbf5e5bb403f"
+    },
+    {
+      "file": "inputs/xlsx-malformed-sheet-regex-recovery.xlsx",
+      "sha256": "189a99dd18c2f52b550e45936e9169e604dcbfcf17919124ad23031190a509a5"
+    },
+    {
+      "file": "inputs/pptx-mismatched-close.pptx",
+      "sha256": "2286185116d590b702e09a208940f32756ad3c5b4dc596ddce32ba9bf5057c29"
+    },
+    {
+      "file": "inputs/metadata-empty.pptx",
+      "sha256": "ed91a3f5b00978aa2fc765aaa459962baa9cce6c62e4d99bcad36c94f35a7c7d"
+    },
+    {
+      "file": "inputs/metadata-plain.pptx",
+      "sha256": "e6fd1ec88bd2f6098847ff628beda7f98f907f37f7cf79f09d96abb7e154b651"
+    },
+    {
+      "file": "inputs/metadata-unknown-entity.pptx",
+      "sha256": "b4ca8c2b4fc3cac80376d7c8bb189f003a8e898774e576dc2b7efc98785834fb"
+    },
+    {
+      "file": "inputs/metadata-duplicate-attr.pptx",
+      "sha256": "64b9dd152e498d878e529ba8e12aa9ef014464bf98de6b5239eac31107fcb572"
+    },
+    {
+      "file": "inputs/pptx-unbound-prefix.pptx",
+      "sha256": "b701baae2f8f72ffd93911da37bdd70a959d27f2ab143cfb6044c02a175e82e9"
+    },
+    {
+      "file": "inputs/xlsx-selected-deflate-corrupt.xlsx",
+      "sha256": "751915af5766ae42312b2565e92ba19af37ca3f81fb5634bcb50af41b2f396ec"
+    },
+    {
+      "file": "inputs/xlsx-unused-deflate-corrupt.xlsx",
+      "sha256": "d429e41439131f5df0e2b1bc28dc20a0b3058f2cb409abfdc7a503c97ab55af2"
+    },
+    {
+      "file": "inputs/xlsx-truncated-selected-stream.xlsx",
+      "sha256": "cb4ada3ade108beef906c3555745736eb12ad811ab06f8107a7a4ee6e8b5c0b0"
+    },
+    {
+      "file": "inputs/xlsx-duplicate-local-path.xlsx",
+      "sha256": "6c3dbe7ea6f83e2c0653aabe5d215bc3e6b175f8dae96d3af2da9645f22b77b3"
+    },
+    {
+      "file": "inputs/metadata-numeric-keys-and-values.pptx",
+      "sha256": "21f518e8a17ba4a92fe64a84859d219cce1d4fd4f52e8c0419df400988246156"
+    },
+    {
+      "file": "inputs/pptx-negative-list-indent.pptx",
+      "sha256": "43200e2c70481076ff66b8f1223e5261634b05e3fe92a6528be36e2f5b9cf1b4"
+    },
+    {
+      "file": "observations.json",
+      "sha256": "e2109f2327187b68dcd5f21e314d4f92401034a9a633d8b89a3d37e723a47957"
+    }
+  ]
+}
