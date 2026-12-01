@@ -277,3 +277,13 @@ CLI002在最终121生产文件指纹05ac3a2e4f774b2492bf68e4e851945bbda49b7cc82b
 实现准备提交push，PR8保持Closes7；最终Linux CI尚未运行，未合并。仅v5源码预读已完成，无v5分支/Issue/实现。
 
 v4实现9b143d22000c30878d2e4dcaf30d94baf8ce3b16已push，PR8/Issue7已更新。Linux CI46603339675/job142489777798全部success：1897 passed、0 skipped、93.24%、272.47秒；Linux/Python3.12.14，Ruff350/mypy150/uv88、源码和linux_x86_64 wheel构建、真实五服务及清理均通过。这是实际CI日志结果。最后资料包final-002仍1434源文件/152Windowswheel文件，34原许可和源码/RECORD逐字节核验通过，wheel SHAe5598808…与第一次相同，源码包因资料更新hash17a34248…。本次仅补accepted与CI记录，待最终文档head CI后合并并保护用户改动同步main；未提前创建v5。
+
+## 2026-12-01 v4最终CI合并及v5先行映射
+
+v4最终资料4f4808e7d0b091f5230bc38a4969111a59b201b3的CI46604702113/job142494411302全部14步骤success：1897 passed、0 skipped、93.23%、157.00秒；Ruff350/mypy150/uv88、源码/Linux平台wheel、真实服务与清理通过。PR8以Closes7合并，Issue7 closed completed；实际merge/main da60d315e888c7ba800b0b0fda9c9bcc1d051889，远端v4保留4f4808e，两树40b058722065634f0a7154bb137d1cf556d6c90a一致。最终CI日志/摘要保留.local/v4-ci-final*，无生产树变化未重复完整业务套件。
+
+原main先备份四用户文件/patch/study hash，再stash f6b91ca4f461bae94c547ae1604deef9cc2dbcb6、FF到上述main、apply；仅work-log追加冲突按新main全文加原用户六行解决，其他三文件自动恢复。四文件已全部unstaged，仍20增1删，factory/lifespan AST与新main相同，study hash保持，无index/conflict。v4-user-restore-audit.json通过；新旧stash和所有备份保留，不提交用户笔记。
+
+v5严格以git switch -c v5 main从最新已验收main创建，Issue9建立。固定原bb867d5e75d1c62d0d25243dd2f636492663b0fa，正式规格/总表/发布MQ/抽取/图谱映射、契约与计划已写，交叉独立审查中。D042纠正旧路线图自动恢复/幂等泛称；源latest Neo4j须实际digest/version采证，模型仅合成loopback。此时无v5源导出/安装/运行/生产/tests/依赖变更。映射审查提交推送及草稿PR后才允许进入原证据→RED→最小移植。
+
+v5先行映射独立审查完成：A审抽取、B审Graph、C审总表、根审发布MQ；Graph M1补非Date且JS falsy日期→null分支及G03，B限定复核关闭，未关闭C/I/M均0。structured_chat.py文件名统一；18文档203本地链接/3Python fence AST、Git暂存diff检查通过。全部改动为正式文档，无生产/tests/锁变化，v5运行仍未开始。先行映射准备提交推送。

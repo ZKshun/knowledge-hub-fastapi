@@ -11,6 +11,7 @@
 | 后端 v2（2026-12-01固定） | 同上 origin/v2 | `4e4610079bf9fe43d7ee3bf9e2765996556a91e1` |
 | 后端 v3（2026-12-01固定） | 同上 origin/v3 | `96707be645ed649dbf306b2c8585016dbb4f7ebc` |
 | 后端 v4（2026-12-01固定） | 同上 origin/v4 | `3199525bd11e7ea78de1c20217bb0b2ebab44420` |
+| 后端 v5（2026-12-01固定） | 同上 origin/v5 | `bb867d5e75d1c62d0d25243dd2f636492663b0fa` |
 | 后端 v21 | 同上 origin/v21 | `3dac13836d358390a42f54b8959aec3ebe279177` |
 | 前端后期参考 | `../knowledge-hub-frontend`；https://gitcode.com/guang-agent/knowledge-hub-frontend.git | origin/v18 `c9f7bd84dfac993a0478fc60f77a12520a64e8dd` |
 

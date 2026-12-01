@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v3 发布、RabbitMQ、分块、Embedding 与 ES 向量索引已通过 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 合并 main**。[最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215) 1516项全部通过、0跳过、覆盖率92.90%；本地1516项/92.16%、正式CLI及独立审查通过。完整范围见 [v3验收](docs/versions/v3/acceptance.md)、[实现学习讲义](docs/versions/v3/implementation-flow-report.md) 和 [CLI验证](docs/versions/v3/cli-verification.md)。v4在先行映射提交后已实现发布/删除双消息与文档全文索引，本地完整 **1897项通过、0跳过、覆盖92.56%**，正式CLI及独立审查通过；[Linux实现CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46603339675)也已1897项/0跳过/93.24%通过，[PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)待最终资料CI后合并。详情见[v4验收](docs/versions/v4/acceptance.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)和[CLI验证](docs/versions/v4/cli-verification.md)。下文旧版数值保留为历史记录。
+2026-12-01：**v4 发布/删除双管线与全文索引已通过 [PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8) 合并 main**，Issue7关闭，main与保留的v4远端同树。[最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113) **1897项通过、0跳过、覆盖93.23%**；本地1897项/92.56%、正式CLI及独立审查通过。详情见[v4验收](docs/versions/v4/acceptance.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)和[CLI验证](docs/versions/v4/cli-verification.md)。v5已从新main创建，正在先行映射实体关系抽取、KG消息与Neo4j，尚未实现或运行验证，见[v5规格](docs/versions/v5/spec.md)。下文旧版数值保留为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -79,6 +79,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v2 正式启动、上传与三存储实测 | [CLI 验证与保留资源](docs/versions/v2/cli-verification.md)、[v2 规格](docs/versions/v2/spec.md) |
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
+| v5 KG消息、抽取与Neo4j（映射阶段） | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[计划](docs/superpowers/plans/2026-12-01-v5.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证

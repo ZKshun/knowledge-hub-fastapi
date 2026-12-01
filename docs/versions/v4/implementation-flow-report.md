@@ -2,7 +2,7 @@
 
 本版对应原 NestJS `3199525bd11e7ea78de1c20217bb0b2ebab44420`，从已验收 main
 `27015aee8abe612167c65cebffcf260f486ad078` 开始。**移植不是重写，不顺便优化；先映射
-再代码；不确定先查原项目。** 实现已验收，本地及Linux完整1897项与独立审查通过，待最终资料CI与合并；
+再代码；不确定先查原项目。** 实现已验收，本地及最终Linux完整1897项与独立审查通过，PR8已合并；
 实际门禁与待完成项见[验收记录](acceptance.md)。
 
 ## 一、主要需求闭环
@@ -284,22 +284,23 @@ C0/I0/M0。双队列、消费、编排和真实broker作者联合276项通过，
 业务HTTP、16条真实消息、3次合成Embedding及7次运维命令，stage=passed。121文件的
 启动、ready和结束指纹一致，为
 `05ac3a2e4f774b2492bf68e4e851945bbda49b7cc82b0e915ba1b0974196d026`；正常关闭有应用
-shutdown完成记录，Windows launcher退出码为3，不能写成exit0。最终CLI独立审计与
-记录仍待收口。全仓Ruff350、strict mypy150、离线锁88包检查已通过。
+shutdown完成记录，Windows launcher退出码为3，不能写成exit0。最终CLI002独立审计与
+记录已完成。全仓Ruff350、strict mypy150、离线锁88包检查已通过。
 
 完整首轮001为1891通过、2失败、0跳过，579.02秒。两个失败均已限定修正测试：日志
 用例仅解析HTTP logger的JSON且继续检查全部日志隐私，6项通过；Embedding将诊断
 期限与响应延迟等比放大5倍，原请求、错误、重试断言不改，带独立coverage的56项通过。
 150ms连接前受控等待可以重现少一次server receipt，但不能追溯首轮唯一调度根因。
 生产默认600秒和原golden保持不变。两项测试修正另经只读diff/AST/原字节及诊断证据
-独立复核，C0/I0/M0，该复核没有重跑完整套件。完整002现独立运行，尚未有最终结果；
+独立复核，C0/I0/M0，该复核没有重跑完整套件。完整002另行独立运行通过1897项、0跳过、92.56%；
 首轮共享覆盖文件的数值也不作为整版验收依据。
 
 原数据均为合成内容，模型请求仅使用回环受控服务。真实 PostgreSQL、MongoDB、RabbitMQ
 和 Elasticsearch 的结果已参与验证，但不代表远程模型质量、所有网络故障或所有操作
-系统调度均被穷尽。完整002回归、最终包与许可审计、Linux CI 和剩余独立审查仍待
-收口；不能把局部绿色结果写成 accepted。
+系统调度均被穷尽。完整002回归、最终包与许可审计和全部独立审查已收口；
+最终Linux CI46604702113为1897项、0跳过、93.23%，全部14步骤成功。
 
 本版通过[PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)关联
-[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)。最终 head 验收后才经 PR
-合并并同步远端 main/v4，随后从更新的 main 开始 v5。目前还没有完成这些集成步骤。
+[Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)。最终head 4f4808e验收后已经PR
+合并main da60d315；main与保留的v4远端同树，Issue7关闭。本地用户改动完整恢复，
+v5已从更新main开始正式映射；具体核验与边界见[验收记录](acceptance.md)。
