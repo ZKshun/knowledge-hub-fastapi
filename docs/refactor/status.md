@@ -7,12 +7,15 @@
 - 本地/远程 main 均为 `c5ba6c2e6d48bab68596debd65ece58ab53e17f3`；[v1维护PR #2](https://github.com/ZKshun/knowledge-hub-fastapi/pull/2)已合并并关闭Issue #1；[CI 46556619792](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46556619792) success。合并树与验收分支相同，v1及两个维护分支远程保留。
 - 原工作区的 `docs/study/`、factory/lifespan 注释和两份清理记录已原样恢复为未暂存；仅工作日志追加段的合并冲突按保留双方内容解决，仍是原4文件20增/1删。备份stash `f92360867c196198428d45e499b33a0a7ca8699c` 和 port/.local/user-edits-before-v1-sync-20261201.patch 保留；不要自动清除。
 - 活动隔离工作树：`../knowledge-hub-fastapi-port`；当前 `v2` 从更新main `c5ba6c2` 创建。原生worktree工具因导航根部非Git仓库不可用，使用明确Python仓库的git worktree建立。
-- v2固定原版SHA=`4e4610079bf9fe43d7ee3bf9e2765996556a91e1`；[Issue #3](https://github.com/ZKshun/knowledge-hub-fastapi/issues/3)。已写[规格](../versions/v2/spec.md)、[上传映射](../versions/v2/source-mapping.md)、[解析映射](../versions/v2/parser-mapping.md)、[契约](../contracts/v2.md)、[计划](../superpowers/plans/2026-12-01-v2.md)；生产实现尚未开始。
+- v2固定原版SHA=`4e4610079bf9fe43d7ee3bf9e2765996556a91e1`；[Issue #3](https://github.com/ZKshun/knowledge-hub-fastapi/issues/3)、[草稿PR #4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)。映射先于代码已提交`f343403`，Git换行派生hash修正`d0341d9`已推送。已写[规格](../versions/v2/spec.md)、[上传映射](../versions/v2/source-mapping.md)、[解析映射](../versions/v2/parser-mapping.md)、[契约](../contracts/v2.md)、[计划](../superpowers/plans/2026-12-01-v2.md)。当前implementing，不得合并或开v3。
 - 独立测试 Compose 项目 `kh-fastapi-port-test` 已启动 PostgreSQL/MongoDB，使用新卷和回环测试端口 55432/57017；本轮完整 **441 passed、0 skipped、覆盖94.31%**（202.57秒）。Ruff格式137文件/check、mypy58文件、uv离线锁46包均通过。日志 `.local/v1-baseline-20261201.log`。
 - 用户已确认 MIT；LICENSE 已合入main。独立维护审查 Critical/Important/Minor 均0：函数/类/常量 AST、142处全局引用与故障注入绑定保持，132个文档本地链接有效。
 - v2已有52份真实HTTP/双库证据（201×20/400×28/500×2/413×2）归档至 tests/fixtures/contracts/v2/http，20成功链路/32失败零净增及所有请求/响应hash已验证；RustFS关闭，不代表S3已验证。解析器合成基线正在采集。
 - 本机原版v2 PID55140、端口3102，专属库 knowledge_hub_legacy_v2；源码/锁/构建/环境/原始证据在.local/。001采集因大小写文件名覆盖无效，必须用002；原始证据保留。
-- 下一步：提交实现前映射与契约→按计划Task1补解析/S3证据和重放→Python测试RED→实现→全量验证→v2关联PR；完成前不得新建v3。
+- Task1证据工具已提交`d5d2268`，Task2文本/PPTX主路径随当前变更提交；联合真实双库回归**483 passed、0 skipped、覆盖93.89%**，159.04秒，日志`.local/v2-task12-full1.log`。后续审查4项Important全部经RED→GREEN及限定复审关闭：证据19项、文本/PPTX58项、第二轮PPTX10项分别通过，Ruff/mypy通过。修复后完整集成仍待后续统一运行，不标v2验收。
+- 原版parser归档37输入/92观测/12PNG；4个PDF共享跨页图像超时已确认为依赖缺陷，用户明确允许仅修复此缺陷，见D039。保留超时golden并另测修复，不扩展授权到其他行为。
+- 原版S3直连22+HTTP7证据已完成，21成功对象直接GET一致；HTTP4成功/1数据库失败保留对象/2解析失败无对象。新服务3103/PID29220、库knowledge_hub_legacy_v2_storage、RustFS59000（kh-fastapi-v2-storage-test）保持运行，3102不变。原版返回URL匿名403，不增设public policy。
+- 下一步：Task3 S3适配、Task4 DOCX/PDF并行实现中；root负责XLSX（5份原样本已匹配，日期序号60补证差异待修）及office fallback/分发，再完成Task5 HTTP闭环；最后全量真实集成、独立审查与CI通过后才合并PR4。
 
 > 2026-10-30 补充：用户确认的 V1 功能模块整理已完成并以 `3f1a626` 合入本地 main；代码提交 `e7df960`，维护分支 `v1-modularization` 保留。隔离双库完整测试 441 passed、0 skipped、覆盖 94.31%；独立审查的两处文档偏差已修正，合并后关键回归 223 passed。当前规则不再设单文件行数硬门禁；详细方案和证据见[设计](../superpowers/specs/2026-10-30-v1-modularization-design.md)及[计划](../superpowers/plans/2026-10-30-v1-modularization.md)。本次尚未推送 GitHub，v2 尚未开始。
 

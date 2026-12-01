@@ -10,7 +10,7 @@
 | document/dto/upload-parse.dto.ts | ingestion/schemas.py UploadParseRequest | categoryId/teamId/authorId/tags/remark/createBy/isPublic；未知字段拒绝；IsOptional null；窄 bool 转换 | 原版错误数组/顺序对比 |
 | document.service.ts uploadAndCreateDocument | ingestion/service.py upload_and_create_document | 空文件→文件名解码→扩展名→解析→可选原文件上传→复用 create_document；始终草稿 | HTTP→GET→SQL/Mongo关联 |
 | src/document/parser/file-parser.service.ts | ingestion/parsers/dispatcher.py FileParser | pdf, docx, xlsx, pptx, txt, md 严格顺序，按扩展名而非 MIME；结果只 trim 判空 | 六格式原版样例 |
-| src/document/parser/utils/markdown.util.ts | ingestion/markdown.py | JS trim/文件名/表格；UTF-16 contentLength 与 preview | Unicode/换行/空白边界 |
+| src/document/parser/utils/markdown.util.ts | ingestion/markdown.py；core/text.py共享JS trim/UTF16原语 | JS trim/文件名/表格；UTF-16 contentLength 与 preview；v1仅导入原值相同的共享空白常量 | Unicode/换行/空白边界 |
 | document.service.ts create | 复用 documents/service.py create_document | 既有双库、雪花 ID、摘要/词数/恢复；不增字段或附件表 | v1 全回归 |
 | storage/rustfs.service.ts | integrations/object_storage/client.py RustfsStorage | 每次 HEAD→必要时 CREATE→PUT；path style；原文件与PDF图片；URL直接拼接 | 真实 S3 对象字节与元数据 |
 | StorageModule/onModuleInit | app/lifespan.py | 客户端共享、bucket后台初始化失败不阻断启动、上传时再试 | 缺服务启动/上传失败 |

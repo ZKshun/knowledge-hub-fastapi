@@ -187,3 +187,10 @@
 - 固定原版导出到.local/legacy-v2，37文件Git blob核对；pnpm frozen安装、Nest构建成功，Node22.23.2。仅用新测试库knowledge_hub_legacy_v2，原版PID55140/3102。
 - 52条真实HTTP/双库002证据验证完成：20成功、32失败，输入构造与原响应hash/存储关联全部核对；紧凑约205KB，超大重复输入可再生。001文件名碰撞失效，保留但不采用。
 - 多余根package.json不属于Python项目，未提交，已完整保存在.local/unexpected-root-package.json。当前仅为本地准备产物，未删除原记录。
+
+### 2026-12-01 v2 Task1/2 与原版缺陷授权
+
+- Task1提交d5d2268：52HTTP真实重采完全匹配；parser37输入/92观测/12PNG原字节归档；编译树补证为固定源码独立outDir重编译与采证时保留dist的24JS对比，不回写历史观测。19证据测试通过；152个暂存Git blob逐项hash一致。原始CRLF/PDF空白保留，归档目录禁用文本/空白改写。
+- Task2实现JS文本、文件名/UTF16与PPTX主算法。完整双库483passed/0skip/93.89%（159.04s）；审查后修复local名称、未压缩长度和全ZIP条目范围/压缩方法校验，保留不查CRC。4项Task1/2 Important经两轮RED→GREEN和限定复审全关闭；最终Task2 59passed/0.16s，Ruff/mypy通过。后续Task3/4新增代码不在此次完整回归结论内。
+- 用户明确仅允许修复PDF跨页共享Image XObject挂起，写D039；保留原4项超时，另建修复回归。原版S3完成22直连+7HTTP真实三存储证据，匿名URL403、DB失败留对象均保留。
+- S3/PDF/DOCX按文件ownership并行；root处理XLSX/fallback及集成。v2仍implementing、PR4草稿，未合并，v3未建。依赖新增正在单独后续提交，不能把库安装视作功能验收。原用户目录/学习笔记及备份stash不变；既有3102/3103/双库/RustFS测试资源保持运行。

@@ -118,7 +118,7 @@ Python 路径均相对 `src/knowledge_hub/`，只是规划，不授权建立未�
 | pptx-shapes | subTitle、多段 title、run/br、五种/数字实体、重复正文 | 精确 Markdown | 保留原正则行为及重复规则 |
 | pptx-tables | 多表、稀疏行、多段 cell、空 slide | Markdown、空结果行为 | 表格在标题前、空 slide 不拒绝 |
 | xlsx-values | 空/多 Sheet，A/C 稀疏列，空行，date/bool/number/error/richText/hyperlink | Sheet/row/cell 到 Markdown | JS String、缓存、ISO、空行 |
-| xlsx-formula | 0/false/空/缺失缓存、sharedFormula、merged cell | 原 ExcelJS value（诊断）与正文 | 不执行公式，不丢 falsy |
+| xlsx-formula | 0/false/空/缺失缓存、sharedFormula、merged cell | 原 ExcelJS value（诊断）与正文 | 不执行公式，遵循原getter丢弃falsy缓存行为 |
 | office-fallback | 损坏主路径但 fallback 可读、完全损坏 ZIP | 主路径异常与 HTTP错误/正文 | XLSX 不 clean，PPTX clean |
 | pdf-text | 两页、多列横距、不同字距/行距、旋转、原文 `| ---` | pages.text 诊断与最终正文 | Tab/LF、页拼装、表格抑制 |
 | pdf-table | 规则线表、无边框表、合并格 | table 诊断与最终正文 | 不把不同算法结果默认为兼容 |
@@ -175,5 +175,11 @@ officeparser fallback 没有在本轮找到可直接等价的 Python 替代。�
 
 PPTX 实测补充：按 slide 文件数字排序，subTitle 被作为标题，多段标题在正文出现重复；空 slide 保留章节标题；非 ZIP 和无 slide 经 fallback 均返回 `---\n---`。这些行为由原版运行产生，不是 Python 预期快照。
 
-未执行：Python 解析器与差分、HTTP 上传全链路、真实 RustFS 对比、加密/旋转 PDF、CMYK/alpha mask、进程中断/性能边界；4 项原版 PDF 未决观测仍待处理。上述证据只用于移植依据，不能声明 v2 验收。
+Task2 补证：JSZip 默认不校验 ZIP CRC。仅将合成 `slide1.xml` 的 local/central CRC 改为0，原版仍返回 `## 幻灯片 1\n\nchecksum probe`（`.local/probe-pptx-crc.cjs`）。Python `ZipFile.read` 默认CRC校验不兼容；映射为读取 ZIP 目录定位压缩块，仅按原JSZip支持的stored/deflate解压，不增设CRC验证。输入边界仍由ZIP目录及压缩器验证。
+
+Task2独立审查补证（`.local/v2-task2-review-probes`）：JSZip加载所有条目的local头、压缩方法/范围并取local文件名，不能直接用central名称；名称默认UTF8 replacement，未置UTF8位时优先用版本/名称CRC有效的Unicode Path extra。读取slide解压正文时仍检查central未压缩长度，即使CRC默认不查。三个真实差分已确认：central名称改foo仍读取local ppt；central长度改1原版主路径失败；非slide含BZIP2原版加载失败。Python按这些关系修复，不额外解压未使用条目。
+
+2026-12-01更新：4项跨页共享图片超时已定位为原依赖等待错误对象队列，真实HTTP35/45秒不返回；用户明确允许仅修复此缺陷（决策D039）。保留原始超时，Python修复用独立断言证明，不能替换为原版成功golden。S3原版22直连+7完整HTTP证据也已采集，含成功对象GET及失败留存。
+
+未执行：Python PDF/DOCX/XLSX 与差分、Python HTTP 上传全链路、Python真实 RustFS 对比、加密/旋转 PDF、CMYK/alpha mask、进程中断/性能边界。上述证据只用于移植依据，不能声明 v2 验收。
 
