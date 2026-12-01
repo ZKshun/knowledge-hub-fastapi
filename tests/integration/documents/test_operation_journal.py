@@ -5,11 +5,11 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from knowledge_hub.core.errors import DocumentOperationPending
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
-from knowledge_hub.modules.documents.infrastructure.operation_journal import OperationJournal
-from knowledge_hub.modules.documents.infrastructure.operation_types import OperationRecord
+from knowledge_hub.modules.documents.errors import DocumentOperationPending
+from knowledge_hub.modules.documents.operations import OperationJournal
+from knowledge_hub.modules.documents.storage_models import OperationRecord
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.conftest import Databases
 
 

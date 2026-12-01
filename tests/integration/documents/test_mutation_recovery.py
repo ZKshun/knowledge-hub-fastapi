@@ -2,10 +2,10 @@ import pytest
 from pymongo.errors import OperationFailure
 from sqlalchemy.exc import DBAPIError
 
-from knowledge_hub.core.errors import DocumentOperationPending
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure import write_coordinator as writes
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents import writes
+from knowledge_hub.modules.documents.errors import DocumentOperationPending
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.create_support import ProcessStopped
 from tests.integration.documents.mutation_support import change, seeded

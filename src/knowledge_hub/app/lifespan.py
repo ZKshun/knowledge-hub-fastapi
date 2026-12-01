@@ -12,10 +12,10 @@ from knowledge_hub.core.ids import SnowflakeIdGenerator
 from knowledge_hub.core.logging import configure_logging
 from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.integrations.postgres.database import PostgresDatabase
-from knowledge_hub.modules.documents.api.dependencies import DocumentServices
-from knowledge_hub.modules.documents.application.ports import DocumentStore
-from knowledge_hub.modules.documents.infrastructure.content_record import DocumentContentRecord
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents.models import DocumentStore
+from knowledge_hub.modules.documents.router import DocumentServices
+from knowledge_hub.modules.documents.storage_models import DocumentContentRecord
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 
 
 @asynccontextmanager

@@ -2,11 +2,11 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError
 
-from knowledge_hub.core.errors import DocumentContentNotFound, DocumentNotFound
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.application.commands.delete_document import delete_document
-from knowledge_hub.modules.documents.domain.commands import DocumentMutation, DocumentQuery
-from knowledge_hub.modules.documents.infrastructure.document_row import DocumentRow
+from knowledge_hub.modules.documents.errors import DocumentContentNotFound, DocumentNotFound
+from knowledge_hub.modules.documents.models import DocumentMutation, DocumentQuery
+from knowledge_hub.modules.documents.service import delete_document
+from knowledge_hub.modules.documents.storage_models import DocumentRow
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.mutation_support import change, seeded
 

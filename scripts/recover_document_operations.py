@@ -11,9 +11,8 @@ from pymongo.asynchronous.collection import AsyncCollection
 from knowledge_hub.core.config import Settings
 from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.integrations.postgres.database import PostgresDatabase
-from knowledge_hub.modules.documents.infrastructure.content_record import DocumentContentRecord
-from knowledge_hub.modules.documents.infrastructure.operation_types import RecoveryReport
-from knowledge_hub.modules.documents.infrastructure.recovery import RecoveryService
+from knowledge_hub.modules.documents.recovery import RecoveryService
+from knowledge_hub.modules.documents.storage_models import DocumentContentRecord, RecoveryReport
 
 
 async def run_recovery(

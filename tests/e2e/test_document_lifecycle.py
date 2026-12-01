@@ -3,8 +3,8 @@ from sqlalchemy import select
 
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
-from knowledge_hub.modules.documents.infrastructure.document_row import DocumentRow
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents.storage_models import DocumentRow
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.storage import Databases
 
 

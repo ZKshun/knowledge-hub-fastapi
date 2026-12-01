@@ -1,5 +1,11 @@
 # v1 文档服务验收记录
 
+2026-12-01 独立只读审查（`v1_publication_review`）：对照 `8b76e0d..ef6bf95` 模块整理及本轮文档/许可，Critical 0、Important 0、Minor 0。业务、存储、恢复函数/类/常量 AST 和142处全局引用绑定核验；HTTP抽取/内联语义保留；测试断言不变，删除仅10项行数门禁；132个本地文档链接有效。审查者未重跑双库套件，真实测试证据由主执行者提供。
+
+> 2026-12-01 发布复核：隔离工作树 `knowledge-hub-fastapi-port` 从已验收 main `ef6bf95` 建立 `v1-publication`；全新专属 `kh-fastapi-port-test` 双库与锁定46依赖环境，完整 **441 passed、0 skipped、覆盖94.31%**，202.57秒。命令同 README，pytest 另指定 `--basetemp=.local/pytest-runs/v1-baseline-20261201`；Ruff格式137文件/check、mypy58文件、uv离线锁检查均通过。日志 `.local/v1-baseline-20261201.log`。本轮只新增授权/流程文档与用户选择的 MIT 许可，维护代码沿用 `e7df960`。关联 [Issue #1](https://github.com/ZKshun/knowledge-hub-fastapi/issues/1)，远程 PR/CI 待执行。
+
+> 2026-10-30 模块整理：文档模块按功能压平，取消固定文件行数门禁；隔离双库完整测试 **441 passed、0 skipped、94.31%**，合并后关键回归 **223 passed**。原 451 项中的 10 项专门验证已移除的行数门禁，历史证据保留如下；整理和合并状态见[当前状态](../../refactor/status.md)。
+
 > 2026-10-30托管补充：`main`和`v1`已推送至[公开GitHub仓库](https://github.com/ZKshun/knowledge-hub-fastapi)，首次[云端CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/40994987091)成功。下文原验收现场为2026-10-29；文末记录新增云端证据。
 
 - 日期与执行者：2026-10-29，Codex；状态：**merged，本地main已核对**。

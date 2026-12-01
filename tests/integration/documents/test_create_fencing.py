@@ -4,12 +4,12 @@ import pytest
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from knowledge_hub.core.errors import DocumentOperationPending
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure import write_coordinator as writes
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
-from knowledge_hub.modules.documents.infrastructure.recovery import RecoveryService
-from knowledge_hub.modules.documents.infrastructure.transaction_fence import lock_operation
+from knowledge_hub.modules.documents import writes
+from knowledge_hub.modules.documents.errors import DocumentOperationPending
+from knowledge_hub.modules.documents.operations import lock_operation
+from knowledge_hub.modules.documents.recovery import RecoveryService
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.create_support import ProcessStopped, draft
 

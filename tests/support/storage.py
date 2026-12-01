@@ -15,7 +15,7 @@ from sqlalchemy.engine import Connection
 from knowledge_hub.core.config import Settings
 from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.integrations.postgres.database import PostgresDatabase
-from knowledge_hub.modules.documents.infrastructure.content_record import DocumentContentRecord
+from knowledge_hub.modules.documents.storage_models import DocumentContentRecord
 from scripts.legacy_v1.guards import validate_database_targets
 from scripts.legacy_v1.runner import MONGO_URI, POSTGRES_DSN
 

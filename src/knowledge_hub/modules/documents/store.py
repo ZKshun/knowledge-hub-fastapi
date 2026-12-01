@@ -2,19 +2,20 @@ from collections.abc import Callable
 
 from pymongo.asynchronous.collection import AsyncCollection
 
-from knowledge_hub.core.errors import DocumentOperationPending
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.integrations.postgres.database import PostgresDatabase
-from knowledge_hub.modules.documents.domain.commands import DocumentMutation, DocumentQuery
-from knowledge_hub.modules.documents.domain.document import DocumentDetail, DocumentPage
-from knowledge_hub.modules.documents.infrastructure.content_record import DocumentContentRecord
-from knowledge_hub.modules.documents.infrastructure.content_repository import ContentRepository
-from knowledge_hub.modules.documents.infrastructure.document_lock import DocumentLock
-from knowledge_hub.modules.documents.infrastructure.metadata_repository import MetadataRepository
-from knowledge_hub.modules.documents.infrastructure.operation_journal import OperationJournal
-from knowledge_hub.modules.documents.infrastructure.operation_types import RecoveryReport
-from knowledge_hub.modules.documents.infrastructure.recovery import RecoveryService
-from knowledge_hub.modules.documents.infrastructure.write_coordinator import WriteCoordinator
+from knowledge_hub.modules.documents.errors import DocumentOperationPending
+from knowledge_hub.modules.documents.models import (
+    DocumentDetail,
+    DocumentMutation,
+    DocumentPage,
+    DocumentQuery,
+)
+from knowledge_hub.modules.documents.operations import DocumentLock, OperationJournal
+from knowledge_hub.modules.documents.recovery import RecoveryService
+from knowledge_hub.modules.documents.repositories import ContentRepository, MetadataRepository
+from knowledge_hub.modules.documents.storage_models import DocumentContentRecord, RecoveryReport
+from knowledge_hub.modules.documents.writes import WriteCoordinator
 
 
 class PostgresMongoDocumentStore:

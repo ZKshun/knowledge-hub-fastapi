@@ -1,10 +1,14 @@
 # Knowledge Hub · FastAPI
 
+许可证：[MIT](LICENSE)。原 NestJS 项目出处与各版本固定提交见[源系统盘点](docs/refactor/source-inventory.md)。
+
 企业级 RAG 知识库服务端的 Python + FastAPI 重构项目。按原项目 `v1`–`v21` 的功能边界递进实现，严格保留接口契约和 PostgreSQL、MongoDB、Elasticsearch、Neo4j、Redis、RabbitMQ、RustFS 的职责。
 
 目标是让接手工程师和新会话中的 Coding Agent 都能清楚理解业务、定位代码、运行验证并继续上一阶段工作。
 
 ## 当前状态
+
+2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
 **v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。业务闭环图描述最终目标，后续版本功能尚未实现。
 
@@ -63,7 +67,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | 下一步做什么、什么还没做 | [当前状态](docs/refactor/status.md) |
 | 各版本功能与验收出口 | [v1–v21 路线图](docs/refactor/roadmap.md) |
 | 代码存在哪里、怎样依赖 | [架构与目录](docs/refactor/architecture.md) |
-| 命名、排版、类型和文件行数 | [代码规范](docs/refactor/code-standards.md) |
+| 命名、排版、类型和模块职责 | [代码规范](docs/refactor/code-standards.md) |
 | 接口、数据、MQ、流式如何兼容 | [兼容策略](docs/refactor/compatibility.md)、[契约入口](docs/contracts/README.md) |
 | Agent 开发、验证、恢复和交接 | [开发 SOP](docs/refactor/agent-sop.md) |
 | 已确认的规则及其来源 | [决策记录](docs/refactor/decisions.md) |
@@ -107,7 +111,6 @@ uv run --locked python -m knowledge_hub.main --env-file .env.local
 uv run --locked ruff format --check .
 uv run --locked ruff check .
 uv run --locked mypy src scripts migrations tests/contract/comparison.py
-uv run --locked python scripts/check_file_limits.py
 $env:KH_RUN_STORAGE_DB_TESTS='1'
 $env:KH_RUN_LEGACY_DB_TESTS='1'
 uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85

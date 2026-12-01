@@ -4,9 +4,12 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.application.commands.create_document import create_document
-from knowledge_hub.modules.documents.domain.commands import CreateDocumentCommand
-from knowledge_hub.modules.documents.domain.document import DocumentDetail, DocumentStatus
+from knowledge_hub.modules.documents.models import (
+    CreateDocumentCommand,
+    DocumentDetail,
+    DocumentStatus,
+)
+from knowledge_hub.modules.documents.service import create_document
 
 NOW = datetime(2026, 1, 1, 2, 3, 4, tzinfo=UTC)
 

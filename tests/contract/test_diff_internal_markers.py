@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy.exc import DBAPIError
 
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.create_support import draft
 from tests.support.v1_state import snapshot
 

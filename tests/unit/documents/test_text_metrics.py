@@ -1,8 +1,8 @@
 import pytest
 
-from knowledge_hub.modules.documents.domain.text_metrics import (
+from knowledge_hub.core.text import content_length
+from knowledge_hub.modules.documents.models import (
     build_content_summary,
-    content_length,
     count_words,
 )
 

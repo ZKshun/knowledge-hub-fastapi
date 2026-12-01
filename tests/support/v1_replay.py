@@ -9,7 +9,7 @@ import httpx
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.infrastructure.document_store import PostgresMongoDocumentStore
+from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v1_compare import compare_evidence
 from tests.support.v1_state import seed_state, snapshot
 

@@ -6,23 +6,21 @@
 
 | 项目 | 规则 | 执行方式 |
 | --- | --- | --- |
-| 生产 Python 文件 | 硬上限 300 物理行，包含空行、注释和 docstring；目标 ≤200 | CI 检查 `src/**/*.py` 与手写 `scripts/**/*.py` |
-| 路由文件 | 目标 ≤150 行；超过后按业务子资源或用例拆分，仍受 300 行硬上限 | 评审和行数报告 |
-| 函数 | 目标 ≤50 物理行；超出应有清晰的单一算法理由 | 评审和静态报告 |
+| 生产 Python 文件 | 按功能与职责组织，不设物理行数硬上限 | 评审文件是否便于理解和修改 |
+| 路由、业务和存储 | 各自职责清楚，关联实现就近放置 | 评审调用链与依赖方向 |
+| 函数 | 保持职责清晰；复杂逻辑按实际可读性拆分 | 评审 |
 | 圈复杂度 | 每函数 ≤10 | Ruff C901，配置 max-complexity=10 |
-| 测试文件 | 目标 ≤300 行，按场景拆分 | 评审；不混入生产覆盖率 |
-| 生成文件和迁移 | `migrations/versions/*.py` 位于扫描根以外；工具生成文件只能按具体路径显式批准排除 | 当前无生产扫描路径豁免；不能把业务代码藏入这些位置 |
+| 测试文件 | 按场景组织，不为行数机械拆分 | 评审；不混入生产覆盖率 |
+| 生成文件和迁移 | 按真实用途放置；业务代码不能藏入迁移或生成目录 | 评审 |
 
-行数以 UTF-8 文本实际行计量，末行无换行仍算一行。禁止删空行、压缩多条语句、拼超长字符串或滥用动态执行来绕过上限。超过硬上限必须拆分职责，不能仅加 ignore。
-
-已实现的 `scripts/check_file_limits.py` 扫描 `src`、`scripts` 的所有 `.py`（扩展名不区分大小写），含空行/注释，统一识别 LF/CRLF/CR；字符串中的 Unicode 行分隔符不额外计物理行。缺目录、读取/编码失败、符号链接和 Windows junction 均报错，不能静默漏扫。退出码：0 通过、1 超限、2 检查无法完成；不提供可随意调大的行数参数或泛化 generated 忽略。
+不按固定行数创建文件，也不为了缩短文件压缩排版。文件因职责混杂、理解或修改困难时再拆分；相关代码即使超过过去的行数限制也可以放在一起。
 
 ## 命名与位置
 
 - Python 包、模块文件、函数和变量使用 `snake_case`，如 `create_document.py`、`publish_document`。
 - 类用 `PascalCase`，常量用 `UPPER_SNAKE_CASE`；布尔名用 `is_`、`has_`、`can_` 表达含义。
 - 请求类如 `CreateDocumentRequest`、响应类如 `DocumentResponse`；持久化类如 `DocumentRow`、`DocumentContentRecord`；不混用三者。
-- 单个用例与其业务模块放在一起；仓储以职责命名，如 `document_metadata_repository.py`，不建立无边界的 `manager.py`、`helper.py`、`utils.py`。
+- 同一功能的用例和相关代码就近放置；仓储以职责命名，不建立无边界的 `manager.py`、`helper.py`、`utils.py`。
 - 目录按 [架构](architecture.md)；新增抽象应解决当前版本真实重复，不为所有对象建立统一 BaseRepository/BaseService。
 
 ## 排版、类型与注释
@@ -60,7 +58,6 @@ uv sync --locked --all-groups
 uv run ruff format --check .
 uv run ruff check .
 uv run mypy src scripts migrations tests/contract/comparison.py
-uv run python scripts/check_file_limits.py
 uv run pytest tests/unit tests/integration tests/contract tests/e2e --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
 ```
 

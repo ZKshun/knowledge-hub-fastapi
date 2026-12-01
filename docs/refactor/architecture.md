@@ -13,9 +13,9 @@ knowledge-hub-fastapi/
 ├── src/knowledge_hub/
 │   ├── main.py                 # ASGI 导出，不含业务逻辑
 │   ├── app/
-│   │   ├── factory.py          # create_app，装配依赖和错误处理
+│   │   ├── factory.py          # create_app，装配路由、依赖和错误处理
 │   │   ├── lifespan.py         # 客户端连接与释放
-│   │   └── routes.py           # 汇总各业务 APIRouter
+│   │   └── transport.py        # HTTP 传输兼容
 │   ├── core/
 │   │   ├── config.py           # 类型化配置与环境变量校验
 │   │   ├── errors.py           # 稳定的应用错误类型
@@ -65,7 +65,7 @@ knowledge-hub-fastapi/
 
 ## 模块内部职责
 
-复杂模块按下面的依赖方向拆分，简单模块允许少层级，但不能把路由、SQL、外部调用和业务规则混在一个文件。
+模块按功能组织，同一业务目录可直接包含多个职责明确的文件，不强制创建分层子目录。保持下面的逻辑依赖方向，不把路由、SQL、外部调用和业务规则混在一个文件。
 
 ```text
 api → application → domain
@@ -75,18 +75,18 @@ app 装配具体 infrastructure，再注入 application 与 api
 
 | 位置 | 可以做 | 不可以做 |
 | --- | --- | --- |
-| `api/` | 路由、请求校验、身份依赖、响应映射、协议适配 | SQL、Mongo 查询、提示词、业务状态转换 |
-| `application/` | 一个明确用例的编排、事务、补偿、调用接口 | 导入 FastAPI Request/Response、直接绑定存储 SDK |
-| `domain/` | 业务类型、不变量、纯规则、状态机 | 网络、数据库、全局设置或隐式 I/O |
-| `infrastructure/` | 本模块仓储、SQL/Cypher/ES 查询、外部 API 适配 | 反向调用路由、替其他模块操作私有表 |
+| 路由与 schema | 路由、请求校验、身份依赖、响应映射、协议适配 | SQL、Mongo 查询、业务状态转换 |
+| 业务 service | 用例编排与业务规则 | 导入 FastAPI Request/Response、直接绑定存储 SDK |
+| 业务 models | 业务类型、不变量、纯规则、状态机 | 网络、数据库、全局设置或隐式 I/O |
+| 存储与适配文件 | 本模块仓储、查询、外部 API 适配、写入恢复 | 反向调用路由、替其他模块操作私有表 |
 | `integrations/` | 共享连接、连接池、基础客户端配置 | 文档发布、审核等具体业务规则 |
 | `workers/` | 消息接入、调度、重试与确认 | 复制一份 API 里的业务实现 |
 
-v1 的 `documents` 同时访问双库并需要补偿，使用这四个职责目录。`application/commands/` 按创建、修改、删除分文件；`queries/` 按详情和分页分文件；请求、响应、映射和各仓储也分别存放。
+v1 的 `documents` 直接包含 `router.py`、`schemas.py`、`service.py`、`models.py`、`store.py`、`repositories.py`、`storage_models.py`、`operations.py`、`writes.py`、`recovery.py`、`errors.py` 与 `transport.py`。业务动作集中在 service，双库写入与恢复各自聚合；文件按实际依赖分工，不按行数机械拆分。
 
 跨模块只依赖公开应用接口、协议或事件，不导入别人的私有仓储。核心业务对象不含 ORM/Pydantic/SDK 类型。`core/` 不得逐渐变成承载所有业务的 `common`，不建立万能 `utils.py` 或全能 BaseService。
 
-v1 Task 2 已将 `Clock/SystemClock` 放在 `core/clock.py`，轻量 `DocumentId` 放在 `core/identifiers.py`，避免 ID 基础设施反向依赖业务包。文档数据、命令、纯文本规则分别位于 `domain/document.py`、`commands.py`、`text_metrics.py`；应用层的异步 `DocumentStore` 只定义存储端口。不可变 `UpdateDocumentCommand.changes` 保留显式 null，`DocumentMutation.provided_fields` 必须沿用到写入器；不能按新旧内容相等与否推断版本动作。
+`Clock/SystemClock` 位于 `core/clock.py`，轻量 `DocumentId` 位于 `core/identifiers.py`。文档数据、命令、文本规则及 `DocumentStore` 存储协议聚合在 `documents/models.py`；通用 UTF-16 长度计算位于 `core/text.py`。不可变 `UpdateDocumentCommand.changes` 保留显式 null，`DocumentMutation.provided_fields` 必须沿用到写入器；不能按新旧内容相等与否推断版本动作。
 
 `text_metrics` 保留原 JS 的空白集合和 UTF-16 单元语义，摘要截断可能得到未配对代理字符。Task 3 的 BSON 映射必须将这种字符按原 Node UTF-8 写入行为替换为 U+FFFD；Task 6 独立保证 JSON 转义兼容。不要把数据库编码清洗混入领域规则，也不能用 UTF-8 的 `errors="replace"` 生成问号来替代。
 
@@ -115,19 +115,19 @@ v3 在 PostgreSQL 增加事务 Outbox：业务状态和事件同事务提交，�
 
 新可靠性表和内部状态字段属于添加式扩展，不改变原有业务表、正文集合和 HTTP 契约。现有数据导入、已有库 Alembic baseline 必须使用明确操作流程，不在启动时自动 stamp 或覆盖表。
 
-Task3基础、Task4创建/查询及Task5修改/软删除/完整恢复已实现：prepare独立提交、pending门禁、单文档pending唯一、metadata/completed同事务、行锁屏障及条件补偿均有真实库证据。get对未决详情继续显式拒绝，恢复入口单独调用；mutation_plan/writer、content_mutations/recovery_mutations及恢复CLI按职责分开。Task6已将五个应用用例接入HTTP并完成差分，完整验收仍待Task7。
+原 v1 已实现 prepare 独立提交、pending 门禁、单文档 pending 唯一、metadata/completed 同事务、行锁屏障及条件补偿。get 对未决详情继续显式拒绝，恢复入口单独调用；写入、存储记录、恢复和 CLI 按职责组织。历史测试证据见 v1 验收记录，本次整理结果以当前状态为准。
 
 修改与删除的Mongo CAS同时匹配version和operationId，每次实际正文/摘要/删除写入设置新operationId。补偿恢复公开版本与字段，但设置固定rollback:<operation_id>新标记，绝不恢复旧标记；原状态、本次应用状态和相同补偿状态均原子匹配，其他版本/标记明确拒绝。这样既可重复恢复，也能阻止公开版本回退后的旧在途写入再次命中（D023）。普通元数据PATCH不改变Mongo版本/标记。
 
-旧正文/摘要在JSONB快照中通过snapshot_encoding执行UTF-8→Base64编码，补偿严格解码；null与空串分别保存。BSON允许NUL而PG JSONB拒绝，内部日志不能因此拒绝合法正文（D024）。这只是可逆编码，私有快照仍需数据库权限控制；代价是快照文本约三分之一额外存储。
+旧正文/摘要在 JSONB 快照中通过 `storage_models.py` 的快照编码函数执行 UTF-8→Base64 编码，补偿严格解码；null 与空串分别保存。BSON 允许 NUL 而 PG JSONB 拒绝，内部日志不能因此拒绝合法正文（D024）。这只是可逆编码，私有快照仍需数据库权限控制；代价是快照文本约三分之一额外存储。
 
 ## v1 HTTP适配与装配
 
-documents/api按requests、responses、mappers、validation/query_numbers、dependencies和router拆分。router只调用应用用例；provided_fields由模型exclude_unset保留。协议错误消息顺序由固定Nest证据确定，Pydantic模型负责明确类型与schema，不将默认422/detail作为接口。
+`documents/router.py` 负责路由、依赖和调用业务服务；`schemas.py` 聚合请求、响应、文档校验和映射。provided_fields 由模型 exclude_unset 保留。协议错误消息顺序由固定 Nest 证据确定，Pydantic 模型负责明确类型与 schema，不将默认 422/detail 作为接口。
 
 app/factory汇总路由、OpenAPI、错误处理和中间件；lifespan显式持有DocumentServices、共享Snowflake/Clock与双库，使用AsyncExitStack清理。main导出默认延迟配置app，CLI显式Settings/--env-file传入同一实例；仅连接ping，不自动执行迁移、索引或恢复。
 
-HTTP兼容在app/transport、body_reader、json_errors/json_tokens、form_body中实现；SDK解压在integrations/http，类型声明在typings。按字符集校验→有界解压→解码→DTO顺序处理，规范化值重放给FastAPI。表单嵌套保留非标量形状供v1标量字段拒绝，后续复杂类型须按对应版本契约扩展。
+HTTP 通用兼容在 `app/transport.py`、`body_reader.py` 和 `json_errors.py` 实现；文档路径规范化和空请求判断位于 `documents/transport.py`。SDK 解压在 integrations/http，类型声明在 typings。按字符集校验→有界解压→解码→DTO 顺序处理，规范化值重放给 FastAPI。表单嵌套保留非标量形状供 v1 标量字段拒绝，后续复杂类型须按对应版本契约扩展。
 
 SafeExceptionMiddleware包在请求日志和协议适配外层，消费HTTP未预期异常，避免Starlette外层处理后再次抛给Uvicorn打印私有消息。core/logging只记录关联和类型。PG/BSON文本共用node_utf8_string，网络UTF-8替换不混入wordCount/UTF-16纯规则。
 

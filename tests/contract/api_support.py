@@ -2,10 +2,14 @@ from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, datetime
 
-from knowledge_hub.core.errors import DocumentNotFound
 from knowledge_hub.core.identifiers import DocumentId
-from knowledge_hub.modules.documents.domain.commands import DocumentMutation, DocumentQuery
-from knowledge_hub.modules.documents.domain.document import DocumentDetail, DocumentPage
+from knowledge_hub.modules.documents.errors import DocumentNotFound
+from knowledge_hub.modules.documents.models import (
+    DocumentDetail,
+    DocumentMutation,
+    DocumentPage,
+    DocumentQuery,
+)
 
 NOW = datetime(2026, 1, 1, 0, 0, 0, 123456, tzinfo=UTC)
 
