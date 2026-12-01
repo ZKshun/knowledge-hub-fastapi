@@ -1,0 +1,8 @@
+{
+  "bindingPath": "/usr/local/lib/python3.12/site-packages/knowledge_hub/integrations/png_codec/__init__.py",
+  "privatePath": "/usr/local/lib/python3.12/site-packages/knowledge_hub/integrations/png_codec/_chromium_zlib.so",
+  "privateVersion": "1.3.0.1-motley",
+  "processZlibUnchanged": "1.2.13",
+  "ldd": "\tlinux-vdso.so.1 (0x000079afde69e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000079afde49f000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000079afde6a0000)\n",
+  "exports": "00000000000011e0 T kh_png_deflate\n0000000000001140 T kh_png_deflate_bound\n0000000000001300 T kh_zlib_version\n"
+}

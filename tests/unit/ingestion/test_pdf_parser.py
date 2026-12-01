@@ -117,6 +117,22 @@ async def test_supplemental_original_geometry_and_image_encoding(fixture):
         assert actual[0] == (directory / original["bytesFile"]).read_bytes()
 
 
+async def test_original_cross_platform_png_window_and_chunk_controls():
+    from knowledge_hub.modules.ingestion.parsers.pdf import parse_pdf
+
+    directory = BASELINE.parent / "pdf-linux-ci"
+    windows = json.loads((directory / "original-windows.json").read_text(encoding="utf-8"))
+    linux = json.loads((directory / "original-linux.json").read_text(encoding="utf-8"))
+    assert windows["uploads"] == linux["uploads"]
+    data = (directory / "controls.pdf").read_bytes()
+    assert hashlib.sha256(data).hexdigest() == windows["inputSha256"] == linux["inputSha256"]
+    storage = RecordingStorage("controls")
+    assert await parse_pdf(data, storage) == windows["content"] == linux["content"]
+    for actual, original in zip(storage.uploads, windows["uploads"], strict=True):
+        assert actual[1:] == (original["fileName"], original["contentType"], "pdf-images")
+        assert actual[0] == (directory / original["bytesFile"]).read_bytes()
+
+
 async def test_image_batch_failure_preserves_text_and_releases_native_lock(monkeypatch):
     from knowledge_hub.modules.ingestion.parsers import pdf, pdf_images
 

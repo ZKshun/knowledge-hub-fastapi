@@ -75,6 +75,8 @@ def unused_corrupt_entry(baseline: bytes, name: str, *, directory: bool = False)
         for entry in source.infolist():
             target.writestr(entry, source.read(entry))
         extra = ZipInfo(name, ZIP_DATE)
+        # Reproduce the archived Windows metadata, independent of the host OS.
+        extra.create_system = 0
         extra.compress_type = ZIP_DEFLATED
         extra.external_attr = 0x10 if directory else 0x1800000
         target.writestr(extra, b"unreferenced bytes" * 10)

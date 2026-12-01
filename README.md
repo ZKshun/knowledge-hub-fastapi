@@ -81,6 +81,8 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 
 ## 本地运行与验证
 
+Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get install build-essential libegl1 libfontconfig1`。构建时将原版固定的 Chromium zlib 编译为包内私有 PNG 依赖，以保持跨平台图片字节一致；Windows 使用现有 Skia 内置依赖，无需编译器。来源、安装包方式和平台验证范围见[固定依赖说明](vendor/chromium-zlib/README.md)。
+
 需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 步骤，只使用合成数据。先确认 55432/57017/59000/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
 
 从空闲环境新建专用服务时使用下方 `kh-fastapi-v2-test` 项目。PostgreSQL 的[旧版 SQL 夹具](tests/fixtures/legacy_v1/postgresql/init.sql)仅用于原版契约库；FastAPI 自身另建全新命名的空库，迁移不接管已有无版本业务表。环境文件显式生成在 `.local/`，不读取真实 `.env`：

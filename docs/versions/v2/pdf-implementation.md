@@ -55,9 +55,9 @@ The original Canvas dependency chain was traced through official repositories:
   Production serialization preserves original order without changing chunk data,
   CRC or compressed bytes.
 
-This is a Windows result. Linux CI must run the same complete byte assertions;
-Linux native runtime libraries and container packaging are owned by the root
-controller. No cross-platform completion is claimed here.
+That initial 15/15 observation was Windows-only. The subsequent Linux CI
+follow-up below identifies the platform-specific dependency mismatch and its
+fixed-source correction. Final CI and container acceptance remain root-owned.
 
 ## Test-first and differential evidence
 
@@ -178,3 +178,22 @@ uses the same low-level font/glyph decoding and existing geometry builder. The
 scoped suite then passed 43 cases, including all existing complete PNG byte
 assertions and D039 cases. This correction does not claim new vertical-font or
 cross-platform coverage. Full-suite/HTTP/S3/CI acceptance remains root-owned.
+
+## Linux CI follow-up: private fixed compression backend
+
+The earlier Windows-only encoder result was not sufficient for Linux. CI exposed
+one alpha PNG whose Linux Skia wheel used system zlib rather than the original
+Chromium variant. Actual fixed-original Node Linux produced the same original
+Windows PNG bytes, so the expected contract was retained.
+
+The source-to-helper mapping, real RED, native build provenance and formal Linux
+GREEN are recorded in [PDF Linux CI investigation](pdf-linux-ci.md). `pdf_png.py`
+now applies the original libpng window/CMF/8192-byte chunk rules and the private
+fixed Chromium compressor to every non-Windows image. Windows uses its existing
+matching bundled Skia encoder. This does not add an original defect repair or
+change D039's scope. Whole PNG byte comparisons remain strict.
+
+The installed Linux wheel passes 44 PDF +3 private-codec tests, and all 21 original
+PNG records including six new controls compare byte-for-byte. Windows PDF tests
+pass 44 cases. New control evidence is separate from all existing frozen captures;
+macOS/non-x86 builds and the final repository CI gate remain outside this result.

@@ -28,6 +28,15 @@ package root for the two Apache-licensed dependencies listed here.
 | officeparser 7.3.0 | `office_*.py`: reachable spreadsheet/presentation AST construction and Markdown rendering | Copyright (c) 2019 Harsh Ankur; [MIT](licenses/third-party/officeparser-7.3.0.txt) |
 | fflate 0.8.3 | `office_zip.py`: local-header streaming archive traversal semantics | Copyright (c) 2026 Arjun Barrett; [MIT](licenses/third-party/fflate-0.8.3.txt) |
 | busboy 1.6.0 | `../multipart.py` and its multipart helpers: part header, field and file compatibility rules | Copyright Brian White; [MIT](licenses/third-party/busboy-1.6.0.txt) |
+| libpng ed217e3e601d8e462f7fd1e04bed43ac42212429 | `pdf_png.py`: translated compression-window, CMF and IDAT chunk rules | Copyright 1995–2024 The PNG Reference Library Authors and contributors; [complete PNG Reference Library licenses](licenses/third-party/libpng-ed217e3.txt) |
+| Chromium zlib 646b7f569718921d7d4b5b8e22572ff6c76f2596 | `vendor/chromium-zlib/`: unmodified source subset; compiled privately by `native/png_codec.c` on non-Windows platforms | Jean-loup Gailly, Mark Adler and The Chromium Authors; [zlib license](licenses/third-party/chromium-zlib-646b7f5.txt) and [Chromium BSD terms](licenses/third-party/chromium-2f39ac8-BSD.txt) |
+
+The Chromium BSD notice is taken from Chromium source
+`2f39ac8d0a414dd65c0e1d5aae38c8f97aa06ae9`, the fixed zlib commit's recorded
+`GitOrigin-RevId`. Vendored source copyright headers are unchanged. The private
+wrapper is project MIT code; the Python libpng translation is explicitly marked
+as adapted code. [Pinned source hashes and build details](vendor/chromium-zlib/README.md)
+distinguish these additions from the unmodified upstream subset.
 
 The implementation uses independently installed Python dependencies listed in
 `uv.lock`, including Skia, PDFium, pdfminer, Mammoth and openpyxl. Their own licenses

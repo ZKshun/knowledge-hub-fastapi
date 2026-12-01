@@ -19,7 +19,9 @@
 - Task4六格式解析、共享ZIP与Office fallback已实现并提交`8e1c90b`，DOCX76/PDF43/Office85等限定测试通过；独立审查的ZIP错误/XLSX empty inlineStr/unused坏deflate、Office重复辅助entry首值语义已修复并限定复审关闭。PDF Tc/Cf间距一项已修复，限定复审进行中。所有变更均按原证据保持行为；D039仍是唯一新授权缺陷修复。
 - Task5上传HTTP/生命周期已接入（随本次提交）：原52真实双库用例、30新增multipart原HTTP样本×三种分块、24原charset观测已通过；37种格式样本HTTP/双库+10真实S3/E2E联合含边界集共161通过。5应用资源/取消/OpenAPI测试通过。v1-only测试明确关闭新S3以保持其隔离范围，118受影响测试通过。
 - 本地完整v1/v2真实三存储回归998 passed、0 skipped、92.89%，338.57秒（`.local/v2-full-002.log`）；后增D039 HTTP1项与真实原文件上传失败3项定向通过。Ruff218格式/check、strict mypy98、uv离线74包通过。HTTP四项/PDF一项审查已独立关闭；正式CLI六格式与CRUD/33HTTP/8对象通过，README已同步。19派生文件仅归因注释（AST不变）；15第三方原许可+sdist/wheel打包核验通过。当前verifying，等待最终提交、Linux CI与PR合并。
-- 下一步：关闭HTTP审查差异与PDF复审，补第三方notice并验证打包；完成正式CLI/README和全门禁，提交Task4/5与验收记录后更新PR4，CI成功才合并；之后从更新main开v3，不需用户逐步确认。
+- Task4/5已提交`8e1c90b`、`b090839`并推送，工作树在后续CI修复前干净。最新[Linux CI46569073423](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46569073423) **1000 passed / 2 failed，覆盖92.93%**；失败为pdf-pixels alpha PNG压缩字节跨平台不同（903→904字节IDAT）及XLSX合成generator重建ZIP字节不同。原golden不改、断言不放宽；PDF代理和XLSX代理分别定位，尚未验收/合并。
+- 两项Linux差异已修正且独立复审通过：XLSX显式ZIP平台元数据，原12输入/输出不变；PDF原Node Linux/Win21PNG一致，Python现以原固定Chromium zlib私有库匹配。Win相关66测试、Linux正式wheel47测试通过；不替换系统zlib、不加生产Node。新增18许可/24vendor原文件hash核验、Windows平台wheel/sdist及混入异平台binary排除通过；Ruff227/mypy100/uv74通过。Linux从同一sdist构建平台wheel、18许可核验、独立导入/三导出符号与libc-only链接通过；修改临时C文件后uv自动重建已实测。
+- 下一步：提交/push修正并重跑完整CI；成功后才合并PR4并同步main，从更新main开v3，无需用户逐步确认。
 
 > 2026-10-30 补充：用户确认的 V1 功能模块整理已完成并以 `3f1a626` 合入本地 main；代码提交 `e7df960`，维护分支 `v1-modularization` 保留。隔离双库完整测试 441 passed、0 skipped、覆盖 94.31%；独立审查的两处文档偏差已修正，合并后关键回归 223 passed。当前规则不再设单文件行数硬门禁；详细方案和证据见[设计](../superpowers/specs/2026-10-30-v1-modularization-design.md)及[计划](../superpowers/plans/2026-10-30-v1-modularization.md)。本次尚未推送 GitHub，v2 尚未开始。
 

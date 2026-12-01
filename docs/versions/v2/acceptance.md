@@ -7,6 +7,8 @@
 - [规格](spec.md)、[上传映射](source-mapping.md)、[解析映射](parser-mapping.md)、[契约](../../contracts/v2.md)、[计划](../../superpowers/plans/2026-12-01-v2.md)、[实现学习讲义](implementation-flow-report.md)。
 - 环境：Windows/Python3.12.14，uv锁定74包；独立PG55432/Mongo57017/RustFS59000，合成请求/文件/凭据，不使用源项目运行数据或个人文件。
 
+首次最终Linux CI的两项差异已按原版定位并修正：XLSX合成生成器显式保存ZIP创建平台字节；PDF采用原Canvas固定的Chromium zlib私有依赖，保持Linux/Windows原版一致的完整PNG字节。既有golden未改，断言未放宽。[PDF映射和验证](pdf-linux-ci.md)记录实际原Node双平台及正式Python wheel证据。当前仍等待修正提交后的完整CI，尚未验收或合并。
+
 ## 需求与实现对照
 
 | 需求 | 实现方式/入口 | 存储、副作用与失败路径 | 已有证据/结果 |
@@ -42,7 +44,9 @@
 | Ruff/check、strict mypy、离线锁 | 最新218文件格式/check通过，98源文件类型通过，74包锁通过 | `.local/v2-ruff-integration.log`及终端输出 |
 | 最终完整真实三存储回归与覆盖 | **998 passed、0 skipped，92.89%，338.57秒，exit0** | `.local/v2-full-002.log`；首次无进度输出运行被中断，不计通过/失败证据；之后新增D0391项与上传失败3项均定向通过，最终CI将运行当前完整集 |
 | 许可与打包 | 15原文hash+19文件AST不变；sdist/wheel0.2.0构建成功，wheel17份许可记录且15第三方文件逐字节相同 | THIRD_PARTY_NOTICES.md、licenses/third-party/manifest.json、`.local/v2-final-publication-audit.json` |
-| 最终Linux CI与分支集成 | **未运行，未合并**；Task3提交CI已成功 | [Task3 CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46565247635) |
+| 最终Linux CI与分支集成 | **首次最终CI失败，未合并**：1000passed/2failed，92.93%，96.42秒；PDF alphaPNG字节与XLSX生成器ZIP重建跨平台差异正在修复。Task3提交CI已成功 | [Task3 CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46565247635) |
+| Linux差异修正限定回归 | Windows PDF/XLSX/codec联合66 passed；Linux正式安装wheel PDF44+codec3=47 passed；21份完整PNG与原版一致；XLSX10原输入跨平台重建一致 | [PDF跨平台证据](pdf-linux-ci.md)、XLSX supplement README；旧golden保留 |
+| 修正后静态与打包 | Ruff227格式/check、mypy100、uv74通过；Windows平台wheel+sdist的18许可/24vendored文件hash一致，模拟混入.so/.dylib均被排除 | `.local/v2-native-windows-package-audit.json`；Linux同一sdist构建平台wheel/18许可/独立导入通过，私有库只链接libc；临时C文件变化触发uv重建已实测 |
 
 局部数量存在交集，不相加作为独立用例总数。原观测、Python预期与用户允许的修复断言分开保存；文档中的未测边界不能当作通过。
 
@@ -59,8 +63,9 @@
 | PDF | 1 Important：horizontal Tc/Cf/TJ语义 | `.local/v2-task4-pdf-rereview.md`，43项+7页原版重采一致 |
 | HTTP | 4 Important：charset、顶层重复boundary、filename*原字符集、无效[]路径 | `.local/v2-task5-review.md`，四项ADDRESSED，无待修C/I/M |
 | 开源归因 | ExcelJS/pdfminer原许可遗漏已补15份原文；19文件头仅注释且AST保持；sdist/wheel打包已验证，独立归因复核两项均ADDRESSED，C/I/M均0 | `.local/v2-notices-review.md` |
+| Linux修正 | XLSX生成器3文件及PDF窗口/CMF/PNG证据均独立通过；native/build review发现uv递归cache glob一项已修正并关闭；补zlib/Chromium/libpng完整许可至18份 | `.local/v2-xlsx-linux-rereview.md`、`.local/v2-png-adapter-rereview.md`；包装复核记录见后续CI |
 
-验证边界：没有穷举所有恶意/损坏ZIP/XML组合、ZIP64、完整HTML5非法树、所有字体/垂直文字/加密PDF/CMYK、512MiB级Office压力或机器断电。已覆盖的文件正文、错误、PNG与三存储副作用均按源对比；不把剩余边界描述成新的功能。Linux Skia PNG一致性等待最新CI实际证明。Windows本地全套15PNG比较通过，后续仅添加19文件归因注释（AST逐一不变），没有借文档改动重复执行完整回归。
+验证边界：没有穷举所有恶意/损坏ZIP/XML组合、ZIP64、完整HTML5非法树、所有字体/垂直文字/加密PDF/CMYK、512MiB级Office压力或机器断电。已覆盖的文件正文、错误、PNG与三存储副作用均按源对比；不把剩余边界描述成新的功能。Linux alpha差异已由固定编码依赖修正并通过正式wheel限定验证；完整CI仍待重跑。Windows原全套与本次66项受影响回归分开记录，不把它们相加为新的全套结果。macOS和非x86 Linux未实测。
 
 v2没有数据库模型变化。正式CLI在独立新库执行迁移升/降/升，保留既有v1恢复机制，未对任何业务库做迁移/清理。合成测试S3桶及对象保留；原参考仓库、个人study文件、用户注释和备份不纳入提交。
 

@@ -80,7 +80,7 @@ uv run --locked --offline --no-sync python scripts/recover_document_operations.p
 
 HTTP核验结束后只向本次创建的进程组发送 Windows CTRL_BREAK，日志明确出现 `Application shutdown complete.` 和 `Finished server process`。Windows虚拟环境启动器PID `39152`、实际Uvicorn PID `44596` 均已退出；信号传播后启动器退出码3记录在证据中，不是启动/请求或生命周期失败。核验器自身退出0。
 
-结束后重新确认：38122无监听；原Nest3102、Python3103、PostgreSQL55432、Mongo57017及RustFS59000仍在监听。没有终止其他服务、删除库/bucket或修改旧数据卷。
+结束后重新确认：38122无监听；两套原Nest服务3102/3103、PostgreSQL55432、Mongo57017及RustFS59000仍在监听。没有终止其他服务、删除库/bucket或修改旧数据卷。
 
 ## 尝试记录与适用边界
 

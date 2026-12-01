@@ -19,3 +19,13 @@ uv run pytest tests/unit/ingestion/test_xlsx.py -q
 `capture.py` 首先复用 `verify_source` 验证固定 source/lock、完整 24 个编译 JS、原始 parser hash 与 Node 版本，然后生成输入并执行 `capture-original.cjs`。只往显式输出目录写，不覆盖本目录的已归档观测；进程失败或超时直接报错，不能生成成功结果。可将输出目录中的 `values.xlsx`、`inputs/*`、`observations.json` 与本目录逐字节比较。跨平台 zip/zlib 工具链若产生不同输入字节，先调查并重新对照原版，不能修改 recorded hash 来掩盖差异。
 
 普通 pytest 不需要 Node 或原仓库：它校验记录哈希、重跑 Python 解析器对照，并在临时目录执行生成器证明输入 recipe 可重建保存字节。原版采集是额外、显式的复现步骤。
+
+## Linux recipe 元数据映射（2026-12-01，先于修复）
+
+Linux CI 的 recipe 断言暴露了生成器遗漏，未发现本例的压缩正文差异。标准库 `ZipInfo.__init__` 根据 `sys.platform` 将 `create_system` 默认为 Windows 的 `0` 或 Unix 的 `3`；现有 `values_workbook` 已显式固定此字段，`worksheet` 也沿用固定模板的 ZipInfo，但 `unused_corrupt_entry` 新建的条目遗漏了该赋值。
+
+真实 Linux 复现使用 `python:3.12-bookworm@sha256:5f0cc9bc924d72614831d2b1575de5d7c4114609a0d42ca60dfc2f0abca10dd6`（Python 3.12.16、zlib 1.2.13，openpyxl 3.1.5）。修复前 10 份输入中 7 份完全一致；三个 `unused-corrupt-*` 样本各只有新增条目中央目录的创建平台字节从 `0` 变成 `3`，其余 ZipInfo 公开字段及全部其他字节一致。`unused-corrupt-deflate.xlsx` 的差异位置为 offset 6474，Linux SHA-256 为 `c2dc2d626307fed726b9247e0a65957acbd0f3562c6527c9981fa7049fbcc735`，与 CI 的实际失败值相同；归档值仍为 `1e419038256ebf54448157926d4ab1a1ecb0129bea95aa43f8dcbc46c3b0812f`。
+
+对应修复仅在新建 extra ZipInfo 后显式设置 `create_system = 0`，重建归档输入的原始平台元数据，不读取当前宿主平台。保留原输入、`original.json`、`observations.json` 以及其中所有预期哈希，不更改生产 XLSX parser。已有 `test_xlsx_recipe_rebuilds_recorded_input_bytes` 在实际 Linux 环境取得 RED，继续用它验证修复；只更新本 README 与生成器本身的 manifest 哈希。
+
+修复后，Windows（Python 3.12.14 / zlib 1.3.2）和上述 Linux 镜像分别重新生成，均为 **10/10 输入逐字节等于归档输入**；两平台的 recipe 与 manifest 两项针对性测试均通过。10 份输入及两份原始观测 JSON 的 12 项 SHA-256 与修复前一致。此验证限定为生成器可重建性，不冒充整套应用或新的原版解析采集；Python parser、原始输入、原始结果均未改动。

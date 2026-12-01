@@ -8,11 +8,11 @@
   "files": [
     {
       "file": "README.md",
-      "sha256": "d3bc87956e64e65e5e453f9ec3a8f153751b60ac4a640f3696190a1712664370"
+      "sha256": "562c7a158a8fc982fbb02d1660a90af157b301c6bb26c9ffd0f95389590e39d7"
     },
     {
       "file": "generate.py",
-      "sha256": "aa531eb093d01c12b9ad78919dbaacf3fa91a750e6e3bda723adea95378b636b"
+      "sha256": "96c3c5ac7ae3d8e2d77d37dfb376bb64d1f8b9b56e773d661364d9c73e0ea692"
     },
     {
       "file": "capture.py",

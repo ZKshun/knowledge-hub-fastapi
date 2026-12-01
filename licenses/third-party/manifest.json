@@ -73,5 +73,20 @@
     "source": ".venv/Lib/site-packages/pdfminer_six-20260107.dist-info/licenses/LICENSE",
     "sha256": "f01e5d699a33766b5caf4a5099f2856aba4f3f75ea1df05dc0572b34b4bea8f2",
     "extraction": "full original license file"
+  },
+  "chromium-zlib-646b7f5.txt": {
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/646b7f569718921d7d4b5b8e22572ff6c76f2596/LICENSE?format=TEXT",
+    "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+    "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
+  },
+  "chromium-2f39ac8-BSD.txt": {
+    "source": "https://chromium.googlesource.com/chromium/src/+/2f39ac8d0a414dd65c0e1d5aae38c8f97aa06ae9/LICENSE?format=TEXT",
+    "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+    "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
+  },
+  "libpng-ed217e3.txt": {
+    "source": "https://skia.googlesource.com/third_party/libpng/+/ed217e3e601d8e462f7fd1e04bed43ac42212429/LICENSE?format=TEXT",
+    "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
+    "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
   }
 }

@@ -11,6 +11,8 @@ from typing import cast
 import pypdfium2
 import skia
 
+from knowledge_hub.modules.ingestion.parsers.pdf_png import serialize_canvas_png
+
 # PDFium is not thread-safe even when concurrent callers use different documents.
 _PDFIUM_LOCK = threading.Lock()
 
@@ -29,20 +31,7 @@ def encode_canvas_png(width: int, height: int, rgba: bytes) -> bytes:
     encoded = image.encodeToData(skia.kPNG, 100)
     if encoded is None:
         raise ValueError("PNG encoding failed")
-    return _source_chunk_order(bytes(encoded))
-
-
-def _source_chunk_order(encoded: bytes) -> bytes:
-    # Skia 144/libpng writes sBIT before sRGB; the locked canvas writes sRGB first.
-    # Serialization is explicit in production; tests compare complete bytes unchanged.
-    chunks: list[tuple[bytes, bytes]] = []
-    offset = 8
-    while offset < len(encoded):
-        length = int.from_bytes(encoded[offset : offset + 4], "big")
-        chunks.append((encoded[offset + 4 : offset + 8], encoded[offset : offset + length + 12]))
-        offset += length + 12
-    order = (b"IHDR", b"sRGB", b"sBIT", b"IDAT", b"IEND")
-    return encoded[:8] + b"".join(raw for kind in order for name, raw in chunks if name == kind)
+    return serialize_canvas_png(bytes(encoded))
 
 
 def _float32(value: float) -> float:

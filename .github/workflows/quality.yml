@@ -21,16 +21,18 @@ jobs:
         with:
           python-version: "3.12"
           version: "0.12.15"
+      - name: Install native PDF image runtime libraries
+        run: sudo apt-get update && sudo apt-get install -y build-essential libegl1 libfontconfig1
       - name: Install locked dependencies
         run: uv sync --locked --all-groups --link-mode=copy
-      - name: Install native PDF image runtime libraries
-        run: sudo apt-get update && sudo apt-get install -y libegl1 libfontconfig1
       - name: Check format, lint, types and lock
         run: |
           uv run --locked ruff format --check .
           uv run --locked ruff check .
           uv run --locked mypy src scripts migrations tests/contract/comparison.py
           uv lock --check --offline
+      - name: Build source and platform wheel
+        run: uv build --out-dir .local/dist
       - name: Start isolated PostgreSQL, MongoDB and RustFS
         run: docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml up -d --wait --wait-timeout 120
       - name: Run complete suite

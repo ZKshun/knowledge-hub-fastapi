@@ -1,0 +1,281 @@
+[
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-height50-images-fail-first",
+    "inputSha256": "11f4938a5caa257da1f5964e0e22f822db1b5bd59a2890e0f294a679f59bcd6a",
+    "content": "height50",
+    "uploads": []
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-height50-images",
+    "inputSha256": "11f4938a5caa257da1f5964e0e22f822db1b5bd59a2890e0f294a679f59bcd6a",
+    "content": "height50",
+    "uploads": []
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-only-images-fail-first",
+    "inputSha256": "dde1eb694a03dd1e31a48b8279b5580aea9b7408af19a712eb63ef362999f26c",
+    "content": "",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-image-only-images-fail-first-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-only-images",
+    "inputSha256": "dde1eb694a03dd1e31a48b8279b5580aea9b7408af19a712eb63ef362999f26c",
+    "content": "![](https://synthetic.invalid/pdf-image-only/0/pdf_img_p1_0.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-image-only-images-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-width49-images-fail-first",
+    "inputSha256": "571a59a135fe449e6ce6808ebb36212b56a64c5047365186d354f03c1ef94ca5",
+    "content": "width49",
+    "uploads": []
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-width49-images",
+    "inputSha256": "571a59a135fe449e6ce6808ebb36212b56a64c5047365186d354f03c1ef94ca5",
+    "content": "width49",
+    "uploads": []
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-width50-images-fail-first",
+    "inputSha256": "de6f3ed16a9a726c7c4207e17725348945f45e243c49d35e9cce6ffd3475f02e",
+    "content": "width50",
+    "uploads": []
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-width50-images",
+    "inputSha256": "de6f3ed16a9a726c7c4207e17725348945f45e243c49d35e9cce6ffd3475f02e",
+    "content": "width50",
+    "uploads": []
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-width51-images-fail-first",
+    "inputSha256": "da504d57b9c679d02f2ba9faeb69d3cf745858ee1a25a621746e8a5be6b3cc2e",
+    "content": "width51",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-image-width51-images-fail-first-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-image-width51-images",
+    "inputSha256": "da504d57b9c679d02f2ba9faeb69d3cf745858ee1a25a621746e8a5be6b3cc2e",
+    "content": "width51\n\n![](https://synthetic.invalid/pdf-image-width51/0/pdf_img_p1_0.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-image-width51-images-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-images-distinct-two-pages-images-fail-first",
+    "inputSha256": "828cd64b53cba17f0199083c153d23d20b148dadfb08bb2ff0942209b8972949",
+    "content": "First page\n\n\nSecond page\n\n![](https://synthetic.invalid/pdf-images-distinct-two-pages/1/pdf_img_p2_0.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-distinct-two-pages-images-fail-first-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      },
+      {
+        "fileName": "pdf_img_p2_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-distinct-two-pages-images-fail-first-1.png",
+        "size": 243,
+        "sha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11",
+        "windowsExact": true,
+        "windowsSha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-images-distinct-two-pages-images",
+    "inputSha256": "828cd64b53cba17f0199083c153d23d20b148dadfb08bb2ff0942209b8972949",
+    "content": "First page\n\n![](https://synthetic.invalid/pdf-images-distinct-two-pages/0/pdf_img_p1_0.png)\n\n\nSecond page\n\n![](https://synthetic.invalid/pdf-images-distinct-two-pages/1/pdf_img_p2_0.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-distinct-two-pages-images-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      },
+      {
+        "fileName": "pdf_img_p2_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-distinct-two-pages-images-1.png",
+        "size": 243,
+        "sha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11",
+        "windowsExact": true,
+        "windowsSha256": "a7e8ad4fb0b86cdb8024276e5aa84b0a0b24fa11f7af61255c4b4ae068de5f11"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-images-repeat-one-page-images-fail-first",
+    "inputSha256": "7465377effb9f48c94ff0e054c5f8a43309138e44dbbdba11f5d7802b36c24d8",
+    "content": "Same page repeat\n\n![](https://synthetic.invalid/pdf-images-repeat-one-page/1/pdf_img_p1_1.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-repeat-one-page-images-fail-first-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      },
+      {
+        "fileName": "pdf_img_p1_1.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-repeat-one-page-images-fail-first-1.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-images-repeat-one-page-images",
+    "inputSha256": "7465377effb9f48c94ff0e054c5f8a43309138e44dbbdba11f5d7802b36c24d8",
+    "content": "Same page repeat\n\n![](https://synthetic.invalid/pdf-images-repeat-one-page/0/pdf_img_p1_0.png)\n\n![](https://synthetic.invalid/pdf-images-repeat-one-page/1/pdf_img_p1_1.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-repeat-one-page-images-0.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      },
+      {
+        "fileName": "pdf_img_p1_1.png",
+        "contentType": "image/png",
+        "bytesFile": "../parser/observations/uploads/pdf-images-repeat-one-page-images-1.png",
+        "size": 212,
+        "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+        "windowsExact": true,
+        "windowsSha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525"
+      }
+    ]
+  },
+  {
+    "sourceSHA": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+    "node": "v22.23.2",
+    "platform": "linux",
+    "case": "pdf-pixels",
+    "inputSha256": "9006770483131659c2ec6e04145c41a8ba63a08e8e031520e0814da023686623",
+    "content": "Pixels\n\n![](https://synthetic.invalid/pdf-pixels/0/pdf_img_p1_0.png)\n\n![](https://synthetic.invalid/pdf-pixels/1/pdf_img_p1_1.png)\n\n![](https://synthetic.invalid/pdf-pixels/2/pdf_img_p1_2.png)",
+    "uploads": [
+      {
+        "fileName": "pdf_img_p1_0.png",
+        "contentType": "image/png",
+        "bytesFile": "../pdf-diagnostics/pdf-pixels-0.png",
+        "size": 267,
+        "sha256": "a1fcfa7f371132b664cb5b81e8579c7b1df162d656127722c004f155bde239de",
+        "windowsExact": true,
+        "windowsSha256": "a1fcfa7f371132b664cb5b81e8579c7b1df162d656127722c004f155bde239de"
+      },
+      {
+        "fileName": "pdf_img_p1_1.png",
+        "contentType": "image/png",
+        "bytesFile": "../pdf-diagnostics/pdf-pixels-1.png",
+        "size": 35298,
+        "sha256": "baa5d08fa31faedfc0c73ff5cefa8be6d2b9b1e698d4ec1d7beb160ef3152fbf",
+        "windowsExact": true,
+        "windowsSha256": "baa5d08fa31faedfc0c73ff5cefa8be6d2b9b1e698d4ec1d7beb160ef3152fbf"
+      },
+      {
+        "fileName": "pdf_img_p1_2.png",
+        "contentType": "image/png",
+        "bytesFile": "../pdf-diagnostics/pdf-pixels-2.png",
+        "size": 989,
+        "sha256": "4e3eee7686141ef2871b5d63cd04d7ad9660aee0c4a445a07cb71157c75be1ec",
+        "windowsExact": true,
+        "windowsSha256": "4e3eee7686141ef2871b5d63cd04d7ad9660aee0c4a445a07cb71157c75be1ec"
+      }
+    ]
+  }
+]
