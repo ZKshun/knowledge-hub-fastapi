@@ -10,23 +10,34 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.15,<2",
     "asyncpg>=0.30,<1",
+    "boto3>=1.35,<2",
     "brotli>=1.2.1,<2",
     "fastapi>=0.115,<1",
+    "mammoth>=1.8,<2",
+    "openpyxl>=3.1,<4",
+    "pdfplumber>=0.11,<1",
+    "pillow>=11,<13",
     "pydantic-settings>=2.8,<3",
     "pymongo>=4.13,<5",
+    "pypdfium2>=4,<6",
+    "python-multipart>=0.0.20,<1",
+    "skia-python==144.1",
     "sqlalchemy[asyncio]>=2.0,<3",
     "uvicorn>=0.34,<1",
 ]
 
 [dependency-groups]
 dev = [
+    "boto3-stubs>=1.35,<2",
     "httpx>=0.28,<1",
     "mypy>=1.15,<2",
+    "mypy-boto3-s3>=1.35,<2",
     "psycopg[binary]>=3.2,<4",
     "pytest>=8.3,<10",
     "pytest-asyncio>=0.25,<2",
     "pytest-cov>=6,<8",
     "ruff>=0.11,<1",
+    "types-openpyxl>=3.1,<4",
 ]
 
 [tool.hatch.build.targets.wheel]
