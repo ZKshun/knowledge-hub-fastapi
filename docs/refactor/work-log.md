@@ -275,3 +275,5 @@ CLI002在最终121生产文件指纹05ac3a2e4f774b2492bf68e4e851945bbda49b7cc82b
 170暂存文件、105新增证据/采集器Git blob与工作区bytes一致；仅work-log和两个普通测试文本有标准LF转换，旧v1–v3 fixture零变动，无.local/env/volumes/study/密钥模式混入。219本地链接和1Python fence AST有效。原backend main b4dc6b2工作树干净。原Python main用户4文件20+/1-和study保持；新v4同步前patch8d4b1b93…、完整4文件与audit已备份但未stash或FF，旧3stash继续保留。
 
 实现准备提交push，PR8保持Closes7；最终Linux CI尚未运行，未合并。仅v5源码预读已完成，无v5分支/Issue/实现。
+
+v4实现9b143d22000c30878d2e4dcaf30d94baf8ce3b16已push，PR8/Issue7已更新。Linux CI46603339675/job142489777798全部success：1897 passed、0 skipped、93.24%、272.47秒；Linux/Python3.12.14，Ruff350/mypy150/uv88、源码和linux_x86_64 wheel构建、真实五服务及清理均通过。这是实际CI日志结果。最后资料包final-002仍1434源文件/152Windowswheel文件，34原许可和源码/RECORD逐字节核验通过，wheel SHAe5598808…与第一次相同，源码包因资料更新hash17a34248…。本次仅补accepted与CI记录，待最终文档head CI后合并并保护用户改动同步main；未提前创建v5。

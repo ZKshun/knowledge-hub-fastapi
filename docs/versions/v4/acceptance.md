@@ -1,8 +1,8 @@
 # v4 验收记录
 
-- 日期：2026-12-01；状态：**本地完整门禁和独立审查通过，待最终 Linux CI，未合并**。
-- Python 分支：v4；当前 HEAD `d355729e9af9d41a923b8bb6f02193ad0e3989d6` 是已提交推送的
-  先行映射，当前被检实现仍在工作树，不能把此 SHA 当作已验收的实现提交。
+- 日期：2026-12-01；状态：**accepted；实现与Linux CI通过，最终资料提交检查及PR合并待完成**。
+- Python分支v4；实现提交`9b143d22000c30878d2e4dcaf30d94baf8ce3b16`已推送，
+  先行映射`d355729`先于代码。最后资料提交不改变该实现，实际HEAD以Git为准。
 - 固定原版：NestJS `3199525bd11e7ea78de1c20217bb0b2ebab44420`；Python 起点 main
   `27015aee8abe612167c65cebffcf260f486ad078`。
 - 范围：[规格](spec.md)、[总映射](source-mapping.md)、[发布/MQ映射](publish-mq-mapping.md)、
@@ -19,7 +19,7 @@
 | R4.3 删除两索引 | DELETE→原store.soft_delete成功→after_unpublish；原请求ID分别进入DELETE_BY_DOC_IDS与Search DELETE；前者按document_id删所有块，后者按ES _id删一条 | 存储失败不进新hook；投递失败不撤销删除；既有v1恢复保留，扫描不发新消息；正常返回{id,deleted:true} | 原HTTP含前导0请求ID、重复404、Mongo失败/缺失；旧发布/删除/恢复57项阶段GREEN；[14步闭环](../../../tests/fixtures/contracts/v4/pipeline/end-to-end.json)覆盖删除及旧INDEX恢复 | 原及限定回放和完整1897项回归通过 |
 | R4.4 双队列与消费 | 一个Rabbit channel声明两组durable topic/queue四绑定；consumer先解码/JSON/日志，再调用orchestrator；RAG删除无reader/chunk/model | 正常return ack；向外抛错nack且requeue=false；Search普通delete错误通常ack，非字符串message/坏日志可nack；不加schema/QoS/DLQ | [58consumer](../../../tests/fixtures/contracts/v4/mq/consumer.json)、[99分发](../../../tests/fixtures/contracts/v4/orchestrator/original.json)+[7warn补证](../../../tests/fixtures/contracts/v4/orchestrator/warnings.json)、[真实broker13案](../../../tests/fixtures/contracts/v4/mq/broker.json)；[最终276联合](../../../scripts/legacy_v4/mq-implementation-report.md)通过/0skip/33.63秒，scope95.44% | 根独立173项通过；warn M1已关闭，C0/I0/M0 |
 | R4.5 Search ES | SearchIndexService→ElasticsearchSearchIndex；独立client，health/exists/create；String内层ID/原spread/indexedAt→PUT完整替换+refresh；DELETE用外层ID | 普通init失败仅禁本client，构造失败外抛；写错外抛；删除按原message处理；空ID、URI、非字符串错误和产品校验均有探针 | [Search实施记录](search-implementation.md)、[原证据说明](../../../tests/fixtures/contracts/v4/search/README.md)：50 wire、3错误shape、5传输、2独立状态及8阶段真实ES；另3独审补证先RED后修复，原92+新4共96通过/0skip/15.94秒 | 三项移植差异已修复并独立关闭，C0/I0/M0 |
-| R4.6 生命周期/前版能力 | PipelineRuntime构造Search并注入；双consumer先注册；两ES并发init后ready，close两ES→Rabbit→Embedding；既有CRUD/上传/恢复继续 | 两client独立降级；取消或单路失败释放已拥有资源；create/upload/PATCH含归档/GET不新增投递；没有新搜索API | [原Nest4场景](lifecycle-evidence.md)；作者11生命周期+2真实E2E GREEN，独立13/0skip/7.68秒及3故障探针PASS；[正式CLI002](cli-verification.md)在最终生产指纹上通过 | 生命周期及CLI独审通过；完整1897项通过，LinuxCI待运行 |
+| R4.6 生命周期/前版能力 | PipelineRuntime构造Search并注入；双consumer先注册；两ES并发init后ready，close两ES→Rabbit→Embedding；既有CRUD/上传/恢复继续 | 两client独立降级；取消或单路失败释放已拥有资源；create/upload/PATCH含归档/GET不新增投递；没有新搜索API | [原Nest4场景](lifecycle-evidence.md)；作者11生命周期+2真实E2E GREEN，独立13/0skip/7.68秒及3故障探针PASS；[正式CLI002](cli-verification.md)在最终生产指纹上通过 | 生命周期及CLI独审通过；本地及Linux完整1897项通过，待最终资料CI与合并 |
 
 表中的通过数有交叉覆盖，不能求和当作全仓通过数。Task2与Task3作者最终限定记录已
 冻结；发布、MQ、Search及生命周期独审均已完成，本地整版门禁通过。Python发布HTTP回放
@@ -99,7 +99,7 @@ client尝试、6条wire和同一错误。它证明100ms诊断对调度敏感，*
 | 全v1–v4真实集成与覆盖 | 完整002通过：1897/0skip/92.56%/560.56秒；001两失败及修正如实保留 |
 | 全仓静态、依赖锁、许可与包 | Ruff350/strict mypy150/uv88通过；34第三方原许可、源码/Windows平台wheel、RECORD/生产源码完整性和敏感内容扫描通过；Linux平台由CI验证 |
 | 正式CLI/README | 最终生产指纹上的CLI002及独审通过，含七个公开操作及运维、双索引/对象/关闭；README导航和当前实现范围已同步 |
-| 最终Linux CI | pending；必须对应待合并实现及最终文档exact head，不能用Windows限定检查代替 |
+| Linux CI | [实现CI46603339675](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46603339675)/job142489777798 **success**：1897 passed、0 skipped、93.24%、272.47秒；最终资料提交的exact-head CI仍需通过 |
 | PR合并/远端同步 | pending；CI和审查通过后经PR合并main，核对Issue关闭及远端main/v4，保留用户改动 |
 
 整版待执行命令沿本版[计划](../../superpowers/plans/2026-12-01-v4.md)。运行时需明确开启
@@ -126,11 +126,20 @@ client尝试、6条wire和同一错误。它证明100ms诊断对调度敏感，*
 5. 本轮未证明远程模型质量、生产数据迁移、所有代理/TLS/DNS及操作系统故障调度。
    局部受控故障必须与完整真实链路分别看待；不把直接service调用当成broker ack证据。
 
+## Linux实现验收
+
+[CI46603339675](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46603339675)对应实现`9b143d22000c30878d2e4dcaf30d94baf8ce3b16`，
+job142489777798所有步骤success。实际日志为 **1897 passed、0 skipped、93.24%、272.47秒**，
+Linux/Python3.12.14。Ruff350格式/check、strict mypy150、uv88通过，0.4.0源码与
+linux_x86_64 wheel构建成功，PG/Mongo/RustFS/Rabbit/ES真实服务和完整测试/清理通过。
+本地原日志与摘要在`.local/v4-ci-implementation*`；这是云端实测，不沿用Windows数值。
+最终文档head仍须CI成功再合并，不把实现验收等同已合并。
+
 ## 集成状态
 
 - [Issue7](https://github.com/ZKshun/knowledge-hub-fastapi/issues/7)与草稿
   [PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)，PR以`Closes #7`关联。
-- 先行映射d355729已提交推送；实现与本验收稿尚待根统一提交，当前无可标记accepted的实现SHA。
+- 先行映射d355729与实现9b143d2已提交推送；实现已accepted，本次仅补最终验收资料，待其CI后合并。
 - 用户已授权持续自主完成、逐版提交/PR/验收合并及远端同步，无需逐步征询。
 - 合并main：未执行；远端main/v4最终树核验：未执行；合并后检查：未执行。
 - 下一版v5必须从本版验收合并后的main创建，不能从尚未合并的v4直接派生。

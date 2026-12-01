@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v3 发布、RabbitMQ、分块、Embedding 与 ES 向量索引已通过 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 合并 main**。[最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215) 1516项全部通过、0跳过、覆盖率92.90%；本地1516项/92.16%、正式CLI及独立审查通过。完整范围见 [v3验收](docs/versions/v3/acceptance.md)、[实现学习讲义](docs/versions/v3/implementation-flow-report.md) 和 [CLI验证](docs/versions/v3/cli-verification.md)。v4在先行映射提交后已实现发布/删除双消息与文档全文索引，本地完整 **1897项通过、0跳过、覆盖92.56%**，正式CLI及独立审查通过；[PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)待最终Linux CI，尚未合并。详情见[v4验收](docs/versions/v4/acceptance.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)和[CLI验证](docs/versions/v4/cli-verification.md)。下文旧版数值保留为历史记录。
+2026-12-01：**v3 发布、RabbitMQ、分块、Embedding 与 ES 向量索引已通过 [PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6) 合并 main**。[最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46593340215) 1516项全部通过、0跳过、覆盖率92.90%；本地1516项/92.16%、正式CLI及独立审查通过。完整范围见 [v3验收](docs/versions/v3/acceptance.md)、[实现学习讲义](docs/versions/v3/implementation-flow-report.md) 和 [CLI验证](docs/versions/v3/cli-verification.md)。v4在先行映射提交后已实现发布/删除双消息与文档全文索引，本地完整 **1897项通过、0跳过、覆盖92.56%**，正式CLI及独立审查通过；[Linux实现CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46603339675)也已1897项/0跳过/93.24%通过，[PR8](https://github.com/ZKshun/knowledge-hub-fastapi/pull/8)待最终资料CI后合并。详情见[v4验收](docs/versions/v4/acceptance.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)和[CLI验证](docs/versions/v4/cli-verification.md)。下文旧版数值保留为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
