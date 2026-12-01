@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "bb867d5e75d1c62d0d25243dd2f636492663b0fa",
+  "node": "v22.23.2",
+  "buildManifestSha256": "996534ac211610df6291670c9b8046d667e54971e71bd7a9971bc514e2856266",
+  "gitSourceSha256": {
+    "src/mq/document-pipeline.publisher.ts": "b43bd194bfa6aa51460093fc8122004c4dcbd532c3233cc6a378b82ea57cce9c",
+    "src/mq/document-pipeline.consumer.ts": "2d276c9966abd32fc4a5cac045d5400d0c2709af0dd0f31a4b81a6bc39d79d16",
+    "src/mq/rabbitmq.service.ts": "b1072e09b2d7d2dfe4c92492b7e801524f845686be0a86ad9c1ee4667c094a5f",
+    "src/pipeline/pipeline.orchestrator.ts": "38f367c6f8566490b07fc39c585528db6a98bc7738b1301e269393d412a48137"
+  },
+  "proxy": {
+    "file": "scripts/legacy_v3/mq_proxy.cjs",
+    "sha256": "fdc0f3953ae44c6f8d7c85307ecffd04de9806cdea0a250ea08970dba76f4f4f"
+  },
+  "boundary": "Real isolated RabbitMQ, original Rabbit/consumer/orchestrator; recording graph/database DI ports, no Neo4j/LLM/real database inference.",
+  "evidenceSha256": "91a4ea34c6c990a026eead640bf3970ad8dd81e64bf3b4ba01b9cc6c6b98e545",
+  "scripts": [
+    {
+      "file": "mq_broker_capture.cjs",
+      "sha256": "4a011e179e1be8f73e3c4dda040e4ffffef87848ea851e1378c9d56226eeac7f"
+    },
+    {
+      "file": "mq_source.cjs",
+      "sha256": "d72003dc26bb95d8b5d57728b601ba6e198eab721bfd37954ef4a3caa0e1e21d"
+    }
+  ],
+  "inputs": []
+}

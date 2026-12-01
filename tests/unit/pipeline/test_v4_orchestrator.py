@@ -41,7 +41,7 @@ async def test_v4_original_new_branches_without_document_load(case):
             if recipe.get("failure") == "delete":
                 raise RuntimeError("synthetic search delete failure")
 
-    service = PipelineOrchestrator(Poison(), Poison(), Poison(), Vector(), Search())
+    service = PipelineOrchestrator(Poison(), Poison(), Poison(), Vector(), Search(), Poison())
     try:
         if recipe["route"] == "rag":
             await service.handle_rag_reindex(recipe["type"], recipe.get("ids", UNDEFINED))

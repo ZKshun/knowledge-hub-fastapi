@@ -92,7 +92,12 @@ async def test_original_publisher_shape_uuid_and_false_transport_result(case, ca
         "Synthetic content",
     )
     assert result is None
-    assert len(rabbit.published) == 2
+    assert len(rabbit.published) == 3
+    kg_exchange, kg_route, kg_payload = rabbit.published[2]
+    assert (kg_exchange, kg_route) == ("kg.graph.exchange", "kg.graph.build.by_ids")
+    assert kg_payload["type"] == "BUILD_BY_DOC_IDS"
+    assert kg_payload["documentIds"] == ["18446744073709551615"]
+    assert UUID(kg_payload["taskId"]).version == 4
     exchange, routing, payload = rabbit.published[0]
     original_exchange, original_routing, original_payload = case["calls"][0]
     assert (exchange, routing) == (original_exchange, original_routing)

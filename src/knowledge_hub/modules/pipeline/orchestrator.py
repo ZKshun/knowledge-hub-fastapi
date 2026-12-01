@@ -15,6 +15,7 @@ from knowledge_hub.modules.pipeline.models import (
     ChunkInput,
     DocumentReader,
     Embedder,
+    GraphBuilder,
     PipelineDocument,
     SearchIndex,
     VectorIndex,
@@ -62,12 +63,14 @@ class PipelineOrchestrator:
         embedder: Embedder,
         vector_index: VectorIndex,
         search_index: SearchIndex,
+        graph_builder: GraphBuilder,
     ) -> None:
         self._reader = reader
         self._chunker = chunker
         self._embedder = embedder
         self._vector_index = vector_index
         self._search_index = search_index
+        self._graph_builder = graph_builder
 
     async def handle_rag_reindex(self, message_type: object, document_ids: object = None) -> None:
         if message_type == "DELETE_BY_DOC_IDS" and _truthy(_ids_length(document_ids)):
@@ -112,6 +115,29 @@ class PipelineOrchestrator:
             await self._search_index.index_document(document)
             return
         logger.warning("Unsupported Search message: type=%s", js_string(message_type))
+
+    async def handle_kg_build(self, message_type: object, document_ids: object = UNDEFINED) -> None:
+        if message_type == "DELETE_BY_DOC_IDS" and _truthy(_ids_length(document_ids)):
+            if not isinstance(document_ids, str | list):
+                raise TypeError("documentIds is not iterable")
+            for document_id in document_ids:
+                await self._graph_builder.delete_for_document(document_id)
+            return
+        documents = []
+        if message_type == "BUILD_BY_DOC_IDS" and _truthy(_ids_length(document_ids)):
+            if not isinstance(document_ids, str | list):
+                raise TypeError("ids is not iterable")
+            for document_id in document_ids:
+                document = await self._reader.get_document(cast(DocumentId, document_id))
+                if document is not None:
+                    documents.append(document)
+        elif message_type == "BUILD_ALL":
+            documents = await self._reader.list_published_documents()
+        if not documents:
+            logger.warning("忽略未支持或空的 KG 消息：type=%s", js_string(message_type))
+            return
+        logger.info("KG 开始建图：type=%s, total=%s", js_string(message_type), len(documents))
+        await self._graph_builder.build_batch(documents)
 
     async def _reindex_one(self, document: PipelineDocument) -> None:
         if document.content is None:

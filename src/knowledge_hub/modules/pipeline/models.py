@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Protocol
 
@@ -58,6 +58,42 @@ class DocumentChunk:
 
 class DocumentReader(Protocol):
     async def get_document(self, document_id: DocumentId) -> PipelineDocument | None: ...
+
+    async def list_published_documents(self) -> list[PipelineDocument]: ...
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ExtractedEntity:
+    name: str
+    type: str
+    description: str = ""
+    aliases: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ExtractedRelation:
+    source: str
+    target: str
+    relation: str
+    weight: float = 0.5
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ExtractionResult:
+    entities: list[ExtractedEntity]
+    relations: list[ExtractedRelation]
+
+
+class Extractor(Protocol):
+    async def extract(
+        self, content: str, heading: str | None, document_title: str
+    ) -> ExtractionResult: ...
+
+
+class GraphBuilder(Protocol):
+    async def build_batch(self, docs: Sequence[PipelineDocument]) -> None: ...
+
+    async def delete_for_document(self, document_id: object) -> None: ...
 
 
 class Chunker(Protocol):

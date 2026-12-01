@@ -1,0 +1,85 @@
+{
+  "observations": [
+    {
+      "uri": "",
+      "error": {
+        "name": "Error",
+        "message": "Illegal host "
+      }
+    },
+    {
+      "uri": "not-a-uri",
+      "error": {
+        "name": "Error",
+        "message": "Unknown scheme: null"
+      }
+    },
+    {
+      "uri": "http://127.0.0.1:57687",
+      "error": {
+        "name": "Error",
+        "message": "Unknown scheme: http"
+      }
+    },
+    {
+      "uri": "bolt://localhost:not-a-port",
+      "result": "created",
+      "config": {
+        "connectionTimeout": 30000,
+        "connectionAcquisitionTimeout": 60000,
+        "maxConnectionPoolSize": 100,
+        "maxConnectionLifetime": 3600000,
+        "maxTransactionRetryTime": {
+          "$js": "undefined"
+        },
+        "fetchSize": 1000,
+        "connectionLivenessCheckTimeout": {
+          "$js": "undefined"
+        }
+      },
+      "session": {
+        "mode": "WRITE",
+        "database": "",
+        "fetchSize": 1000,
+        "disableAutoCommitRetries": false
+      }
+    },
+    {
+      "uri": "bolt://127.0.0.1:57687",
+      "result": "created",
+      "config": {
+        "connectionTimeout": 30000,
+        "connectionAcquisitionTimeout": 60000,
+        "maxConnectionPoolSize": 100,
+        "maxConnectionLifetime": 3600000,
+        "maxTransactionRetryTime": {
+          "$js": "undefined"
+        },
+        "fetchSize": 1000,
+        "connectionLivenessCheckTimeout": {
+          "$js": "undefined"
+        }
+      },
+      "session": {
+        "mode": "WRITE",
+        "database": "",
+        "fetchSize": 1000,
+        "disableAutoCommitRetries": false
+      }
+    }
+  ],
+  "authentication": {
+    "logs": [
+      [
+        "warn",
+        "Neo4j 不可用，KG 写入将跳过：The client is unauthorized due to authentication failure."
+      ],
+      [
+        "warn",
+        "跳过 KG 构建（Neo4j 不可用）：documentId=v5-config-probe"
+      ]
+    ],
+    "result": 0,
+    "driverNull": true
+  }
+}

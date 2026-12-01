@@ -72,7 +72,7 @@ async def test_original_real_broker_topology_and_ack_nack_with_real_search_http(
             pytest.fail("New branches must not load documents")
 
     DocumentPipelineConsumer(
-        rabbit, PipelineOrchestrator(Poison(), Poison(), Poison(), vector, search)
+        rabbit, PipelineOrchestrator(Poison(), Poison(), Poison(), vector, search, Poison())
     )
     await asyncio.gather(search.initialize(), vector.initialize())
     await rabbit.initialize()

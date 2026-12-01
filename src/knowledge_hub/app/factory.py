@@ -24,7 +24,7 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(
         title="Knowledge Hub",
-        version="0.4.0",
+        version="0.5.0",
         default_response_class=LegacyJSONResponse,
         redirect_slashes=False,
         lifespan=lambda app: application_lifespan(

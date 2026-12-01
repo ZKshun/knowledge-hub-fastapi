@@ -1,0 +1,45 @@
+# Fixed actual source-comparison environment, not a claim about the unknown
+# historical deployment behind the source's neo4j:latest tag.
+x-graph: &graph
+  image: neo4j@sha256:d8f4c156caa3af76499134947deb11d13042e471d9733060449f2a01eb7a248e
+  environment:
+    NEO4J_AUTH: neo4j/local-graph-contract-only
+    NEO4J_PLUGINS: '["apoc"]'
+    NEO4J_dbms_security_procedures_unrestricted: apoc.*
+  healthcheck:
+    test:
+      - CMD
+      - cypher-shell
+      - -u
+      - neo4j
+      - -p
+      - local-graph-contract-only
+      - RETURN 1;
+    interval: 5s
+    timeout: 10s
+    retries: 40
+    start_period: 20s
+
+services:
+  neo4j-legacy:
+    <<: *graph
+    ports:
+      - "127.0.0.1:${KH_TEST_LEGACY_NEO4J_HTTP_PORT:-57474}:7474"
+      - "127.0.0.1:${KH_TEST_LEGACY_NEO4J_BOLT_PORT:-57687}:7687"
+    volumes:
+      - neo4j_legacy_test:/data
+      - neo4j_legacy_logs:/logs
+  neo4j-python:
+    <<: *graph
+    ports:
+      - "127.0.0.1:${KH_TEST_PYTHON_NEO4J_HTTP_PORT:-57475}:7474"
+      - "127.0.0.1:${KH_TEST_PYTHON_NEO4J_BOLT_PORT:-57688}:7687"
+    volumes:
+      - neo4j_python_test:/data
+      - neo4j_python_logs:/logs
+
+volumes:
+  neo4j_legacy_test:
+  neo4j_legacy_logs:
+  neo4j_python_test:
+  neo4j_python_logs:

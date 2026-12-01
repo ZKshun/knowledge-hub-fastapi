@@ -8,6 +8,7 @@ import pytest
 from knowledge_hub.core.json_values import encode_json
 from knowledge_hub.workers.document_pipeline.publisher import DocumentPipelinePublisher
 from tests.support.v4_publish_evidence import ARCHIVE, DIRECT, ROOT, direct_input
+from tests.support.v5_publish import assert_kg_and_prior_messages
 
 
 class RecordingRabbit:
@@ -21,7 +22,7 @@ class RecordingRabbit:
 
 def fixed_uuids(case, monkeypatch):
     identifiers = [json.loads(bytes.fromhex(call["bodyHex"]))["taskId"] for call in case["calls"]]
-    identifiers.append("00000000-0000-4000-8000-000000000000")
+    identifiers.extend(["00000000-0000-4000-8000-000000000000"] * 3)
     iterator = iter(identifiers)
     monkeypatch.setattr(
         "knowledge_hub.workers.document_pipeline.publisher.uuid4", lambda: UUID(next(iterator))
@@ -29,6 +30,8 @@ def fixed_uuids(case, monkeypatch):
 
 
 def assert_wire(case, calls):
+    # The full v5 third branch is asserted first; old bytes remain immutable.
+    calls = assert_kg_and_prior_messages(calls)
     assert len(calls) == len(case["calls"])
     for actual, expected in zip(calls, case["calls"], strict=True):
         assert actual == (
@@ -64,7 +67,7 @@ async def test_two_branches_start_before_confirm_and_first_error_keeps_sibling(c
     entered = asyncio.Event()
     calls = []
     completed = []
-    expected_count = case["beforeRelease"]["callCount"]
+    expected_count = case["beforeRelease"]["callCount"] + 1
 
     class GatedRabbit:
         async def publish(self, exchange, routing_key, payload):
@@ -103,9 +106,9 @@ async def test_two_branches_start_before_confirm_and_first_error_keeps_sibling(c
             # First failure must not cancel the still-waiting RAG branch.
             for _ in range(10):
                 await asyncio.sleep(0)
-                if completed:
+                if len(completed) == 2:
                     break
-            assert completed == ["rag.reindex.by_ids"]
+            assert completed == ["rag.reindex.by_ids", "kg.graph.build.by_ids"]
         assert_wire(case, calls)
     finally:
         release.set()

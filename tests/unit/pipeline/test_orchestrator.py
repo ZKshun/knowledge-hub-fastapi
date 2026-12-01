@@ -116,6 +116,7 @@ async def test_source_orchestrator_side_effect_order_and_failures(case: dict) ->
         make_embedder(recipe, trace),
         make_vector(recipe, trace),
         object(),  # The original v3 recipes exercise only the unchanged RAG branch.
+        object(),  # KG is required, but these historical RAG cases must never call it.
     )
     try:
         await service.handle_rag_reindex(recipe.get("type", "BY_DOC_IDS"), recipe["ids"])

@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "bb867d5e75d1c62d0d25243dd2f636492663b0fa",
+  "kind": "unmodified original capture 001 plus current unchanged capture support bytes",
+  "httpAndReplaySteps": 14,
+  "messages": 20,
+  "chatRequests": 5,
+  "neo4jVersion": "2026.08.1",
+  "apocVersion": "2026.08.1",
+  "neo4jImage": "neo4j@sha256:d8f4c156caa3af76499134947deb11d13042e471d9733060449f2a01eb7a248e",
+  "files": {
+    "scripts/legacy_v5/pipeline_capture.py": "cb1498013a5a4530056a4557793c565a30039f2442d830009f516adf8586f916",
+    "scripts/legacy_v5/pipeline_graph.py": "2a728b7683025d6438b19f79af5fe1cd9afa46672eaca7b92baa31a141f4b39c",
+    "scripts/legacy_v5/chat_server.py": "e6ef6ad59907ba414f9c37c80df3913063e581cd12ec55fce27eeff74c1099e2",
+    "scripts/legacy_v5/launch.py": "41ac2376ec194ac957749b9dbc394fbbf74fd3b3480b1b49749ab005e65434cf",
+    "tests/fixtures/contracts/v5/pipeline/end-to-end.json": "3d37dc92f9b496a8c6aceafa62ad036b58d7b60829f086314d79ca2bb949a961",
+    "tests/fixtures/contracts/v5/pipeline/chat-requests.jsonl": "c94ca80bdffdfecf6dc0b2ba4c88a8298c26340ea93b49c471a2761e08f94e99"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "observations": [
+    {
+      "uri": "bolt://localhost?x=y",
+      "parsed": {
+        "scheme": "bolt",
+        "host": "localhost",
+        "port": 7687,
+        "hostAndPort": "localhost:7687",
+        "query": {
+          "x": "y"
+        }
+      },
+      "error": {
+        "name": "Error",
+        "message": "Parameters are not supported with none routed scheme. Given URL: 'bolt://localhost?x=y'"
+      }
+    },
+    {
+      "uri": "neo4j://localhost?x=y",
+      "parsed": {
+        "scheme": "neo4j",
+        "host": "localhost",
+        "port": 7687,
+        "hostAndPort": "localhost:7687",
+        "query": {
+          "x": "y"
+        }
+      },
+      "result": "created"
+    },
+    {
+      "uri": "neo4j://localhost?x=a%20b&z=a+b",
+      "parsed": {
+        "scheme": "neo4j",
+        "host": "localhost",
+        "port": 7687,
+        "hostAndPort": "localhost:7687",
+        "query": {
+          "x": "a%20b",
+          "z": "a+b"
+        }
+      },
+      "result": "created"
+    },
+    {
+      "uri": "neo4j://localhost?x",
+      "error": {
+        "name": "Error",
+        "message": "Invalid parameters: 'x' in URL 'neo4j://localhost?x'."
+      }
+    },
+    {
+      "uri": "neo4j://localhost?x=",
+      "error": {
+        "name": "Error",
+        "message": "Illegal empty value in URL query 'neo4j://localhost?x='"
+      }
+    },
+    {
+      "uri": "neo4j://localhost?=y",
+      "error": {
+        "name": "Error",
+        "message": "Illegal empty key in URL query 'neo4j://localhost?=y'"
+      }
+    },
+    {
+      "uri": "neo4j://localhost?x=y&x=z",
+      "error": {
+        "name": "Error",
+        "message": "Duplicated query parameters with key 'x' in URL 'neo4j://localhost?x=y&x=z'"
+      }
+    },
+    {
+      "uri": "neo4j://localhost?x=y=z",
+      "error": {
+        "name": "Error",
+        "message": "Invalid parameters: 'x,y,z' in URL 'neo4j://localhost?x=y=z'."
+      }
+    }
+  ]
+}

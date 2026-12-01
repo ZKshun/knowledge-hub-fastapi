@@ -74,3 +74,11 @@
 ### D041 · 2026-12-01 · 固定 v4 的触发与失败边界
 
 这是按 D038 执行的源码澄清，不是新增业务决策。固定 v4 `3199525bd11e7ea78de1c20217bb0b2ebab44420` 只在 PUT publish 和 DELETE 后调用双管线；create、upload、PATCH（含归档）不投递，无搜索查询 API/自动重建。旧路线图“新增更新索引、归档清理、失败不伪装成功且可重建”已依源纠正。Search 写错误外抛，普通删除错误吞掉；异常 message 与 SDK 边界须运行采证，不概括为所有错误都吞。Search/Vector 独立可用状态，快照可乱序，无新补偿。既有 v1 恢复保持，新删除 hook 仅放正常 store 成功边界，不在恢复扫描重发。详见 [v4 映射](../versions/v4/source-mapping.md)。
+
+### D042 · 2026-12-01 · 固定 v5 的图谱失败与运行基线
+
+- 按D038查固定v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`：逐块抽取失败被置空继续，逐文档建图错误由batch捕获，删除错误可到consumer；没有自动恢复、任务表、业务重试或整个重建幂等保证。旧路线图“重建与删除幂等、抽取失败可恢复”据源纠正，不是新增用户决定。
+- BUILD_ALL仅是消费者消息类型，PG筛Published/非删除且无order；没有对应HTTP、专用路由或publisher。按ID读取不增Published过滤。源实体按name共享、全局孤儿清理、局部写入及空正文保留按原实现，不借移植改良。
+- 源Neo4j compose为latest，未知历史部署版本。实际原/Python测试必须记录并共用同一固定镜像digest/server版本、独立新卷；不得把当前服务结果声称为原历史环境。Node6.2 driver与Python driver默认/自动提交/重试/Bolt类型先查固定源及实测再适配。
+- KG固定prompt/schema/归一属于pipeline业务，结构化HTTP适配留技术集成层。发送strict schema和本地Zod解析分开；useResponsesApi=false仍须查锁定SDK的模型偏好路由，不能按注释改原行为。只用合成模型，不调用付费API。
+- 以上仍是源推导和待采证方案；详见[v5总映射](../versions/v5/source-mapping.md)，不代表v5已实现/通过。D039继续是唯一授权原缺陷修复。

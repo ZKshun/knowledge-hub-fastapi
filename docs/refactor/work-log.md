@@ -277,3 +277,36 @@ CLI002在最终121生产文件指纹05ac3a2e4f774b2492bf68e4e851945bbda49b7cc82b
 实现准备提交push，PR8保持Closes7；最终Linux CI尚未运行，未合并。仅v5源码预读已完成，无v5分支/Issue/实现。
 
 v4实现9b143d22000c30878d2e4dcaf30d94baf8ce3b16已push，PR8/Issue7已更新。Linux CI46603339675/job142489777798全部success：1897 passed、0 skipped、93.24%、272.47秒；Linux/Python3.12.14，Ruff350/mypy150/uv88、源码和linux_x86_64 wheel构建、真实五服务及清理均通过。这是实际CI日志结果。最后资料包final-002仍1434源文件/152Windowswheel文件，34原许可和源码/RECORD逐字节核验通过，wheel SHAe5598808…与第一次相同，源码包因资料更新hash17a34248…。本次仅补accepted与CI记录，待最终文档head CI后合并并保护用户改动同步main；未提前创建v5。
+
+## 2026-12-01 v4最终CI合并及v5先行映射
+
+v4最终资料4f4808e7d0b091f5230bc38a4969111a59b201b3的CI46604702113/job142494411302全部14步骤success：1897 passed、0 skipped、93.23%、157.00秒；Ruff350/mypy150/uv88、源码/Linux平台wheel、真实服务与清理通过。PR8以Closes7合并，Issue7 closed completed；实际merge/main da60d315e888c7ba800b0b0fda9c9bcc1d051889，远端v4保留4f4808e，两树40b058722065634f0a7154bb137d1cf556d6c90a一致。最终CI日志/摘要保留.local/v4-ci-final*，无生产树变化未重复完整业务套件。
+
+原main先备份四用户文件/patch/study hash，再stash f6b91ca4f461bae94c547ae1604deef9cc2dbcb6、FF到上述main、apply；仅work-log追加冲突按新main全文加原用户六行解决，其他三文件自动恢复。四文件已全部unstaged，仍20增1删，factory/lifespan AST与新main相同，study hash保持，无index/conflict。v4-user-restore-audit.json通过；新旧stash和所有备份保留，不提交用户笔记。
+
+v5严格以git switch -c v5 main从最新已验收main创建，Issue9建立。固定原bb867d5e75d1c62d0d25243dd2f636492663b0fa，正式规格/总表/发布MQ/抽取/图谱映射、契约与计划已写，交叉独立审查中。D042纠正旧路线图自动恢复/幂等泛称；源latest Neo4j须实际digest/version采证，模型仅合成loopback。此时无v5源导出/安装/运行/生产/tests/依赖变更。映射审查提交推送及草稿PR后才允许进入原证据→RED→最小移植。
+
+v5先行映射独立审查完成：A审抽取、B审Graph、C审总表、根审发布MQ；Graph M1补非Date且JS falsy日期→null分支及G03，B限定复核关闭，未关闭C/I/M均0。structured_chat.py文件名统一；18文档203本地链接/3Python fence AST、Git暂存diff检查通过。全部改动为正式文档，无生产/tests/锁变化，v5运行仍未开始。先行映射准备提交推送。
+
+v5映射905be97f45cdc2552dd7c2e55e8b645baf717471已push，PR10草稿Closes#9建立，Issue更新；映射PR CI46607974611已success（不作为v5实现验收）。之后固定源46文件/原锁install17.5s/Nest编译121产物完成，排除DS_Store/env/PDF/volumes。两个新Neo4j同digest d8f4c156…且真实Kernel/APOC2026.08.1；新PG knowledge_hub_legacy_v5和Rabbit legacy-v5/python-v5创建，原HTTP3106尚未启动。Neo4j数据面暂A独占，根只读。
+
+根共享models/config完成，18配置RED后97相关GREEN；依实际Node driver/Bolt证据锁neo4j6.2.0+pytz2026.6，其他包未升级，uv90包。原Nest生命周期002五场真实PG/Mongo/Neo4j+受控ES通过，001仅PYTHONPATH导入失败保留。原three hooks并发init/close且先于Rabbit，Python按此接线；1缺Graph RED后中间4fail/4pass因并行第6参数未落盘，接口齐后31生命周期/旧回归/取消/close-failure GREEN，Ruff通过。版本升0.5.0并更新锁，CI增加固定Neo4j服务及KH_RUN_GRAPH_NEO4J_TESTS=1，尚未运行实现CI。
+
+7新增Zod/Neo4j Node/Python/pytz许可原文和NOTICE归档，全部41 manifest SHA匹配；NOTICES补直接派生归属，不代表最终包已验证。A/B/C scope仍在采证/实现/限定回归，未完成全链路/CLI/完整回归/独审，不标accepted。
+
+
+v5三个scope实现与原证据完成：发布/MQ/reader701/0skip/94.84%，抽取143/96.77%，Graph原80范围与后补EOF84单元；五项生产独审偏差（抽取3、Graph1、KG日志1）按原记录RED→最小修正→限定复核全部关闭。根独审最初漏MQ管理env造成2setup错误，补env仅重跑2通过，另310通过不冒充一次完整312。KG日志根68独立复核通过；配置/生命周期独审通过。
+
+原v5 HTTP3106已启动，完整14steps/20msgs/5chat归档，Python2项E2E通过；后补消息type/CLI IDs严格断言。CLI001业务图已成功却因Windows GBK日志被UTF8等待器误读超时，仅harness指定UTF8后002通过。有效.local/v5-cli-20261201_090926_193d87实测19HTTP/23msg/七admin/六存储/3embedding+5chat/37byte对象，130文件三时刻-current digest96e6345508d61ff53983e089c93a1e2877d9fe8140104e6c44d354725811c8f3一致；正常关闭exit3，自有4PID/3端口已结束。独立证据复核PASS，首失败证据/DB保留仅清自有索引。
+
+公开准备独审41许可/Node三包同LICENSE/90包仅Neo4j+pytz新增/CI隔离7开关通过；两份已绑定recipe CRLF用精确属性保护，原bytes不改。Ruff396/mypy163/锁check及安装0.5.0通过。根完整v5-full-001正在运行，已有失败待完整trace，不标accepted；后续源码包/Windows wheel、最终资料与exact-head Linux CI后才能PR10合并并进入v6。
+
+
+完整v5-full-001结束2400passed/1failed/0skip/93.14%/743.83秒。唯一request-eof收到502；同授权环境查明Windows urllib从系统代理注册表取值（proxy环境键为空），HTTPX选AsyncHTTPProxy；仅NO_PROXY=127.0.0.1,localhost后直连同用例pass，普通沙箱与固定原Node前后均原Connection error。没有生产或golden变更；README/CI明确测试环境直连，全套002七真实switch复跑中。根补抽取独立范围测试的首次自动审批超时未执行，正式允许一次重试后启动，没有用户阻塞。
+
+源码包/Windows wheel001构建通过：1560/167文件、121生产Python和41原许可bytes、RECORD完整，.local/dist-v5-001/audit.json。暂存155文件/88证据recipe许可blob完全同bytes，旧v1–v4 fixture未改，无用户资料/运行数据混入；26Markdown252本地链接/3Python围栏通过。Ruff400/mypy163静态通过。当前仅verifying，准备实现push触发Linux CI；不把本地002或CI尚未完成写为通过。v6只读预盘点及独审存.local，两固定树/9新HTTP/审核状态与失败顺序已核，尚无v6分支/Issue/正式代码。
+
+
+v5实现c8fdd1d9fa6504e824529da4c58f56f4141ce795已push，PR10/Issue9更新为verifying并启动CI。根同授权回环直连抽取143项独立通过/9.45秒；完整002 **2401passed/0skip/93.08%/693.72秒**。实现Linux CI46617035705/job142536727883 **success，2401passed/0skip/93.71%/272.90秒**，Ruff400/mypy163/uv90/源码与Linux wheel/六真实服务均通过；原001环境失败保留，不改golden。CLI130当前fingerprint仍与启动/ready/结束一致。
+
+版本标accepted但尚未合并，当前只补最终验收资料，待其exact-head CI成功后merge PR10并核Issue9/main-v5。原main同步前新备份.local/v5-user-before-sync-files、audit与patch已存，SHA17dc3980753566ebc5186c408eb8a2407eed733cfd5f050af236d1662a78c943，尚未stash/FF，20+/1-、两Python AST及study hash全保持。旧stash及备份不删。然后从新已验收main进入v6持续执行。

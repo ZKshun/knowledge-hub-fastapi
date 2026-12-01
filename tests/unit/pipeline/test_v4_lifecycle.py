@@ -127,7 +127,12 @@ async def test_original_two_index_hooks_run_concurrently_and_close_before_rabbit
         for name in ("vector", "search"):
             assert events.index(f"{name}.initialize.start") < events.index("vector.initialize.end")
             assert events.index(f"{name}.initialize.start") < events.index("search.initialize.end")
-        assert events[:2] == ["register:kh.rag.reindex.queue", "register:kh.search.index.queue"]
+        # The two v4 index hooks remain concurrent; current v5 also registers KG.
+        assert events[:3] == [
+            "register:kh.rag.reindex.queue",
+            "register:kh.search.index.queue",
+            "register:kh.kg.graph.queue",
+        ]
         assert events.index("rabbit.initialize") < events.index("vector.initialize.start")
     for name in ("vector", "search"):
         assert events.index(f"{name}.close.end") < events.index("rabbit.close")

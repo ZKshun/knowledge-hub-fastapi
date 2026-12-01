@@ -17,6 +17,7 @@ from knowledge_hub.workers.document_pipeline.publisher import DocumentPipelinePu
 from tests.integration.pipeline.test_publish_http import publish_app
 from tests.support.storage import Databases
 from tests.support.v4_publish_evidence import ARCHIVE, ROOT
+from tests.support.v5_publish import assert_kg_and_prior_messages
 
 SOURCE = json.loads((ARCHIVE / "http.json").read_bytes())
 JSON_OPTIONS = json_util.JSONOptions(
@@ -129,6 +130,7 @@ async def test_original_v4_http_storage_and_message_snapshot(case, storage: Data
     if "updatedAt" in expected_response:
         expected_response["updatedAt"] = actual_response["updatedAt"]
     assert actual_response == expected_response
+    calls = assert_kg_and_prior_messages(calls)
     assert len(calls) == len(case["messages"])
     for actual, expected in zip(calls, case["messages"], strict=True):
         assert actual[:2] == (expected["exchange"], expected["routingKey"])
