@@ -305,3 +305,8 @@ v5三个scope实现与原证据完成：发布/MQ/reader701/0skip/94.84%，抽�
 完整v5-full-001结束2400passed/1failed/0skip/93.14%/743.83秒。唯一request-eof收到502；同授权环境查明Windows urllib从系统代理注册表取值（proxy环境键为空），HTTPX选AsyncHTTPProxy；仅NO_PROXY=127.0.0.1,localhost后直连同用例pass，普通沙箱与固定原Node前后均原Connection error。没有生产或golden变更；README/CI明确测试环境直连，全套002七真实switch复跑中。根补抽取独立范围测试的首次自动审批超时未执行，正式允许一次重试后启动，没有用户阻塞。
 
 源码包/Windows wheel001构建通过：1560/167文件、121生产Python和41原许可bytes、RECORD完整，.local/dist-v5-001/audit.json。暂存155文件/88证据recipe许可blob完全同bytes，旧v1–v4 fixture未改，无用户资料/运行数据混入；26Markdown252本地链接/3Python围栏通过。Ruff400/mypy163静态通过。当前仅verifying，准备实现push触发Linux CI；不把本地002或CI尚未完成写为通过。v6只读预盘点及独审存.local，两固定树/9新HTTP/审核状态与失败顺序已核，尚无v6分支/Issue/正式代码。
+
+
+v5实现c8fdd1d9fa6504e824529da4c58f56f4141ce795已push，PR10/Issue9更新为verifying并启动CI。根同授权回环直连抽取143项独立通过/9.45秒；完整002 **2401passed/0skip/93.08%/693.72秒**。实现Linux CI46617035705/job142536727883 **success，2401passed/0skip/93.71%/272.90秒**，Ruff400/mypy163/uv90/源码与Linux wheel/六真实服务均通过；原001环境失败保留，不改golden。CLI130当前fingerprint仍与启动/ready/结束一致。
+
+版本标accepted但尚未合并，当前只补最终验收资料，待其exact-head CI成功后merge PR10并核Issue9/main-v5。原main同步前新备份.local/v5-user-before-sync-files、audit与patch已存，SHA17dc3980753566ebc5186c408eb8a2407eed733cfd5f050af236d1662a78c943，尚未stash/FF，20+/1-、两Python AST及study hash全保持。旧stash及备份不删。然后从新已验收main进入v6持续执行。

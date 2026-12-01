@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v4 已合并 main，v5 实体关系抽取、KG消息与Neo4j正在最终验证**。[PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)关联Issue9，先行映射提交905be97后才实施；分层原版差分及独立审查已完成，完整真实链路已重放，正式CLI和全套/CI验收结果见[v5验收](docs/versions/v5/acceptance.md)。本版尚未合并。学习入口为[v5讲义](docs/versions/v5/implementation-flow-report.md)、[规格](docs/versions/v5/spec.md)和[CLI记录](docs/versions/v5/cli-verification.md)。前版[v4最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113)为1897项/0跳过/93.23%，不作为v5验收结果；下文旧版数值保留为历史记录。
+2026-12-01：**v4 已合并 main，v5 实体关系抽取、KG消息与Neo4j已通过实现验收**。[PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)关联Issue9，先行映射提交905be97后才实施；本地2401项/93.08%、实现Linux2401项/93.71%均0跳过，原版差分、CLI及独审通过；最终资料CI与PR合并待完成，见[v5验收](docs/versions/v5/acceptance.md)。本版尚未合并。学习入口为[v5讲义](docs/versions/v5/implementation-flow-report.md)、[规格](docs/versions/v5/spec.md)和[CLI记录](docs/versions/v5/cli-verification.md)。前版[v4最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113)为1897项/0跳过/93.23%，不作为v5验收结果；下文旧版数值保留为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 

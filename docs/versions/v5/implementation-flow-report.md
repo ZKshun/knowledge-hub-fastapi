@@ -2,9 +2,9 @@
 
 本版移植固定 NestJS v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`，Python 比较起点为
 已验收 v4 main `da60d315e888c7ba800b0b0fda9c9bcc1d051889`。**这是移植，不是重写；
-不顺便优化，先映射再写代码，不确定先查固定原版。** 当前状态为 verifying：模块实现与
-局部独立审查已完成，正式 CLI002 已通过且独立审计完成；整版全套、包和 Linux CI 的
-最终结果仍待验收，尚未合并。最新门禁见[验收记录](acceptance.md)，启动及运维实测见
+不顺便优化，先映射再写代码，不确定先查固定原版。** 当前状态为 accepted：模块实现与
+局部独立审查已完成，正式 CLI002 已通过且独立审计完成；本地与实现 Linux 全部2401项、源码/平台包均通过；
+最终资料head CI与PR合并仍待完成。最新门禁见[验收记录](acceptance.md)，启动及运维实测见
 [正式 CLI 记录](cli-verification.md)。
 
 ## 一、主要需求闭环：同一篇文档的三种索引
@@ -111,9 +111,9 @@ tests/
 docs/versions/v5/                        + 规格、先行映射、专题实施与本讲义/验收
 ```
 
-编写时，v5证据树共53个文件：extraction 6、graph 18、lifecycle 2、mq 8、orchestrator 5、
-pipeline 3、publish 5、reader 5，另根目录`.gitattributes` 1。这些包括README、manifest、
-字节策略和保留的失败采集诊断，**不是53个测试或53个成功样例**。例如抽取的140场原观测
+编写时，v5证据树共54个文件：extraction 6、graph 18、lifecycle 2、mq 8、orchestrator 5、
+pipeline 4、publish 5、reader 5，另根目录`.gitattributes` 1。这些包括README、manifest、
+字节策略和保留的失败采集诊断，**不是54个测试或54个成功样例**。例如抽取的140场原观测
 放在三份数据文件里，Graph保留首次未正确拦截driver的诊断以区别采集器失败和原行为。
 生产代码不在运行时读取这些fixture，也不依赖Node子进程。
 
@@ -349,7 +349,7 @@ Graph verify失败按原规则关闭该driver并降级，不禁用正常的Searc
 不能把测试ID前缀误当成足够隔离。原compose的latest并不证明历史服务器版本；本轮实际
 记录为Neo4j/APOC 2026.08.1，具体digest见[生命周期依据](lifecycle-evidence.md)。
 
-## 四、总结：实现已经闭环，整版仍在验收
+## 四、总结：实现已验收，PR集成待完成
 
 通过这个例子，可以沿四个不同边界阅读系统：HTTP保存文档状态，Rabbit投递和确认消息，
 reader决定消费时读到什么，Graph在多次自动提交中逐步改变图库。`200`、publisher返回、
@@ -364,9 +364,9 @@ consumer ack、Graph完成日志分别位于不同阶段；任何一个都不能
 | 抽取 | 原140场观测；范围143通过/0跳过/96.77%；三项独审修复后独立4场+hash共5通过 | Windows合成HTTP；不宣称付费provider或所有TLS/DNS行为已验证 |
 | Graph | 原51调用、六Bolt场景及真实图库回放；初次80通过/97.73%；EOF修后84unit通过/97.44%，独立13项复核关闭 | EOF修后限定用合成TCP，未冒称再次执行全部真实图场景 |
 | 配置/生命周期 | 配置97通过，装配和旧生命周期31通过；五场原Nest启动/销毁trace，独立审查关闭 | 不是整版并发交错穷尽证明 |
-| 完整管线 | 原14步骤/20消息/5次Chat归档；Python E2E两项通过，15.64秒 | 此后加强body.type严格对照，最终全套将覆盖该新增断言 |
+| 完整管线 | 原14步骤/20消息/5次Chat归档；Python E2E两项通过，15.64秒 | 此后加强body.type严格对照，本地与Linux完整2401项已覆盖新增断言 |
 | 正式CLI002 | 已通过：19业务HTTP、23消息、5次Chat、3次Embedding、七项运维调用及六存储验证 | 独立审计通过，见CLI记录，不把CLI成功等同CI成功 |
-| 整版门禁 | 当前处于verifying，局部scope独审无未关闭C/I/M | 完整001为2400通过/1测试代理失败/93.14%；回环直连002复跑中，源码与Windows包001通过，LinuxCI未验收，尚未合并 |
+| 整版门禁 | 本地2401/93.08%及实现Linux2401/93.71%，均0skip；独审无未关闭C/I/M | 001系统代理失败经测试环境直连修正，002及实现CI通过；源码/Windows/Linux包通过，最终资料CI及PR合并尚未完成 |
 
 [Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)与
 [PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)关联本版；先行映射提交为
