@@ -310,3 +310,13 @@ v5三个scope实现与原证据完成：发布/MQ/reader701/0skip/94.84%，抽�
 v5实现c8fdd1d9fa6504e824529da4c58f56f4141ce795已push，PR10/Issue9更新为verifying并启动CI。根同授权回环直连抽取143项独立通过/9.45秒；完整002 **2401passed/0skip/93.08%/693.72秒**。实现Linux CI46617035705/job142536727883 **success，2401passed/0skip/93.71%/272.90秒**，Ruff400/mypy163/uv90/源码与Linux wheel/六真实服务均通过；原001环境失败保留，不改golden。CLI130当前fingerprint仍与启动/ready/结束一致。
 
 版本标accepted但尚未合并，当前只补最终验收资料，待其exact-head CI成功后merge PR10并核Issue9/main-v5。原main同步前新备份.local/v5-user-before-sync-files、audit与patch已存，SHA17dc3980753566ebc5186c408eb8a2407eed733cfd5f050af236d1662a78c943，尚未stash/FF，20+/1-、两Python AST及study hash全保持。旧stash及备份不删。然后从新已验收main进入v6持续执行。
+
+## 2026-12-01 v5最终CI/合并与v6正式映射
+
+最终文档独审C0/I0/M0；18495eda7ff7075602504dbdd729f9201bf8b675已push，其Linux CI46619240043/job142544301389全部15步骤success：2401passed、0skip、93.71%、306.85秒。原源码包最终1560文件/121生产PY/41许可，Windows wheel167文件与实现相同；exact-head源码SHA6e38ab694980f775da5963c9357091ce16592774984cfe9b49bb12be566db323，wheelSHAe5b9da253f42191150530d5739673555dc72620c4d8711f0e37fa2825ba5a454，审计保留.local/dist-v5-exact-head/audit.json。
+
+PR10通过merge合入main97f4d5807c079c1028277f40914a3c4738c011ca，Issue9 closed/completed，main/v5树均92bc74e655a92bdeeed1a7a463ffaa7c7e5b2af3，两个远端均核。原main先保存4完整文件/patch/audit，stash1e001e55ed140464dd426f566148ccbcdad00055后FF；仅work-log追加段冲突，核旧用户内容=旧main+6原行后按新main+原6行恢复。最终4文件仍20+/1-且未暂存，两Python AST等于新main，study两hash不变，所有新旧stash/备份保留。PR/Issue已补最终CI与恢复事实。
+
+v6以git switch -c v6 main从此已验收main创建，Issue11建立。源95917a30f695cb8df97e1f7f0060aeba033b50ab，两最终树14路径/9新HTTP/审核表与两索引；package/锁/Compose/pipeline/MQ不变。三专题由A/B/C从只读草案转正式映射，根补规格/总表/契约/计划/D043及导航；按既有架构采用modules/reviews。此时所有v6 R/源导出构建/生产/tests均未开始，先独审/文档检查/映射commit push/关联草稿PR，再原证据→RED→移植；无待用户决策事项。
+
+v6 mapping独审已收口：A审C文档流程、B审A审核持久化、C审根聚合、根审B HTTP，未关闭C/I/M均0；计划正式CLI写成无__main__的包入口M1，改为现有knowledge_hub.main后限定复核关闭。共享接口按reviews模块/三个documents元数据端口统一，metadata-only保留journal且PG后读raw正文、新hook不进入恢复；各专题hash原字节核验，根19文档222links/0坏链接/12源hash通过。当前Git仅19份文档，v6原导出仍不存在；准备先行映射commit push，再采证与实现。

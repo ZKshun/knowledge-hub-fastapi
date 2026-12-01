@@ -1,6 +1,21 @@
 # 当前重构状态
 
-## 2026-12-01 v5 最终验证（当前，优先于下方历史）
+## 2026-12-01 v6 先行映射（当前，优先于下方历史）
+
+**当前：v5 merged；v6 planned，正式映射独审已通过，准备提交推送；尚未开始实现。** 活动隔离工作树 `../knowledge-hub-fastapi-port`、分支v6，严格从最新已验收main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建。[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)已建；映射提交push后建立草稿PR，关联Closes #11。
+
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 已授权持续自主完成v1–v21及逐版Issue/PR/验收合并/推送，不在小阶段停下征询。D039仅授权已确认PDF共享跨页图片挂起修复。
+- 固定源v6=`95917a30f695cb8df97e1f7f0060aeba033b50ab`；[规格](../versions/v6/spec.md)、[总映射](../versions/v6/source-mapping.md)、[HTTP/DTO](../versions/v6/http-dto-mapping.md)、[审核持久化](../versions/v6/review-persistence-mapping.md)、[文档流程](../versions/v6/document-flow-mapping.md)、[契约](../contracts/v6.md)、[计划](../superpowers/plans/2026-12-01-v6.md)。14路径/9新HTTP/审核表与两索引；包锁、Compose、pipeline/MQ不变。S/D已读，v6源导出/构建/运行probe/生产与测试均未开始。
+- v6严格保留默认开审、Archived仍可直发、Pending仅禁title/content、审核先保存结果后改文档、items-first/lazy COUNT、先消息后删除等原分支。新审核路径无锁/事务/唯一pending/补偿，旧v1 CRUD恢复保留且不重发消息；D043记录范围澄清。
+- v5 [PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)已合并，Issue9 closed/completed。最终head/v5=`18495eda7ff7075602504dbdd729f9201bf8b675`，[最终CI46619240043](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043)/job142544301389 success：**2401 passed/0skip/93.71%/306.85秒**，15步骤全部成功；main merge=`97f4d5807c079c1028277f40914a3c4738c011ca`，main/v5同树`92bc74e655a92bdeeed1a7a463ffaa7c7e5b2af3`，远端均核对。
+- 原Python main已FF，四用户文件恢复为未暂存：status3+/1-、work-log6+、factory5+、lifespan6+；两Python AST等于新main，study两hash不变，无暂存/冲突。新stash`1e001e55ed140464dd426f566148ccbcdad00055`及旧stash/patch均保留；v5 patch SHA`17dc3980753566ebc5186c408eb8a2407eed733cfd5f050af236d1662a78c943`，审计`.local/v5-user-restore-audit.json`。不得提交或清理用户资料/备份。
+- 映射所有权：A=review-persistence，B=http-dto，C=document-flow，root=spec/source-map/contract/plan/状态与v5集成记录。实施分工见计划，开始前再明确共享接口；不能并写。新审核模块按已接受architecture放`modules/reviews`。
+- 专用PG55432/Mongo57017/RustFS59000/Rabbit55672-admin55673/ES59200-59201/Neo4j57687-57688保留；原HTTP3102–3106、embedding58103/chat58104沿前版资源记录。Neo4j固定digest/server2026.08.1，不推断原历史部署。v5正式CLI四PID已停，旧共享服务仍运行；图写入须独占。不碰其他项目或原volumes。
+- v5全部已验收证据见[验收](../versions/v5/acceptance.md)；不重复业务验证。测试执行需`NO_PROXY=127.0.0.1,localhost`绕过Windows系统代理，仅测试环境，不改生产网络。
+- 三专题及聚合映射独审C0/I0/M0；计划CLI模块名M1已改为既有knowledge_hub.main并限定复核关闭。19文档/222本地链接/0坏链接，根12源hash及各专题源/依赖hash通过；全部Git差异仅文档，无v6导出或生产/tests。报告保留.local/v6-*-mapping-review.md及v6-mapping-doc-audit-002.json。
+- **下一步：提交push先行映射并建草稿PR；再导出固定原v6、隔离构建/采证→RED→最小移植。** 无待用户决定事项；本版验收合并后从新main继续v7，直至v21。
+
+## 2026-12-01 v5 最终验证（历史现场，集成结果以上节为准）
 
 **当前：v4 merged；v5 accepted，实现与本地/Linux完整门禁通过，最终资料CI及PR集成待完成，先行映射905be97已提交push后才开始原采证/代码。** 活动工作树 `../knowledge-hub-fastapi-port`、分支v5；严格从最新已验收main `da60d315e888c7ba800b0b0fda9c9bcc1d051889` 创建。[Issue9](https://github.com/ZKshun/knowledge-hub-fastapi/issues/9)、[草稿PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)，关联Closes #9。mapping exact head=`905be97f45cdc2552dd7c2e55e8b645baf717471`，实现c8fdd1d9fa6504e824529da4c58f56f4141ce795已push，Linux实现CI46617035705/job142536727883已success；实际head以Git为准，不把映射SHA当实现指纹。
 

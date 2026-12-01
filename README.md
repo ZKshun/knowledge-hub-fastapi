@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v4 已合并 main，v5 实体关系抽取、KG消息与Neo4j已通过实现验收**。[PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)关联Issue9，先行映射提交905be97后才实施；本地2401项/93.08%、实现Linux2401项/93.71%均0跳过，原版差分、CLI及独审通过；最终资料CI与PR合并待完成，见[v5验收](docs/versions/v5/acceptance.md)。本版尚未合并。学习入口为[v5讲义](docs/versions/v5/implementation-flow-report.md)、[规格](docs/versions/v5/spec.md)和[CLI记录](docs/versions/v5/cli-verification.md)。前版[v4最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113)为1897项/0跳过/93.23%，不作为v5验收结果；下文旧版数值保留为历史记录。
+2026-12-01：**v5 已验收并通过 PR10 合并 main，v6 文档状态与审核进入先行映射**。v5 [最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043) 2401项/0跳过/93.71%，本地2401项/93.08%，原版差分、正式CLI与独审通过；main=`97f4d58`，保留v5=`18495ed`，两者文件树一致。[v5验收](docs/versions/v5/acceptance.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[CLI记录](docs/versions/v5/cli-verification.md)。v6从该main创建并关联[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)，仅有[规格与映射](docs/versions/v6/spec.md)，尚未实施或运行验证；当前步骤见[状态](docs/refactor/status.md)。下文旧版数值保留为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -80,6 +80,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
+| v6 文档状态与发布审核（映射阶段） | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证

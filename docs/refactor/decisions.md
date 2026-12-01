@@ -82,3 +82,10 @@
 - 源Neo4j compose为latest，未知历史部署版本。实际原/Python测试必须记录并共用同一固定镜像digest/server版本、独立新卷；不得把当前服务结果声称为原历史环境。Node6.2 driver与Python driver默认/自动提交/重试/Bolt类型先查固定源及实测再适配。
 - KG固定prompt/schema/归一属于pipeline业务，结构化HTTP适配留技术集成层。发送strict schema和本地Zod解析分开；useResponsesApi=false仍须查锁定SDK的模型偏好路由，不能按注释改原行为。只用合成模型，不调用付费API。
 - 以上仍是源推导和待采证方案；详见[v5总映射](../versions/v5/source-mapping.md)，不代表v5已实现/通过。D039继续是唯一授权原缺陷修复。
+
+### D043 · 2026-12-01 · 固定 v6 的审核与状态边界
+
+- 按D038核固定v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`：PendingReview仅禁止title/content，Archived实际可改正文且开审publish仍直发；旧路线“待审不可编辑”据源收窄。`DOCUMENT_REQUIRE_APPROVAL`缺省true，只有精确字符串false关闭；不补认证或修绕过。
+- 审核表只有普通索引/部分非唯一索引，没有外键、pending唯一约束、整体事务/锁、补偿或恢复任务。提审save review后save document；批准/驳回save结果后再查改文档，原部分失败及竞态保持。新审核不能复用含CRUD锁/正文读取/pending的详情方法。
+- v6明确改变旧入口触发：免审Published创建/正文PATCH可INDEX，已发布提审/归档/草稿可DELETE，仅Published软删在写库前DELETE。v1已接受journal/CAS/恢复保留，必要前置检查/本次hook不能进入恢复扫描；metadata-only PATCH保留PG提交后读取正文的顺序，不能以旧预读遮住原后置读取失败。
+- 以上是固定源澄清与实施映射，不是新用户业务决定或v6已运行声明。独立审核模块遵循既有architecture的`modules/reviews`边界；详见[v6映射](../versions/v6/source-mapping.md)。D039仍是唯一新授权原缺陷修复。
