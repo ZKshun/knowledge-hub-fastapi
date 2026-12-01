@@ -1,0 +1,24 @@
+{
+  "source_sha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "kind": "observed-original-service-interleaving",
+  "environment": {
+    "TZ": "UTC"
+  },
+  "database": "knowledge_hub_legacy_v3",
+  "recipes": {
+    "scripts/legacy_v3/publish_race.cjs": "d7651042bd3d7dfecfc665f1d96bc3dd4fcebc40ec6c85557628c0a3e12bba3d",
+    "scripts/legacy_v3/publish_race_capture.py": "8ffb5393b4479f7bcf2babe679ee931c74a38303d49ab7f5a90a0f8c6a551d44",
+    "scripts/legacy_v3/publish_capture.py": "b5ab44ff6c1452ae99663b1634752fc7e578d6cc660fa8bb8129f2fd8c6c0426",
+    "tests/support/v3_publish_evidence.py": "0793412a48613062248035e24e2a0e817eb64af7c6ba10d378212e54c82281f8"
+  },
+  "files": {
+    "delete.json": "51c7d2fb517d4d6b04cf8577735db233751bd509caa2a183696a0c5e44fd29ff",
+    "delete.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "delete.stdout.bin": "56de0a17db98583df17fa74592fd9ef3e5af9346ec3b836d23c7413f2e03a31c",
+    "patch.json": "2fe9a73a382d4dcf48fc8afc6c4e225722a56f6148ed28207e050645fcdc1073",
+    "patch.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch.stdout.bin": "130878420d323e9daa4cac1b078da59a425b0bd1cc3cf2e26c8d798711fd549f",
+    "source-build.json": "1603eb24e44cdf47492e6e065fc27cb577278c9c43a6786686a13f4228487112",
+    "source.json": "752bf4b3f84ec89fde4159838c87f05045b7c2892cc348af54dfc884643f38ac"
+  }
+}

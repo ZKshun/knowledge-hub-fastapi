@@ -5,10 +5,15 @@
 - **移植不是重写；不顺便优化；先映射再代码；不确定先查原项目。** 用户授权持续自主完成v1–v21，逐版Issue/关联PR/验收后合并推送，不需逐任务确认。
 - v2已通过[PR4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)合并，Issue3关闭。main/原本地main=`4470019085ff7a713eb7d89c6b75994b6db0c7a2`，远端v2=`270a873cdd3ec675e9498e570684b3150698e3e2`，tree相同`43e2c57f`。[最终CI46573837512](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46573837512)success：1006 passed/0skip/92.82%/117.74秒，静态/锁/源码及平台包构建通过。
 - 原main四文件用户改动已恢复为未暂存，仍20增/1删；factory/lifespan AST与已验收main相同，所有用户注释及study两文件hash保持。保留stash `b68897ea11a0f6fcf75c3191553393a952050f46`、更早`f92360867c196198428d45e499b33a0a7ca8699c`及port/.local两个同步前patch；不要清除。恢复冲突仅保留双方日志与注释，不撤回新上传代码。
-- 活动worktree仍`../knowledge-hub-fastapi-port`，当前**v3**从上述已验收main新建。[Issue5](https://github.com/ZKshun/knowledge-hub-fastapi/issues/5)，PR尚未建立。固定源v3=`96707be645ed649dbf306b2c8585016dbb4f7ebc`。当前mapping、无v3生产实现/运行证据；[规格](../versions/v3/spec.md)、[总映射](../versions/v3/source-mapping.md)、[契约](../contracts/v3.md)、[计划](../superpowers/plans/2026-12-01-v3.md)。
+- 活动worktree仍`../knowledge-hub-fastapi-port`，当前**v3 verifying**从上述已验收main新建。[Issue5](https://github.com/ZKshun/knowledge-hub-fastapi/issues/5)、[草稿PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6)。固定源v3=`96707be645ed649dbf306b2c8585016dbb4f7ebc`。映射先行提交/push=`cf7b5bf`，本次提交包含生产实现/证据与本地验收资料，实际head以Git和PR核对；[规格](../versions/v3/spec.md)、[总映射](../versions/v3/source-mapping.md)、[契约](../contracts/v3.md)、[计划](../superpowers/plans/2026-12-01-v3.md)。
 - 已核源码：新增PUT publish、同进程Rabbit消费、UTF16分块、Embedding、ES kh_chunk；没有Outbox/独立Worker/DLQ/任务表。D040已按用户D038纠正旧规划，保留已验收v1恢复，不把它套入源v3发布顺序。
-- 原v2 HTTP3102/3103和专用PG55432/Mongo57017/RustFS59000保留；两个已完成的诊断容器kh-pdf-ci-probe/kh-xlsx-ci-probe已停止，证据/镜像保留。不得操作其他项目容器。v3新增MQ/ES/模型HTTP设施尚未启动。
-- 下一步：完成三份详细映射并提交/push，建立Closes #5草稿PR；再固定导出/构建原v3及独立服务，先取真实证据再按任务实现。模型只用本地受控HTTP，不调用收费远程服务。
+- 原v2 HTTP3102/3103和专用PG55432/Mongo57017/RustFS59000保留；两个已完成的诊断容器kh-pdf-ci-probe/kh-xlsx-ci-probe已停止，证据/镜像保留。不得操作其他项目容器。新增Compose `kh-fastapi-v3-pipeline-test`：RabbitMQ55672/admin55673，原ES59200/PythonES59201，均独立新卷；原v3 HTTP3104 NodePID69392（launcher65168），专用DB knowledge_hub_legacy_v3/vhost legacy-v3，合成embedding58103/PID31108，ES4维。明确只用合成凭据/数据，不调用收费模型。
+- 原v3固定导出/原锁安装/编译已完成（Node22.23.2/pnpm12.5.1；副本三个无关安装脚本显式false）。`.local/v3-source-build-manifest.json`绑定44源/109编译文件；archive有CRLF转换，采证同时保留Git blob LF与实际导出hash。原32发布HTTP/33reader/101分块/26Embedding/27编排及ES真实/受控证据已保存或正在归档，不以局部通过等同整版验收。
+- 分块102项/98.48%通过，独立400混合UTF16无差异；编排27原trace、应用生命周期11项定向通过。MQ已实现并由根独立复跑真实broker等76项通过；Embedding审查I4/M2及env/timeout已修复，原26字节不变、新27原HTTP补证，独立147项/0skip及原10缺陷探针通过，实施者scope覆盖88.32%。TypeORM并发save回写旧快照已按原补证保留；原32发布HTTP/33reader、2并发交错、10rawID、17BSON已有回放。
+- 新审查已关闭：ES原body idle timeout/错误类别和连接上限256由第三代理独立复跑29 passed/0skip/10.35秒；BSON Code对象判别及扩展日期局部codec修复由根独立91 passed/0skip/15秒，原CRUD codec未变。新增原证据均先于修复归档，未关闭C/I/M均0。这些是Python移植偏差修正，不是新增原版缺陷修复。
+- 旧v1/v2全回归1006 passed/0skip/219.97秒；新完整原版12步骤/5消息已归档，Python真实PG/Mongo/Rabbit/受控Embedding/ES逐步重放1passed/4.73秒。正式CLI新隔离资源完成12步/5消息/20业务HTTP、上传37bytes对象及删除后留存、7运维CLI/资源关闭；116生产/配置文件指纹启动至结束一致，见v3/cli-verification。完整套件001因单元/E2E测试同名收集失败，只重命名E2E为test_v3_pipeline_e2e.py；002完整1516 passed/0skip/92.16%/505.60秒已通过，尚无v3实现云端CI。
+- 合成Embedding58103已换为新PID45832，支持仅测试使用的固定400 marker；原服务和其他容器保留。34项第三方许可/元数据/NOTICE已归档并校验hash，final-002源包1299文件/Windows wheel147文件、两包34份许可逐字节一致，RECORD/生产源码/重命名E2E均核验；后加验证表属于文档变化。全仓Ruff310格式/check、strict mypy140通过。公开文档/包独立审计完成，5份旧映射状态/签名/锁规则已修正；119本地链接与README无网络配置装配通过。
+- 下一步：提交push v3并核验CI后merge PR6，本地全套及公开资料门禁已通过。再保留用户改动同步main、从更新main开v4；不要提前开v4或中断询问是否继续。v4仅只读盘点在.local/v4-source-inventory.md（固定3199525），尚未开分支/写代码。所有权以`.superpowers/sdd/2026-12-01-v3/progress.md`最新段为准。
 
 ## 2026-12-01 接续状态（优先于下方历史记录）
 

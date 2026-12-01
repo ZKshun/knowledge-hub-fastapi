@@ -1,0 +1,22 @@
+[
+  {
+    "recover": true,
+    "attempts": [
+      10,
+      5031
+    ],
+    "initialized": true,
+    "elapsedMs": 5065,
+    "closeUnconfirmed": false
+  },
+  {
+    "recover": false,
+    "attempts": [
+      4,
+      5020
+    ],
+    "initialized": false,
+    "elapsedMs": 5408,
+    "errorName": "Error"
+  }
+]

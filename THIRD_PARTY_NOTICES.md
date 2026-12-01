@@ -9,8 +9,8 @@ All parser paths below are relative to
 `src/knowledge_hub/modules/ingestion/parsers/`. Source versions are pinned by the
 original v2 lockfile and the migration evidence. Complete notices are retained in
 [`licenses/third-party/`](licenses/third-party/); its manifest records their origin,
-extraction, and SHA-256. No upstream package had a separate NOTICE file at its
-package root for the two Apache-licensed dependencies listed here.
+extraction, and SHA-256. The two Apache-licensed v2 parser packages had no separate
+NOTICE at their package roots. The v3 Elastic transport NOTICE is retained below.
 
 | Upstream | Adapted portions | Copyright / license |
 | --- | --- | --- |
@@ -43,3 +43,32 @@ The implementation uses independently installed Python dependencies listed in
 and bundled native-component notices remain applicable and are supplied by their
 distributions. This repository does not relicense those distributions or bundle
 the original Node runtime as an application dependency.
+
+## v3 publishing and indexing compatibility
+
+The paths in this table are relative to `src/knowledge_hub/`. Source Node versions
+are fixed by the original v3 lockfile; Python versions are fixed by `uv.lock`.
+
+| Upstream | Adapted portions | Copyright / license |
+| --- | --- | --- |
+| @langchain/textsplitters 1.0.1 | `modules/pipeline/chunking.py`: recursive Markdown splitting, merge and UTF-16 boundary rules | [Original MIT notice](licenses/third-party/langchain-textsplitters-MIT.txt) |
+| @langchain/core 1.2.5 and @langchain/openai 1.5.6 | `integrations/llm/`: batching, error classification, retries and embedding result conversion | [Core MIT notice](licenses/third-party/langchain-core-1.2.5.txt), [OpenAI adapter MIT notice](licenses/third-party/langchain-openai-1.5.6.txt) |
+| OpenAI Node SDK 6.49.0 | `integrations/llm/`: request encoding, response parsing, timeout and SDK error compatibility | [Apache-2.0](licenses/third-party/openai-node-6.49.0.txt) |
+| @elastic/transport 8.10.2 | `integrations/elasticsearch/client.py`: original HTTP retry, timeout and serialization rules | [Apache-2.0](licenses/third-party/elastic-transport-8.10.2.txt), [original NOTICE](licenses/third-party/elastic-transport-8.10.2-NOTICE.txt) |
+| elastic-transport-python 8.17.1 | `integrations/elasticsearch/http_node.py`: adapted aiohttp request, TLS, logging and connection-error scaffolding, with original Node timeout phases | [Apache-2.0](licenses/third-party/elastic-transport-python-8.17.1.txt), [original NOTICE](licenses/third-party/elastic-transport-python-8.17.1-NOTICE.txt) |
+| amqp-connection-manager 5.0.0 | `integrations/rabbitmq/client.py`: connection/channel lifecycle and publication result rules | Jason Walton; upstream declares MIT in [original package metadata](licenses/third-party/amqp-connection-manager-5.0.0-metadata.txt) |
+| amqplib 2.0.1 | `integrations/rabbitmq/connection.py`: heartbeat URL coercion and negotiation | [Original copyright and license notice](licenses/third-party/amqplib-2.0.1.txt), [MIT terms](licenses/third-party/amqplib-2.0.1-MIT.txt) |
+| aio-pika 9.5.5 / aiormq 6.8.1 | `integrations/rabbitmq/connection.py` and `wire.py`: local SDK hooks preserving connection callbacks and internal confirms while matching original wire fields | [aio-pika Apache-2.0](licenses/third-party/aio-pika-9.5.5.txt), [aiormq Apache-2.0](licenses/third-party/aiormq-6.8.1.txt) |
+| TypeORM 0.3.27 | `modules/documents/store.py`: publication-specific save/reload and changed-field semantics | [Original fixed-tag MIT notice](licenses/third-party/typeorm-0.3.27.txt) |
+| pg 8.22.0 | `modules/documents/pipeline_reader.py`: original PostgreSQL parameter preparation | [Original MIT notice](licenses/third-party/pg-8.22.0.txt) |
+| bson 7.3.1 | `modules/documents/publication_content.py`: original BSON-to-JSON publication values | [Apache-2.0](licenses/third-party/bson-7.3.1.txt) |
+
+The fixed amqp-connection-manager npm distribution and its v5.0.0 source tag do
+not contain a separate LICENSE file. Its unmodified package metadata is retained
+as the source of the author and MIT declaration; that file is not represented as
+an upstream license text. The standard MIT terms are reproduced in the linked
+amqplib MIT terms; its copyright line belongs to amqplib, not to
+amqp-connection-manager. No copyright year for amqp-connection-manager has been
+invented. The original TypeORM npm distribution likewise omits LICENSE, so its
+complete notice is copied from the exact 0.3.27 source tag and recorded in the
+manifest.

@@ -7,6 +7,7 @@ from types import MappingProxyType
 from typing import Protocol
 
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.core.json_values import JsonValue as JsonValue
 from knowledge_hub.core.text import JS_WHITESPACE as _JS_WHITESPACE
 from knowledge_hub.modules.documents.errors import InvalidDocumentChange
 
@@ -48,6 +49,16 @@ class Document:
 class DocumentDetail:
     document: Document
     content: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PublishedDocumentDetail:
+    document: Document
+    content: JsonValue
+
+
+class DocumentPipelinePublisher(Protocol):
+    async def after_publish(self, document_id: DocumentId) -> None: ...
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -179,3 +190,7 @@ class DocumentStore(Protocol):
     ) -> DocumentDetail: ...
 
     async def soft_delete(self, document_id: DocumentId) -> None: ...
+
+    async def publish(
+        self, document_id: DocumentId, transform: Callable[[Document], Document]
+    ) -> PublishedDocumentDetail: ...

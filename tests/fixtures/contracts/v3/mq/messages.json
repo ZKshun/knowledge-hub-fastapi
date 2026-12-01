@@ -1,0 +1,597 @@
+{
+  "observations": [
+    {
+      "id": "normal",
+      "bodyHex": "7b227461736b4964223a2273796e746865746963222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b223432222c223432225d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          [
+            "42",
+            "42"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unknown",
+      "bodyHex": "7b2274797065223a226f74686572222c22646f63756d656e74496473223a5b223432225d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "other",
+          [
+            "42"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "missing",
+      "bodyHex": "7b7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "null",
+      "bodyHex": "6e756c6c",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'type')"
+      }
+    },
+    {
+      "id": "false",
+      "bodyHex": "66616c7365",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "true",
+      "bodyHex": "74727565",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "zero",
+      "bodyHex": "30",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "number",
+      "bodyHex": "3432",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "big-number",
+      "bodyHex": "39303037313939323534373430393933",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "string",
+      "bodyHex": "2268656c6c6f22",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "array",
+      "bodyHex": "5b5d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "nonempty-array",
+      "bodyHex": "5b312c2274776f225d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "bodyHex": "",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected end of JSON input"
+      }
+    },
+    {
+      "id": "space",
+      "bodyHex": "2020",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected end of JSON input"
+      }
+    },
+    {
+      "id": "broken",
+      "bodyHex": "7b",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "id": "trailing-comma",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c7d",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "Expected double-quoted property name in JSON at position 21 (line 1 column 22)"
+      }
+    },
+    {
+      "id": "nan",
+      "bodyHex": "4e614e",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "\"NaN\" is not valid JSON"
+      }
+    },
+    {
+      "id": "infinity",
+      "bodyHex": "496e66696e697479",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "\"Infinity\" is not valid JSON"
+      }
+    },
+    {
+      "id": "negative-infinity",
+      "bodyHex": "2d496e66696e697479",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "No number after minus sign in JSON at position 1 (line 1 column 2)"
+      }
+    },
+    {
+      "id": "bom",
+      "bodyHex": "efbbbf7b7d",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token '﻿', \"﻿{}\" is not valid JSON"
+      }
+    },
+    {
+      "id": "duplicate-key",
+      "bodyHex": "7b2274797065223a22626164222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b5d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          []
+        ]
+      ]
+    },
+    {
+      "id": "null-fields",
+      "bodyHex": "7b2274797065223a6e756c6c2c227461736b4964223a6e756c6c2c22646f63756d656e74496473223a6e756c6c7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "string-ids",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a223432227d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          "42"
+        ]
+      ]
+    },
+    {
+      "id": "object-ids",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a7b226c656e677468223a312c2230223a223432227d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          {
+            "0": "42",
+            "length": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "mixed-ids",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b302c34322c66616c73652c747275652c6e756c6c2c7b7d2c5b5d5d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          [
+            0,
+            42,
+            false,
+            true,
+            null,
+            {},
+            []
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "overflow-number",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b31653330392c393030373139393235343734303939332c2d305d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          [
+            {
+              "$js": "Infinity"
+            },
+            9007199254740992,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unicode",
+      "bodyHex": "7b2274797065223a2242595f444f435f494453222c227461736b4964223a22e4b8ade69687f09f9880222c22646f63756d656e74496473223a5b225c7564383030225d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "BY_DOC_IDS",
+          [
+            "\ud800"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "prototype-keys",
+      "bodyHex": "7b225f5f70726f746f5f5f223a7b2274797065223a2242595f444f435f494453227d2c22636f6e7374727563746f72223a317d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          {
+            "$js": "undefined"
+          },
+          {
+            "$js": "undefined"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "replacement-inside-string",
+      "bodyHex": "7b2274797065223a22ffe282222c22646f63756d656e74496473223a5b5d7d",
+      "ok": true,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [
+        [
+          "��",
+          []
+        ]
+      ]
+    },
+    {
+      "id": "replacement-outside-string",
+      "bodyHex": "ff",
+      "ok": false,
+      "registrations": [
+        "kh.rag.reindex.queue"
+      ],
+      "calls": [],
+      "error": {
+        "name": "SyntaxError",
+        "message": "Unexpected token '�', \"�\" is not valid JSON"
+      }
+    }
+  ],
+  "publisher": [
+    {
+      "transportResult": true,
+      "calls": [
+        [
+          "rag.reindex.exchange",
+          "rag.reindex.by_ids",
+          {
+            "taskId": "25141f2d-c5af-48ac-904b-354e6ea257da",
+            "type": "BY_DOC_IDS",
+            "documentIds": [
+              "18446744073709551615"
+            ]
+          }
+        ]
+      ],
+      "result": {
+        "$js": "undefined"
+      }
+    },
+    {
+      "transportResult": false,
+      "calls": [
+        [
+          "rag.reindex.exchange",
+          "rag.reindex.by_ids",
+          {
+            "taskId": "dcfcfbf3-7ba9-495c-bea4-1e0a0a3132f5",
+            "type": "BY_DOC_IDS",
+            "documentIds": [
+              "18446744073709551615"
+            ]
+          }
+        ]
+      ],
+      "result": {
+        "$js": "undefined"
+      }
+    }
+  ],
+  "encoded": [
+    {
+      "value": null,
+      "bodyHex": "6e756c6c"
+    },
+    {
+      "value": false,
+      "bodyHex": "66616c7365"
+    },
+    {
+      "value": true,
+      "bodyHex": "74727565"
+    },
+    {
+      "value": 0,
+      "bodyHex": "30"
+    },
+    {
+      "value": 0,
+      "bodyHex": "30"
+    },
+    {
+      "value": 1,
+      "bodyHex": "31"
+    },
+    {
+      "value": 1e-7,
+      "bodyHex": "31652d37"
+    },
+    {
+      "value": 0.000001,
+      "bodyHex": "302e303030303031"
+    },
+    {
+      "value": 100000000000000000000,
+      "bodyHex": "313030303030303030303030303030303030303030"
+    },
+    {
+      "value": 1e+21,
+      "bodyHex": "31652b3231"
+    },
+    {
+      "value": {
+        "$js": "NaN"
+      },
+      "bodyHex": "6e756c6c"
+    },
+    {
+      "value": {
+        "$js": "Infinity"
+      },
+      "bodyHex": "6e756c6c"
+    },
+    {
+      "value": "中文😀𐏿 ",
+      "bodyHex": "22e4b8ade69687f09f9880f0908fbfe280a822"
+    },
+    {
+      "value": {
+        "2": 3,
+        "10": 2,
+        "b": 1,
+        "a": {
+          "$js": "NaN"
+        }
+      },
+      "bodyHex": "7b2232223a332c223130223a322c2262223a312c2261223a6e756c6c7d"
+    },
+    {
+      "value": [
+        {
+          "$js": "NaN"
+        },
+        0,
+        "text"
+      ],
+      "bodyHex": "5b6e756c6c2c302c2274657874225d"
+    }
+  ]
+}

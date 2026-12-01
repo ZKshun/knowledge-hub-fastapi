@@ -7,6 +7,9 @@ def normalize_document_path(scope: Scope) -> None:
         scope["legacy_original_path"] = path
         normalized = "/documents" + path[len("/documents") :]
         normalized = normalized[:-1] if normalized.endswith("/") else normalized
+        parts = normalized.split("/")
+        if len(parts) == 4 and parts[-1].lower() == "publish":
+            normalized = normalized[: -len(parts[-1])] + "publish"
         scope["path"] = (
             "/documents/upload/parse"
             if normalized.lower() == "/documents/upload/parse"

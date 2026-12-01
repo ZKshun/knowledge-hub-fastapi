@@ -1,0 +1,18 @@
+{
+  "sourceSha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "node": "v22.23.2",
+  "vhost": "mq-probe-original",
+  "sourceExportSha256": "9b433ccd88e440cf54fe632e80e936a8420df9fc1ac627382c5c47c0fb2e4f94",
+  "evidenceSha256": "2b1497d7424ba1bd7aaa7970bed4e8000ec245801f12f2e6a99060c5b9043259",
+  "scripts": [
+    {
+      "file": "mq_broker_capture.cjs",
+      "sha256": "b060a70dddbc5bb1b224ca690219cccb7c9007343f4c726822c4988a19b2ff13"
+    },
+    {
+      "file": "mq_proxy.cjs",
+      "sha256": "fdc0f3953ae44c6f8d7c85307ecffd04de9806cdea0a250ea08970dba76f4f4f"
+    }
+  ],
+  "boundary": "Unmodified original service and real RabbitMQ; loopback proxy only forwards frames, holds confirmations, or disconnects its own connections. AMQP auth frames are not recorded."
+}

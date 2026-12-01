@@ -1,0 +1,255 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "node": "http://127.0.0.1:59200",
+  "documentId": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+  "sourceSha256": "109b43850b501f6dc0de4dd19acd1f1c44b63741852920dec0d0fc319ad5deb8",
+  "inputChunks": [
+    {
+      "chunkId": "b43f7715078d88215695e6178e3c1aeb776ac6ed59950a0abe31b7325cf5046f",
+      "documentId": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+      "documentTitle": "向量原版合成",
+      "content": "原文 0",
+      "chunkIndex": 0,
+      "totalChunks": 2,
+      "heading": null,
+      "docStatus": 1,
+      "embedding": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "chunkId": "4f718d4207d43632dcbd0c1c1578d40400e6526d0e4aa9832143fe102345471e",
+      "documentId": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+      "documentTitle": "向量原版合成",
+      "content": "原文 1",
+      "chunkIndex": 1,
+      "totalChunks": 2,
+      "heading": "标题",
+      "docStatus": 1,
+      "embedding": [
+        0,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "mapping": {
+    "kh_chunk": {
+      "mappings": {
+        "properties": {
+          "author_id": {
+            "type": "keyword"
+          },
+          "category_id": {
+            "type": "keyword"
+          },
+          "chunk_id": {
+            "type": "keyword"
+          },
+          "chunk_index": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "text"
+          },
+          "doc_status": {
+            "type": "integer"
+          },
+          "document_id": {
+            "type": "keyword"
+          },
+          "document_title": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword"
+              }
+            }
+          },
+          "embedding": {
+            "type": "dense_vector",
+            "dims": 4,
+            "index": true,
+            "similarity": "cosine",
+            "index_options": {
+              "type": "int8_hnsw",
+              "m": 16,
+              "ef_construction": 100
+            }
+          },
+          "heading": {
+            "type": "keyword"
+          },
+          "indexed_at": {
+            "type": "date"
+          },
+          "publish_time": {
+            "type": "date"
+          },
+          "team_id": {
+            "type": "keyword"
+          },
+          "total_chunks": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "kh_chunk": {
+      "settings": {
+        "index": {
+          "routing": {
+            "allocation": {
+              "include": {
+                "_tier_preference": "data_content"
+              }
+            }
+          },
+          "refresh_interval": "5s",
+          "number_of_shards": "1",
+          "provided_name": "kh_chunk",
+          "creation_date": "1796099649282",
+          "number_of_replicas": "0",
+          "uuid": "BYNoQYqNQqyy7pp0_dUaIQ",
+          "version": {
+            "created": "8521000"
+          }
+        }
+      }
+    }
+  },
+  "snapshots": [
+    {
+      "label": "before",
+      "error": null,
+      "hits": []
+    },
+    {
+      "label": "indexed",
+      "error": null,
+      "hits": [
+        {
+          "_id": "4f718d4207d43632dcbd0c1c1578d40400e6526d0e4aa9832143fe102345471e",
+          "_source": {
+            "chunk_id": "4f718d4207d43632dcbd0c1c1578d40400e6526d0e4aa9832143fe102345471e",
+            "document_id": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+            "document_title": "向量原版合成",
+            "content": "原文 1",
+            "heading": "标题",
+            "chunk_index": 1,
+            "total_chunks": 2,
+            "category_id": null,
+            "author_id": null,
+            "team_id": null,
+            "doc_status": 1,
+            "publish_time": null,
+            "indexed_at": "2026-12-01T00:00:00.123Z",
+            "embedding": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "_id": "b43f7715078d88215695e6178e3c1aeb776ac6ed59950a0abe31b7325cf5046f",
+          "_source": {
+            "chunk_id": "b43f7715078d88215695e6178e3c1aeb776ac6ed59950a0abe31b7325cf5046f",
+            "document_id": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+            "document_title": "向量原版合成",
+            "content": "原文 0",
+            "heading": null,
+            "chunk_index": 0,
+            "total_chunks": 2,
+            "category_id": null,
+            "author_id": null,
+            "team_id": null,
+            "doc_status": 1,
+            "publish_time": null,
+            "indexed_at": "2026-12-01T00:00:00.123Z",
+            "embedding": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "partial",
+      "error": {
+        "name": "Error",
+        "message": "ES 批量索引部分失败：1 条"
+      },
+      "hits": [
+        {
+          "_id": "4f718d4207d43632dcbd0c1c1578d40400e6526d0e4aa9832143fe102345471e",
+          "_source": {
+            "chunk_id": "4f718d4207d43632dcbd0c1c1578d40400e6526d0e4aa9832143fe102345471e",
+            "document_id": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+            "document_title": "向量原版合成",
+            "content": "原文 1",
+            "heading": "标题",
+            "chunk_index": 1,
+            "total_chunks": 2,
+            "category_id": null,
+            "author_id": null,
+            "team_id": null,
+            "doc_status": 1,
+            "publish_time": null,
+            "indexed_at": "2026-12-01T00:00:00.123Z",
+            "embedding": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "_id": "b43f7715078d88215695e6178e3c1aeb776ac6ed59950a0abe31b7325cf5046f",
+          "_source": {
+            "chunk_id": "b43f7715078d88215695e6178e3c1aeb776ac6ed59950a0abe31b7325cf5046f",
+            "document_id": "v3-vector-probe-7a20b60c-7a2b-4b19-a9e6-943991394b14",
+            "document_title": "向量原版合成",
+            "content": "原文 0 changed",
+            "heading": null,
+            "chunk_index": 0,
+            "total_chunks": 2,
+            "category_id": null,
+            "author_id": null,
+            "team_id": null,
+            "doc_status": 1,
+            "publish_time": null,
+            "indexed_at": "2026-12-01T00:00:00.123Z",
+            "embedding": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "deleted",
+      "error": null,
+      "hits": []
+    },
+    {
+      "label": "empty",
+      "error": null,
+      "hits": []
+    }
+  ]
+}

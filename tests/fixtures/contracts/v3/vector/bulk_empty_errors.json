@@ -1,0 +1,135 @@
+{
+  "name": "bulk_empty_errors",
+  "inputChunks": [
+    {
+      "chunkId": "chunk-A",
+      "documentId": "9007199254740993",
+      "documentTitle": "标题 🦊",
+      "content": "正文\nA",
+      "chunkIndex": 0,
+      "totalChunks": 2,
+      "embedding": [
+        0.25,
+        -0.5,
+        1
+      ]
+    },
+    {
+      "chunkId": "chunk-B",
+      "documentId": "9007199254740993",
+      "documentTitle": "标题 🦊",
+      "content": "正文 B",
+      "chunkIndex": 1,
+      "totalChunks": 2,
+      "heading": "",
+      "categoryId": "",
+      "authorId": null,
+      "teamId": "7",
+      "docStatus": 0,
+      "publishTime": "2026-11-30T00:00:00.000Z",
+      "embedding": []
+    }
+  ],
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": {
+        "name": "Error",
+        "message": "ES 批量索引部分失败：0 条"
+      }
+    },
+    {
+      "label": "empty_index",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/_cluster/health",
+      "headers": {
+        "host": "127.0.0.1:55999",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      },
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "atMs": 3.692800000000261
+    },
+    {
+      "method": "HEAD",
+      "url": "/kh_chunk",
+      "headers": {
+        "host": "127.0.0.1:55999",
+        "connection": "close",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      },
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "atMs": 6.027399999999943
+    },
+    {
+      "method": "POST",
+      "url": "/kh_chunk/_delete_by_query?refresh=true",
+      "headers": {
+        "host": "127.0.0.1:55999",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "content-type": "application/vnd.elasticsearch+json; compatible-with=8",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+        "content-length": "53"
+      },
+      "bodyUtf8": "{\"query\":{\"term\":{\"document_id\":\"9007199254740993\"}}}",
+      "bodyBase64": "eyJxdWVyeSI6eyJ0ZXJtIjp7ImRvY3VtZW50X2lkIjoiOTAwNzE5OTI1NDc0MDk5MyJ9fX0=",
+      "atMs": 10.933199999999943
+    },
+    {
+      "method": "HEAD",
+      "url": "/kh_chunk",
+      "headers": {
+        "host": "127.0.0.1:55999",
+        "connection": "close",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      },
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "atMs": 12.381200000000263
+    },
+    {
+      "method": "POST",
+      "url": "/_bulk?refresh=true",
+      "headers": {
+        "host": "127.0.0.1:55999",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "content-type": "application/vnd.elasticsearch+x-ndjson; compatible-with=8",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+        "content-length": "707"
+      },
+      "bodyUtf8": "{\"index\":{\"_index\":\"kh_chunk\",\"_id\":\"chunk-A\"}}\n{\"chunk_id\":\"chunk-A\",\"document_id\":\"9007199254740993\",\"document_title\":\"标题 🦊\",\"content\":\"正文\\nA\",\"heading\":null,\"chunk_index\":0,\"total_chunks\":2,\"category_id\":null,\"author_id\":null,\"team_id\":null,\"doc_status\":null,\"publish_time\":null,\"indexed_at\":\"2026-12-01T00:00:00.123Z\",\"embedding\":[0.25,-0.5,1]}\n{\"index\":{\"_index\":\"kh_chunk\",\"_id\":\"chunk-B\"}}\n{\"chunk_id\":\"chunk-B\",\"document_id\":\"9007199254740993\",\"document_title\":\"标题 🦊\",\"content\":\"正文 B\",\"heading\":\"\",\"chunk_index\":1,\"total_chunks\":2,\"category_id\":\"\",\"author_id\":null,\"team_id\":\"7\",\"doc_status\":0,\"publish_time\":\"2026-11-30T00:00:00.000Z\",\"indexed_at\":\"2026-12-01T00:00:00.123Z\"}\n",
+      "bodyBase64": "eyJpbmRleCI6eyJfaW5kZXgiOiJraF9jaHVuayIsIl9pZCI6ImNodW5rLUEifX0KeyJjaHVua19pZCI6ImNodW5rLUEiLCJkb2N1bWVudF9pZCI6IjkwMDcxOTkyNTQ3NDA5OTMiLCJkb2N1bWVudF90aXRsZSI6Iuagh+mimCDwn6aKIiwiY29udGVudCI6Iuato+aWh1xuQSIsImhlYWRpbmciOm51bGwsImNodW5rX2luZGV4IjowLCJ0b3RhbF9jaHVua3MiOjIsImNhdGVnb3J5X2lkIjpudWxsLCJhdXRob3JfaWQiOm51bGwsInRlYW1faWQiOm51bGwsImRvY19zdGF0dXMiOm51bGwsInB1Ymxpc2hfdGltZSI6bnVsbCwiaW5kZXhlZF9hdCI6IjIwMjYtMTItMDFUMDA6MDA6MDAuMTIzWiIsImVtYmVkZGluZyI6WzAuMjUsLTAuNSwxXX0KeyJpbmRleCI6eyJfaW5kZXgiOiJraF9jaHVuayIsIl9pZCI6ImNodW5rLUIifX0KeyJjaHVua19pZCI6ImNodW5rLUIiLCJkb2N1bWVudF9pZCI6IjkwMDcxOTkyNTQ3NDA5OTMiLCJkb2N1bWVudF90aXRsZSI6Iuagh+mimCDwn6aKIiwiY29udGVudCI6Iuato+aWhyBCIiwiaGVhZGluZyI6IiIsImNodW5rX2luZGV4IjoxLCJ0b3RhbF9jaHVua3MiOjIsImNhdGVnb3J5X2lkIjoiIiwiYXV0aG9yX2lkIjpudWxsLCJ0ZWFtX2lkIjoiNyIsImRvY19zdGF0dXMiOjAsInB1Ymxpc2hfdGltZSI6IjIwMjYtMTEtMzBUMDA6MDA6MDAuMDAwWiIsImluZGV4ZWRfYXQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwLjEyM1oifQo=",
+      "atMs": 26.414800000000014
+    }
+  ],
+  "elapsedMs": 28.20450000000028
+}

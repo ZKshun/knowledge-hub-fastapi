@@ -1,0 +1,57 @@
+{
+  "name": "disabled",
+  "inputChunks": [
+    {
+      "chunkId": "chunk-A",
+      "documentId": "9007199254740993",
+      "documentTitle": "标题 🦊",
+      "content": "正文\nA",
+      "chunkIndex": 0,
+      "totalChunks": 2,
+      "embedding": [
+        0.25,
+        -0.5,
+        1
+      ]
+    },
+    {
+      "chunkId": "chunk-B",
+      "documentId": "9007199254740993",
+      "documentTitle": "标题 🦊",
+      "content": "正文 B",
+      "chunkIndex": 1,
+      "totalChunks": 2,
+      "heading": "",
+      "categoryId": "",
+      "authorId": null,
+      "teamId": "7",
+      "docStatus": 0,
+      "publishTime": "2026-11-30T00:00:00.000Z",
+      "embedding": []
+    }
+  ],
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": null
+    },
+    {
+      "label": "empty_index",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [],
+  "elapsedMs": 1.6910000000002583
+}

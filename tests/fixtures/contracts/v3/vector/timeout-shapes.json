@@ -1,0 +1,98 @@
+{
+  "kind": "observed-original-es-timeout-shapes-and-connections",
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "node": "v22.23.2",
+  "recipeSha256": "d7219843d44a1a44200a2a3b1a27baeb3f8e40e0953c5b37e5a9dbff0397aac3",
+  "sourceFiles": {
+    "@elastic/elasticsearch/lib/client.js": "dcc3f25eb1d56248a59bdf78b5d7e308a5800572708927af9ca7eb0df788329d",
+    "@elastic/transport/lib/connection/UndiciConnection.js": "1854e34a0710c330be9dc4719a464f691b5fe384e350904b1b3ee0ba650e20e6",
+    "@elastic/transport/lib/Transport.js": "8cc07844e3ff8e8dd9c94d94ce685447bcc1859cd13aa919843dcc7ef683c8b6"
+  },
+  "results": [
+    {
+      "mode": "streaming-body",
+      "timeoutMs": 80,
+      "attempts": 1,
+      "maximumConcurrent": 1,
+      "elapsedMs": 246.35359999999991,
+      "ok": true,
+      "values": [
+        {
+          "status": "green",
+          "padding": "aaaaaa"
+        }
+      ]
+    },
+    {
+      "mode": "first-body-stall",
+      "timeoutMs": 80,
+      "attempts": 2,
+      "maximumConcurrent": 1,
+      "elapsedMs": 2452.3883,
+      "ok": true,
+      "values": [
+        {
+          "status": "green"
+        }
+      ]
+    },
+    {
+      "mode": "parallel-connections",
+      "timeoutMs": 600000,
+      "attempts": 16,
+      "maximumConcurrent": 16,
+      "elapsedMs": 203.1537000000003,
+      "ok": true,
+      "values": [
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        },
+        {
+          "status": "green"
+        }
+      ]
+    }
+  ]
+}

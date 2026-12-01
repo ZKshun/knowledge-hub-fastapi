@@ -2,7 +2,7 @@
 
 **这是移植不是重写，不许顺便优化；先产出映射再写代码；不确定先从固定原项目找答案，仍不确定且涉及关键决策才询问用户。**
 
-本文冻结实现前的职责与接口建议。它是源码映射，不是运行验收：本轮没有新增生产代码、安装依赖、启动服务或运行测试。后续原版采证若推翻静态推导，先修订映射并保留证据，再改实现。
+本文保留先行提交的职责与接口建议；随后追加的原版实测与SDK补证均先于对应修复。当前生产实现已落盘并处于验证阶段，结果见[验收记录](acceptance.md)。映射不代替运行验收；原版采证推翻静态推导时，先修订映射并保留证据，再改实现。
 
 ## 来源与证据等级
 
@@ -10,16 +10,16 @@
 - 已移植原 v2 SHA：`4e4610079bf9fe43d7ee3bf9e2765996556a91e1`。
 - 原 v3 的父节点是 `bb4a0625cc4011fc065ad1eb4fe0b5ebdb50dc2d`；该父节点与上述原 v2 的业务树相同，差异仅为 `.env.example` 是否存在。因此不根据分支祖先关系臆造业务变化。
 - Python v3 从已合并的 main `4470019085ff7a713eb7d89c6b75994b6db0c7a2` 派生；对应 Issue #5。
-- **S（源码）**：固定 Git 对象中的应用代码。**D（依赖）**：与 v3 锁版本一致、已存在的依赖文件静态阅读。**R（运行）**：原版真实执行观测。本文件的 v3 结论目前只有 S/D，所有 R 项均待执行；不把类型声明、注释或预期输出当作 R。
+- **S（源码）**：固定 Git 对象中的应用代码。**D（依赖）**：与 v3 锁版本一致、已存在的依赖文件静态阅读。**R（运行）**：原版真实执行观测。先行提交时仅有S/D；此后追加R级原版观测及回放，具体归档与结果见下文和[验收记录](acceptance.md)。不把类型声明、注释或预期输出当作R。
 - 原文件行号以下均对应固定 SHA，可用 `git show 96707be645ed649dbf306b2c8585016dbb4f7ebc:<路径>` 复核。原仓库只读，不切分支、不读真实 `.env`。
 
 ## 范围与现有架构衔接
 
 原版链路是发布后投递 `BY_DOC_IDS` 消息，由**同一 Nest 进程**中的 consumer 调用管线；管线加载当前 PostgreSQL/Mongo 数据、分块、Embedding、写 ES `kh_chunk`。没有 Outbox、持久任务表、版本事件、消费幂等、独立 worker 启动入口、知识图谱或向量检索 API。不得从路线图或“RAG / KG / ES”注释添加功能。
 
-Python 管线放在 `src/knowledge_hub/modules/pipeline/`。文档 HTTP/发布写入、RabbitMQ 拓扑/确认、ES 客户端与 mapping 的完整实现由各自映射负责；这里定义它们与管线的边界。四个文件按真实职责组织，不为行数拆分通用工具。只复用已存在且语义一致的 `core.identifiers.DocumentId`、`core.text.content_length`、`javascript_trim`；不能把 Python `len`/默认 `strip` 当成 JS 等价物。
+Python 管线放在 `src/knowledge_hub/modules/pipeline/`，Embedding适配放在`integrations/llm/`。文档HTTP/发布写入、RabbitMQ拓扑/确认、ES客户端与mapping的完整实现由各自映射负责；这里定义它们与管线的边界。文件按真实职责组织，不为行数拆分通用工具。只复用语义一致的`core.identifiers.DocumentId`、`core.text.content_length`、`javascript_trim`；不能把Python `len`/默认`strip`当成JS等价物。
 
-现有 `documents.DocumentStore.get` 含 v1 pending 门禁与文档锁，`ContentRepository.get` 要求完整正文快照字段；原管线仅执行 PG findOne、Mongo lean 后读取 `content ?? ''`。二者尚未证明等价。应在 documents 模块提供公开的管线读取适配，以原查询/缺失/错误边界为准，不让 pipeline 导入其私有仓储，也不借本版撤销 v1 已接受的恢复机制。跨边界的具体并发交互须列入运行采证。
+现有 `documents.DocumentStore.get` 含 v1 pending 门禁与文档锁，`ContentRepository.get` 要求完整正文快照字段；原管线仅执行 PG findOne、Mongo lean 后读取 `content ?? ''`。因此不能复用带v1门禁的get。现由`documents/pipeline_reader.py::PostgresMongoDocumentReader`提供公开读取适配，不继承v1文档锁或pending检查，以原查询/缺失/错误边界为准，不让 pipeline 导入其私有仓储，也不借本版撤销 v1 已接受的恢复机制。已归档并发交错以实际采证为限，不宣称所有跨边界调度均已穷尽。
 
 ## 文件与职责映射
 
@@ -27,20 +27,20 @@ Python 管线放在 `src/knowledge_hub/modules/pipeline/`。文档 HTTP/发布�
 | --- | --- | --- |
 | `pipeline/types/pipeline.types.ts:11–53` | `modules/pipeline/models.py` | 纯数据类型、输入/输出与小协议；不含 Pydantic、ORM、SDK、隐式 I/O 或额外业务校验 |
 | `pipeline/chunking.service.ts:41–139`、固定 TextSplitter | `modules/pipeline/chunking.py` | `ChunkingService`：配置数值语义、UTF-16 分割/合并、标题继承、稳定 chunk ID、metadata/块总数 |
-| `pipeline/embedding.service.ts:21–78`、固定 LangChain/OpenAI 链 | `modules/pipeline/embedding.py` | `EmbeddingService`：空批次、配置和分批编排；通过注入适配器保持固定 SDK 的并发/重试、请求参数、响应顺序 |
+| `pipeline/embedding.service.ts:21–78`、固定 LangChain/OpenAI 链 | `integrations/llm/embeddings.py`及同目录SDK兼容模块 | `EmbeddingService`：空批次、配置和分批编排；通过注入适配器保持固定 SDK 的并发/重试、请求参数、响应顺序 |
 | `pipeline/pipeline.orchestrator.ts:43–145` | `modules/pipeline/orchestrator.py` | `PipelineOrchestrator`：宽松消息入口、先加载全列表、逐文档处理、日期映射及精确 catch 边界 |
 | `pipeline.orchestrator.ts:109–145` 的双库读取 | documents 公开读取适配 → `DocumentReader` | 每 ID 先 PG 后 Mongo，输入顺序/重复保留，缺失 PG 跳过、缺失正文空串；新 session 不跨并发任务共享 |
 | `vector-index.service.ts:61–124` | ES 业务适配 → `VectorIndex` | 删除吞错、bulk 可抛错；ES 禁用/不可用时方法返回，不改变上游 Embedding 调用 |
 | `document-pipeline.consumer.ts` | worker 消息适配 → orchestrator | UTF-8/JSON 解析、原字段访问、ack/nack；不得用更严格的 DTO 把原正常返回变成拒绝 |
 | `pipeline.module.ts`、`app.module.ts` | app lifespan 装配 | 生命周期内创建/释放共享客户端，缺 Embedding key 的启动失败不能被 MQ/ES disabled 掩盖 |
 
-## 建议接口快照
+## 现行接口快照（由先行设计校正）
 
 这些是内部 Python 接口，不增加 HTTP 字段、消息字段或新存储。数据类按既有代码使用 `dataclass(frozen=True, slots=True, kw_only=True)`，序列顺序可见；不可变块通过 `replace` 赋向量即可，不改变原外部行为。
 
 | 类型 | 字段与含义 |
 | --- | --- |
-| `PipelineDocument` | `id: DocumentId`、`title/content: str`、`status: int`；`summary/category_id/author_id/team_id/tags: str \| None`；`is_public: bool \| None`；`view_count/like_count/comment_count: int \| None`；`publish_time/created_at/updated_at: datetime \| str \| None`。可选字段保留原 DTO 映射，未使用字段不自行删除或加业务规则 |
+| `PipelineDocument` | `id: DocumentId`、`title: str`、`content: JsonValue`、`status: int`；`summary/category_id/author_id/team_id/tags: str \| None`；`is_public: bool \| None`；`view_count/like_count/comment_count: int \| None`；`publish_time/created_at/updated_at: datetime \| str \| None`。reader边界保留原BSON对象（Code/Date等），不先转换成字符串；只有原生str进入分块。可选字段保留原DTO映射，不新增业务规则 |
 | `ChunkInput` | `content: str`、`document_id: DocumentId`、`document_title: str`；`category_id/author_id/team_id: str \| None`、`doc_status: int \| None`、`publish_time: str \| None`。时间已由 orchestrator 转成原毫秒 UTC ISO/null |
 | `DocumentChunk` | `chunk_id: str`、`document_id: DocumentId`、`document_title/content: str`、`heading: str \| None`、`chunk_index/total_chunks: int`；其余 metadata 同 `ChunkInput`；`embedding: list[float] \| None`。None 代表尚无向量，空列表保留；ES 两者均省略 embedding |
 
@@ -50,15 +50,19 @@ Python 管线放在 `src/knowledge_hub/modules/pipeline/`。文档 HTTP/发布�
 class DocumentReader(Protocol):
     async def get_document(self, document_id: DocumentId) -> PipelineDocument | None: ...
 
+
 class Chunker(Protocol):
     async def chunk(self, params: ChunkInput) -> list[DocumentChunk]: ...
+
 
 class Embedder(Protocol):
     async def embed_batch(self, texts: Sequence[str]) -> list[list[float]]: ...
 
+
 class VectorIndex(Protocol):
     async def delete_by_doc_id(self, document_id: DocumentId) -> None: ...
     async def index_chunks(self, chunks: Sequence[DocumentChunk]) -> None: ...
+
 
 class ChunkingService:
     def __init__(
@@ -66,14 +70,19 @@ class ChunkingService:
     ) -> None: ...
     async def chunk(self, params: ChunkInput) -> list[DocumentChunk]: ...
 
+
 class EmbeddingService:
-    async def embed(self, text: str) -> list[float] | None: ...
+    async def embed(self, text: str) -> list[float]: ...
     async def embed_batch(self, texts: Sequence[str]) -> list[list[float]]: ...
+
 
 class PipelineOrchestrator:
     def __init__(
-        self, *, reader: DocumentReader, chunker: Chunker,
-        embedder: Embedder, vector_index: VectorIndex
+        self,
+        reader: DocumentReader,
+        chunker: Chunker,
+        embedder: Embedder,
+        vector_index: VectorIndex,
     ) -> None: ...
     async def handle_rag_reindex(
         self, message_type: object, document_ids: object = None
@@ -82,7 +91,7 @@ class PipelineOrchestrator:
 
 `object` 仅用于未经验证的 MQ JSON 边界，进入正常路径后缩窄类型；不能为了 mypy 把它改成提前拒绝非法输入的 Pydantic schema。原消息 `documentIds` 为字符串、数组含非字符串/null 等异常形状的行为须由原运行确定后再落实窄化与数据库适配。正常字符串 ID 路径使用 `DocumentId`，不先 `int()`/`strip()` 改变 PG 原生转换。
 
-固定 SDK 的 wire/base64/错误/重试兼容边界由 `integrations/llm/embedding.py` 或同职责适配类实现；`pipeline/embedding.py` 保留源应用配置和分批编排，避免为分层重复包一层同样方法。适配器与底层 HTTP 的构造及类型化错误由受控 HTTP 采证后落定：最底层 transport 只执行一次 HTTP 尝试、返回可缩窄的 JSON/HTTP 错误；每条兼容规则只在一处实现，不能叠加两套重试、拆批、排序或维度验证。key/baseURL/model/dimension/batch 配置由 app 显式传入，不能在 import 时读取环境/联网。`embed` 的 None 对应源数组解构可能得到 undefined；正常批次返回形状及异常响应另列采证，不伪造零向量。
+固定SDK的wire/base64/错误/重试兼容及应用配置、分批编排均由`integrations/llm/embeddings.py`及同目录模块承担；未建立重复的pipeline/embedding包装层。适配器与底层HTTP的构造及错误边界已由受控HTTP采证落定：最底层 transport 只执行一次 HTTP 尝试、返回可缩窄的 JSON/HTTP 错误；每条兼容规则只在一处实现，不能叠加两套重试、拆批、排序或维度验证。key/baseURL/model/dimension/batch 配置由 app 显式传入，不能在 import 时读取环境/联网。`embed`保留取批结果首项的源行为；异常或空结果按已归档SDK行为处理，不伪造零向量。
 
 ## 分块规则（S + D）
 
@@ -119,8 +128,9 @@ Python 不必复用同名 LangChain 包；选择薄适配器或官方客户端�
 | 加载 | 逐输入 ID：PG `{id,deleted:false}`，不存在跳过；存在则 Mongo `{_id:contentId,deleted:false}` lean，缺正文 `''`；**先加载全部** | 保留顺序/重复；无 Published/isPublic 过滤；不要边加载边索引 |
 | 加载错误 | load 在逐文档 try/catch 外 | 传播到 consumer，nack(msg,false,false)，不重入队；此前尚未进入索引循环 |
 | 空正文 | `!doc.content?.trim()` 在 delete 前 return | 留下该文档旧 ES 块，不改成清空 |
+| BSON Code | 真实原loader保留Code对象，`doc.content?.trim()`抛错，尚未delete；空Code同样是对象，optional chaining只保护null/undefined | PyMongo Code继承str，不能用isinstance将其当作JS字符串；正式orchestrator只把type为str的值作为正文。reader保留Code/日期等原值，不为分块转字符串 |
 | 单文档 | delete_by_doc_id→chunk→无块则return→embed_batch(全部块正文)→按位置赋 embedding→index_chunks | 删除先于模型调用；后续失败不恢复旧块；不分块逐条写 ES |
-| 日期 | Date/string 经 JS Date；无值或无效→null，否则 UTC ISO 毫秒字符串 | 不用本地时区或自动截去毫秒；字符串解析需采证，不宣称 Python fromisoformat 等价 |
+| 日期 | Date/string 经 JS Date；无值或无效→null，否则 UTC ISO 毫秒字符串 | 不用本地时区或自动截去毫秒；正式双库reader的PG日期路径已有观测；不可由PG日期列到达的任意字符串日期未穷尽，不宣称Python fromisoformat与JS Date.parse普遍等价 |
 | 向量赋值 | 按 chunks 长度访问 embeddings[i]；少项可能 undefined，多项不用 | 不新增等长断言；最终 ES 对 undefined/空向量省略字段，受 SDK 实际返回行为约束 |
 | 单文档错误 | 每篇 reindex try/catch，记录错误后继续下一篇 | 即使所有篇失败，handle 正常 return、消息 ack；不可改为整批 nack/自动重试 |
 | 跨消息 | 一个消息内顺序；其他消息可同时处理 | 不新增全局任务锁/幂等表；数据库 session 不跨协程共享 |
@@ -156,7 +166,7 @@ publish HTTP 的 PG 保存→Mongo 读取→await MQ 顺序由文档发布映射
 
 ## 原版运行采证与实现检查
 
-以下均未运行。期望来自固定原版，输入纯合成；不生成 Python 输出后把它当 golden。
+下表保留先行映射的采证矩阵，后续已形成分块101原样本、Embedding原26及新增27受控观测、reader/编排等证据；具体执行与复审结果见[验收记录](acceptance.md)。矩阵列出的所有泛化边界并非均已穷尽。期望来自固定原版，输入纯合成；不生成Python输出后把它当golden。
 
 | 编号 | 原版采证 | Python 实现检查 |
 | --- | --- | --- |
@@ -174,4 +184,22 @@ publish HTTP 的 PG 保存→Mongo 读取→await MQ 顺序由文档发布映射
 
 ## 冻结与后续边界
 
-本文件已完成实现前映射。接口与 source 规则作为后续总计划的输入；只在新证据或总计划协调明确接口修订时更新。总架构历史文档如仍含 v3 Outbox/内容版本事件等设想，应按固定源码与本轮“移植、不优化”约束纠正，不能反向扩大本版范围。下一步先补原版契约证据，再按独立授权实施；本次不创建空生产模块或测试占位。
+本文件已完成实现前映射。接口与 source 规则作为后续总计划的输入；只在新证据或总计划协调明确接口修订时更新。总架构历史文档如仍含 v3 Outbox/内容版本事件等设想，应按固定源码与本轮“移植、不优化”约束纠正，不能反向扩大本版范围。后续采证、实现及限定复审已完成相应范围，整版状态以验收记录为准；保留本文件先行提交作为映射先于代码的依据。
+
+## Embedding SDK 补充映射（2026-12-01，修复前追加）
+
+固定源仍为上述 v3 SHA、`@langchain/openai1.5.6` / core1.2.5 / openai6.49.0。独立审查的10组真实回环HTTP与缩放timeout诊断已确认以下规则；随后新增观测已单独归档，原26例未覆盖。审查者在该阶段转实现；后续独立复审结果见验收记录，不将自行修复视为独立关闭。
+
+| 固定原 SDK 入口 | 有效源规则 | Python落点/补证范围 |
+| --- | --- | --- |
+| openai `internal/parse.js:21–39`、embeddings资源与LangChain embedDocuments | 204→null；JSON且Content-Length=0→undefined；仅application/json或+json解析JSON，其他返回text；严格JSON拒绝NaN。null/undefined/data空值在LangChain取结果时产生不同TypeError，不能全部归并成map校验 | llm响应解析→结果提取保持阶段；复用core纯Node语法消息helper，app保留原public reexport，既有HTTP根级JSON限制不变 |
+| openai `internal/utils/base64.js:43–47` | 实际Buffer.from(value,'base64')还接受JSON `{type:'Buffer',data:[...]}` / array-like，不只str/list；浮点按原byte转换/Float32解释，无维度检查 | llm decode按有限原输入补证；不引入新SDK或通用Buffer框架 |
+| LangChain `utils/client.js:5–19` 与core `async_caller.js` | ContextOverflowError.fromError保留message/cause但不保留HTTP status，因此原400 context overflow仍可能7次尝试；APIError.makeMessage对truthy message/整个error的序列化有顺序 | 错误包装先于重试分类；保留原400/tool_calls附加诊断和401/404/429已有规则 |
+| core `async_caller.js:85–95` | Retry-After先Number、再Date.parse；ISO过去日期给0而不是capacity；其他HTTP日期也按源范围解析 | 源日期规则有限补证与clock窗口；不擅自放宽成任意Python日期格式 |
+| openai `client.js:531–555`、`internal/parse.js` | 有效timeout默认600000ms，只包围fetch取得headers，finally清计时后另读body；不是httpx各阶段600秒。已证100ms预算/300ms delayed-body原成功、Python失败 | 使用独立请求headers期限，body读取阶段不复用该期限；真实回环HTTP验证缩放阶段、EOF、取消/释放；不把缩放实测写成默认600秒实测 |
+| LangChain embeddings constructor、OpenAI Client constructor/env | OPENAI_ORGANIZATION先按LangChain原值（含显式空串），未设置时SDK读并trim OPENAI_ORG_ID；SDK读trim OPENAI_PROJECT_ID。EMBEDDING_BASE_URL非空优先；为空时删除baseURL项，回退trim OPENAI_BASE_URL，再回退https://api.openai.com/v1 | Settings仅新增SDK所需字段；所有fallback采证拦截fetch或导向本地，绝不访问收费外网 |
+| openai Client `OPENAI_CUSTOM_HEADERS` | SDK按多行首冒号拆header并trim，合并defaultHeaders；后者的LangChain User-Agent优先 | 作为同一headers环境来源补证，不扩展到未调用的webhook/admin API；仅合成值、回环/拦截wire |
+
+新fixture manifest须绑定固定源Git字节/导出换行、原lock、compiled hash、精确SDK版本/关键文件、捕获harness与原output hash。无效clock-002诊断不进入正式golden；旧26例bytes保留。
+
+补查固定Node22.23.2原生HTTP层：默认Undici connector connect=10秒、client headers/body inactivity=300秒；这与SDK独立600秒fetch期限是不同的计时器。Python适配保留分层期限，不把body设为无限等待；只做回环阶段/EOF/取消实测，不把这些原生长时默认说成已等待对应秒数验证。[固定connect源](https://github.com/nodejs/node/blob/v22.23.2/deps/undici/src/lib/core/connect.js#L79)、[固定client源](https://github.com/nodejs/node/blob/v22.23.2/deps/undici/src/lib/dispatcher/client.js#L223-L224)。未穷举TLS/DNS/代理/多平台全部原生网络行为。

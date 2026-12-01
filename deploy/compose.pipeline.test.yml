@@ -1,0 +1,52 @@
+# Dedicated synthetic v3 services. Original and Python use separate ES instances
+# because the source index name is fixed; RabbitMQ isolation uses two vhosts.
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: kh_pipeline
+      RABBITMQ_DEFAULT_PASS: local-pipeline-contract-only
+    ports:
+      - "127.0.0.1:${KH_TEST_RABBITMQ_PORT:-55672}:5672"
+      - "127.0.0.1:${KH_TEST_RABBITMQ_MANAGEMENT_PORT:-55673}:15672"
+    volumes:
+      - rabbitmq_pipeline_test:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  elasticsearch-legacy:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "127.0.0.1:${KH_TEST_LEGACY_ES_PORT:-59200}:9200"
+    volumes:
+      - elasticsearch_legacy_test:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  elasticsearch-python:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "127.0.0.1:${KH_TEST_PYTHON_ES_PORT:-59201}:9200"
+    volumes:
+      - elasticsearch_python_test:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+volumes:
+  rabbitmq_pipeline_test:
+  elasticsearch_legacy_test:
+  elasticsearch_python_test:

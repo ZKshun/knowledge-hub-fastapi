@@ -1,0 +1,61 @@
+{
+  "sourceSha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "packages": {
+    "amqp-connection-manager": "5.0.0",
+    "amqplib": "2.0.1"
+  },
+  "files": [
+    {
+      "file": "src/mq/rabbitmq.service.ts",
+      "sha256": "9b433ccd88e440cf54fe632e80e936a8420df9fc1ac627382c5c47c0fb2e4f94"
+    },
+    {
+      "file": "src/mq/document-pipeline.consumer.ts",
+      "sha256": "12f412545dca107ebdc23ebae1d635baa155d5fc912cb1256cb25d5e5de0efff"
+    },
+    {
+      "file": "src/mq/document-pipeline.publisher.ts",
+      "sha256": "cb4b72447c69ba49312365a76893de47df90355dd9eea7e2d0cca1e92b6bd014"
+    },
+    {
+      "file": "src/mq/mq.constants.ts",
+      "sha256": "d04bc2d81caadcca0182d3f2b282c0e467c255c449ad431ccee9fc4ad631c002"
+    },
+    {
+      "file": "dist/mq/rabbitmq.service.js",
+      "sha256": "dd8b5180fe14262f48444c44f3d8ded2603ea9c1089fc9404c020e35c769d617"
+    },
+    {
+      "file": "dist/mq/document-pipeline.consumer.js",
+      "sha256": "4c7b5b7f86b657198e5f0d9e026276fc0edfac7ed439779ea167f83442861718"
+    },
+    {
+      "file": "dist/mq/document-pipeline.publisher.js",
+      "sha256": "5df6a75b10f31fffcb43c8b0296a357fbfdb8fc7fcb8d85d057099b6253a17d3"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "6b31e5d35d7b4095c8bf7e308da7b878a170cea399c3d97dd60937e2eb05baee"
+    },
+    {
+      "file": "amqp-connection-manager/dist/cjs/ChannelWrapper.js",
+      "sha256": "b525b3c6992bcb521d003d712b61d25af1a0113fc7eb530fe8fc9dc96562d994"
+    },
+    {
+      "file": "amqp-connection-manager/dist/cjs/AmqpConnectionManager.js",
+      "sha256": "794ab19bebc674610eb864e19a165f20ff7f061abc6ff529951768cb56218b11"
+    },
+    {
+      "file": "amqplib/lib/channel.js",
+      "sha256": "f871917b2261ca12989620f33dcd4894bf79444645543559615fa84572253daf"
+    },
+    {
+      "file": "amqplib/lib/channel_model.js",
+      "sha256": "40b6bf06b778692f069a7bafa64baba1a5a543490d5591edb139c0f7e1bb045b"
+    },
+    {
+      "file": "amqplib/lib/api_args.js",
+      "sha256": "d1b85eec9275cb7e95bb8be561821fc37d438b87aed08f5d337e4c255264a4a9"
+    }
+  ]
+}

@@ -1,9 +1,14 @@
+import logging
 from dataclasses import replace
 
 from knowledge_hub.core.clock import Clock
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.core.ids import IdGenerator
-from knowledge_hub.modules.documents.errors import DocumentNotFound, InvalidDocumentChange
+from knowledge_hub.modules.documents.errors import (
+    DocumentNotFound,
+    DocumentPublishNotAllowed,
+    InvalidDocumentChange,
+)
 from knowledge_hub.modules.documents.models import (
     CreateDocumentCommand,
     DeleteDocumentResult,
@@ -12,9 +17,11 @@ from knowledge_hub.modules.documents.models import (
     DocumentFieldValue,
     DocumentMutation,
     DocumentPage,
+    DocumentPipelinePublisher,
     DocumentQuery,
     DocumentStatus,
     DocumentStore,
+    PublishedDocumentDetail,
     UpdateDocumentCommand,
     count_words,
 )
@@ -129,3 +136,28 @@ async def get_document(document_id: DocumentId, *, store: DocumentStore) -> Docu
 
 async def list_documents(query: DocumentQuery, *, store: DocumentStore) -> DocumentPage:
     return await store.page(query)
+
+
+async def publish_document(
+    document_id: DocumentId,
+    *,
+    store: DocumentStore,
+    publisher: DocumentPipelinePublisher,
+    clock: Clock,
+) -> PublishedDocumentDetail:
+    def transform(current: Document) -> Document:
+        if current.status not in (DocumentStatus.DRAFT, DocumentStatus.PUBLISHED):
+            raise DocumentPublishNotAllowed()
+        now = clock.now()
+        return replace(
+            current,
+            status=DocumentStatus.PUBLISHED,
+            publish_time=now.replace(microsecond=now.microsecond // 1000 * 1000),
+        )
+
+    detail = await store.publish(document_id, transform)
+    try:
+        await publisher.after_publish(detail.document.id)
+    except Exception as error:
+        logging.getLogger(__name__).warning("Publication delivery failed: %s", type(error).__name__)
+    return detail

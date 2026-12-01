@@ -7,10 +7,11 @@ from knowledge_hub.app.safe_errors import SafeExceptionMiddleware
 from knowledge_hub.app.transport import LegacyTransportMiddleware
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.logging import RequestLoggingMiddleware
-from knowledge_hub.modules.documents.models import DocumentStore
+from knowledge_hub.modules.documents.models import DocumentPipelinePublisher, DocumentStore
 from knowledge_hub.modules.documents.router import router as documents_router
 from knowledge_hub.modules.ingestion.models import ObjectStorage
 from knowledge_hub.modules.ingestion.router import router as ingestion_router
+from knowledge_hub.modules.pipeline.models import DocumentReader
 
 
 def create_app(
@@ -18,13 +19,17 @@ def create_app(
     *,
     document_store: DocumentStore | None = None,
     object_storage: ObjectStorage | None = None,
+    document_publisher: DocumentPipelinePublisher | None = None,
+    document_reader: DocumentReader | None = None,
 ) -> FastAPI:
     app = FastAPI(
         title="Knowledge Hub",
-        version="0.2.0",
+        version="0.3.0",
         default_response_class=LegacyJSONResponse,
         redirect_slashes=False,
-        lifespan=lambda app: application_lifespan(app, settings, document_store, object_storage),
+        lifespan=lambda app: application_lifespan(
+            app, settings, document_store, object_storage, document_publisher, document_reader
+        ),
     )
     register_error_handlers(app)
     app.include_router(documents_router)

@@ -1,0 +1,23 @@
+{
+  "source_sha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "kind": "observed-original-reader-json-id-values",
+  "environment": {
+    "TZ": "UTC"
+  },
+  "database": "knowledge_hub_legacy_v3",
+  "recipes": {
+    "scripts/legacy_v3/publish_reader.cjs": "c1e772da67efef570ef7524e46abba8dfda06e4429f769c13b7fbd7d5b2a686d",
+    "scripts/legacy_v3/publish_reader_ids_capture.py": "b7404342907922f0b326caa70c1b30fa60319a09a3af4e5a9c3d6ec196a1ae3a",
+    "scripts/legacy_v3/publish_capture.py": "b5ab44ff6c1452ae99663b1634752fc7e578d6cc660fa8bb8129f2fd8c6c0426",
+    "tests/support/v3_publish_evidence.py": "0793412a48613062248035e24e2a0e817eb64af7c6ba10d378212e54c82281f8"
+  },
+  "files": {
+    "queries.json": "c3af27ffb10ef495c13c661d23886fbc3aa83d7b3287452e661fd1a490ddc60e",
+    "reader.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reader.stdout.bin": "bab665e6449a6fcc32f02032629290ec02419e4c8d02043760c7e3f3acf71542",
+    "records.json": "4b1f7a906e5a0a760c914833cc02d9f4a3183a9f83fc139995330d98f0c5b00c",
+    "seed.json": "1d053b70835f382fd25db6dac1eadceacf3d12bedf724418ad3fb7a528373608",
+    "source-build.json": "1603eb24e44cdf47492e6e065fc27cb577278c9c43a6786686a13f4228487112",
+    "source.json": "752bf4b3f84ec89fde4159838c87f05045b7c2892cc348af54dfc884643f38ac"
+  }
+}

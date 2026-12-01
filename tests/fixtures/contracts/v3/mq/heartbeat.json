@@ -1,0 +1,56 @@
+[
+  {
+    "heartbeat": "0",
+    "initialized": true,
+    "negotiated": [
+      0
+    ]
+  },
+  {
+    "heartbeat": "7",
+    "initialized": true,
+    "negotiated": [
+      7
+    ]
+  },
+  {
+    "heartbeat": "120",
+    "initialized": true,
+    "negotiated": [
+      60
+    ]
+  },
+  {
+    "heartbeat": "",
+    "initialized": true,
+    "negotiated": [
+      5
+    ]
+  },
+  {
+    "heartbeat": "7.9",
+    "initialized": true,
+    "negotiated": [
+      7
+    ]
+  },
+  {
+    "heartbeat": "7suffix",
+    "initialized": true,
+    "negotiated": [
+      7
+    ]
+  },
+  {
+    "heartbeat": "bogus",
+    "initialized": false,
+    "errorName": "Error",
+    "negotiated": []
+  },
+  {
+    "heartbeat": "-1",
+    "initialized": false,
+    "errorName": "Error",
+    "negotiated": []
+  }
+]

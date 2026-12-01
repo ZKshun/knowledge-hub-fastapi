@@ -6,7 +6,7 @@ from fastapi import APIRouter, Body, Depends, Request
 from knowledge_hub.core.clock import Clock
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.core.ids import IdGenerator
-from knowledge_hub.modules.documents.models import DocumentStore
+from knowledge_hub.modules.documents.models import DocumentPipelinePublisher, DocumentStore
 from knowledge_hub.modules.documents.schemas import (
     CreateDocumentRequest,
     DeleteDocumentResponse,
@@ -14,11 +14,13 @@ from knowledge_hub.modules.documents.schemas import (
     DocumentQueryRequest,
     DocumentResponse,
     ErrorResponse,
+    PublishedDocumentResponse,
     UpdateDocumentRequest,
     create_command,
     document_query,
     document_response,
     page_response,
+    published_document_response,
     query_parameters,
     update_command,
 )
@@ -27,6 +29,7 @@ from knowledge_hub.modules.documents.service import (
     delete_document,
     get_document,
     list_documents,
+    publish_document,
     update_document,
 )
 
@@ -36,6 +39,7 @@ class DocumentServices:
     store: DocumentStore
     ids: IdGenerator
     clock: Clock
+    publisher: DocumentPipelinePublisher
 
 
 def get_services(request: Request) -> DocumentServices:
@@ -112,3 +116,14 @@ async def patch(
 async def delete(document_id: str, services: Services) -> DeleteDocumentResponse:
     result = await delete_document(DocumentId(document_id), store=services.store)
     return DeleteDocumentResponse(id=result.document_id, deleted=result.deleted)
+
+
+@router.put("/{document_id}/publish", status_code=200)
+async def publish(document_id: str, services: Services) -> PublishedDocumentResponse:
+    detail = await publish_document(
+        DocumentId(document_id),
+        store=services.store,
+        publisher=services.publisher,
+        clock=services.clock,
+    )
+    return published_document_response(detail)

@@ -1,6 +1,8 @@
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from knowledge_hub.core.numbers import javascript_number
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -43,6 +45,58 @@ class Settings(BaseSettings):
     )
     rustfs_bucket: str = Field(default="knowledge-hub", validation_alias="RUSTFS_BUCKET")
     rustfs_region: str = Field(default="us-east-1", validation_alias="RUSTFS_REGION")
+
+    rabbitmq_enabled: bool = Field(default=True, validation_alias="RABBITMQ_ENABLED")
+    rabbitmq_url: SecretStr = Field(
+        default=SecretStr("amqp://guest:guest@localhost:5672"), validation_alias="RABBITMQ_URL"
+    )
+    rabbitmq_connect_timeout_ms: float = Field(
+        default=15000, validation_alias="RABBITMQ_CONNECT_TIMEOUT_MS"
+    )
+    elasticsearch_enabled: bool = Field(default=True, validation_alias="ELASTICSEARCH_ENABLED")
+    elasticsearch_node: str = Field(
+        default="http://localhost:9200", validation_alias="ELASTICSEARCH_NODE"
+    )
+    embedding_api_key: SecretStr = Field(
+        default=SecretStr(""), validation_alias="EMBEDDING_API_KEY"
+    )
+    dashscope_api_key: SecretStr = Field(
+        default=SecretStr(""), validation_alias="DASHSCOPE_API_KEY"
+    )
+    openai_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="OPENAI_API_KEY")
+    openai_organization: str | None = Field(default=None, validation_alias="OPENAI_ORGANIZATION")
+    openai_org_id: str = Field(default="", validation_alias="OPENAI_ORG_ID")
+    openai_project_id: str = Field(default="", validation_alias="OPENAI_PROJECT_ID")
+    openai_base_url: str = Field(default="", validation_alias="OPENAI_BASE_URL")
+    openai_custom_headers: SecretStr = Field(
+        default=SecretStr(""), validation_alias="OPENAI_CUSTOM_HEADERS"
+    )
+    embedding_base_url: str = Field(
+        default="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        validation_alias="EMBEDDING_BASE_URL",
+    )
+    embedding_model: str = Field(default="text-embedding-v3", validation_alias="EMBEDDING_MODEL")
+    embedding_dimension: float = Field(default=1024, validation_alias="EMBEDDING_DIMENSION")
+    embedding_batch_size: float = Field(default=10, validation_alias="EMBEDDING_BATCH_SIZE")
+    rag_chunk_size: float = Field(default=512, validation_alias="RAG_CHUNK_SIZE")
+    rag_chunk_overlap: float = Field(default=64, validation_alias="RAG_CHUNK_OVERLAP")
+
+    @field_validator("rabbitmq_enabled", "elasticsearch_enabled", mode="before")
+    @classmethod
+    def legacy_pipeline_enabled(cls, value: object) -> object:
+        return value != "false" if isinstance(value, str) else value
+
+    @field_validator(
+        "rabbitmq_connect_timeout_ms",
+        "embedding_dimension",
+        "embedding_batch_size",
+        "rag_chunk_size",
+        "rag_chunk_overlap",
+        mode="before",
+    )
+    @classmethod
+    def legacy_pipeline_number(cls, value: object) -> float:
+        return javascript_number(value)
 
     @field_validator("rustfs_enabled", mode="before")
     @classmethod

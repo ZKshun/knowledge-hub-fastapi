@@ -5,7 +5,11 @@ from starlette.exceptions import HTTPException
 from knowledge_hub.app.responses import LegacyJSONResponse
 from knowledge_hub.core.errors import ApplicationError
 from knowledge_hub.core.logging import log_failure
-from knowledge_hub.modules.documents.errors import DocumentContentNotFound, DocumentNotFound
+from knowledge_hub.modules.documents.errors import (
+    DocumentContentNotFound,
+    DocumentNotFound,
+    DocumentPublishNotAllowed,
+)
 from knowledge_hub.modules.documents.schemas import LegacyValidationError
 from knowledge_hub.modules.ingestion.errors import UploadError
 
@@ -24,7 +28,7 @@ async def application_error(request: Request, error: Exception) -> LegacyJSONRes
         return LegacyJSONResponse(
             {"message": error.messages, "error": "Bad Request", "statusCode": 400}, status_code=400
         )
-    if isinstance(error, (DocumentNotFound, DocumentContentNotFound)):
+    if isinstance(error, (DocumentNotFound, DocumentContentNotFound, DocumentPublishNotAllowed)):
         code = 404 if isinstance(error, DocumentNotFound) else 400
         return LegacyJSONResponse(
             {

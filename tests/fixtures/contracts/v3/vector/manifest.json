@@ -1,0 +1,139 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "sourceFile": "src/pipeline/vector-index.service.ts",
+  "sourceSha256": "109b43850b501f6dc0de4dd19acd1f1c44b63741852920dec0d0fc319ad5deb8",
+  "node": "v22.23.2",
+  "packages": [
+    {
+      "name": "@elastic/elasticsearch",
+      "version": "8.19.2"
+    },
+    {
+      "name": "@elastic/transport",
+      "version": "8.10.2"
+    }
+  ],
+  "recipeSha256": "af838132bcda2de23016aa0bc9f296f080cb4a2591913637ea0d4bde2e565ba8",
+  "clock": "2026-12-01T00:00:00.123Z",
+  "captures": [
+    {
+      "name": "missing_index",
+      "file": "missing_index.json",
+      "sha256": "9db50e6a494ba29469822a079e3baad529756c3a091152cea765c024c16170c4",
+      "requests": 6,
+      "elapsedMs": 81.20720000000006
+    },
+    {
+      "name": "existing_index",
+      "file": "existing_index.json",
+      "sha256": "19803b34e3216375ff36791023c7aaa01ddbb632670f469444e9c2c63c2fdaf8",
+      "requests": 5,
+      "elapsedMs": 26.67670000000021
+    },
+    {
+      "name": "disabled",
+      "file": "disabled.json",
+      "sha256": "21db1cd047350f30c89778fc7207befbab6d14ae1c84b7a5e9aabf9aa69c0791",
+      "requests": 0,
+      "elapsedMs": 1.6910000000002583
+    },
+    {
+      "name": "create_race",
+      "file": "create_race.json",
+      "sha256": "e84ce94a63e653c15fa16227c52be14e623486e0f9840ef12dffad53296c4f98",
+      "requests": 6,
+      "elapsedMs": 56.01379999999972
+    },
+    {
+      "name": "create_failure",
+      "file": "create_failure.json",
+      "sha256": "d75491de551096314011f4c924d81baac4c550e52e057a2fe369b7e352f965f8",
+      "requests": 3,
+      "elapsedMs": 12.949200000000019
+    },
+    {
+      "name": "delete_failure",
+      "file": "delete_failure.json",
+      "sha256": "d6ce9278871f86868afac32162b61e6b049fbf2ece2ed174b75f6bf6a0fda37f",
+      "requests": 5,
+      "elapsedMs": 29.885399999999663
+    },
+    {
+      "name": "delete_missing",
+      "file": "delete_missing.json",
+      "sha256": "00de02f834b17dbe7a2abd623ee1ed08d6b176f619adea8c795d83bcb66b422f",
+      "requests": 5,
+      "elapsedMs": 28.913900000000012
+    },
+    {
+      "name": "bulk_partial",
+      "file": "bulk_partial.json",
+      "sha256": "8b2cf0b94cb20680a71c63060ffd592f0e83d9877ed8d8583b459e85c0123db1",
+      "requests": 5,
+      "elapsedMs": 29.278200000000197
+    },
+    {
+      "name": "bulk_empty_errors",
+      "file": "bulk_empty_errors.json",
+      "sha256": "3a82e19676a0c8efbfad02a6033b63c275be1ad8610720f7528152285133eb74",
+      "requests": 5,
+      "elapsedMs": 28.20450000000028
+    },
+    {
+      "name": "nonfinite",
+      "file": "nonfinite.json",
+      "sha256": "a81d0042356242162167319c0dbdc5f91ea7f3b8964f4df9846c529ee6c3178b",
+      "requests": 5,
+      "elapsedMs": 27.3438000000001
+    },
+    {
+      "name": "health_429",
+      "file": "health_429.json",
+      "sha256": "7bb71c0baa59d2f91589f0b449373a187e6e8c2be84079c845bf87b93e6daf51",
+      "requests": 1,
+      "elapsedMs": 4.179800000000341
+    },
+    {
+      "name": "health_500",
+      "file": "health_500.json",
+      "sha256": "f4b0a6fc9b3b687ee51dead4c9847d1aa7d3a53f294663242687c7a854faa669",
+      "requests": 1,
+      "elapsedMs": 4.138300000000072
+    },
+    {
+      "name": "health_502",
+      "file": "health_502.json",
+      "sha256": "9366ccef2d2c72d00c330105e223d76a0a16221c8f483fefa6bea795ee987d9a",
+      "requests": 4,
+      "elapsedMs": 33.58879999999999
+    },
+    {
+      "name": "health_503",
+      "file": "health_503.json",
+      "sha256": "29ad91a2eb9f3d60109ac332ffffb045e8d14f350b73993c9f95682f74b15ee4",
+      "requests": 4,
+      "elapsedMs": 13.520100000000184
+    },
+    {
+      "name": "health_504",
+      "file": "health_504.json",
+      "sha256": "5fb3f411e5f684e153af2f2384d7adea62ebc42b04acaf987d014c6a6c80fe1f",
+      "requests": 4,
+      "elapsedMs": 29.49220000000014
+    },
+    {
+      "name": "connection_reset",
+      "file": "connection_reset.json",
+      "sha256": "a69a389e9cbc52047bffef7512e7e5b6d99d08cf71f7afeb4827814f29722ca1",
+      "requests": 4,
+      "elapsedMs": 6739.9193000000005
+    },
+    {
+      "name": "timeout",
+      "file": "timeout.json",
+      "sha256": "e385da7525203eda60f0914d4995b3d344bb0bc0c8b5432c9edd0ca0bd743851",
+      "requests": 1,
+      "elapsedMs": 613316.3573
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "sourceSha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "node": "v22.23.2",
+  "compiledSha256": "dd8b5180fe14262f48444c44f3d8ded2603ea9c1089fc9404c020e35c769d617",
+  "scripts": [
+    {
+      "file": "mq_heartbeat_capture.cjs",
+      "sha256": "f759102cbcb5da0e210d2547e56efa0805bd8e6888d49cb6fd916de5c58c4c04"
+    },
+    {
+      "file": "mq_proxy.cjs",
+      "sha256": "fdc0f3953ae44c6f8d7c85307ecffd04de9806cdea0a250ea08970dba76f4f4f"
+    }
+  ],
+  "dependencies": [
+    {
+      "file": "amqplib/lib/connect.js",
+      "sha256": "35a9ad9de8cfe5710795cc63dad3ead13bb982d753762fdd5475bd1e1a63e150"
+    },
+    {
+      "file": "amqplib/lib/connection.js",
+      "sha256": "0966aae8e582c2ec6e137cb8773deb28b962a287d28890c61504b83cee1d803b"
+    }
+  ],
+  "evidenceSha256": "0289daa079467d24463a91578817c612f92745924e8a0e277fa13e94172741e4",
+  "boundary": "Unmodified original service and real RabbitMQ; proxy only records tune-ok, never credentials."
+}

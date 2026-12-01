@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "files": {
+    "cases.json": "43295b57860191f7c00f3a49ea311b67fec9a31808db5f5e9614db626f325f45",
+    "code.reader.stdout.bin": "dba6fa88e900b6c3f1e3f96f2a91866431db8313607771fcd7a4178ba99d6eba",
+    "code.response.bin": "8aa5a78bd52afec9020281ea837b96dcf1cfb2a534de32a275409cb5038bdd33",
+    "date-invalid-js.reader.stdout.bin": "8d9b11455dd414e9c9568acd8f876ef5ede3b814b009848ed205e845ae57ff79",
+    "date-invalid-js.response.bin": "4353d093fc2ffcb520a36ceeb55116dc279f2166168aba847478b9a35a0d6223",
+    "date-invalid-negative-js.reader.stdout.bin": "8d9b11455dd414e9c9568acd8f876ef5ede3b814b009848ed205e845ae57ff79",
+    "date-invalid-negative-js.response.bin": "4debea156cf35b5da71b26cf23da65a87805c78677593d93fd8354eaf42c28bc",
+    "date-js-max.reader.stdout.bin": "a5c8bf4e66c8b90590dadb4bb9081cb4fd61be664f53bb20b862d81044bb7269",
+    "date-js-max.response.bin": "39ed41b8606696f2993b43c013af174b35ef6e91d9fe681de44212e27a97410f",
+    "date-js-min.reader.stdout.bin": "6ac3b09a678a1ca1162a4b42309337d4bcd3d8320b985bad17559848e3d908ed",
+    "date-js-min.response.bin": "1fe222339534ec71fb9924f9c079d44968728e5a56c36f09d3cb415c8908476c",
+    "date-year-minus1.reader.stdout.bin": "49eb0ddda98ef414d2c530665498bc502631a99236631707333424cf3c1b69a0",
+    "date-year-minus1.response.bin": "ea73a199aaa9e1a8e936130b92e015c1398e66e54735eb50a28811d12f3238fe",
+    "date-year0.reader.stdout.bin": "0eef178781a14a3f804fef46f2daebbfc77dc5c489557b4432b4e6929699661f",
+    "date-year0.response.bin": "f25dce8c4961749d99aced8fd00c93d9b12e49fcd93862dde7d9d37d181c06e7",
+    "date-year10000.reader.stdout.bin": "121a721e233d3c40fbfe6551d993c4d01e06d9eb5624c2bd3938219e44ed192d",
+    "date-year10000.response.bin": "df062877dfd208bdb8d7b5ecc72f70ed83e8a64ee9f36b21a877ee37cdf00a50",
+    "empty-code.reader.stdout.bin": "690260d4eb37f75de4633192e4353f999b6cef5d33877c2393c229e5a09e6b54",
+    "empty-code.response.bin": "ba7c256faa5e624a72638da7a1bff27a981146efec748367c5a373b856a04344"
+  },
+  "scripts": {
+    "publish_bson_boundaries_capture.py": "c17eef3cdb615e0b12a1da98592cfd7b9760aab1177d81f2b7189c11c7b3115e",
+    "publish_bson_boundaries.cjs": "395efdc550ce9803dafd3a0c71732c78cda4aeff0680afc846b7e3a7bcdef713"
+  },
+  "buildManifestSha256": "1603eb24e44cdf47492e6e065fc27cb577278c9c43a6786686a13f4228487112",
+  "compiled": {
+    "dist/document/document.service.js": "a0d05c44222649945d06962d4bf5be465e311bf82d719dcbcc373fde5609761c",
+    "dist/pipeline/pipeline.orchestrator.js": "1a50db8e9319e2f75cd5796f277e7ce66f38e1a9da8694a4096fa025f0cb4cf7"
+  },
+  "boundary": "Real original HTTP and Mongo/PG loader/reindexOne; downstream adapters only record whether delete/chunk was reached. No original source or driver edits."
+}

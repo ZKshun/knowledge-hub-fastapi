@@ -1,0 +1,120 @@
+{
+  "kind": "observed-original-publish",
+  "name": "missing-metadata",
+  "attempt": 1,
+  "document_id": "8066403283374393421",
+  "mongo_id": {
+    "$oid": "6b0e4e82e2d253002ea5ac3e"
+  },
+  "recipe": {
+    "name": "missing-metadata",
+    "seed": {
+      "postgres_absent": true
+    }
+  },
+  "request": {
+    "method": "PUT",
+    "path": "/documents/8066403283374393421/publish",
+    "headers": [
+      [
+        "host",
+        "127.0.0.1:3104"
+      ],
+      [
+        "content-length",
+        "0"
+      ],
+      [
+        "accept",
+        "*/*"
+      ],
+      [
+        "accept-encoding",
+        "gzip, deflate, br"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "user-agent",
+        "python-httpx/0.28.1"
+      ]
+    ]
+  },
+  "started_at": "2026-12-01T04:35:19.152864+00:00",
+  "ended_at": "2026-12-01T04:35:19.164505+00:00",
+  "response": {
+    "status": 404,
+    "headers": [
+      [
+        "x-powered-by",
+        "Express"
+      ],
+      [
+        "content-type",
+        "application/json; charset=utf-8"
+      ],
+      [
+        "content-length",
+        "89"
+      ],
+      [
+        "etag",
+        "W/\"59-0fkjN/r0755f7NsFcm9M89oFpiw\""
+      ],
+      [
+        "date",
+        "Tue, 01 Dec 2026 04:35:19 GMT"
+      ],
+      [
+        "connection",
+        "keep-alive"
+      ],
+      [
+        "keep-alive",
+        "timeout=5"
+      ]
+    ]
+  },
+  "before": {
+    "postgres": null,
+    "mongo": {
+      "_id": {
+        "$oid": "6b0e4e82e2d253002ea5ac3e"
+      },
+      "documentId": "8066403283374393421",
+      "content": "# Synthetic publish\n\nOnly anonymous fixture text.",
+      "deleted": false,
+      "contentLength": 51,
+      "contentSummary": "synthetic summary",
+      "version": 7,
+      "createdAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      },
+      "updatedAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      }
+    }
+  },
+  "after": {
+    "postgres": null,
+    "mongo": {
+      "_id": {
+        "$oid": "6b0e4e82e2d253002ea5ac3e"
+      },
+      "documentId": "8066403283374393421",
+      "content": "# Synthetic publish\n\nOnly anonymous fixture text.",
+      "deleted": false,
+      "contentLength": 51,
+      "contentSummary": "synthetic summary",
+      "version": 7,
+      "createdAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      },
+      "updatedAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      }
+    }
+  }
+}

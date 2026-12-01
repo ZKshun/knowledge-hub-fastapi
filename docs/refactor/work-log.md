@@ -230,3 +230,17 @@ Task4/5提交8e1c90b、b090839已推送，PR4更新完整范围并保持draft。
 原main四文件用户改动先保存独立patch（SHA256 6f3b2cbb9d98d86fdb93dba4acff0436028cc48deda4aa674a0c21a71fc3020d）和stash b68897ea11a0f6fcf75c3191553393a952050f46，再FF main；stash apply的work-log/factory/lifespan上下文冲突按保留新功能和全部用户注释处理。最终四文件仍20增/1删、未暂存，study两文件hash不变，两个Python文件AST与新main一致；审计.local/v2-user-restore-audit.json。旧stash/patch也保留。
 
 从新main创建v3，Issue5已建立。固定原v3 96707be645ed649dbf306b2c8585016dbb4f7ebc；两份先行只读盘点落.local，随后正式规格/映射/契约/计划先于任何实现。原版无Outbox/任务表/独立Worker/DLQ，D040说明D038覆盖旧泛化可靠性规划，已同步design/architecture/compatibility/roadmap；v1已验收恢复仍保留。v3真实HTTP/MQ/ES/受控Embedding证据均未运行，当前mapping阶段。
+
+## 2026-12-01 v3实现、原证据与独立复审
+
+先行映射cf7b5bf之后实施发布专属PG→Mongo→MQ、同进程Rabbit consumer、UTF16 Markdown分块、Embedding和ES kh_chunk。Python版本0.3.0/锁88包；原v3固定导出44源/109编译文件hash与原锁运行，真实HTTP3104、双库、专用broker/ES和本地合成模型服务隔离使用，原仓库只读。原32发布HTTP/33reader（UTC正式基线）、2并发TypeORM save交错、10JSON ID、17BSON、9BSON边界；101分块、26原Embedding及27补证、27编排trace、真实broker与ES受控故障、完整12步骤/5消息分别归档。原有失败记录保留，不用Python产出替换原golden。
+
+独立审查发现并已按原RED修复：Embedding媒体类型/204/CL0/严格JSON、ContextOverflow、Retry-After日期、Buffer对象、错误文本/来源链及SDK环境/期限；发布reader的TypeORM并发保存、BSON响应值、Code字符串子类及扩展日期；ES body idle与错误分类、默认256连接。分工调整后由其他审查者限定复审：MQ根76passed/24.72秒；Embedding根147passed/4.41秒及10原缺陷探针一致；BSON根91passed/15秒；ES第三人29passed/10.35秒，未关闭C/I/M均0。原source不可达日期字符串泛化未加入。D039仍是唯一原版缺陷修复授权；本版纠正的是Python移植偏差，不新增可靠性策略。
+
+原v1/v2全部1006passed/0skip/219.97秒；新完整管线重放1passed/4.73秒。正式CLI使用全新PG/Mongo库、vhost、bucket，迁移/索引/恢复7调用exit0，12步/5消息/20业务HTTP、4合成模型请求、7OpenAPI操作、上传37bytes及删除后对象/索引留存核验通过。仅本次HTTP/provider正常关闭、仅清本次ES IDs，共享11端口仍在；116个源码/入口/锁文件聚合hash55e038ab0ffc738168babd3384f064f92912180480300fd647ac05018dd9e689在启动/就绪/结束一致，含最终ES/BSON修复。CLI首轮harness未排序原ES结果的失败保留，修核验器后全新资源重跑通过，不改生产。见v3/cli-verification。
+
+全仓Ruff310格式/check、strict mypy140通过，34原许可/元数据/NOTICE hash核验；源码包与Windows平台wheel构建成功，最终包内容审计进行中。v3完整套件001因单元/E2E测试文件同名而collection失败，仅重命名E2E为test_v3_pipeline_e2e.py，002全套正在运行。当前verifying，尚未有v3实现CI、不得标accepted/merge；验收/讲义/README同步进行。原main仍4470019，四份用户改动20增1删及study保持，未混入v3。
+
+v3完整002最终exit0：1516 passed、0 skipped、0 failed，92.16%，505.60秒；JUnit与coverage日志保存.local/v3-full-002*。实现冻结后没有生产变更，只有测试文件重命名及文档/包审计收口。下一步最终包重建、提交push并运行实现CI，尚未accepted/merge。
+
+公开交付审计完成：119本地links有效，README关闭管线示例可构造真实Settings/Embedding且未联网、OpenAPI7ops；5映射/契约过期现状、PublishedDocumentDetail和publisher ID签名、禁止v1锁/pending建议已修正，限定24links/4Python fence AST及Ruff通过。最终final-002源包1299文件/Windows wheel147文件，34许可各自逐字节一致、RECORD和生产源码一致、新E2E命名存在旧名不存在；本地审计器首次README后缀匹配多个同名文档的断言已修正为精确包根路径，包未改、重查通过。暂存534文件，414新增证据/notice的Git blob与工作区bytes一致；无.local/env/volumes/study混入。Ruff310/mypy140/uv88再次通过；本次随后只追加验证记录，准备提交push/CI。
