@@ -1,10 +1,14 @@
 # Knowledge Hub · FastAPI
 
+许可证：[MIT](LICENSE)。原 NestJS 项目出处与各版本固定提交见[源系统盘点](docs/refactor/source-inventory.md)。
+
 企业级 RAG 知识库服务端的 Python + FastAPI 重构项目。按原项目 `v1`–`v21` 的功能边界递进实现，严格保留接口契约和 PostgreSQL、MongoDB、Elasticsearch、Neo4j、Redis、RabbitMQ、RustFS 的职责。
 
 目标是让接手工程师和新会话中的 Coding Agent 都能清楚理解业务、定位代码、运行验证并继续上一阶段工作。
 
 ## 当前状态
+
+2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
 **v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。业务闭环图描述最终目标，后续版本功能尚未实现。
 

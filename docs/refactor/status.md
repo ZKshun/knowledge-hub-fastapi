@@ -1,5 +1,17 @@
 # 当前重构状态
 
+## 2026-12-01 接续状态（优先于下方历史记录）
+
+- 第一性原则：**这是移植不是重写，不许顺便优化；先映射再写代码；不确定先查原项目。** 上下文压缩必须保留。
+- 用户授权连续完成 v1–v21，逐版 Issue + 关联 PR + 验收后合并/同步远程，无需逐任务确认。
+- 原工作区 main=`ef6bf95`，领先 origin/main=`8b76e0d` 三个提交；已实际 fetch 核对。已有 `docs/study/`、factory/lifespan 注释和两份清理记录未提交，保持原样，不混入本次提交。
+- 活动隔离工作树：`../knowledge-hub-fastapi-port`；当前 `v1-publication` 从本地已验收 main 创建。应用 worktree 工具因根目录非 Git 仓库失败，使用明确 Python 仓库的 git worktree 创建。
+- 公开仓库仍为 ZKshun/knowledge-hub-fastapi，已确认 public；[v1 维护 Issue #1](https://github.com/ZKshun/knowledge-hub-fastapi/issues/1) 已创建，PR 尚未建立。
+- 当前先复核并通过 PR 同步 v1 历史维护提交，后从更新后的 main 创建 v2。v2 固定原版 SHA=`4e4610079bf9fe43d7ee3bf9e2765996556a91e1`，映射调查进行中，尚未实现。
+- 独立测试 Compose 项目 `kh-fastapi-port-test` 已启动 PostgreSQL/MongoDB，使用新卷和回环测试端口 55432/57017；本轮完整 **441 passed、0 skipped、覆盖94.31%**（202.57秒）。Ruff格式137文件/check、mypy58文件、uv离线锁46包均通过。日志 `.local/v1-baseline-20261201.log`。
+- 用户已确认 MIT；已增加 LICENSE 和 README 入口。独立维护审查 Critical/Important/Minor 均0：函数/类/常量 AST、142处全局引用与故障注入绑定保持，132个文档本地链接有效。远程 PR/CI 尚待完成。
+- 下一步：完成锁定环境安装与 v1 基线验证→维护 PR/CI/合并→v2 映射、规格、契约、计划→实现与原版差分。
+
 > 2026-10-30 补充：用户确认的 V1 功能模块整理已完成并以 `3f1a626` 合入本地 main；代码提交 `e7df960`，维护分支 `v1-modularization` 保留。隔离双库完整测试 441 passed、0 skipped、覆盖 94.31%；独立审查的两处文档偏差已修正，合并后关键回归 223 passed。当前规则不再设单文件行数硬门禁；详细方案和证据见[设计](../superpowers/specs/2026-10-30-v1-modularization-design.md)及[计划](../superpowers/plans/2026-10-30-v1-modularization.md)。本次尚未推送 GitHub，v2 尚未开始。
 
 最后更新：2026-10-30。此文件是新会话入口中的当前状态摘要；先与实际 Git 核对。
