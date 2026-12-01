@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pptx-empty-slide",
+  "inputSha256": "c40a9d786bae10dadbc7e0ebf4a2d71d4766cbc7aba3f6a0bf5f0e70c74ebb52",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "## 幻灯片 1",
+  "utf16Length": 8
+}

@@ -1,0 +1,17 @@
+{
+  "fixtureId": "pdf-blank",
+  "inputSha256": "92423fe3ec74dac3cc1dd42bda398928e93fbb39c8c273d4603f6622fe679f5c",
+  "mode": "service",
+  "uploads": [],
+  "ok": false,
+  "error": {
+    "name": "BadRequestException",
+    "message": "文件解析结果为空，请确认文件包含可提取的文本内容",
+    "status": 400,
+    "response": {
+      "message": "文件解析结果为空，请确认文件包含可提取的文本内容",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  }
+}

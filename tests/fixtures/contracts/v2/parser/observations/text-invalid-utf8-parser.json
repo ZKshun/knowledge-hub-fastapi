@@ -1,0 +1,9 @@
+{
+  "fixtureId": "text-invalid-utf8",
+  "inputSha256": "6fc638402f716330787ea4694ca67c69291c47d9105cd243d56dc0ef9fc7da56",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "a������",
+  "utf16Length": 7
+}

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-image-width49",
+  "inputSha256": "571a59a135fe449e6ce6808ebb36212b56a64c5047365186d354f03c1ef94ca5",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "width49",
+  "utf16Length": 7
+}

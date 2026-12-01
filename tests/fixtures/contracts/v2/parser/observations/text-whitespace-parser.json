@@ -1,0 +1,9 @@
+{
+  "fixtureId": "text-whitespace",
+  "inputSha256": "07eeda97fc68ae6dbe4e2420048ac93098804434d74a189282a3202888897dbd",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": " \t\r\n﻿",
+  "utf16Length": 5
+}

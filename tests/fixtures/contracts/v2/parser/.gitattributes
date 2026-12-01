@@ -1,0 +1,2 @@
+# Preserve archived synthetic input/observation bytes, including deliberate CRLF.
+* -text -whitespace

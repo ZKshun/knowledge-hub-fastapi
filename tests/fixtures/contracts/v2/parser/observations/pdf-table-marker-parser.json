@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-table-marker",
+  "inputSha256": "59e61e2c18ff05a71dc4dfad5409f93dceb63cd9cf39f4b81bc57b2ec8318ce0",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "literal | --- marker\nHead A Head B\nRow 1 Value 1\nRow 2 Value 2",
+  "utf16Length": 62
+}

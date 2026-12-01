@@ -1,0 +1,9 @@
+{
+  "fixtureId": "docx-empty",
+  "inputSha256": "5d0e0fc788c2b9fc4043d8624b7db5be9dce97c1abb1b81a985e5ff0d03d8a94",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "",
+  "utf16Length": 0
+}

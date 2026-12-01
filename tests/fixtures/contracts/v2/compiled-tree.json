@@ -1,0 +1,104 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "kind": "supplemental-full-compiled-tree-verified-by-independent-output-directory-build",
+  "node_version": "v22.23.2",
+  "build_command": "node node_modules/typescript/bin/tsc --project tsconfig.build.json --outDir ../legacy-v2-dist-audit --incremental false",
+  "files": [
+    {
+      "file": "dist/app.controller.js",
+      "sha256": "07462734fb4b0c70dd73ccb3606e8faf2f1ac676dabd548df6fc7a6d144201ec"
+    },
+    {
+      "file": "dist/app.module.js",
+      "sha256": "fe8567d9005e98bfb11847cba01d7e42a62df0ff0500fc397c07fbd603be7136"
+    },
+    {
+      "file": "dist/app.service.js",
+      "sha256": "f3a277e677e982a185eaddb90c6b29bd5bf8952291c4a8a0f9a01dc9dc5ce746"
+    },
+    {
+      "file": "dist/common/snowflake-id.js",
+      "sha256": "5cd8ae042d3ad07f128ef627a173e4afdc0d154af23115c44d4df222e0321747"
+    },
+    {
+      "file": "dist/common/transformers/bigint.transformer.js",
+      "sha256": "cbab61babc373b10243462484b57df21def79c504a1977dfe385fa605b37db8a"
+    },
+    {
+      "file": "dist/document/document.controller.js",
+      "sha256": "6cd94fea7c2d571ab5cf9ded35fd8f4b77b3a5b7fd6fbdc695c56f6695b66769"
+    },
+    {
+      "file": "dist/document/document.module.js",
+      "sha256": "9b3a3b228cf164c48aa926155e1ee822cee457bb6417b982aa743c087412795f"
+    },
+    {
+      "file": "dist/document/document.service.js",
+      "sha256": "45d4a54ad13bab3791ef6aa39b73eaa56dfd36ef838602aea1d4b4faf1c92742"
+    },
+    {
+      "file": "dist/document/dto/create-document.dto.js",
+      "sha256": "7e022e3542947a4fd94f1435c44c71e476f935dc5237239b7c48c3814fdeb0c3"
+    },
+    {
+      "file": "dist/document/dto/query-document.dto.js",
+      "sha256": "b1b5e79c01ec71eb452afc411002f3c559e6f2599d80ccd4ca21b2dc9a3784f4"
+    },
+    {
+      "file": "dist/document/dto/update-document.dto.js",
+      "sha256": "0d29a76a8667f1cc2a6bf2ac01d997460adfd89581ae19b1e905a9fe264a7e43"
+    },
+    {
+      "file": "dist/document/dto/upload-parse.dto.js",
+      "sha256": "1a776ac8c8c7f0f4f3d60aee64611153d80976e5e8c00a49ea82e1923eb3511d"
+    },
+    {
+      "file": "dist/document/entities/document.entity.js",
+      "sha256": "7786ed1425dc49f2268c0beed2085de93b19fcc99a1f316270afbd64c68cc927"
+    },
+    {
+      "file": "dist/document/parser/file-parser.service.js",
+      "sha256": "7807e8d8c3a2e46995f69370346f51b934c7c9b71878a06150c048c2614295b8"
+    },
+    {
+      "file": "dist/document/parser/parsers/docx.parser.js",
+      "sha256": "03ae7b8637b17dd5c4048ec42aef8e9df082924dacaba9eff312cdb6e3fe8b98"
+    },
+    {
+      "file": "dist/document/parser/parsers/pdf.parser.js",
+      "sha256": "5a58c76e06ed44be9f0bec06228dd036a1c7bab56174fbed173599eb2fb04f11"
+    },
+    {
+      "file": "dist/document/parser/parsers/plain-text.parser.js",
+      "sha256": "003bbc5a5e59cc6ce78828aeab59f769d749393f5c0a9b8a6ac96f744a2f6928"
+    },
+    {
+      "file": "dist/document/parser/parsers/pptx.parser.js",
+      "sha256": "354301eab0a5d3f29ad0b42b2ce39c91534dce6afb7ca7015d96a35177afd342"
+    },
+    {
+      "file": "dist/document/parser/parsers/xlsx.parser.js",
+      "sha256": "a95c1f32104d79ffe0c7eb7ea9b9f861725dc6fea38b504983a2c2b2bdfc92d6"
+    },
+    {
+      "file": "dist/document/parser/utils/markdown.util.js",
+      "sha256": "ce7d520c114c602ba6936bdac6fd9ca05525b17e21e1f013b017cac0bda5c7cd"
+    },
+    {
+      "file": "dist/document/schemas/document-content.schema.js",
+      "sha256": "2b3fd5e7432d895f5023c975f8330d11bc5bd372c8aa0f4810a3698abd5a5d8d"
+    },
+    {
+      "file": "dist/main.js",
+      "sha256": "27f831cb2730a6893afdccb5cf2405ff9138d197025dcccee7dac5902c8202df"
+    },
+    {
+      "file": "dist/storage/rustfs.service.js",
+      "sha256": "1e56c18cbaa64a30eff9efbbd05d77aad1e1a63164b48574fe8219a11c54bdd2"
+    },
+    {
+      "file": "dist/storage/storage.module.js",
+      "sha256": "b5f7d33a4c9cad1b858ab842bf8a1d90ba9de28314f67d2d82840f3d7f8515c1"
+    }
+  ]
+}

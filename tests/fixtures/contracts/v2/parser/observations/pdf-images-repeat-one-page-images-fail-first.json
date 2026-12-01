@@ -1,0 +1,28 @@
+{
+  "fixtureId": "pdf-images-repeat-one-page",
+  "inputSha256": "7465377effb9f48c94ff0e054c5f8a43309138e44dbbdba11f5d7802b36c24d8",
+  "mode": "images-fail-first",
+  "uploads": [
+    {
+      "order": 0,
+      "fileName": "pdf_img_p1_0.png",
+      "contentType": "image/png",
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "bytesFile": "uploads/pdf-images-repeat-one-page-images-fail-first-0.png",
+      "error": "synthetic upload failure"
+    },
+    {
+      "order": 1,
+      "fileName": "pdf_img_p1_1.png",
+      "contentType": "image/png",
+      "size": 212,
+      "sha256": "d58d945e261e431f711d660a5573d391db64e61189bce3bfffde064e58d33525",
+      "bytesFile": "uploads/pdf-images-repeat-one-page-images-fail-first-1.png",
+      "url": "https://synthetic.invalid/pdf-images-repeat-one-page/1/pdf_img_p1_1.png"
+    }
+  ],
+  "ok": true,
+  "content": "Same page repeat\n\n![](https://synthetic.invalid/pdf-images-repeat-one-page/1/pdf_img_p1_1.png)",
+  "utf16Length": 94
+}

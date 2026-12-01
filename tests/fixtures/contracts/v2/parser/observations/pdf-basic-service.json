@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-basic",
+  "inputSha256": "ecf7deb925ea13b1d7ebe063e7b5bef27f89dc09adf2eb8a4f0380584ca0b15c",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "Hello synthetic PDF",
+  "utf16Length": 19
+}

@@ -1,0 +1,13 @@
+{
+  "fixtureId": "pdf-images",
+  "inputSha256": "ddeb4d169a4e320dee887649e5982b0e258cf52fa913b7c69e9bd998e4bd0bd9",
+  "mode": "images-fail-first",
+  "uploads": [],
+  "ok": false,
+  "harnessTimeout": true,
+  "timeoutMs": 5000,
+  "error": {
+    "name": "HarnessObservationTimeout",
+    "message": "Original parser promise did not settle within 5000ms"
+  }
+}

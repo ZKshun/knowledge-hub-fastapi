@@ -1,0 +1,11 @@
+{
+  "fixtureId": "pdf-corrupt",
+  "inputSha256": "42c055193da3a69fa534398488769be17faf23f2f41ddd3f2d4138a59db1ae31",
+  "mode": "service",
+  "uploads": [],
+  "ok": false,
+  "error": {
+    "name": "InvalidPDFException",
+    "message": "Invalid PDF structure."
+  }
+}

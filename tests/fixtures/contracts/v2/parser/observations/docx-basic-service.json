@@ -1,0 +1,9 @@
+{
+  "fixtureId": "docx-basic",
+  "inputSha256": "6aeff7cd89503f64ef4d45b037f02693bf986187f1d0412453ddd5f1830eb41a",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "Hello synthetic DOCX\n\n第二段 😀",
+  "utf16Length": 28
+}

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-images-repeat-one-page",
+  "inputSha256": "7465377effb9f48c94ff0e054c5f8a43309138e44dbbdba11f5d7802b36c24d8",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "Same page repeat",
+  "utf16Length": 16
+}

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "text-basic",
+  "inputSha256": "3272f3724c11ba0cfde8966fed344abe58d617c7457fbb34d4d88a58b1050afc",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "Hello 中文 😀\nSecond line\n",
+  "utf16Length": 24
+}

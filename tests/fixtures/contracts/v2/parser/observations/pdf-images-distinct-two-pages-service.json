@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pdf-images-distinct-two-pages",
+  "inputSha256": "828cd64b53cba17f0199083c153d23d20b148dadfb08bb2ff0942209b8972949",
+  "mode": "service",
+  "uploads": [],
+  "ok": true,
+  "content": "First page\n\n\nSecond page",
+  "utf16Length": 24
+}

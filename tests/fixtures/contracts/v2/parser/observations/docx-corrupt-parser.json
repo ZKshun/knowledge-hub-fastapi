@@ -1,0 +1,11 @@
+{
+  "fixtureId": "docx-corrupt",
+  "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+  "mode": "parser",
+  "uploads": [],
+  "ok": false,
+  "error": {
+    "name": "Error",
+    "message": "Can't find end of central directory : is this a zip file ? If it is, see https://stuk.github.io/jszip/documentation/howto/read_zip.html"
+  }
+}

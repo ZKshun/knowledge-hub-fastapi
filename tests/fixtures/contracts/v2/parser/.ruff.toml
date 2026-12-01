@@ -1,0 +1,2 @@
+# Original archived capture scripts are hashed evidence; never rewrite them.
+exclude = ["*"]

@@ -1,0 +1,9 @@
+{
+  "fixtureId": "pptx-corrupt",
+  "inputSha256": "49185e2062a7555ad91fd07ac2abe8d08a952a3f6d65604edfc21afb379896a4",
+  "mode": "parser",
+  "uploads": [],
+  "ok": true,
+  "content": "---\n---",
+  "utf16Length": 7
+}

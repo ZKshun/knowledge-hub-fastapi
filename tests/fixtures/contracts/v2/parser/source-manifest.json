@@ -1,0 +1,190 @@
+{
+  "source_sha": "4e4610079bf9fe43d7ee3bf9e2765996556a91e1",
+  "source_files": [
+    {
+      "path": ".env.example",
+      "git_blob": "14b130e6963b4b11bc81839fef025f12c9f631b1",
+      "sha256": "477692833fa53efd411f7b19d3687d14d9958c06489f0526cb55bba542e5029f"
+    },
+    {
+      "path": "init-scripts/.DS_Store",
+      "git_blob": "93af3cf6c175e4e952e0f69985b1ed119b1277be",
+      "sha256": "32544aca2434203e90ded4345553359796e517e9c48da9cad5cc016b895b4174"
+    },
+    {
+      "path": "init-scripts/mongodb/init.js",
+      "git_blob": "5ee9cd5f246fe372fa0ce59b8aceeef3eac64def",
+      "sha256": "54ed8d019517aa8a0d8ee2f13cd8b89134f4083431fc1b836d1e849cfe9d2dbf"
+    },
+    {
+      "path": "init-scripts/postgresql/init.sql",
+      "git_blob": "a34cb677a7b36d2450a06262510759c7f20c441e",
+      "sha256": "f3f94d540ec8c188b54b8367f5daeae7017b92fe6b3097b51d56a21c6cb0d0a5"
+    },
+    {
+      "path": "nest-cli.json",
+      "git_blob": "f9aa683b1ad5cffc76da9ad4b77c562ac4c2b399",
+      "sha256": "bcb15e3049ff5d131762d2bfe3a6f917c3c64c83ac772467a4073975cd423b5b"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "b95cc2431f09a6d380cb256b9aff238452063ad7",
+      "sha256": "bf5145a2bb4556a6087d0d8968cd734381f6dd0482cf3dc32042fffc5a1c8c9e"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "git_blob": "37a1fabfc4c5277ca0bb59e181b25164e1a35b78",
+      "sha256": "c8c6232fa3f87b74cef8a98bdb950216a93ff68bb6abb381aed815b868d48e51"
+    },
+    {
+      "path": "src/.DS_Store",
+      "git_blob": "3a8877b3c8aff206c9aaf95ed53abaa2497ecf47",
+      "sha256": "fcdb295e92a6f787d7f2e665d26145c994c5ebf8636748078b6ad0052ae939bb"
+    },
+    {
+      "path": "src/app.controller.ts",
+      "git_blob": "cce879ee622146012901c9adb47ef40c0fd3a555",
+      "sha256": "260f889b9e2b69f77be1155348eb345166aec664b3efff6720053c6844a41f28"
+    },
+    {
+      "path": "src/app.module.ts",
+      "git_blob": "7e3ae270c7a32a01fd27889c55334965325dce3c",
+      "sha256": "7c32eb26dce993c65bf6a699316e43ecf3cfd27a20bc0b1916adba9cb8279997"
+    },
+    {
+      "path": "src/app.service.ts",
+      "git_blob": "927d7cca0badb13577152bf8753ce3552358f53b",
+      "sha256": "eaf8514ce110fa428a93a27408df4d06d133dbd9ed0a775c315ddfdd507853a9"
+    },
+    {
+      "path": "src/common/snowflake-id.ts",
+      "git_blob": "0345fc808c46277b044df2af93d96133cf9cbd45",
+      "sha256": "71080cc54ad9ca7285576a1f807d9d56586bb028197fc8d0c93372755249954f"
+    },
+    {
+      "path": "src/common/transformers/bigint.transformer.ts",
+      "git_blob": "5fede6a7121d689e2dc859a2aeba7d9f12486ca6",
+      "sha256": "4f88d8fa8351a7ce01351dab617a70ce8e8ee6dcdd342437c66f007994813408"
+    },
+    {
+      "path": "src/document/.DS_Store",
+      "git_blob": "9ed44fc59bace5b24ade1650759d0fc8a6fab44b",
+      "sha256": "bef9262a8b3e7c0acb81c818fa390d76d628937eac3a87761a0190bc1acefb6f"
+    },
+    {
+      "path": "src/document/document.controller.ts",
+      "git_blob": "e81e49e46d40cb4dc7f8a1b05c0bbf534d0d26d3",
+      "sha256": "5f1c62d7631b4893eaa926e6fb1844d5a18bc1dd792098f04cd1ed90f66cb840"
+    },
+    {
+      "path": "src/document/document.module.ts",
+      "git_blob": "029287ac42b308285e9adb94f8b95c26ebb75497",
+      "sha256": "23bc2c76487483db84f5f54345103723a6775b29c88e53fe430b35dbe30ff7cc"
+    },
+    {
+      "path": "src/document/document.service.ts",
+      "git_blob": "e6b02436a242e2f143ce55915a798a59bd6b8b0c",
+      "sha256": "e24f3d3461cb508d59323256568097f3142d3e83393cd860f48e9626bd35499d"
+    },
+    {
+      "path": "src/document/dto/create-document.dto.ts",
+      "git_blob": "a54d651466511150180730990e6b2a83d79fd3ad",
+      "sha256": "be148059ba3f430ec66aaad27f6fe82f8d18c0302a9c1969f68a21642f427d4d"
+    },
+    {
+      "path": "src/document/dto/query-document.dto.ts",
+      "git_blob": "9bfce81daa26af0c1dcde8f7bd141fefc540dcd3",
+      "sha256": "14546db001b8cf206de43abda1b8294bcb459750186d444b78ff94ccc2e04651"
+    },
+    {
+      "path": "src/document/dto/update-document.dto.ts",
+      "git_blob": "416f9d5eadd965e18f9945482fd1ffb53c867983",
+      "sha256": "73c7e68bd93d4e08631a3b72fdae1977f83ee9b39126faf5457d9a9b4192380a"
+    },
+    {
+      "path": "src/document/dto/upload-parse.dto.ts",
+      "git_blob": "95af3e1c4b56e61f3cec19940f5f525b17385766",
+      "sha256": "70f6aebc6afaa32caa6e33cec497239aaa27bd5be27025df1d8bb0398ee816e2"
+    },
+    {
+      "path": "src/document/entities/document.entity.ts",
+      "git_blob": "89bfcfd27e2c08ba9226e29cd4008bbd54fe389b",
+      "sha256": "f5ba77fc111afc840a2647312da63c97fe92fbd447fb2fca64d6922146f3a1da"
+    },
+    {
+      "path": "src/document/parser/.DS_Store",
+      "git_blob": "79b8a5e63866ecbdf68b380699ef2fc918b58921",
+      "sha256": "c7b1e654ca59853124c54398513b9d010fa998fc7bd6baa7be06483204011a5d"
+    },
+    {
+      "path": "src/document/parser/file-parser.service.ts",
+      "git_blob": "89e8d07ebc5173dca007aa7a21ffc0f335a334d6",
+      "sha256": "822b2eda380d1526d1721a411ba8dba3070c7414408d88a5bc3d95446cbeeca6"
+    },
+    {
+      "path": "src/document/parser/parsers/docx.parser.ts",
+      "git_blob": "f83fa09c69fd4747216754a79c739704cda879dd",
+      "sha256": "26aa638b2a040b84f089dfe1a3402cb811a920ac9b7be68fae39e3e1d84d65f3"
+    },
+    {
+      "path": "src/document/parser/parsers/pdf.parser.ts",
+      "git_blob": "2baaf9922dcc3efbba1b1d42623e964394e6776c",
+      "sha256": "ed3b146911e4ff77640eec5f648600e4e0b60571e085bca3621983a60dde3c74"
+    },
+    {
+      "path": "src/document/parser/parsers/plain-text.parser.ts",
+      "git_blob": "2c25f98e51a459380858c893faa0f873288098eb",
+      "sha256": "0e4e4a989c7136ae1d1d61607958ff897f122da1afd9e8185691f9f96ef7ecfc"
+    },
+    {
+      "path": "src/document/parser/parsers/pptx.parser.ts",
+      "git_blob": "9d0fb672e3b71049cb5c990f48bccfb4cef77a8b",
+      "sha256": "e0b66fa5de713894d13365e630b96e0194a3da62db4d583455a15eb31ec6b914"
+    },
+    {
+      "path": "src/document/parser/parsers/xlsx.parser.ts",
+      "git_blob": "3ec22b7064b2c1902caaede66731e5fbbb7f3c32",
+      "sha256": "9f34225143b483ede423c279fccb0e9ed106407ea132f612a9ef419c9a979fff"
+    },
+    {
+      "path": "src/document/parser/utils/markdown.util.ts",
+      "git_blob": "2f193c5891c0dabb783d2149aced1de8ec2d05c7",
+      "sha256": "38e40595b67cf4e457e1aca1f533e426b9dffe38a2217807b13054e31ab6c31d"
+    },
+    {
+      "path": "src/document/schemas/document-content.schema.ts",
+      "git_blob": "ed634e8f4e1c56f94eb4fda3b3fe81753bc638a5",
+      "sha256": "7ea0960d33fd1980f2e69554c974cdd180dd05ad82909c29160d781037cc7bfb"
+    },
+    {
+      "path": "src/main.ts",
+      "git_blob": "9c327296c4337d4e5575d4b10c6259f49dca8091",
+      "sha256": "9b9f44fb29fc58ba0d06999d10b60705c1d807ec307100cf1aea369ad933a468"
+    },
+    {
+      "path": "src/storage/rustfs.service.ts",
+      "git_blob": "09fe79470848c6101c0725bfb95658be436dadf1",
+      "sha256": "4e52fbbc0ea8e78332050011d2255e458ce1f6e300fb7aa96bb0930090d411d0"
+    },
+    {
+      "path": "src/storage/storage.module.ts",
+      "git_blob": "f1ade23b3e591a6c704053209121a40c35f27ffb",
+      "sha256": "9a63eaf8f2ce0ac9658fbcb17232886c8606e58c7cf4331cdc4070bab75ab7df"
+    },
+    {
+      "path": "src/types/snowflake-id.d.ts",
+      "git_blob": "3c85bc9115ca00691d70b48bbb562063c26240cd",
+      "sha256": "184c9194555decf1cd826cc23c722f6b38abb06e3bec087141db90b4811724f1"
+    },
+    {
+      "path": "tsconfig.build.json",
+      "git_blob": "64f86c6bd2bb30e3d22e752295eb7c7923fc191e",
+      "sha256": "3a016b4ee9713cd16295128bad42e6077e5ecd8c2ed225caa7d1e0e3f1c7f03f"
+    },
+    {
+      "path": "tsconfig.json",
+      "git_blob": "aba29b0e7fc2bf29ccdb90b6e28aea6b11e60167",
+      "sha256": "8e755a976490a8c311848a89701feb4472c4b72920f43dd5fa911578d07a6caf"
+    }
+  ]
+}
