@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "package": "@elastic/elasticsearch",
+  "version": "8.19.2",
+  "effectiveOptions": {
+    "max retries": 3,
+    "compression": false,
+    "request timeout": 600000,
+    "retry on timeout": false
+  },
+  "sourceFile": "@elastic/elasticsearch/lib/client.js",
+  "sourceSha256": "dcc3f25eb1d56248a59bdf78b5d7e308a5800572708927af9ca7eb0df788329d",
+  "note": "Client default overrides Transport 30000ms with 600000ms; no HTTP sent."
+}

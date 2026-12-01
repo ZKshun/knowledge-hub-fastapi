@@ -295,8 +295,8 @@ flowchart TD
 | 全套之后新增的闭环回归 | D039 跨页共享图片 HTTP 1 passed；原文件上传失败真实集成 3 passed | 后者分别覆盖无效 bucket、凭据和拒绝连接，检查 400 前缀及零双库净增；这是分次验证，不能写成已经跑过一轮 1002 项全套 |
 | 静态检查与依赖 | Ruff 227 文件 format/check、strict mypy 100 源文件、uv 74 包锁检查通过 | 最新代码CI实际执行；不代替运行时验证 |
 | 分发包 | Windows与Linux平台wheel、同一sdist跨平台重建通过 | 18份第三方许可逐字节保留，异平台native产物排除，C源码变更触发editable重建；生产没有Node依赖 |
-| 完整Linux CI | 1006 passed、0 skipped、92.82%，123.21秒；静态、源码包/平台包构建和三存储全部success | [代码c5f523b的CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)；最终文档提交与PR合并另行核验 |
+| 完整Linux CI | 1006 passed、0 skipped、92.82%，123.21秒；静态、源码包/平台包构建和三存储全部success | [代码c5f523b的CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)；最终文档270a873另通过1006项CI，并由PR4合并；详见验收记录 |
 
-v2实现已通过验收，最终文档提交CI与PR合并尚待完成；集成结果以[验收记录](acceptance.md)、[CLI 实测](cli-verification.md)和[当前状态](../../refactor/status.md)为准。D039之外没有获得修改原行为的授权。
+v2实现已通过验收；最终文档270a873的CI和PR4合并也已完成；集成结果以[验收记录](acceptance.md)、[CLI 实测](cli-verification.md)和[当前状态](../../refactor/status.md)为准。D039之外没有获得修改原行为的授权。
 
 同样，当前合成样本通过不代表所有PDF/Office文件都已穷尽验证：例如未覆盖的竖排字体、加密/CMYK PDF、macOS/非x86平台、Office ZIP64/罕见损坏组合、原生库和长时间网络故障边界，仍须按各格式报告标明实际范围。到下一版本时，可以复用这里的文档内容和生命周期；不能提前把尚未实现的分块、检索或问答画进本版成功链路。

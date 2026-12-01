@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "kind": "original service with controlled client responses",
+  "observations": [
+    {
+      "response": {
+        "errors": true,
+        "items": [
+          {
+            "index": {
+              "error": {}
+            }
+          }
+        ]
+      },
+      "error": {
+        "name": "Error",
+        "message": "ES 批量索引部分失败：1 条"
+      }
+    },
+    {
+      "response": {
+        "errors": true,
+        "items": [
+          {
+            "index": null
+          },
+          {
+            "create": {
+              "error": {
+                "reason": "wrong action"
+              }
+            }
+          }
+        ]
+      },
+      "error": {
+        "name": "Error",
+        "message": "ES 批量索引部分失败：0 条"
+      }
+    },
+    {
+      "response": {
+        "errors": true,
+        "items": [
+          {
+            "index": {
+              "error": false
+            }
+          },
+          {
+            "index": {
+              "error": 0
+            }
+          },
+          {
+            "index": {
+              "error": ""
+            }
+          },
+          {
+            "index": {
+              "error": null
+            }
+          }
+        ]
+      },
+      "error": {
+        "name": "Error",
+        "message": "ES 批量索引部分失败：0 条"
+      }
+    },
+    {
+      "response": {
+        "errors": [],
+        "items": []
+      },
+      "error": {
+        "name": "Error",
+        "message": "ES 批量索引部分失败：0 条"
+      }
+    },
+    {
+      "response": {
+        "errors": false,
+        "items": [
+          {
+            "index": {
+              "error": {
+                "reason": "ignored"
+              }
+            }
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

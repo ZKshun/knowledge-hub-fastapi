@@ -1,0 +1,9 @@
+{
+  "id": "overlap-negative-merging",
+  "ok": false,
+  "error": {
+    "stage": "chunk",
+    "name": "TypeError",
+    "message": "Cannot read properties of undefined (reading 'length')"
+  }
+}

@@ -1,0 +1,2154 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "compiledSha256": "1a50db8e9319e2f75cd5796f277e7ce66f38e1a9da8694a4096fa025f0cb4cf7",
+  "kind": "original-orchestrator-local-port-traces",
+  "observations": [
+    {
+      "recipe": {
+        "name": "normal",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "second",
+            "status": 2,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "chunk",
+          {
+            "content": "second",
+            "documentId": "2",
+            "documentTitle": "Synthetic 2",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 2,
+            "publishTime": "2024-01-02T03:04:05.678Z"
+          }
+        ],
+        [
+          "embed",
+          [
+            "second-0",
+            "second-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "2:0",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "second-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 2,
+              "publishTime": "2024-01-02T03:04:05.678Z",
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "2:1",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "second-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 2,
+              "publishTime": "2024-01-02T03:04:05.678Z",
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=2, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "duplicates",
+        "ids": [
+          "1",
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "missing-document",
+        "ids": [
+          "missing",
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "missing"
+        ],
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "missing-content",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": null,
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "warn",
+          "文档内容为空，跳过 RAG：documentId=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-0",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "warn",
+          "文档内容为空，跳过 RAG：documentId=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-1",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": " \t\n﻿",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "warn",
+          "文档内容为空，跳过 RAG：documentId=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-2",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "-0",
+            "-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-3",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": 0,
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, doc.content?.trim is not a function"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-4",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": false,
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, doc.content?.trim is not a function"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-5",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": 42,
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, doc.content?.trim is not a function"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-6",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": {},
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, doc.content?.trim is not a function"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "content-7",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": [],
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, doc.content?.trim is not a function"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "failure-load",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "failure": "load"
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic load failure"
+      }
+    },
+    {
+      "recipe": {
+        "name": "failure-mongo",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "failure": "mongo"
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ]
+      ],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "Error",
+        "message": "synthetic mongo failure"
+      }
+    },
+    {
+      "recipe": {
+        "name": "failure-delete",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "failure": "delete"
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "2",
+            "documentTitle": "Synthetic 2",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "2:0",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "2:1",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, synthetic delete failure"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=2, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "failure-chunk",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "failure": "chunk"
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "2",
+            "documentTitle": "Synthetic 2",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "2:0",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "2:1",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, synthetic chunk failure"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=2, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "failure-embed",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "failure": "embed"
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "2",
+            "documentTitle": "Synthetic 2",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "2:0",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "2:1",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, synthetic embed failure"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=2, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "failure-index",
+        "ids": [
+          "1",
+          "2"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "failure": "index"
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "2",
+            "documentTitle": "Synthetic 2",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "2:0",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "2:1",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "error",
+          "RAG 索引失败：documentId=1, synthetic index failure"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=2, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "empty-chunks",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "emptyChunks": true
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "short-embeddings",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ],
+        "shortEmbeddings": true
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=1"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "unsupported",
+        "type": "OTHER",
+        "ids": [
+          "1"
+        ],
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=OTHER"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "empty-ids",
+        "ids": [],
+        "docs": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "null-ids",
+        "ids": null,
+        "docs": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "string-ids",
+        "ids": "12",
+        "docs": [
+          {
+            "id": "1",
+            "title": "Synthetic 1",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          },
+          {
+            "id": "2",
+            "title": "Synthetic 2",
+            "content": "# title\n\nbody",
+            "status": 0,
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "publishTime": null
+          }
+        ]
+      },
+      "trace": [
+        [
+          "pg",
+          "1"
+        ],
+        [
+          "mongo",
+          "1"
+        ],
+        [
+          "pg",
+          "2"
+        ],
+        [
+          "mongo",
+          "2"
+        ],
+        [
+          "delete",
+          "1"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "1",
+            "documentTitle": "Synthetic 1",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "1:0",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "1:1",
+              "documentId": "1",
+              "documentTitle": "Synthetic 1",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ],
+        [
+          "delete",
+          "2"
+        ],
+        [
+          "chunk",
+          {
+            "content": "# title\n\nbody",
+            "documentId": "2",
+            "documentTitle": "Synthetic 2",
+            "categoryId": null,
+            "authorId": "4",
+            "teamId": null,
+            "docStatus": 0,
+            "publishTime": null
+          }
+        ],
+        [
+          "embed",
+          [
+            "# title\n\nbody-0",
+            "# title\n\nbody-1"
+          ]
+        ],
+        [
+          "index",
+          [
+            {
+              "chunkId": "2:0",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-0",
+              "chunkIndex": 0,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                1,
+                2
+              ]
+            },
+            {
+              "chunkId": "2:1",
+              "documentId": "2",
+              "documentTitle": "Synthetic 2",
+              "content": "# title\n\nbody-1",
+              "chunkIndex": 1,
+              "totalChunks": 2,
+              "heading": null,
+              "categoryId": null,
+              "authorId": "4",
+              "teamId": null,
+              "docStatus": 0,
+              "publishTime": null,
+              "embedding": [
+                3,
+                4
+              ]
+            }
+          ]
+        ]
+      ],
+      "logs": [
+        [
+          "log",
+          "RAG 开始索引：type=BY_DOC_IDS, total=2"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=1, chunks=2"
+        ],
+        [
+          "log",
+          "RAG 索引完成：documentId=2, chunks=2"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "number-ids",
+        "ids": 42,
+        "docs": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    },
+    {
+      "recipe": {
+        "name": "object-length",
+        "ids": {
+          "length": 1
+        },
+        "docs": []
+      },
+      "trace": [],
+      "logs": [],
+      "result": {
+        "kind": "error",
+        "name": "TypeError",
+        "message": "ids is not iterable"
+      }
+    },
+    {
+      "recipe": {
+        "name": "object-no-length",
+        "ids": {},
+        "docs": []
+      },
+      "trace": [],
+      "logs": [
+        [
+          "warn",
+          "忽略未支持的 RAG 消息：type=BY_DOC_IDS"
+        ]
+      ],
+      "result": {
+        "kind": "success"
+      }
+    }
+  ]
+}

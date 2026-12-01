@@ -1,0 +1,66 @@
+[
+  {
+    "name": "numeric",
+    "ids": [
+      1502836016
+    ]
+  },
+  {
+    "name": "numeric-whole-float",
+    "ids": [
+      1502836016.0
+    ]
+  },
+  {
+    "name": "numeric-fraction",
+    "ids": [
+      1502836016.5
+    ]
+  },
+  {
+    "name": "null",
+    "ids": [
+      null
+    ]
+  },
+  {
+    "name": "false",
+    "ids": [
+      false
+    ]
+  },
+  {
+    "name": "true",
+    "ids": [
+      true
+    ]
+  },
+  {
+    "name": "empty-object",
+    "ids": [
+      {}
+    ]
+  },
+  {
+    "name": "object-id",
+    "ids": [
+      {
+        "id": "1502836016"
+      }
+    ]
+  },
+  {
+    "name": "empty-list",
+    "ids": [
+      []
+    ]
+  },
+  {
+    "name": "numeric-list",
+    "ids": [
+      [
+        1502836016
+      ]
+    ]
+  }
+]

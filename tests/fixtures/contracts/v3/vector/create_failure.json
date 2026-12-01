@@ -1,0 +1,102 @@
+{
+  "name": "create_failure",
+  "inputChunks": [
+    {
+      "chunkId": "chunk-A",
+      "documentId": "9007199254740993",
+      "documentTitle": "标题 🦊",
+      "content": "正文\nA",
+      "chunkIndex": 0,
+      "totalChunks": 2,
+      "embedding": [
+        0.25,
+        -0.5,
+        1
+      ]
+    },
+    {
+      "chunkId": "chunk-B",
+      "documentId": "9007199254740993",
+      "documentTitle": "标题 🦊",
+      "content": "正文 B",
+      "chunkIndex": 1,
+      "totalChunks": 2,
+      "heading": "",
+      "categoryId": "",
+      "authorId": null,
+      "teamId": "7",
+      "docStatus": 0,
+      "publishTime": "2026-11-30T00:00:00.000Z",
+      "embedding": []
+    }
+  ],
+  "steps": [
+    {
+      "label": "initialize",
+      "error": null
+    },
+    {
+      "label": "delete",
+      "error": null
+    },
+    {
+      "label": "index",
+      "error": null
+    },
+    {
+      "label": "empty_index",
+      "error": null
+    },
+    {
+      "label": "close",
+      "error": null
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/_cluster/health",
+      "headers": {
+        "host": "127.0.0.1:55984",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      },
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "atMs": 4.650300000000243
+    },
+    {
+      "method": "HEAD",
+      "url": "/kh_chunk",
+      "headers": {
+        "host": "127.0.0.1:55984",
+        "connection": "close",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8,text/plain"
+      },
+      "bodyUtf8": "",
+      "bodyBase64": "",
+      "atMs": 6.205800000000181
+    },
+    {
+      "method": "PUT",
+      "url": "/kh_chunk",
+      "headers": {
+        "host": "127.0.0.1:55984",
+        "connection": "keep-alive",
+        "user-agent": "elasticsearch-js/8.19.2 (win32 10.0.22621-x64; Node.js 22.23.2; Transport 8.10.2)",
+        "x-elastic-client-meta": "es=8.19.2,js=22.23.2,t=8.10.2,un=22.23.2",
+        "content-type": "application/vnd.elasticsearch+json; compatible-with=8",
+        "accept": "application/vnd.elasticsearch+json; compatible-with=8",
+        "content-length": "633"
+      },
+      "bodyUtf8": "{\"settings\":{\"number_of_shards\":1,\"number_of_replicas\":0,\"refresh_interval\":\"5s\"},\"mappings\":{\"properties\":{\"chunk_id\":{\"type\":\"keyword\"},\"document_id\":{\"type\":\"keyword\"},\"document_title\":{\"type\":\"text\",\"fields\":{\"keyword\":{\"type\":\"keyword\"}}},\"content\":{\"type\":\"text\"},\"heading\":{\"type\":\"keyword\"},\"chunk_index\":{\"type\":\"integer\"},\"total_chunks\":{\"type\":\"integer\"},\"category_id\":{\"type\":\"keyword\"},\"author_id\":{\"type\":\"keyword\"},\"team_id\":{\"type\":\"keyword\"},\"doc_status\":{\"type\":\"integer\"},\"publish_time\":{\"type\":\"date\"},\"indexed_at\":{\"type\":\"date\"},\"embedding\":{\"type\":\"dense_vector\",\"dims\":3,\"index\":true,\"similarity\":\"cosine\"}}}}",
+      "bodyBase64": "eyJzZXR0aW5ncyI6eyJudW1iZXJfb2Zfc2hhcmRzIjoxLCJudW1iZXJfb2ZfcmVwbGljYXMiOjAsInJlZnJlc2hfaW50ZXJ2YWwiOiI1cyJ9LCJtYXBwaW5ncyI6eyJwcm9wZXJ0aWVzIjp7ImNodW5rX2lkIjp7InR5cGUiOiJrZXl3b3JkIn0sImRvY3VtZW50X2lkIjp7InR5cGUiOiJrZXl3b3JkIn0sImRvY3VtZW50X3RpdGxlIjp7InR5cGUiOiJ0ZXh0IiwiZmllbGRzIjp7ImtleXdvcmQiOnsidHlwZSI6ImtleXdvcmQifX19LCJjb250ZW50Ijp7InR5cGUiOiJ0ZXh0In0sImhlYWRpbmciOnsidHlwZSI6ImtleXdvcmQifSwiY2h1bmtfaW5kZXgiOnsidHlwZSI6ImludGVnZXIifSwidG90YWxfY2h1bmtzIjp7InR5cGUiOiJpbnRlZ2VyIn0sImNhdGVnb3J5X2lkIjp7InR5cGUiOiJrZXl3b3JkIn0sImF1dGhvcl9pZCI6eyJ0eXBlIjoia2V5d29yZCJ9LCJ0ZWFtX2lkIjp7InR5cGUiOiJrZXl3b3JkIn0sImRvY19zdGF0dXMiOnsidHlwZSI6ImludGVnZXIifSwicHVibGlzaF90aW1lIjp7InR5cGUiOiJkYXRlIn0sImluZGV4ZWRfYXQiOnsidHlwZSI6ImRhdGUifSwiZW1iZWRkaW5nIjp7InR5cGUiOiJkZW5zZV92ZWN0b3IiLCJkaW1zIjozLCJpbmRleCI6dHJ1ZSwic2ltaWxhcml0eSI6ImNvc2luZSJ9fX19",
+      "atMs": 11.867999999999938
+    }
+  ],
+  "elapsedMs": 12.949200000000019
+}

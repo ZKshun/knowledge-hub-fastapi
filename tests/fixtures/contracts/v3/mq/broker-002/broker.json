@@ -1,0 +1,783 @@
+{
+  "disabled": {
+    "enabled": false,
+    "published": false
+  },
+  "beforeInitialize": false,
+  "basic": {
+    "published": true,
+    "messages": [
+      {
+        "bodyHex": "7b227461736b4964223a2273796e746865746963222c2274797065223a2242595f444f435f494453222c22646f63756d656e74496473223a5b223432225d7d",
+        "properties": {
+          "contentType": "application/json",
+          "headers": {},
+          "deliveryMode": 2
+        },
+        "redelivered": false
+      }
+    ]
+  },
+  "unroutable": {
+    "published": true,
+    "messages": []
+  },
+  "brokerNack": false,
+  "confirm": {
+    "beforeRelease": {
+      "settled": false
+    },
+    "afterRelease": true
+  },
+  "reconnect": {
+    "beforeReconnect": {
+      "settled": false
+    },
+    "unconfirmedBeforeReconnect": {
+      "settled": true,
+      "value": false
+    },
+    "values": [
+      false,
+      true
+    ],
+    "elapsedMs": 5035,
+    "messages": [
+      {
+        "bodyHex": "7b226964223a22756e636f6e6669726d6564227d",
+        "properties": {
+          "contentType": "application/json",
+          "headers": {},
+          "deliveryMode": 2
+        },
+        "redelivered": false
+      },
+      {
+        "bodyHex": "7b226964223a226f66666c696e65227d",
+        "properties": {
+          "contentType": "application/json",
+          "headers": {},
+          "deliveryMode": 2
+        },
+        "redelivered": false
+      }
+    ]
+  },
+  "lateRegistration": {
+    "beforeReconnect": 0,
+    "afterReconnect": [
+      "{\"id\":\"late-handler\"}"
+    ]
+  },
+  "replacementBeforeReconnect": {
+    "old": 2,
+    "replacement": 0
+  },
+  "consumer": {
+    "startedBeforeRelease": [
+      "ok",
+      "fail"
+    ],
+    "finishedBeforeRelease": [],
+    "after": {
+      "starts": [
+        "ok",
+        "fail"
+      ],
+      "finishes": [
+        "ok",
+        "fail"
+      ],
+      "remaining": []
+    }
+  },
+  "close": {
+    "before": {
+      "settled": false
+    },
+    "pendingResult": false,
+    "publishAfterClose": {
+      "settled": false
+    }
+  },
+  "channelClosed": {
+    "firstPublish": {
+      "settled": true,
+      "value": false
+    },
+    "nextPublish": {
+      "settled": false
+    }
+  },
+  "initialTimeouts": [
+    {
+      "timeout": "80",
+      "elapsedMs": 92,
+      "message": "RabbitMQ 连接超时（80ms）：amqp://kh_pipeline:***@127.0.0.1:1/mq-probe-original。请检查服务是否启动、5672 是否被其他容器占用、账号密码是否正确",
+      "publishAfterFailure": false
+    },
+    {
+      "timeout": "NaN",
+      "elapsedMs": 2,
+      "message": "RabbitMQ 连接超时（NaNms）：amqp://kh_pipeline:***@127.0.0.1:1/mq-probe-original。请检查服务是否启动、5672 是否被其他容器占用、账号密码是否正确",
+      "publishAfterFailure": false
+    },
+    {
+      "timeout": "0",
+      "elapsedMs": 1,
+      "message": "RabbitMQ 连接超时（0ms）：amqp://kh_pipeline:***@127.0.0.1:1/mq-probe-original。请检查服务是否启动、5672 是否被其他容器占用、账号密码是否正确",
+      "publishAfterFailure": false
+    },
+    {
+      "timeout": "-1",
+      "elapsedMs": 12,
+      "message": "RabbitMQ 连接超时（-1ms）：amqp://kh_pipeline:***@127.0.0.1:1/mq-probe-original。请检查服务是否启动、5672 是否被其他容器占用、账号密码是否正确",
+      "publishAfterFailure": false
+    },
+    {
+      "timeout": "Infinity",
+      "elapsedMs": 2,
+      "message": "RabbitMQ 连接超时（Infinityms）：amqp://kh_pipeline:***@127.0.0.1:1/mq-probe-original。请检查服务是否启动、5672 是否被其他容器占用、账号密码是否正确",
+      "publishAfterFailure": false
+    }
+  ],
+  "methods": [
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 56,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 60
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 62
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 63
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 64
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 65
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 67
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 68
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 69
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 70
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 72
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 84
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 94,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 102
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 103,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 110
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 112,
+      "flags": 3
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 114
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 120,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 350
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 356,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 5397,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 5399
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 5402
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 5402
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 5404
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 5404
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 5406
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 5406
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 5408
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 5409
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 5413
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 5414
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 5421,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 5429
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 5434,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 10567,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 10573
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 10577
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 10578
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 10582
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 10583
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 10587
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 10588
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 10592
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 10593
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 10597
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 10599
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 10602
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 10602
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 10604,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 10623
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 10627
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 10629,
+      "flags": 0
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 10631,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 40,
+      "atMs": 10633
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 41,
+      "atMs": 10636
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 10655,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 10658
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 10661
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 10661
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 10663
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 10664
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 10666
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 10667
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 10669
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 10670
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 10673
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 20,
+      "atMs": 10673
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 21,
+      "atMs": 10675
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 10677
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 10677
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 10680
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 60,
+      "atMs": 10680
+    },
+    {
+      "direction": "broker",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 10684,
+      "flags": 1
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 80,
+      "atMs": 10686,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 120,
+      "atMs": 10686,
+      "flags": 0
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 40,
+      "atMs": 10703
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 41,
+      "atMs": 10705
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 10727,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 10734
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 10736
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 10737
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 10737
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 10738
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 10739
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 10739
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 10741
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 10741
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 10742
+    },
+    {
+      "direction": "client",
+      "classId": 10,
+      "methodId": 31,
+      "atMs": 11187,
+      "heartbeat": 5
+    },
+    {
+      "direction": "client",
+      "classId": 20,
+      "methodId": 10,
+      "atMs": 11189
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 11,
+      "atMs": 11191
+    },
+    {
+      "direction": "client",
+      "classId": 85,
+      "methodId": 10,
+      "atMs": 11191
+    },
+    {
+      "direction": "broker",
+      "classId": 85,
+      "methodId": 11,
+      "atMs": 11192
+    },
+    {
+      "direction": "client",
+      "classId": 40,
+      "methodId": 10,
+      "atMs": 11193
+    },
+    {
+      "direction": "broker",
+      "classId": 40,
+      "methodId": 11,
+      "atMs": 11195
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 10,
+      "atMs": 11195
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 11,
+      "atMs": 11197
+    },
+    {
+      "direction": "client",
+      "classId": 50,
+      "methodId": 20,
+      "atMs": 11198
+    },
+    {
+      "direction": "broker",
+      "classId": 50,
+      "methodId": 21,
+      "atMs": 11201
+    },
+    {
+      "direction": "client",
+      "classId": 60,
+      "methodId": 40,
+      "atMs": 11202
+    },
+    {
+      "direction": "broker",
+      "classId": 20,
+      "methodId": 40,
+      "atMs": 11205
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sourceSha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "node": "v22.23.2",
+  "files": [
+    {
+      "file": "src/mq/document-pipeline.consumer.ts",
+      "sha256": "12f412545dca107ebdc23ebae1d635baa155d5fc912cb1256cb25d5e5de0efff"
+    },
+    {
+      "file": "src/mq/document-pipeline.publisher.ts",
+      "sha256": "cb4b72447c69ba49312365a76893de47df90355dd9eea7e2d0cca1e92b6bd014"
+    },
+    {
+      "file": "src/mq/rabbitmq.service.ts",
+      "sha256": "9b433ccd88e440cf54fe632e80e936a8420df9fc1ac627382c5c47c0fb2e4f94"
+    },
+    {
+      "file": "dist/mq/document-pipeline.consumer.js",
+      "sha256": "4c7b5b7f86b657198e5f0d9e026276fc0edfac7ed439779ea167f83442861718"
+    },
+    {
+      "file": "dist/mq/document-pipeline.publisher.js",
+      "sha256": "5df6a75b10f31fffcb43c8b0296a357fbfdb8fc7fcb8d85d057099b6253a17d3"
+    }
+  ],
+  "scriptSha256": "aa960882e2eaa11698f4ebfc50c8bc90a87384778097b84153018d9a9f71e264",
+  "evidenceSha256": "7e9a8ebc8db75a0c41f5dedd0279ddc2fa3baa61f027616f8d8d1a5249033727",
+  "boundary": "Original consumer/publisher methods with recording DI; original ChannelWrapper JSON encoding. No broker behavior inferred."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "infinite-overlap",
+  "ok": false,
+  "error": {
+    "stage": "constructor",
+    "name": "Error",
+    "message": "Cannot have chunkOverlap >= chunkSize"
+  }
+}

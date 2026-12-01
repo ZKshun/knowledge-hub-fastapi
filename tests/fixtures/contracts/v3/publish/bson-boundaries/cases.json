@@ -1,0 +1,74 @@
+[
+  {
+    "name": "code",
+    "id": "386037394022862848",
+    "inputEjson": "{\"$code\": \"review synthetic code\"}",
+    "status": 200,
+    "responseFile": "code.response.bin",
+    "readerFile": "code.reader.stdout.bin"
+  },
+  {
+    "name": "empty-code",
+    "id": "386037410749747200",
+    "inputEjson": "{\"$code\": \"\"}",
+    "status": 200,
+    "responseFile": "empty-code.response.bin",
+    "readerFile": "empty-code.reader.stdout.bin"
+  },
+  {
+    "name": "date-year10000",
+    "id": "386037426537107456",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"253402300800000\"}}",
+    "status": 200,
+    "responseFile": "date-year10000.response.bin",
+    "readerFile": "date-year10000.reader.stdout.bin"
+  },
+  {
+    "name": "date-year0",
+    "id": "386037443243020288",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"-62167219200000\"}}",
+    "status": 200,
+    "responseFile": "date-year0.response.bin",
+    "readerFile": "date-year0.reader.stdout.bin"
+  },
+  {
+    "name": "date-year-minus1",
+    "id": "386037457419767808",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"-62198755200000\"}}",
+    "status": 200,
+    "responseFile": "date-year-minus1.response.bin",
+    "readerFile": "date-year-minus1.reader.stdout.bin"
+  },
+  {
+    "name": "date-js-max",
+    "id": "386037472192106496",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"8640000000000000\"}}",
+    "status": 200,
+    "responseFile": "date-js-max.response.bin",
+    "readerFile": "date-js-max.reader.stdout.bin"
+  },
+  {
+    "name": "date-js-min",
+    "id": "386037485269946368",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"-8640000000000000\"}}",
+    "status": 200,
+    "responseFile": "date-js-min.response.bin",
+    "readerFile": "date-js-min.reader.stdout.bin"
+  },
+  {
+    "name": "date-invalid-js",
+    "id": "386037500637876224",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"8640000000000001\"}}",
+    "status": 200,
+    "responseFile": "date-invalid-js.response.bin",
+    "readerFile": "date-invalid-js.reader.stdout.bin"
+  },
+  {
+    "name": "date-invalid-negative-js",
+    "id": "386037515309551616",
+    "inputEjson": "{\"$date\": {\"$numberLong\": \"-8640000000000001\"}}",
+    "status": 200,
+    "responseFile": "date-invalid-negative-js.response.bin",
+    "readerFile": "date-invalid-negative-js.reader.stdout.bin"
+  }
+]

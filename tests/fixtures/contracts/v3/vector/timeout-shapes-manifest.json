@@ -1,0 +1,7 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "artifacts": {
+    "tests/fixtures/contracts/v3/vector/timeout-shapes.json": "74c3250ab43badc19aeeae1887a2b46d6af7c15d28833ae0427f8bd034e1a5f6",
+    "scripts/legacy_v3/vector_timeout_shapes.cjs": "d7219843d44a1a44200a2a3b1a27baeb3f8e40e0953c5b37e5a9dbff0397aac3"
+  }
+}

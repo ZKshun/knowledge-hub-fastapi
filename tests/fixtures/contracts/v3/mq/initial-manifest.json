@@ -1,0 +1,8 @@
+{
+  "sourceSha": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "node": "v22.23.2",
+  "compiledSha256": "dd8b5180fe14262f48444c44f3d8ded2603ea9c1089fc9404c020e35c769d617",
+  "scriptSha256": "e83c7f16413be792fcd029c52af4866c035290c531be68d784b77c84c12319d6",
+  "evidenceSha256": "9df030422415cb2ff46df714207a1ecf8e3a57050c7f095d09ee373cba5f2464",
+  "boundary": "Original service; loopback TCP gate rejects the first or every own connection, then forwards to the dedicated real broker vhost."
+}

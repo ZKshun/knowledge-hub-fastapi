@@ -1,0 +1,48 @@
+{
+  "id": "heading-trailing-line-terminators",
+  "ok": true,
+  "chunks": [
+    {
+      "chunkId": "a468151d627c77bc4003137b3a6c0181cfb4b44794759a27429f1f03b9318871",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "# One",
+      "heading": "One",
+      "chunkIndex": 0,
+      "totalChunks": 3,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    },
+    {
+      "chunkId": "b392641637a9a655e8b8bdb103e6b796ae95e4243c584c588490604431f4c005",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "## Two",
+      "heading": "Two",
+      "chunkIndex": 1,
+      "totalChunks": 3,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    },
+    {
+      "chunkId": "01f4010844775f2767654cd6b9a814256b8cebde52a923945f7001e92b1b0f28",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "### Three",
+      "heading": "Three",
+      "chunkIndex": 2,
+      "totalChunks": 3,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    }
+  ]
+}

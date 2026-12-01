@@ -1,6 +1,6 @@
 # v2 文件解析映射与实现依据
 
-审计日期：2026-12-01。初稿在 v2 分支生产实现前归档，保留其原版研究和候选取舍依据；本文现已核对实际Python入口及后续补证。**实现验收通过，PR集成待完成，尚未合并**；最终代码CI与状态见[验收记录](acceptance.md)。
+审计日期：2026-12-01。初稿在 v2 分支生产实现前归档，保留其原版研究和候选取舍依据；本文现已核对实际Python入口及后续补证。**实现验收通过，已通过PR4合并**；最终代码CI与状态见[验收记录](acceptance.md)。
 
 第一性原则：**移植不是重写，不许顺便优化；先映射再代码；不确定先找原项目。压缩上下文和交接必须保留。**
 
@@ -199,7 +199,7 @@ Task4主路径独立审查补证（修复前采集，2026-12-01；固定SHA不�
 
 2026-12-01更新：4项跨页共享图片超时已定位为原依赖等待错误对象队列，真实HTTP35/45秒不返回；用户明确允许仅修复此缺陷（决策D039）。保留原始超时，Python修复用独立断言证明，不能替换为原版成功golden。S3原版22直连+7完整HTTP证据也已采集，含成功对象GET及失败留存。
 
-2026-12-01实现验证更新：Python六格式差分、37样本HTTP/双库、原7组三存储HTTP与3Office原文件上传、正式CLI和几何/Unicode补证已运行通过；早期15份完整PNG后来补充为21份原Windows/Linux一致的完整字节，Python通过固定私有编码依赖保持合同。D039另有真实HTTP完成断言。PDF Tc/Cf、ZIP/XLSX/Office及Linux编码/recipe审查差异均按原证据修复，由另一代理限定复核关闭。代码`c5f523b`的[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)为1006 passed、0 skipped、覆盖92.82%，123.21秒，Ruff227文件/mypy100文件通过。实现验收通过；PR最终文档提交CI、合并和main/v2同步尚待集成记录，详见[验收记录](acceptance.md)。
+2026-12-01实现验证更新：Python六格式差分、37样本HTTP/双库、原7组三存储HTTP与3Office原文件上传、正式CLI和几何/Unicode补证已运行通过；早期15份完整PNG后来补充为21份原Windows/Linux一致的完整字节，Python通过固定私有编码依赖保持合同。D039另有真实HTTP完成断言。PDF Tc/Cf、ZIP/XLSX/Office及Linux编码/recipe审查差异均按原证据修复，由另一代理限定复核关闭。代码`c5f523b`的[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999)为1006 passed、0 skipped、覆盖92.82%，123.21秒，Ruff227文件/mypy100文件通过。实现验收通过；最终文档提交CI、PR4合并和main/v2同步已完成并核对，详见[验收记录](acceptance.md)。
 
 未穷尽验证：任意损坏ZIP/XML、ZIP64、任意HTML5非法树、加密/垂直字体PDF、CMYK、机器断电及压力性能边界；不将这些未测边界表述为通过或新增功能。
 

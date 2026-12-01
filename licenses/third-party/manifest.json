@@ -88,5 +88,85 @@
     "source": "https://skia.googlesource.com/third_party/libpng/+/ed217e3e601d8e462f7fd1e04bed43ac42212429/LICENSE?format=TEXT",
     "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
     "extraction": "full original license file, Gitiles base64 transport decoded without text normalization"
+  },
+  "langchain-textsplitters-MIT.txt": {
+    "source": ".local/legacy-v3/node_modules/@langchain/textsplitters/LICENSE",
+    "sha256": "5a73d9410eb4f288d95245e5ec15ba55b2a5a080226d98869b52ba72379938bf",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "langchain-core-1.2.5.txt": {
+    "source": ".local/legacy-v3/node_modules/@langchain/core/LICENSE",
+    "sha256": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "langchain-openai-1.5.6.txt": {
+    "source": ".local/legacy-v3/node_modules/@langchain/openai/LICENSE",
+    "sha256": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "elastic-transport-8.10.2.txt": {
+    "source": ".local/legacy-v3/node_modules/.pnpm/@elastic+transport@8.10.2/node_modules/@elastic/transport/LICENSE",
+    "sha256": "152e37978dea1cb80edfeea42558a8a6b70c87b7fef86aca12cf0f04af399bb4",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "elastic-transport-8.10.2-NOTICE.txt": {
+    "source": ".local/legacy-v3/node_modules/.pnpm/@elastic+transport@8.10.2/node_modules/@elastic/transport/NOTICE.txt",
+    "sha256": "5a4e9240cf1716841ff3c5c2397047badad56cad606946bb7760cff68232d59b",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "pg-8.22.0.txt": {
+    "source": ".local/legacy-v3/node_modules/pg/LICENSE",
+    "sha256": "192b8f5c96900f04a1271dec39688655d7416c1c6ea84a508e18b50d2b6751f3",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "amqplib-2.0.1.txt": {
+    "source": ".local/legacy-v3/node_modules/amqplib/LICENSE",
+    "sha256": "ae42c25efb4fc6aa3c6800d19ec9f0417a1beaed8e70c70fadb2dff16bc078a5",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "amqplib-2.0.1-MIT.txt": {
+    "source": ".local/legacy-v3/node_modules/amqplib/LICENSE-MIT",
+    "sha256": "d9ad31f0d37320564958e955f4397f894c70b89bb81b801b61add65cb506236d",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "aio-pika-9.5.5.txt": {
+    "source": ".venv/Lib/site-packages/aio_pika-9.5.5.dist-info/COPYING",
+    "sha256": "f597f46bb7c16287b809e80c197e74ecb273c2a5fafc137b496095a168f5aa54",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "aiormq-6.8.1.txt": {
+    "source": ".venv/Lib/site-packages/aiormq-6.8.1.dist-info/COPYING",
+    "sha256": "f597f46bb7c16287b809e80c197e74ecb273c2a5fafc137b496095a168f5aa54",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "bson-7.3.1.txt": {
+    "source": ".local/legacy-v3/node_modules/.pnpm/bson@7.3.1/node_modules/bson/LICENSE.md",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "openai-node-6.49.0.txt": {
+    "source": ".local/legacy-v3/node_modules/.pnpm/openai@6.49.0_@aws-sdk+cred_9595be0e54fd8821b0cc194e128620f8/node_modules/openai/LICENSE",
+    "sha256": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "typeorm-0.3.27.txt": {
+    "source": "https://raw.githubusercontent.com/typeorm/typeorm/0.3.27/LICENSE",
+    "sha256": "ad96032f32c48d3c8e1ec8918c94ec5bce32d23d80b80b03649dc7620569d173",
+    "extraction": "full original fixed-tag license; npm distribution omits license file"
+  },
+  "amqp-connection-manager-5.0.0-metadata.txt": {
+    "source": ".local/legacy-v3/node_modules/amqp-connection-manager/package.json",
+    "sha256": "93acc6ffd9bf3969fd2099e8b57ba6b54b1c11327f999f2611aa91e090827257",
+    "extraction": "full upstream package metadata; fixed npm/tag omit separate license file; declared author and MIT SPDX retained"
+  },
+  "elastic-transport-python-8.17.1.txt": {
+    "source": ".venv/Lib/site-packages/elastic_transport-8.17.1.dist-info/LICENSE",
+    "sha256": "5df2a0d87d6c562f0ea11c688ac52532aa28d744cabc7994ff0537f64b3b3320",
+    "extraction": "full original license/notice file; no text normalization"
+  },
+  "elastic-transport-python-8.17.1-NOTICE.txt": {
+    "source": ".venv/Lib/site-packages/elastic_transport-8.17.1.dist-info/NOTICE",
+    "sha256": "d018ed16600a32cad3d8b84916df83efe903550aab2f5ebbea4f0aabd4ad283d",
+    "extraction": "full original license/notice file; no text normalization"
   }
 }

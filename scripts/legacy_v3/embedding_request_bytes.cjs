@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {createRequire}=require('node:module');const {sourceInfo,hash}=require('./embedding_source.cjs');
+const root=path.resolve(process.argv[2]),output=path.resolve(process.argv[3]);if(fs.existsSync(output))throw new Error('Refuse overwrite');
+const source=sourceInfo(root),req=createRequire(path.join(root,'package.json'));
+const {EmbeddingService}=req('./dist/pipeline/embedding.service.js'),{ConfigService}=req('@nestjs/config');req('@nestjs/common').Logger.overrideLogger(false);
+(async()=>{const requests=[];const texts=['中文😀',String.fromCharCode(0xd800)];
+ const server=http.createServer(async(q,p)=>{const buffers=[];for await(const b of q)buffers.push(b);requests.push(Buffer.concat(buffers).toString('base64'));p.writeHead(200,{'content-type':'application/json'});p.end(JSON.stringify({data:texts.map(()=>({embedding:'AACAPw=='}))}));});
+ await new Promise(x=>server.listen(0,'127.0.0.1',x));const service=new EmbeddingService(new ConfigService({EMBEDDING_API_KEY:'synthetic',EMBEDDING_BASE_URL:`http://127.0.0.1:${server.address().port}/v1`,EMBEDDING_MODEL:'synthetic',EMBEDDING_DIMENSION:4}));
+ const vectors=await service.embedBatch(texts);server.closeAllConnections();await new Promise(x=>server.close(x));
+ fs.writeFileSync(output,JSON.stringify({source,recipeSha256:hash(fs.readFileSync(__filename)),texts,requests,vectors},null,2)+'\n',{flag:'wx'});
+})().catch(e=>{console.error(e);process.exitCode=1;});

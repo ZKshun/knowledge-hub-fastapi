@@ -1,0 +1,90 @@
+{
+  "before": {
+    "postgres": {
+      "id": 1502836016,
+      "tags": "synthetic,v3",
+      "title": "Synthetic reader-safe-numeric-id",
+      "remark": "synthetic-only",
+      "status": 0,
+      "deleted": false,
+      "summary": "synthetic summary",
+      "team_id": 202,
+      "author_id": 303,
+      "create_by": 404,
+      "is_public": true,
+      "update_by": 505,
+      "content_id": "6b0e53156fb2fb53c9b1fcc4",
+      "created_at": "2024-01-02T03:04:05.678",
+      "like_count": 12,
+      "updated_at": "2024-01-02T03:04:05.678",
+      "view_count": 11,
+      "word_count": 15,
+      "category_id": 101,
+      "cover_image": "https://example.invalid/cover",
+      "publish_time": "2024-01-02T03:04:05.678",
+      "comment_count": 13,
+      "favourite_count": 14
+    },
+    "mongo": {
+      "_id": {
+        "$oid": "6b0e53156fb2fb53c9b1fcc4"
+      },
+      "documentId": "1502836016",
+      "content": "# Synthetic publish\n\nOnly anonymous fixture text.",
+      "deleted": false,
+      "contentLength": 51,
+      "contentSummary": "synthetic summary",
+      "version": 7,
+      "createdAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      },
+      "updatedAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      }
+    }
+  },
+  "after": {
+    "postgres": {
+      "id": 1502836016,
+      "tags": "synthetic,v3",
+      "title": "Synthetic reader-safe-numeric-id",
+      "remark": "synthetic-only",
+      "status": 0,
+      "deleted": false,
+      "summary": "synthetic summary",
+      "team_id": 202,
+      "author_id": 303,
+      "create_by": 404,
+      "is_public": true,
+      "update_by": 505,
+      "content_id": "6b0e53156fb2fb53c9b1fcc4",
+      "created_at": "2024-01-02T03:04:05.678",
+      "like_count": 12,
+      "updated_at": "2024-01-02T03:04:05.678",
+      "view_count": 11,
+      "word_count": 15,
+      "category_id": 101,
+      "cover_image": "https://example.invalid/cover",
+      "publish_time": "2024-01-02T03:04:05.678",
+      "comment_count": 13,
+      "favourite_count": 14
+    },
+    "mongo": {
+      "_id": {
+        "$oid": "6b0e53156fb2fb53c9b1fcc4"
+      },
+      "documentId": "1502836016",
+      "content": "# Synthetic publish\n\nOnly anonymous fixture text.",
+      "deleted": false,
+      "contentLength": 51,
+      "contentSummary": "synthetic summary",
+      "version": 7,
+      "createdAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      },
+      "updatedAt": {
+        "$date": "2024-01-02T03:04:05.678Z"
+      }
+    }
+  }
+}

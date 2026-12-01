@@ -1,0 +1,53 @@
+{
+  "source": "@elastic/transport8.10.2 Serializer.serialize → JSON.stringify",
+  "observations": [
+    {
+      "input": "1",
+      "body": "{\"embedding\":[1]}"
+    },
+    {
+      "input": "-0",
+      "body": "{\"embedding\":[0]}"
+    },
+    {
+      "input": "0.000001",
+      "body": "{\"embedding\":[0.000001]}"
+    },
+    {
+      "input": "0.0000001",
+      "body": "{\"embedding\":[1e-7]}"
+    },
+    {
+      "input": "1e20",
+      "body": "{\"embedding\":[100000000000000000000]}"
+    },
+    {
+      "input": "1e21",
+      "body": "{\"embedding\":[1e+21]}"
+    },
+    {
+      "input": "1.0000000000000001e18",
+      "body": "{\"embedding\":[1000000000000000100]}"
+    },
+    {
+      "input": "1.2345678901234567",
+      "body": "{\"embedding\":[1.2345678901234567]}"
+    },
+    {
+      "input": "NaN",
+      "body": "{\"embedding\":[null]}"
+    },
+    {
+      "input": "Infinity",
+      "body": "{\"embedding\":[null]}"
+    },
+    {
+      "input": "-Infinity",
+      "body": "{\"embedding\":[null]}"
+    },
+    {
+      "input": "lone-surrogate",
+      "body": "{\"content\":\"\\ud800\"}"
+    }
+  ]
+}

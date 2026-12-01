@@ -1,0 +1,20 @@
+{
+  "id": "metadata-lone-surrogate-id",
+  "ok": true,
+  "chunks": [
+    {
+      "chunkId": "01d41bb677a25e403eebb4a2b7c891c3031d4f69a6755ba94ea26799d76bfd6e",
+      "documentId": "id\ud800🧪",
+      "documentTitle": "Synthetic title",
+      "content": "A short document.",
+      "heading": null,
+      "chunkIndex": 0,
+      "totalChunks": 1,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    }
+  ]
+}

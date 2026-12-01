@@ -1,0 +1,91 @@
+{
+  "source": {
+    "commit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+    "sourceSha256": "b1be433b092b23d63e07debd4915d2715d8c5ae4863e9ad38614953bf3d0c0a8",
+    "sourceExportSha256": "0db42803a85dbbe2c8bbe7796c2a4746cb5f9feeecb9eb20fe186cabae8eaf19",
+    "lockSha256": "6b31e5d35d7b4095c8bf7e308da7b878a170cea399c3d97dd60937e2eb05baee",
+    "lockCanonicalSha256": "4d1b1bafb8d48339d0e27064693f0ab9fbb551867e729bca5063472a92acb731",
+    "compiledSha256": "f4b87cdcb2312617607e21ad7c9b752f40ad8c34d3d8d0efe27b045c00a16666",
+    "packages": [
+      {
+        "name": "@langchain/openai",
+        "version": "1.5.6",
+        "files": [
+          {
+            "file": "dist/embeddings.js",
+            "sha256": "32d2c072dacf38f05006976ffcb654025bde6a2adce59cdf19d21a6f2c9ecbc2"
+          },
+          {
+            "file": "dist/utils/client.js",
+            "sha256": "1036aaa3b04eb47399e73fbb6995e95e58a0d6e19dd322a684308a349ea1b7ab"
+          },
+          {
+            "file": "dist/utils/azure.js",
+            "sha256": "22790e2f15976005eb9fe12ca810d5145b4509761303e5ed06c31f2dc3797cf0"
+          }
+        ]
+      },
+      {
+        "name": "@langchain/core",
+        "version": "1.2.5",
+        "files": [
+          {
+            "file": "dist/utils/async_caller.js",
+            "sha256": "7bea36b597fc869845560414aa443a717980b9386992cbd5719ba83cf4b3ee2f"
+          },
+          {
+            "file": "dist/utils/p-retry/index.js",
+            "sha256": "4a624b7fff47c16c775f4dfc3facf58044142346570dbe68e478a88e738e56cb"
+          },
+          {
+            "file": "dist/utils/chunk_array.js",
+            "sha256": "de5ff4e34585f0d002ead1f4e28d2524624819cf3cc757d71c5f29be475cfc7d"
+          }
+        ]
+      },
+      {
+        "name": "openai",
+        "version": "6.49.0",
+        "files": [
+          {
+            "file": "client.js",
+            "sha256": "7ceed4b8b719d529d76f46c8c2860bd445ad0c76dd1c187598489292951be7e2"
+          },
+          {
+            "file": "resources/embeddings.js",
+            "sha256": "d635c5c84aa9c4a3dc07fcf04b304c5f1ef06cb12c9b7a66afdcced078d0fc7f"
+          },
+          {
+            "file": "internal/parse.js",
+            "sha256": "4812a95d8a46434146c65ef90a4731c679d98cf8b15bacacc995294ba0d438fe"
+          },
+          {
+            "file": "internal/utils/base64.js",
+            "sha256": "e1cb6f5fcaa74251279e5d0e6d9ca1e011af4b9cd9410a23c8974da600fcf8d9"
+          },
+          {
+            "file": "core/error.js",
+            "sha256": "da1608f20141771610ddd7deb14ca5696d92dffdc11fa9d8840d5cc81109257f"
+          }
+        ]
+      }
+    ],
+    "node": "v22.23.2"
+  },
+  "recipeSha256": "5161c57659b5b9038d755b18a356d6fe16803b41781a300c47741fbed565d778",
+  "texts": [
+    "中文😀",
+    "\ud800"
+  ],
+  "requests": [
+    "eyJtb2RlbCI6InN5bnRoZXRpYyIsImlucHV0IjpbIuS4reaWh/CfmIAiLCJcdWQ4MDAiXSwiZGltZW5zaW9ucyI6NCwiZW5jb2RpbmdfZm9ybWF0IjoiYmFzZTY0In0="
+  ],
+  "vectors": [
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ]
+}

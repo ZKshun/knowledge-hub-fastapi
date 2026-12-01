@@ -1,0 +1,20 @@
+{
+  "id": "metadata-same-content-new-id",
+  "ok": true,
+  "chunks": [
+    {
+      "chunkId": "547345cae1cef37239ddbf234790d2b19d97b10adc0c306e224492a566e734b0",
+      "documentId": "42",
+      "documentTitle": "Synthetic title",
+      "content": "A short document.",
+      "heading": null,
+      "chunkIndex": 0,
+      "totalChunks": 1,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    }
+  ]
+}

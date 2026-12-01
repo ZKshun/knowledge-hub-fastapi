@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-2026-12-01：**v2 上传/六格式解析/RustFS 已验收，PR集成待完成**。最终代码[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999) **1006项全部通过、覆盖92.82%**，静态检查和源码包/平台包构建通过。正式 CLI 的六格式/CRUD/三存储实测见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)，完整范围与限制见[v2验收](docs/versions/v2/acceptance.md)和[实现学习讲义](docs/versions/v2/implementation-flow-report.md)。最终集成状态以[重构状态](docs/refactor/status.md)为准；下列 v1 数值为历史结果。
+2026-12-01：**v2 上传/六格式解析/RustFS 已验收并通过[PR4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)合并**。v3已在先行映射提交后实现发布/MQ/分块/Embedding/ES主链路，本地1516项/0跳过/92.16%、[Linux实现CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46592348534)1516项/0跳过/92.91%、正式CLI及独立审查均通过；[PR6](https://github.com/ZKshun/knowledge-hub-fastapi/pull/6)实现已验收，待最终文档head CI后合并。v2最终代码[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46572496999) **1006项全部通过、覆盖92.82%**，这些数值不是v3验收结果。正式 CLI 的六格式/CRUD/三存储实测见 [v2 CLI 验证](docs/versions/v2/cli-verification.md)，完整范围与限制见[v2验收](docs/versions/v2/acceptance.md)和[实现学习讲义](docs/versions/v2/implementation-flow-report.md)。最终集成状态以[重构状态](docs/refactor/status.md)为准；下列 v1 数值为历史结果。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -77,13 +77,14 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | 本阶段做了哪些需求、如何完成 | [Task 6 需求与实现报告](docs/versions/v1/task-6-report.md)、[Task 5](docs/versions/v1/task-5-report.md)、[Task 4](docs/versions/v1/task-4-report.md)、[Task 3](docs/versions/v1/task-3-report.md)、[Task 2](docs/versions/v1/task-2-report.md)、[Task 1](docs/versions/v1/task-1-report.md) |
 | v1 全部需求如何实现、如何验收 | [v1 验收记录](docs/versions/v1/acceptance.md) |
 | v2 正式启动、上传与三存储实测 | [CLI 验证与保留资源](docs/versions/v2/cli-verification.md)、[v2 规格](docs/versions/v2/spec.md) |
+| v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
 
 Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get install build-essential libegl1 libfontconfig1`。构建时将原版固定的 Chromium zlib 编译为包内私有 PNG 依赖，以保持跨平台图片字节一致；Windows 使用现有 Skia 内置依赖，无需编译器。来源、安装包方式和平台验证范围见[固定依赖说明](vendor/chromium-zlib/README.md)。
 
-需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 步骤，只使用合成数据。先确认 55432/57017/59000/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
+需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
 
 从空闲环境新建专用服务时使用下方 `kh-fastapi-v2-test` 项目。PostgreSQL 的[旧版 SQL 夹具](tests/fixtures/legacy_v1/postgresql/init.sql)仅用于原版契约库；FastAPI 自身另建全新命名的空库，迁移不接管已有无版本业务表。环境文件显式生成在 `.local/`，不读取真实 `.env`：
 
@@ -114,6 +115,9 @@ RUSTFS_ACCESS_KEY=khstorageadmin
 RUSTFS_SECRET_KEY=local-storage-contract-only
 RUSTFS_BUCKET=$cliBucket
 RUSTFS_REGION=us-east-1
+RABBITMQ_ENABLED=false
+ELASTICSEARCH_ENABLED=false
+EMBEDDING_API_KEY=synthetic-disabled-pipeline
 "@ | Set-Content $cliEnv -Encoding ascii
 uv run --locked --env-file $cliEnv alembic upgrade head
 uv run --locked python scripts/init_mongo_indexes.py --env-file $cliEnv
@@ -123,7 +127,7 @@ uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 
 `CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
 
-业务共六项：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
+上传/CRUD六项为：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。v3另新增`PUT /documents/{id}/publish`，共七项；上面关闭MQ的演示不会生成向量索引。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
 
 ```powershell
 curl.exe -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse
@@ -147,10 +151,17 @@ uv run --locked mypy src scripts migrations tests/contract/comparison.py
 $env:KH_RUN_STORAGE_DB_TESTS='1'
 $env:KH_RUN_LEGACY_DB_TESTS='1'
 $env:KH_RUN_OBJECT_STORAGE_TESTS='1'
+$env:KH_RUN_MQ_TESTS='1'
+$env:KH_RUN_VECTOR_ES_TESTS='1'
+$env:KH_RUN_PIPELINE_TESTS='1'
+$env:KH_MQ_MANAGEMENT_USER='kh_pipeline'
+$env:KH_MQ_MANAGEMENT_PASSWORD='local-pipeline-contract-only'
+docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml up -d --wait --wait-timeout 240 rabbitmq elasticsearch-python
 uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
+docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml stop
 docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml stop
 ```
 
-Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`，先建父目录；三个开关分别启用真实应用双库、原版双库探针、真实RustFS，缺任一项造成的跳过不能算完整v2验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1及v2证据均已版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)和[v2基线](docs/versions/v2/contract-baseline.md)。
+Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`，先建父目录。前三个开关启用真实应用双库、原版双库探针、真实RustFS，后三个启用RabbitMQ、ES及完整管线；MQ凭据仅属于专用合成测试broker。缺少服务或开关造成的跳过不能算完整v3验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1及v2证据均已版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)和[v2基线](docs/versions/v2/contract-baseline.md)；v3分层证据位于`tests/fixtures/contracts/v3/`，范围见[v3验收](docs/versions/v3/acceptance.md)。
 
 JSON与URL编码表单的展开正文上限是100KB；兼容gzip/deflate/br及UTF-8/16/32，失败按原400/413/415返回。上传multipart使用独立的文件/字段限制，不受100KB正文门禁替代。请求日志只记录ID、方法、状态、耗时和异常类型。配置名称与占位示例见[.env.example](.env.example)，不会隐式读取本地.env；每个活动进程须共享相同Snowflake epoch，时间回拨或单毫秒超过4096个ID时明确失败，见[Task2报告](docs/versions/v1/task-2-report.md)。

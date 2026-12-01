@@ -25,8 +25,11 @@ from knowledge_hub.modules.documents.models import (
     DocumentPage,
     DocumentQuery,
     DocumentStatus,
+    JsonValue,
+    PublishedDocumentDetail,
     UpdateDocumentCommand,
 )
+from knowledge_hub.modules.documents.publication_content import publication_content
 
 
 class LegacyValidationError(Exception):
@@ -262,6 +265,10 @@ class DocumentResponse(DocumentMetadataResponse):
     content: str
 
 
+class PublishedDocumentResponse(DocumentMetadataResponse):
+    content: JsonValue
+
+
 class DocumentPageResponse(WireModel):
     items: list[DocumentMetadataResponse]
     total: int
@@ -324,6 +331,12 @@ def document_query(request: DocumentQueryRequest) -> DocumentQuery:
 
 def document_response(detail: DocumentDetail) -> DocumentResponse:
     return DocumentResponse.model_validate({**asdict(detail.document), "content": detail.content})
+
+
+def published_document_response(detail: PublishedDocumentDetail) -> PublishedDocumentResponse:
+    return PublishedDocumentResponse.model_validate(
+        {**asdict(detail.document), "content": publication_content(detail.content)}
+    )
 
 
 def page_response(page: DocumentPage) -> DocumentPageResponse:

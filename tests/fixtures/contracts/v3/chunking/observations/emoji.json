@@ -1,0 +1,62 @@
+{
+  "id": "emoji",
+  "ok": true,
+  "chunks": [
+    {
+      "chunkId": "a468151d627c77bc4003137b3a6c0181cfb4b44794759a27429f1f03b9318871",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "😀🧪🚀😀🧪🚀😀🧪",
+      "heading": null,
+      "chunkIndex": 0,
+      "totalChunks": 4,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    },
+    {
+      "chunkId": "b392641637a9a655e8b8bdb103e6b796ae95e4243c584c588490604431f4c005",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "😀🧪🚀😀🧪🚀😀🧪",
+      "heading": null,
+      "chunkIndex": 1,
+      "totalChunks": 4,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    },
+    {
+      "chunkId": "01f4010844775f2767654cd6b9a814256b8cebde52a923945f7001e92b1b0f28",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "😀🧪🚀😀🧪🚀😀🧪",
+      "heading": null,
+      "chunkIndex": 2,
+      "totalChunks": 4,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    },
+    {
+      "chunkId": "3ce019714e2a6b854d14f47141142341c335e4410ec9967fa13da76848b5f9b1",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "😀🧪🚀😀🧪🚀",
+      "heading": null,
+      "chunkIndex": 3,
+      "totalChunks": 4,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    }
+  ]
+}

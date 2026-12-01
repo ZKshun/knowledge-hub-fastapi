@@ -1,0 +1,113 @@
+{
+  "sourceCommit": "96707be645ed649dbf306b2c8585016dbb4f7ebc",
+  "artifacts": [
+    {
+      "path": "tests/fixtures/contracts/v3/vector/bulk-errors.json",
+      "sha256": "1591fa8789a656d2308495f807fc028015038db0fc999dc947b20fdb6e46dbf9"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/bulk_empty_errors.json",
+      "sha256": "3a82e19676a0c8efbfad02a6033b63c275be1ad8610720f7528152285133eb74"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/bulk_partial.json",
+      "sha256": "8b2cf0b94cb20680a71c63060ffd592f0e83d9877ed8d8583b459e85c0123db1"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/connection_reset.json",
+      "sha256": "a69a389e9cbc52047bffef7512e7e5b6d99d08cf71f7afeb4827814f29722ca1"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/create_failure.json",
+      "sha256": "d75491de551096314011f4c924d81baac4c550e52e057a2fe369b7e352f965f8"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/create_race.json",
+      "sha256": "e84ce94a63e653c15fa16227c52be14e623486e0f9840ef12dffad53296c4f98"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/delete_failure.json",
+      "sha256": "d6ce9278871f86868afac32162b61e6b049fbf2ece2ed174b75f6bf6a0fda37f"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/delete_missing.json",
+      "sha256": "00de02f834b17dbe7a2abd623ee1ed08d6b176f619adea8c795d83bcb66b422f"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/disabled.json",
+      "sha256": "21db1cd047350f30c89778fc7207befbab6d14ae1c84b7a5e9aabf9aa69c0791"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/effective-options.json",
+      "sha256": "f57507353c724d9db34274c85fe3aad478ced0f3e151bce6031e861345a7acb2"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/existing_index.json",
+      "sha256": "19803b34e3216375ff36791023c7aaa01ddbb632670f469444e9c2c63c2fdaf8"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/health_429.json",
+      "sha256": "7bb71c0baa59d2f91589f0b449373a187e6e8c2be84079c845bf87b93e6daf51"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/health_500.json",
+      "sha256": "f4b0a6fc9b3b687ee51dead4c9847d1aa7d3a53f294663242687c7a854faa669"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/health_502.json",
+      "sha256": "9366ccef2d2c72d00c330105e223d76a0a16221c8f483fefa6bea795ee987d9a"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/health_503.json",
+      "sha256": "29ad91a2eb9f3d60109ac332ffffb045e8d14f350b73993c9f95682f74b15ee4"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/health_504.json",
+      "sha256": "5fb3f411e5f684e153af2f2384d7adea62ebc42b04acaf987d014c6a6c80fe1f"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/manifest.json",
+      "sha256": "adaa9548ed92b51bc6828b29aedef63e5ae5731b03e2e7b4e6b59fdd85a0380c"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/missing_index.json",
+      "sha256": "9db50e6a494ba29469822a079e3baad529756c3a091152cea765c024c16170c4"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/nonfinite.json",
+      "sha256": "a81d0042356242162167319c0dbdc5f91ea7f3b8964f4df9846c529ee6c3178b"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/numbers.json",
+      "sha256": "8f5887d5483a4b343a61ba740547c55a20635b5d967d00c15d9147c2430f8aeb"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/real-es.json",
+      "sha256": "b47ec2dbb98ee3ab112bbefa3b021980c2e71631d173e1135f0d1d71aab55a42"
+    },
+    {
+      "path": "tests/fixtures/contracts/v3/vector/timeout.json",
+      "sha256": "e385da7525203eda60f0914d4995b3d344bb0bc0c8b5432c9edd0ca0bd743851"
+    },
+    {
+      "path": "scripts/legacy_v3/vector_bulk_errors.cjs",
+      "sha256": "4e0d0f1ed43dfe7ce18d7bd28e5e3b4a6cfe9dafe2a29c3bff9de24851b314d5"
+    },
+    {
+      "path": "scripts/legacy_v3/vector_capture.cjs",
+      "sha256": "af838132bcda2de23016aa0bc9f296f080cb4a2591913637ea0d4bde2e565ba8"
+    },
+    {
+      "path": "scripts/legacy_v3/vector_numbers.cjs",
+      "sha256": "f72373e65b3def87db2b83f5f7736de43c3bb3c0464756247967737ad0b6d711"
+    },
+    {
+      "path": "scripts/legacy_v3/vector_options.cjs",
+      "sha256": "5aaf8448f40ab49791c0c00ee85c1768967f4a82856425f6761294b39ae73df6"
+    },
+    {
+      "path": "scripts/legacy_v3/vector_real.cjs",
+      "sha256": "a80c04c333379b8267ad57af0f37526f7be80d77e26b6edf82d6e3e42adec4e2"
+    }
+  ]
+}

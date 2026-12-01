@@ -1,7 +1,7 @@
 # v2 验收记录
 
 - 日期/执行者：2026-12-01，主控制器集成，独立代理分模块复核。
-- 状态：**accepted，PR集成待完成**。最终代码完整Linux CI、本地受影响回归、正式CLI和独立审查均通过；本次仅补验收文档，仍须检查文档提交CI再合并PR。
+- 状态：**accepted，已合并**。最终代码和文档提交CI均通过；PR4于2026-12-01合并，main/v2远端及本地main已核对。原用户改动保持未暂存。
 - Python分支：`v2`；验收代码 `c5f523b001a2d93ac01a09b4fe76c6919be64174`，包含Task4 `8e1c90b`、Task5 `b090839`及跨平台兼容修正。
 - 来源：NestJS v2 `4e4610079bf9fe43d7ee3bf9e2765996556a91e1`；起点main `c5ba6c2e6d48bab68596debd65ece58ab53e17f3`。
 - [规格](spec.md)、[上传映射](source-mapping.md)、[解析映射](parser-mapping.md)、[契约](../../contracts/v2.md)、[计划](../../superpowers/plans/2026-12-01-v2.md)、[实现学习讲义](implementation-flow-report.md)。
@@ -75,4 +75,4 @@ v2没有数据库模型变化。正式CLI在独立新库执行迁移升/降/升�
 - 用户已授权MIT、公开新仓库、逐版Issue/关联PR与验收后合并/推送；无生产部署动作。
 - [Issue #3](https://github.com/ZKshun/knowledge-hub-fastapi/issues/3)、[PR #4](https://github.com/ZKshun/knowledge-hub-fastapi/pull/4)，PR带`Closes #3`。
 - 记录时本地/远程main仍为`c5ba6c2`；完整v2代码已推送至`c5f523b`且CI通过。合并SHA以PR和后续状态记录为准，本记录不预告未发生的合并。
-- 本次提交仅更新最终验收资料；其CI通过后在GitHub合并PR4、核对Issue关闭及远端main/v2，再保留用户未提交注释和study目录同步本地main，从更新main开始v3。
+- 最终文档270a873的[CI46573837512](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46573837512)成功：1006 passed、0 skipped、92.82%，117.74秒。PR4已合并为main `4470019085ff7a713eb7d89c6b75994b6db0c7a2`，Issue3关闭；远端v2保留`270a873cdd3ec675e9498e570684b3150698e3e2`。两者tree均`43e2c57fa28baffc720c89e56d23a8f6e905adda`。本地main已快进，用户四文件20增/1删及study hash保持，app AST与验收代码相同；备份stash b68897e和独立patch保留。v3已从该main派生。

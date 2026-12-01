@@ -1,0 +1,1698 @@
+[
+  {
+    "id": "default-plain",
+    "config": {},
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "A short document."
+    }
+  },
+  {
+    "id": "empty",
+    "config": {},
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": ""
+    }
+  },
+  {
+    "id": "js-whitespace",
+    "config": {},
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\t\n\u000b\f\r                  　﻿"
+    }
+  },
+  {
+    "id": "python-only-whitespace",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\u001c\u001d\u001e\u001f"
+    }
+  },
+  {
+    "id": "size-15",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "xxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "id": "size-16",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "xxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "id": "size-17",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "xxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "id": "size-31",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "id": "size-32",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "id": "size-33",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "id": "default-long",
+    "config": {},
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+    }
+  },
+  {
+    "id": "space-overlap",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "alpha beta gamma delta epsilon zeta eta theta iota kappa"
+    }
+  },
+  {
+    "id": "blank-paragraphs",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "  first paragraph  \n\n\n\n  second paragraph\n\n third paragraph "
+    }
+  },
+  {
+    "id": "line-breaks",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "first line\nsecond line\nthird line\nfourth line"
+    }
+  },
+  {
+    "id": "cjk",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "知识库移植保持原始分块语义这是中文合成内容知识库移植保持原始分块语义这是中文合成内容知识库移植保持原始分块语义这是中文合成内容"
+    }
+  },
+  {
+    "id": "emoji",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "😀🧪🚀😀🧪🚀😀🧪🚀😀🧪🚀😀🧪🚀😀🧪🚀😀🧪🚀😀🧪🚀"
+    }
+  },
+  {
+    "id": "emoji-odd-boundary",
+    "config": {
+      "RAG_CHUNK_SIZE": 2.5,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a😀b🧪c🚀da😀b🧪c🚀da😀b🧪c🚀da😀b🧪c🚀d"
+    }
+  },
+  {
+    "id": "surrogate-unit",
+    "config": {
+      "RAG_CHUNK_SIZE": 0.5,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "😀A🧪"
+    }
+  },
+  {
+    "id": "lone-surrogates",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "left\ud800middle\udfffendleft\ud800middle\udfffendleft\ud800middle\udfffend"
+    }
+  },
+  {
+    "id": "combining",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "é中‍😀é中‍😀é中‍😀é中‍😀é中‍😀é中‍😀é中‍😀é中‍😀"
+    }
+  },
+  {
+    "id": "metadata",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "00000042",
+      "documentTitle": "标题 😀",
+      "categoryId": "0",
+      "authorId": "",
+      "teamId": "18446744073709551615",
+      "docStatus": 0,
+      "publishTime": "2026-01-02T03:04:05.006Z",
+      "content": "one two three four five six seven eight nine"
+    }
+  },
+  {
+    "id": "metadata-same-content-new-id",
+    "config": {},
+    "params": {
+      "documentId": "42",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "A short document."
+    }
+  },
+  {
+    "id": "metadata-lone-surrogate-id",
+    "config": {},
+    "params": {
+      "documentId": "id\ud800🧪",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "A short document."
+    }
+  },
+  {
+    "id": "heading-1",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# Heading 1\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-2",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "## Heading 2\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-3",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "### Heading 3\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-4",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "#### Heading 4\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-5",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "##### Heading 5\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-6",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "###### Heading 6\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-7",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "####### Heading 7\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta "
+    }
+  },
+  {
+    "id": "heading-first-of-many",
+    "config": {},
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# First\ntext\n## Second\ntext\n### Third\ntext"
+    }
+  },
+  {
+    "id": "heading-transitions",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# First\nalpha beta alpha beta alpha beta alpha beta alpha beta alpha beta alpha beta alpha beta \n# Second\ngamma delta gamma delta gamma delta gamma delta gamma delta gamma delta gamma delta gamma delta "
+    }
+  },
+  {
+    "id": "heading-empty",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "#    \na b c d a b c d a b c d a b c d a b c d a b c d a b c d a b c d a b c d a b c d a b c d a b c d "
+    }
+  },
+  {
+    "id": "heading-whitespace-next-line",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "#\nNext line\nword word word word word word word word word word word word word word word "
+    }
+  },
+  {
+    "id": "heading-hash-suffix",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# A title ###\nword word word word word word word word word word word word word word word "
+    }
+  },
+  {
+    "id": "heading-prefix-too-long",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# LongHeadingLongHeadingLongHeadingLongHeading\na a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a "
+    }
+  },
+  {
+    "id": "heading-crlf",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# Alpha\r\nword word word word word word word word \r\n## Beta\r\ntext text text text text text text text "
+    }
+  },
+  {
+    "id": "heading-cr",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# Alpha\rword word word word word word word word \r## Beta\rtext text text text text text text text "
+    }
+  },
+  {
+    "id": "heading-unicode-lines",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# Alpha body ## Beta\nword word word word word word word word word word word word "
+    }
+  },
+  {
+    "id": "heading-unicode-space",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# Alpha\nword word word word word word word word word word word word "
+    }
+  },
+  {
+    "id": "heading-nel-not-space",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "#Alpha\nword word word word word word word word word word word word "
+    }
+  },
+  {
+    "id": "heading-trailing-line-terminators",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# One\n\n## Two\r\n\n### Three \n"
+    }
+  },
+  {
+    "id": "fenced-code",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# Title\n\n```js\nconst x = 1;\n```\n\nafter code after code after code after code after code after code after code after code after code after code "
+    }
+  },
+  {
+    "id": "rule-stars",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "before before before before \n\n***\n\nafter after after after "
+    }
+  },
+  {
+    "id": "rule-dashes",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "before before before before \n\n---\n\nafter after after after "
+    }
+  },
+  {
+    "id": "rule-underscores",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "before before before before \n\n___\n\nafter after after after "
+    }
+  },
+  {
+    "id": "separator-priority",
+    "config": {
+      "RAG_CHUNK_SIZE": 8,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "first first first \n### Deep\ndeep deep deep deep \n# Top\ntop top top top "
+    }
+  },
+  {
+    "id": "overlap-zero",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "01234567890123456789012345678901234567890123456789"
+    }
+  },
+  {
+    "id": "overlap-size-minus-one",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 4.5
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "012345678901234567890123456789"
+    }
+  },
+  {
+    "id": "overlap-equal",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 5
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "overlap-greater",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 6
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "overlap-negative-merging",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": -1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc def ghi jkl mno pqr"
+    }
+  },
+  {
+    "id": "overlap-negative-short",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": -1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "size-zero",
+    "config": {
+      "RAG_CHUNK_SIZE": 0,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "size-zero-negative-overlap",
+    "config": {
+      "RAG_CHUNK_SIZE": 0,
+      "RAG_CHUNK_OVERLAP": -1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc def"
+    }
+  },
+  {
+    "id": "size-negative",
+    "config": {
+      "RAG_CHUNK_SIZE": -1,
+      "RAG_CHUNK_OVERLAP": -2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc def"
+    }
+  },
+  {
+    "id": "fractional-floor",
+    "config": {
+      "RAG_CHUNK_SIZE": 3.9,
+      "RAG_CHUNK_OVERLAP": 1.9
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "012345678901234567890123456789"
+    }
+  },
+  {
+    "id": "nan-size",
+    "config": {
+      "RAG_CHUNK_SIZE": "NaN",
+      "RAG_CHUNK_OVERLAP": 1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "# T\nalpha beta\ngamma"
+    }
+  },
+  {
+    "id": "nan-overlap",
+    "config": {
+      "RAG_CHUNK_SIZE": 4,
+      "RAG_CHUNK_OVERLAP": "NaN"
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "012345678901234567890123456789"
+    }
+  },
+  {
+    "id": "infinite-size",
+    "config": {
+      "RAG_CHUNK_SIZE": "Infinity",
+      "RAG_CHUNK_OVERLAP": 1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "alpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\nalpha beta\n"
+    }
+  },
+  {
+    "id": "infinite-overlap",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": "Infinity"
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "both-infinite",
+    "config": {
+      "RAG_CHUNK_SIZE": "Infinity",
+      "RAG_CHUNK_OVERLAP": "Infinity"
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "null-size",
+    "config": {
+      "RAG_CHUNK_SIZE": null,
+      "RAG_CHUNK_OVERLAP": -1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "empty-size",
+    "config": {
+      "RAG_CHUNK_SIZE": "",
+      "RAG_CHUNK_OVERLAP": -1
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc"
+    }
+  },
+  {
+    "id": "numeric-string",
+    "config": {
+      "RAG_CHUNK_SIZE": "0x5",
+      "RAG_CHUNK_OVERLAP": " 1 "
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "abc def ghi jkl mno pqr"
+    }
+  },
+  {
+    "id": "mixed-00",
+    "config": {
+      "RAG_CHUNK_SIZE": 13,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "  ```\n\n\n## Sub\n中文\n\n\n# Title\n\n\n\n \n\n\n\r\n a\n\n```\n\n \n# Title\n a ```\n\n \n# Title\n\t```\n\n  \n## Sub\n \t中文😀\n# Title\n ```\n\n\n\na a\n## Sub\n```\n\n\n\n```\n\n\t中文\n\n \n\n```\n\n\n\n```\n\nword中文word\n# Title\nword\r\n\t 😀```\n\n\ta\t\n# Title\n \n ```\n\n\n\n\r\nword\n# Title\n😀中文 aword\n# Title\n ```\n\nword\n a \n# Title\n\n\n"
+    }
+  },
+  {
+    "id": "mixed-01",
+    "config": {
+      "RAG_CHUNK_SIZE": 25,
+      "RAG_CHUNK_OVERLAP": 13
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "```\n\n\n## Sub\n```\n\n  word```\n\n\ta\t\n# Title\n😀\r\n\t\n# Title\n\n\n  \n\t\r\n\t\r\n\n\n\n# Title\n \r\n\t中文 中文word\r\nword  \n# Title\n\n## Sub\n\n 中文\t```\n\n\n\n\nword\n# Title\n \r\n ```\n\n\n\n worda😀\n# Title\n \r\n a\n\n中文😀```\n\n\t\r\n\n\na😀\n# Title\nworda😀```\n\nword\r\n\n## Sub\n\n# Title\n 中文\t word\n\n## Sub\na\n## Sub\n\n# Title\n "
+    }
+  },
+  {
+    "id": "mixed-02",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "```\n\n a a\n## Sub\na \r\n\t\r\n😀中文 \n# Title\n\t中文\n\n```\n\n\t 😀\r\n\n## Sub\n\n😀a \n# Title\nword\n\n\n  a \n# Title\nworda\n\na\n## Sub\n\n\t```\n\n\n## Sub\n\nword\n \nword \n\n\n \n# Title\nword \n\n \n\n```\n\n\n\n```\n\n😀\r\n😀\nword word```\n\nword中文\t```\n\n\t\n\t\n# Title\n ```\n\n\t \taword\n# Title\n\t"
+    }
+  },
+  {
+    "id": "mixed-03",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 6
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\r\n\n## Sub\n \t```\n\n\t\n# Title\n 中文word```\n\n😀\r\n\n\n中文 \n# Title\n\n## Sub\n```\n\n\n\n  中文word\r\n😀\nword \ta \n😀\n# Title\n  word 😀\n# Title\n\n## Sub\n\n\ta\n## Sub\n\r\n😀\r\n ```\n\nword\r\n\n## Sub\n```\n\n ```\n\nword\n😀```\n\n \n# Title\n ```\n\nword word\n a\n## Sub\n \t```\n\n   ```\n\n\n\n```\n\n\n## Sub\na ```\n\n \r\n\n## Sub\n\n# Title\n😀"
+    }
+  },
+  {
+    "id": "mixed-04",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\nword\r\n ```\n\n\n\n\n# Title\n a\n## Sub\n\n# Title\n\n## Sub\n```\n\n\n\n \n\n中文word中文\n## Sub\na ```\n\nword```\n\n \n# Title\nword\nword中文\n\n\n\t中文😀中文😀\n 中文\n## Sub\na 中文 \n# Title\nworda\t\r\n\n\n中文 ```\n\n \n😀\n \nword \ta\n\n \n\n    a \r\n\t\n# Title\n aword \t\n# Title\n\n## Sub\n  \n\n\n\r\nword"
+    }
+  },
+  {
+    "id": "mixed-05",
+    "config": {
+      "RAG_CHUNK_SIZE": 9,
+      "RAG_CHUNK_OVERLAP": 6
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\n\t\n# Title\n\n## Sub\na\t\n a\t\n😀\r\n😀\n# Title\n\n\n\r\n\t\n# Title\n a\t\n\n\n word```\n\n\t```\n\n\n\n```\n\n😀\n# Title\nword\n# Title\nword中文😀a😀  \n# Title\n  \n\naword```\n\n\n## Sub\n\nword  a\n## Sub\n   \n## Sub\n\r\n\n## Sub\na  \n## Sub\n\r\nword \t \t```\n\n\t```\n\n\n## Sub\n\n\n## Sub\n\r\n a\n## Sub\n\r\n   a\n\n中文 "
+    }
+  },
+  {
+    "id": "mixed-06",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 18
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\n \r\nword```\n\n \r\n\t中文\t \n## Sub\n\nword```\n\n😀\n# Title\n\n\na\n## Sub\n\r\n\n## Sub\n\nword```\n\n\n## Sub\n\n# Title\n\n\naword\n ```\n\n 中文\n\n中文\n\n word\n# Title\n \n# Title\n\n## Sub\n\n \r\n\t\r\n ```\n\nword\n\n\n中文 a\n## Sub\n\n# Title\n a \r\n😀中文\n## Sub\n中文\n## Sub\n word\r\n\n\na \n\n## Sub\n中文 ```\n\n😀a\n\n    \r\n\n## Sub\n\n\t"
+    }
+  },
+  {
+    "id": "mixed-07",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 15
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "```\n\n\n\n  a\n## Sub\n\n# Title\n\n\n\n# Title\n\n\n word中文\ta  😀\n# Title\n\n\n\n# Title\n 中文\n## Sub\n 😀```\n\n\t中文\t\r\n\taword\n a\n## Sub\n \n\n中文 中文😀\n 中文\n\n```\n\n😀```\n\n 中文\n## Sub\n\r\nword\n😀```\n\n \n# Title\n 中文wordaword\r\n\n\n\n ```\n\n\n\n\n\n\n中文\n## Sub\n\r\n \r\n\t\n# Title\n a\n## Sub\n```\n\n\t \t\n\n\n"
+    }
+  },
+  {
+    "id": "mixed-08",
+    "config": {
+      "RAG_CHUNK_SIZE": 13,
+      "RAG_CHUNK_OVERLAP": 5
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a😀\n# Title\n\n## Sub\n  \r\n\t\r\nword\n😀中文\n## Sub\n\r\n\t\n# Title\n  \n## Sub\n```\n\n\n## Sub\n\r\n\n## Sub\n \n## Sub\n\n ```\n\n \n\n## Sub\na\n## Sub\n\n\n\n\nword\r\nworda😀中文 ```\n\n \r\n 中文 \n \n# Title\n\n\n  ```\n\nword\r\n ```\n\n😀```\n\nworda a\n\n中文 a\n## Sub\na😀 \n\n\n a😀\n😀a😀```\n\n ```\n\n😀中文\n\n"
+    }
+  },
+  {
+    "id": "mixed-09",
+    "config": {
+      "RAG_CHUNK_SIZE": 25,
+      "RAG_CHUNK_OVERLAP": 11
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "aword```\n\n😀\r\n \r\n\n\n\r\n a 中文\n## Sub\n中文 中文\n## Sub\na😀  \n# Title\nword```\n\n \n  \n## Sub\n中文word```\n\nword\nword word中文😀\n# Title\nword 😀中文\ta\n\n```\n\n😀\n# Title\n\n## Sub\n```\n\n\n## Sub\na\n\n中文 \r\nword中文\t\n# Title\n\n\na\ta \r\n\n## Sub\n\n# Title\n\n\n\n   a\n\n\r\n 中文\t  \n# Title\n\t  ```\n\n "
+    }
+  },
+  {
+    "id": "mixed-10",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 6
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "  ```\n\n\n## Sub\n\n😀\n# Title\n\n\n \n## Sub\n 😀a\n\naword \n## Sub\n中文 中文 ```\n\n\n## Sub\n\r\n\t \n\n中文\t\r\n\n\n\n# Title\n\t中文 \r\n\t中文\n## Sub\na ```\n\n\taword中文\t word```\n\n😀\n ```\n\n\n## Sub\na😀\n# Title\nword```\n\n😀\n ```\n\n\n## Sub\n\r\nworda \r\nword中文😀a  \n\n\n\n## Sub\n中文\n\n中文\n\n\r\n😀\n\n## Sub\n\r\n\n\n"
+    }
+  },
+  {
+    "id": "mixed-11",
+    "config": {
+      "RAG_CHUNK_SIZE": 25,
+      "RAG_CHUNK_OVERLAP": 6
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a ```\n\n\t中文😀a\n## Sub\n\n# Title\n😀\r\nword中文word中文\n\n```\n\n \r\n \n# Title\n\n## Sub\n\n \n# Title\n\t中文\t\n 中文\t中文\n## Sub\n\n# Title\n\n## Sub\n```\n\n\n## Sub\n \ta😀\r\n \n\n\n \n\na😀```\n\n\n## Sub\n\n# Title\n\t  ```\n\n\n## Sub\na\n## Sub\n\r\n\n\n\r\n😀\nword中文😀中文\n## Sub\na\t word \t\r\nworda\t中文 ```\n\n\n## Sub\n中文\n\n\n# Title\nword word"
+    }
+  },
+  {
+    "id": "mixed-12",
+    "config": {
+      "RAG_CHUNK_SIZE": 13,
+      "RAG_CHUNK_OVERLAP": 4
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "```\n\nword\r\n   \n# Title\n😀\nword\n😀```\n\n ```\n\n😀中文worda 中文\n## Sub\n\n# Title\nword中文\t\nword\r\nword  \r\n \n# Title\n\t\r\n \n\n\n\r\n \n# Title\n\t\n# Title\n ```\n\n\t\r\n \n# Title\n\n## Sub\n \t\n# Title\n\n\na😀\n😀```\n\n\n\n```\n\n\t \n## Sub\na\n## Sub\n \t\n😀```\n\n ```\n\n ```\n\nworda\t\n \r\nword\r\n\n## Sub\n中文\n\n\n\t"
+    }
+  },
+  {
+    "id": "mixed-13",
+    "config": {
+      "RAG_CHUNK_SIZE": 25,
+      "RAG_CHUNK_OVERLAP": 4
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\n\t \n\n  中文\n## Sub\n```\n\n\t```\n\n\t\n\t```\n\n\n## Sub\n \n\n中文😀中文\n## Sub\n\n# Title\n    \n\n```\n\n\n## Sub\n\n# Title\n \nword\n# Title\n  😀a\t中文\t```\n\nword\n# Title\n\n\n```\n\n a a😀  中文\n## Sub\n  \n\n## Sub\n\nword\n\n\n```\n\n \r\n\n\n \n## Sub\n\r\n \n\n## Sub\n中文word\n😀\n  \t```\n\n\n\n\n\n## Sub\n\r\n😀中文😀"
+    }
+  },
+  {
+    "id": "mixed-14",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 17
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": " \t```\n\n😀\r\n\t```\n\n\t```\n\n\n\na😀\n# Title\n\ta\t```\n\nword\r\n😀\n \r\n a\t \n\n```\n\n😀 \n\n  aword\n😀```\n\n\n## Sub\na\t\n\n\n \t\n# Title\nword```\n\n\n## Sub\n\n😀中文\n\na\n\n  中文 \n# Title\n😀a\t中文\n\n\n😀  a\t\n# Title\nworda😀 word\n# Title\n\t\n# Title\nword\n😀```\n\n😀\nword\nword"
+    }
+  },
+  {
+    "id": "mixed-15",
+    "config": {
+      "RAG_CHUNK_SIZE": 9,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": " \n## Sub\n\n# Title\n\n\n\r\n\t\n 中文\t\n\t  \n \n \r\nword中文word\n\n## Sub\n  \n\n\na \n# Title\n\n## Sub\n\n\t \t \n\n中文\n## Sub\na\n\n\r\n ```\n\n \n\n\n```\n\nword\r\n\n## Sub\n中文 \nword\r\n \n# Title\n\n\n word```\n\n \nword\n# Title\n \n😀  a\t中文\n\n```\n\n😀中文\t\n\n\n\n# Title\n     ```\n\n\n\n"
+    }
+  },
+  {
+    "id": "mixed-16",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "```\n\n\t\n\n## Sub\n```\n\n\n## Sub\n\n# Title\n\n## Sub\n\n# Title\nword\n# Title\n\ta😀\n# Title\n😀\n# Title\n\n\na\t\n# Title\n\t中文\n## Sub\n```\n\n\t\n# Title\n a aword\n \n# Title\n😀\n# Title\n\n\n```\n\n ```\n\n\n## Sub\n\r\n\t中文 ```\n\nworda😀\n ```\n\n aword\n# Title\n 中文wordaword\n\t```\n\n😀\n \n# Title\n\t```\n\n \n# Title\n😀a \r\n\n\n \t中文\n## Sub\n\n 中文 \r\n\n## Sub\n```\n\n😀"
+    }
+  },
+  {
+    "id": "mixed-17",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 16
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\nword\n \r\n\n\n\n\n## Sub\n```\n\nword```\n\n\n\na 中文word中文😀```\n\n\n## Sub\n```\n\nword中文😀\r\n\t\n# Title\n\t\r\n\t中文😀\n😀a\n## Sub\n\n\n## Sub\n\n\t\n# Title\n😀中文\n\n\n# Title\n😀\n \n# Title\n😀\n# Title\n \n 中文\t中文\t\n# Title\n a\n\n```\n\n\n\n \n## Sub\n\n😀中文😀 \n\n\n# Title\n😀\n# Title\n\t```\n\n \r\nword   \n## Sub\n\n# Title\n\t\nword\r\n\n\n"
+    }
+  },
+  {
+    "id": "mixed-18",
+    "config": {
+      "RAG_CHUNK_SIZE": 13,
+      "RAG_CHUNK_OVERLAP": 11
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\r\n😀a\t```\n\n \r\n\n\n```\n\n\n\n```\n\n\n## Sub\n\r\n \n# Title\n😀```\n\n😀\n# Title\nword```\n\n\n## Sub\n word中文\n\n\r\n\n## Sub\n\r\nword\n# Title\n\n\n\r\n😀```\n\n\t 😀\r\n\t\n 中文\n## Sub\n word\r\n\t中文\n\n```\n\n\n## Sub\na  \n## Sub\n中文\t \n## Sub\n中文😀\n# Title\n😀a\t中文\n\n```\n\n😀```\n\n\t word  \n# Title\n  \n## Sub\na \n# Title\n\n## Sub\n\r\n😀aword中文\n\n"
+    }
+  },
+  {
+    "id": "mixed-19",
+    "config": {
+      "RAG_CHUNK_SIZE": 9,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": " \n\n中文word\r\n a\n## Sub\n中文\n## Sub\n\n😀 \n\n\r\n😀\r\n\n## Sub\n中文word```\n\n😀\r\nword\n# Title\n\n\n worda 中文\n## Sub\na😀\r\nword```\n\nword worda \r\nword\n😀```\n\n 中文 ```\n\n\n## Sub\n 😀a\ta 中文\n\n\n# Title\n\n## Sub\na ```\n\n\n## Sub\n中文 \r\n😀 word  ```\n\nword\nword\n# Title\n  \n## Sub\n中文\n## Sub\na\n\na a "
+    }
+  },
+  {
+    "id": "mixed-20",
+    "config": {
+      "RAG_CHUNK_SIZE": 13,
+      "RAG_CHUNK_OVERLAP": 3
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "中文😀a\ta ```\n\n \n\n\n中文 \r\n\n## Sub\n\n# Title\n 中文word\n 中文😀\n\n## Sub\n \n\n```\n\n😀\r\n 中文😀\n \n\ta\t  \n 中文\n## Sub\na \r\n\n\n\r\n\n## Sub\n中文 \n# Title\n\t\r\n ```\n\n\n## Sub\n\n\n\na ```\n\nworda\t\n# Title\n😀a😀```\n\n \n# Title\n\n## Sub\n\n# Title\n\n\n中文\t \t```\n\nword\n# Title\n\n## Sub\n\r\n \n# Title\n \n# Title\n\n\n"
+    }
+  },
+  {
+    "id": "mixed-21",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 5
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a\n\n\n😀中文😀\n# Title\n😀\nword\n# Title\n\n\n中文 \r\n 中文\t```\n\n\n## Sub\n\n# Title\n   \n# Title\n😀\n# Title\n\n\naword\n# Title\nword```\n\nword中文\t中文\n## Sub\n \n## Sub\n```\n\n😀\n\n\n  中文😀\n# Title\n\t \t```\n\n \r\n\t```\n\n\n\na\n## Sub\n \n## Sub\n中文\t\n# Title\n\ta\t\r\n 中文word 😀\n ```\n\n\n\n\n# Title\n   \r\n\n## Sub\n\n \n# Title\n ```\n\n\n## Sub\n"
+    }
+  },
+  {
+    "id": "mixed-22",
+    "config": {
+      "RAG_CHUNK_SIZE": 5,
+      "RAG_CHUNK_OVERLAP": 3
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "中文\n## Sub\n```\n\nword```\n\n\n\n\n   a \r\n\n\n\n# Title\n\t中文😀```\n\n😀\r\nwordaworda\t\n\t中文😀\r\n😀```\n\nword\n\n\n```\n\n\n\n中文\t \ta\t\n# Title\n\t \t中文 ```\n\n ```\n\n\ta\t```\n\nword \t\n# Title\n\n\n\n😀  \n# Title\n\n## Sub\n\r\n\n\n\r\n\n\n\n  \t\n# Title\n😀\n# Title\n\n## Sub\n \n\n\r\n \n ```\n\n\n## Sub\n \t"
+    }
+  },
+  {
+    "id": "mixed-23",
+    "config": {
+      "RAG_CHUNK_SIZE": 9,
+      "RAG_CHUNK_OVERLAP": 3
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "  ```\n\n😀中文 中文\n\n```\n\n\n\n\n# Title\n a\n\n\n# Title\n😀```\n\n😀```\n\n 中文😀\r\nword```\n\n😀a  \t```\n\n\n\n中文\n## Sub\na \nword```\n\n\ta\t word```\n\n\n## Sub\n\n  \n## Sub\n word中文\t\n# Title\n😀 \n\n中文  \n\n \n## Sub\n \n\na😀```\n\n😀\r\n😀中文\n## Sub\n```\n\n\n## Sub\n中文\t```\n\nword \t\r\n\n## Sub\n中文😀a ```\n\n\t"
+    }
+  },
+  {
+    "id": "mixed-24",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 4
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a 中文\n## Sub\n中文😀\n 中文 \r\n\t中文😀\n# Title\n ```\n\nword中文\t \t```\n\n\n\n  \nword\n \n \n 中文 \n😀 \n## Sub\n\n# Title\n\n\n\r\n\n\n\n# Title\n \r\n😀\r\nworda\n## Sub\na\t\r\n\t```\n\n\n\n \t\n \r\n\n\n\r\n \n# Title\n\n## Sub\n\n# Title\n\n## Sub\n\n# Title\n aword中文\t\n 中文\n\n```\n\n\n\n \n\n\n\t 😀\nword"
+    }
+  },
+  {
+    "id": "mixed-25",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 8
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\nword\n😀\n😀\n\n\n```\n\n\n## Sub\na\n## Sub\n中文😀 \n\naworda\t \n## Sub\n\r\n\n## Sub\n中文😀\r\n\t\n   \n# Title\n😀 \t 😀\r\n\n## Sub\n中文worda\n\n  a\t\n# Title\nword word\r\n😀a\t\n😀\n\n## Sub\n```\n\n\n\n\r\n\n## Sub\na \n\n## Sub\n\n# Title\n\t word \n## Sub\n\n\t中文word中文\n\n中文\n## Sub\n\r\n😀中文 \n\t\n\t"
+    }
+  },
+  {
+    "id": "mixed-26",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 6
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "aworda\ta\n## Sub\n\r\nword\n\n\n```\n\nword```\n\n\t\n# Title\n😀\r\nword  中文 ```\n\n\n## Sub\n\r\n a\n## Sub\n中文\t\r\n😀\n# Title\n \n# Title\n\n\n\nword\n# Title\n \r\n 中文 \r\n ```\n\n \r\n \r\n😀\n\n\n\n# Title\n 中文\n## Sub\n\r\n a😀\n# Title\n \n# Title\n😀\n😀\r\n \r\n\n## Sub\n\n\n\n\r\n\t\n\n## Sub\n\r\n ```\n\n\n\n中文😀 \n\n\n😀\n# Title\n\n## Sub\n"
+    }
+  },
+  {
+    "id": "mixed-27",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 10
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a \n\t```\n\n\n\n\r\n\n## Sub\n\nword\r\n \r\n😀\r\n😀\n# Title\n\ta\n\n中文😀\n# Title\n \r\n 中文word \n\n \n## Sub\n中文 a\t\r\n\n\n\n# Title\n ```\n\n😀\n# Title\n\n## Sub\n\n\n\n \n## Sub\n worda\t```\n\n \n# Title\n\n## Sub\naword\r\n\n\n\n# Title\n\n## Sub\n```\n\n😀中文word\n😀中文word 😀\n\n## Sub\n\r\nword中文 \n\n## Sub\n\n  😀中文 aworda\n## Sub\n"
+    }
+  },
+  {
+    "id": "mixed-28",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 10
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "a 中文😀\r\n😀a\n\n```\n\n ```\n\n  😀\r\nword\n# Title\n\n\n```\n\nword\n😀\r\n\n\na\n\n\r\n  😀\r\n\n## Sub\na\n\n\n😀\r\n\n\n\r\nword中文 a\t\nword\r\n\n\n\r\n\ta\n## Sub\n\n# Title\n\n## Sub\n\n# Title\nword中文 \n😀a 中文😀 word\n \r\n 中文 \n😀\r\nword\n ```\n\n\n## Sub\n中文😀a\n## Sub\n```\n\n\t```\n\n\n\n中文 "
+    }
+  },
+  {
+    "id": "mixed-29",
+    "config": {
+      "RAG_CHUNK_SIZE": 25,
+      "RAG_CHUNK_OVERLAP": 5
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "中文\n## Sub\n\n# Title\n\n\n worda😀\n# Title\n \n\n## Sub\n\n 中文word中文worda\t \n## Sub\na\ta\n\n\n\t \n## Sub\n```\n\n  \n## Sub\n word\n# Title\n\t中文\n\n```\n\n a😀中文 ```\n\n\n## Sub\n```\n\n \n# Title\n\t\r\n  \n\n\n \r\n\n\n  \n😀\n# Title\n\n\n中文word\r\n \n# Title\n\t 😀a ```\n\n a \nword```\n\n\n\n\r\n \r\n\n\n```\n\n "
+    }
+  },
+  {
+    "id": "mixed-30",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 16
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\n\n\n\n# Title\n \r\nword  ```\n\n \n# Title\n a\t\n😀\n😀\r\n\n## Sub\n\r\n\n\n\r\n \r\n  \n\na\n\n```\n\nword\nword\n \n\n\n \t中文\n\n\n  \n## Sub\n```\n\n😀 \n\n```\n\n\n\na😀 \n\n```\n\nword\r\nword中文😀a😀```\n\n\n## Sub\n\r\n😀a\ta \r\n ```\n\n  word\r\n \r\n\t\n# Title\nword\nword中文😀\r\n😀"
+    }
+  },
+  {
+    "id": "mixed-31",
+    "config": {
+      "RAG_CHUNK_SIZE": 17,
+      "RAG_CHUNK_OVERLAP": 11
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "```\n\n\n## Sub\n中文 \n\t```\n\n \r\n😀 \n\na\n## Sub\n 😀```\n\n\t中文\n\n中文 \r\n a \n 中文\n\n```\n\n \n# Title\n \r\n 中文\n## Sub\n中文😀\n# Title\nworda\n\n\n 中文\n\n    \n\n\na\n## Sub\n\n😀中文word \n## Sub\n\r\n\n\n中文  😀中文\n## Sub\n\n\n## Sub\n```\n\nword中文 \r\n\n## Sub\n word\r\n\n## Sub\n\r\n\n\n\n\t中文word```\n\n "
+    }
+  },
+  {
+    "id": "mixed-32",
+    "config": {
+      "RAG_CHUNK_SIZE": 13,
+      "RAG_CHUNK_OVERLAP": 2
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\n# Title\n\n## Sub\n中文\n## Sub\n中文 \n\n## Sub\n\r\n😀\n ```\n\n \r\n\n\n 😀\n# Title\n\t\n😀```\n\n \n\n\n 😀\n\n## Sub\n  中文😀  \n😀\r\n a \n \n ```\n\n\n\n\n# Title\n\n## Sub\n```\n\n😀\n# Title\n a\t中文\n## Sub\na😀a\n## Sub\n \n## Sub\na\n\n \n\n  a😀\n a\n## Sub\naword\n# Title\n\n\n```\n\n😀```\n\n\n\n\r\n a\n## Sub\na\n\n"
+    }
+  },
+  {
+    "id": "mixed-33",
+    "config": {
+      "RAG_CHUNK_SIZE": 25,
+      "RAG_CHUNK_OVERLAP": 19
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": " \n## Sub\na\t \n\n```\n\n\n## Sub\n \n\n\n# Title\n\n\n\r\n\n## Sub\n\r\n\n## Sub\n\r\n\ta ```\n\n \r\n 中文\n## Sub\n\n\t\n \r\n 中文\n## Sub\n \n## Sub\na😀中文\t \n\n\n\n\na\t\nword\r\nworda\n## Sub\n```\n\n 中文\n\n\n# Title\n\t\r\n\n\n```\n\n\n\n\n# Title\n \n# Title\n\t\n# Title\n😀a\n\na   a\n\n\n# Title\n\n\n中文 \n# Title\n a a  😀\n# Title\n "
+    }
+  },
+  {
+    "id": "mixed-34",
+    "config": {
+      "RAG_CHUNK_SIZE": 21,
+      "RAG_CHUNK_OVERLAP": 4
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": " 😀```\n\n  \t\r\n  \t```\n\n😀中文\n## Sub\naword\nword\n\n\n\n\t```\n\n\n## Sub\n \n\n中文\t中文\n\n```\n\n \r\n \n# Title\n  \n## Sub\n\n\n\n\r\n \r\n ```\n\n😀\r\nworda😀\r\n\n## Sub\n\nworda\n## Sub\n\r\n\n## Sub\n\nword\n \r\n\n\n```\n\n😀\r\n   \nword\n\n\n\r\n\n\n \n\n\n  word\n# Title\n 中文word \t\n# Title\n "
+    }
+  },
+  {
+    "id": "mixed-35",
+    "config": {
+      "RAG_CHUNK_SIZE": 9,
+      "RAG_CHUNK_OVERLAP": 0
+    },
+    "params": {
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null,
+      "content": "\r\n😀\n# Title\n😀a a\t\n😀 \t中文\t中文😀\n\n## Sub\n \n\n\r\n \n# Title\n\n## Sub\n```\n\n\n## Sub\n\n# Title\n\t中文  \n\na\t\n# Title\n\n## Sub\n```\n\n\n\n word\r\nword中文 a\n## Sub\n中文   \n# Title\nword\n \r\n a  \n\n\r\nword \n## Sub\n\r\n ```\n\nword中文 中文   \r\n\n\n\n\t\n# Title\n\t   \n## Sub\n  \r\n\t  "
+    }
+  }
+]

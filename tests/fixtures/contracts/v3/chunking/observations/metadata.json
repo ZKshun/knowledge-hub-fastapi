@@ -1,0 +1,62 @@
+{
+  "id": "metadata",
+  "ok": true,
+  "chunks": [
+    {
+      "chunkId": "c0ea6b482c82d52fedecd1193e0741cf0919bb908da95e6bf321b0d618b347d9",
+      "documentId": "00000042",
+      "documentTitle": "标题 😀",
+      "content": "one two three",
+      "heading": null,
+      "chunkIndex": 0,
+      "totalChunks": 4,
+      "categoryId": "0",
+      "authorId": "",
+      "teamId": "18446744073709551615",
+      "docStatus": 0,
+      "publishTime": "2026-01-02T03:04:05.006Z"
+    },
+    {
+      "chunkId": "35fbae01a8e11b5f6cd2e7f8d7fc10563c170d981913071e32c8456fe9edab21",
+      "documentId": "00000042",
+      "documentTitle": "标题 😀",
+      "content": "four five six",
+      "heading": null,
+      "chunkIndex": 1,
+      "totalChunks": 4,
+      "categoryId": "0",
+      "authorId": "",
+      "teamId": "18446744073709551615",
+      "docStatus": 0,
+      "publishTime": "2026-01-02T03:04:05.006Z"
+    },
+    {
+      "chunkId": "39913d7f887d8e289103445aa5854e9320db8b9da7706880d3bc2dc6b485ab41",
+      "documentId": "00000042",
+      "documentTitle": "标题 😀",
+      "content": "six seven eight",
+      "heading": null,
+      "chunkIndex": 2,
+      "totalChunks": 4,
+      "categoryId": "0",
+      "authorId": "",
+      "teamId": "18446744073709551615",
+      "docStatus": 0,
+      "publishTime": "2026-01-02T03:04:05.006Z"
+    },
+    {
+      "chunkId": "d2c6a86af66b774dd7b1a0060b740047529fc5b15f912ef9415a4d9c4c525c65",
+      "documentId": "00000042",
+      "documentTitle": "标题 😀",
+      "content": "nine",
+      "heading": null,
+      "chunkIndex": 3,
+      "totalChunks": 4,
+      "categoryId": "0",
+      "authorId": "",
+      "teamId": "18446744073709551615",
+      "docStatus": 0,
+      "publishTime": "2026-01-02T03:04:05.006Z"
+    }
+  ]
+}

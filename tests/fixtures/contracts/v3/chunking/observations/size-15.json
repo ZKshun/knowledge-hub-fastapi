@@ -1,0 +1,20 @@
+{
+  "id": "size-15",
+  "ok": true,
+  "chunks": [
+    {
+      "chunkId": "a468151d627c77bc4003137b3a6c0181cfb4b44794759a27429f1f03b9318871",
+      "documentId": "18446744073709551615",
+      "documentTitle": "Synthetic title",
+      "content": "xxxxxxxxxxxxxxx",
+      "heading": null,
+      "chunkIndex": 0,
+      "totalChunks": 1,
+      "categoryId": null,
+      "authorId": null,
+      "teamId": null,
+      "docStatus": null,
+      "publishTime": null
+    }
+  ]
+}
