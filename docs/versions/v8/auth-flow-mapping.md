@@ -2,7 +2,7 @@
 
 2026-12-02，正式先行映射。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，对照v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。当前v8从已验收、经PR14合并的main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`创建，关联[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。
 
-**S**=固定原应用事实；**D**=拟Python接口、既有工程或同版本SDK静态旁证；**R**=必须实际运行才能确认。本页全部v8 R未运行，没有导出、安装、构建、运行原版或写实现。移植不是重写、不顺便优化；先映射再代码；不确定查固定原项目。
+**S**=固定原应用事实；**D**=拟Python接口、既有工程或同版本SDK静态旁证；**R**=必须实际运行才能确认。初始映射提交前没有v8 R、导出/安装/构建/实现；后续实际补证见第7节及[实施记录](infrastructure-implementation.md)，其他R未凭此自动通过。移植不是重写、不顺便优化；先映射再代码；不确定查固定原项目。
 
 本专题对应R8.4激活、R8.5邮件重置及R8.6旧身份/logout边界。另见[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)、[接口/唯一writer](interface-mapping.md)、[Redis/SMTP配置](infrastructure-mapping.md)、[HTTP/DTO阶段](http-mapping.md)、[身份持久化](identity-storage-mapping.md)。
 
@@ -108,7 +108,7 @@ root AuthService保留旧`users/tokens/access_expires/refresh_expires`，新增k
 
 **S** JWT payload/AuthUser仍原字段；改密、邮件重置和logout没有撤销逻辑。logout只在受保护Controller返回`已退出登录`，不为它新增AuthService revoke/Redis黑名单。PG email查询没有显式lower/ILIKE、没有新email唯一索引，但重置key会lower；profile/admin改email不清verified、管理员create固定verified1等由身份专题保留，相关冲突/竞态均待R。
 
-## 6. 原采证→RED的分层矩阵（全部未运行）
+## 6. 原采证→RED的初始分层矩阵（实际完成范围见第7节）
 
 | R组 | 必需输入/故障 | 必须保存与断言 |
 | --- | --- | --- |
@@ -124,3 +124,13 @@ root AuthService保留旧`users/tokens/access_expires/refresh_expires`，新增k
 controlled业务端口可证明精确分支/失败顺序，不能替代真实PG/Redis/SMTP；真实SMTP必须硬限127.0.0.1 sink、合成地址/凭据，不使用示例smtp.qq.com或真实邮件。新库/namespace、原记录与失败保留，不复用旧原运行数据或覆写旧golden。
 
 正式映射独审提交前不写生产/recipe或运行v8；之后先固定原R，再有效RED、最小移植和限定验证。root统一依赖/装配/配置/迁移/总体E2E、CLI、包与CI，C不并写这些入口。
+
+## 7. 首批固定原 R 补证（2026-12-02）
+
+先行映射2a982086提交后，原锁构建85source/232compiled，统一Ruff574/check/mypy229及CJS语法门禁通过。`tests/fixtures/contracts/v8/auth-flow/controlled`原字节归档196观测（含token双键故障、reset严格比较/宽值、Email文本、Auth逐await受控依赖）。受控user/Redis/mailer不能证明真实PG/Redis/SMTP提交；root/A/B各自原实库/HTTP证据分开承接。`infra/real`33条与`infra/retry`4条另证真实Redis/SMTP及队列，详基础设施映射。配方、SDK/全source-build与完整observed各manifest绑定，旧v1–v7金样不改。全部其他R矩阵仍按各自实际执行收敛，不泛称全通过。
+
+`infra/supplement`002的两个受控原barrier另证：同token两个consume可同时返回userId并各删两键；旧consume跨createToken replacement可删除新反向指针而留下新token正向键。保持该源非原子顺序，不加Lua/MULTI/锁或pointer一致性修复；只属受控业务竞态，非真实Redis竞态时间保证。
+
+独审补证映射：合法Unicode local/IDN email的SMTP规范化属于C技术adapter，原Auth注册/重置继续原email值与既有catch/cleanup顺序；不能因为Python默认ASCII误拒而将原成功发送改成邮件400/清token。固定源码与新正式R门禁见基础设施第8节，PG/raw email与Redis key不做额外punycode转换。
+
+上述Unicode发送偏差已按独立正式3R→3RED窄修，并由A限定复核关闭；不改变本页原Auth阶段/存储顺序。最终C限定239/0skip及具体SDK/网络范围见[实施记录](infrastructure-implementation.md)。

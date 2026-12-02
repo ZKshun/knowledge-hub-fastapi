@@ -24,3 +24,7 @@
 ## 验证与隔离
 
 迁移使用新PG schema和显式旧v7 schema，数据均合成；故障局限专用连接/事务，不停共享库。Redis使用新专属回环端口/DB，SMTP硬限回环sink；保存镜像digest、端口/进程和source/recipe指纹。不部署业务服务，不读原.env或数据卷。
+
+## 2026-12-02 配置边界收敛
+
+root独占`app/identity_config.py`将raw Settings转换为C的RedisConfig/SmtpConfig，供app.identity/lifespan共用。该文件只承接原AppModule mail factory/RedisService构造参数，不引入业务。12字段在Settings保留原raw/default，flag仅比较字符串true；mail端口Number转换须包含数组ToPrimitive，不改变现有旧pipeline数值函数。已运行config001的192输入；补绑定实际ConfigService SDK后必须真实重采002，再据新归档RED与实现。构造SDK替身只截获选项，不冒充真实连接证据。

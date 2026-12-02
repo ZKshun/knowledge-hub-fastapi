@@ -1,0 +1,2926 @@
+[
+  {
+    "name": "build-id-0",
+    "op": "build",
+    "id": "101",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-1",
+    "op": "build",
+    "id": "000101",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-2",
+    "op": "build",
+    "id": "+101",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-3",
+    "op": "build",
+    "id": " 101 ",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-4",
+    "op": "build",
+    "id": "0x65",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-5",
+    "op": "build",
+    "id": "0o145",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-6",
+    "op": "build",
+    "id": "0b1100101",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-7",
+    "op": "build",
+    "id": "9_01",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-8",
+    "op": "build",
+    "id": "999",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-9",
+    "op": "build",
+    "id": "",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-10",
+    "op": "build",
+    "id": "a/b",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-11",
+    "op": "build",
+    "id": "9223372036854775808",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-12",
+    "op": "build",
+    "id": "-9223372036854775809",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-13",
+    "op": "build",
+    "id": {
+      "$undefined": true
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-14",
+    "op": "build",
+    "id": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-15",
+    "op": "build",
+    "id": 101,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-16",
+    "op": "build",
+    "id": 101.5,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-17",
+    "op": "build",
+    "id": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-18",
+    "op": "build",
+    "id": false,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-19",
+    "op": "build",
+    "id": [],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-20",
+    "op": "build",
+    "id": [
+      101
+    ],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-21",
+    "op": "build",
+    "id": {},
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-id-22",
+    "op": "build",
+    "id": {
+      "id": "101"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-23",
+    "op": "roles",
+    "id": {
+      "$undefined": true
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-24",
+    "op": "roles",
+    "id": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-25",
+    "op": "roles",
+    "id": 101,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-26",
+    "op": "roles",
+    "id": false,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-27",
+    "op": "roles",
+    "id": [],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-28",
+    "op": "roles",
+    "id": {},
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-id-29",
+    "op": "roles",
+    "id": "a/b",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-30",
+    "op": "findUsername",
+    "username": "alice",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-31",
+    "op": "findUsername",
+    "username": "ALICE",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-32",
+    "op": "findUsername",
+    "username": " alice ",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-33",
+    "op": "findUsername",
+    "username": "absent",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-34",
+    "op": "findUsername",
+    "username": {
+      "$undefined": true
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-35",
+    "op": "findUsername",
+    "username": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-36",
+    "op": "findUsername",
+    "username": false,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-37",
+    "op": "findUsername",
+    "username": 101,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-38",
+    "op": "findUsername",
+    "username": {},
+    "group": "v7-same-input"
+  },
+  {
+    "name": "username-39",
+    "op": "findUsername",
+    "username": [],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-disabled-0",
+    "op": "build",
+    "status": 0,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-disabled-2",
+    "op": "build",
+    "status": 2,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-disabled-9",
+    "op": "build",
+    "status": 9,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-disabled--1",
+    "op": "build",
+    "status": -1,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-deleted",
+    "op": "build",
+    "deleted": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-role-disabled",
+    "op": "build",
+    "roleDisabled": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-no-roles",
+    "op": "build",
+    "noLinks": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "reviewer-ids",
+    "op": "reviewers",
+    "reviewerUsers": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "reviewer-role-disabled-still-selected",
+    "op": "reviewers",
+    "reviewerUsers": true,
+    "roleDisabled": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-normal",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-null-optionals",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "realName": null
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-empty-optionals",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "realName": ""
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-unicode",
+    "op": "register",
+    "input": {
+      "username": "合成😀\ud800",
+      "password": "synthetic-password",
+      "email": "合成@example.invalid",
+      "realName": "名字😀\ud800"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-duplicate",
+    "op": "register",
+    "input": {
+      "username": "alice",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-case-distinct",
+    "op": "register",
+    "input": {
+      "username": "ALICE",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-space-preserved",
+    "op": "register",
+    "input": {
+      "username": " alice ",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-empty-username",
+    "op": "register",
+    "input": {
+      "username": "",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-missing-username",
+    "op": "register",
+    "input": {
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-null-username",
+    "op": "register",
+    "input": {
+      "username": null,
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-long-username",
+    "op": "register",
+    "input": {
+      "username": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-nul-username",
+    "op": "register",
+    "input": {
+      "username": "a\u0000b",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-long-email",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-long-name",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "realName": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-bad-password",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": null
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-reuse-deleted-username",
+    "op": "register",
+    "deleted": true,
+    "input": {
+      "username": "alice",
+      "password": "synthetic-password"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-missing-role-retains-user",
+    "op": "register",
+    "missingRole": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-fail-hash",
+    "op": "register",
+    "fail": "hash",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-fail-user.save",
+    "op": "register",
+    "fail": "user.save",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-fail-role.findOne",
+    "op": "register",
+    "fail": "role.findOne",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-fail-link.findOne",
+    "op": "register",
+    "fail": "link.findOne",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-fail-link.save",
+    "op": "register",
+    "fail": "link.save",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-user-save-trigger",
+    "op": "register",
+    "trigger": "user-insert",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-link-save-trigger-retains-user",
+    "op": "register",
+    "trigger": "link-insert",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-colliding-user-id-updates-existing",
+    "op": "register",
+    "idSequence": [
+      "101",
+      "901"
+    ],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-existing-no-id",
+    "op": "assign",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-new",
+    "op": "assign",
+    "roleCode": "ROLE_ADMIN",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-disabled-role",
+    "op": "assign",
+    "roleCode": "ROLE_REVIEWER",
+    "roleDisabled": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-missing-role",
+    "op": "assign",
+    "roleCode": "ROLE_MISSING",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-missing-user-fk",
+    "op": "assign",
+    "id": "999",
+    "roleCode": "ROLE_ADMIN",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-colliding-link-id-updates-existing",
+    "op": "assign",
+    "roleCode": "ROLE_ADMIN",
+    "idSequence": [
+      "301"
+    ],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-80",
+    "op": "touch",
+    "id": "101",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-81",
+    "op": "touch",
+    "id": "999",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-82",
+    "op": "touch",
+    "id": {
+      "$undefined": true
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-83",
+    "op": "touch",
+    "id": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-84",
+    "op": "touch",
+    "id": false,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-85",
+    "op": "touch",
+    "id": [],
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-86",
+    "op": "touch",
+    "id": {},
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-87",
+    "op": "touch",
+    "id": "a/b",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "touch-deleted-user-still-updates",
+    "op": "touch",
+    "deleted": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-normal",
+    "op": "login",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-missing",
+    "op": "login",
+    "username": "absent",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-deleted",
+    "op": "login",
+    "deleted": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-disabled-before-compare",
+    "op": "login",
+    "status": 0,
+    "password": "wrong",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-wrong-password",
+    "op": "login",
+    "password": "wrong",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-null-password",
+    "op": "login",
+    "password": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-malformed-stored-hash",
+    "op": "login",
+    "storedPassword": "not-a-bcrypt-hash",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-fail-compare",
+    "op": "login",
+    "fail": "compare",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-fail-roles.query",
+    "op": "login",
+    "fail": "roles.query",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-fail-user.update",
+    "op": "login",
+    "fail": "user.update",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-fail-sign.access",
+    "op": "login",
+    "fail": "sign.access",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-fail-sign.refresh",
+    "op": "login",
+    "fail": "sign.refresh",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-touch-trigger",
+    "op": "login",
+    "trigger": "user-update",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-user-removed-after-credentials",
+    "op": "login",
+    "deleteAfterCredentials": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-103",
+    "op": "login",
+    "accessExpires": "2h",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-104",
+    "op": "login",
+    "accessExpires": "120",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-105",
+    "op": "login",
+    "accessExpires": "3w",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-106",
+    "op": "login",
+    "accessExpires": "2H",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-107",
+    "op": "login",
+    "accessExpires": " 2h ",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-108",
+    "op": "login",
+    "accessExpires": 3600,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-109",
+    "op": "login",
+    "accessExpires": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "login-expiry-110",
+    "op": "login",
+    "accessExpires": "invalid",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-normal",
+    "op": "refresh",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-invalid-token",
+    "op": "refresh",
+    "token": "not-a-token",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-access-token",
+    "op": "refresh",
+    "payload": {
+      "sub": "101",
+      "type": "access"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-114",
+    "op": "refresh",
+    "payload": {
+      "sub": {
+        "$undefined": true
+      },
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-115",
+    "op": "refresh",
+    "payload": {
+      "sub": null,
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-116",
+    "op": "refresh",
+    "payload": {
+      "sub": 101,
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-117",
+    "op": "refresh",
+    "payload": {
+      "sub": false,
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-118",
+    "op": "refresh",
+    "payload": {
+      "sub": [],
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-119",
+    "op": "refresh",
+    "payload": {
+      "sub": {},
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-120",
+    "op": "refresh",
+    "payload": {
+      "sub": "a/b",
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-sub-121",
+    "op": "refresh",
+    "payload": {
+      "sub": "999",
+      "type": "refresh"
+    },
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-disabled",
+    "op": "refresh",
+    "status": 0,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-deleted",
+    "op": "refresh",
+    "deleted": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-role-disabled",
+    "op": "refresh",
+    "roleDisabled": true,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-string-payload",
+    "op": "refresh",
+    "payload": "synthetic-string",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-null-verifier-result-boundary",
+    "op": "refresh",
+    "verifyResult": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-fail-verify",
+    "op": "refresh",
+    "fail": "verify",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-fail-user.findOne",
+    "op": "refresh",
+    "fail": "user.findOne",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-fail-roles.query",
+    "op": "refresh",
+    "fail": "roles.query",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-fail-sign.access",
+    "op": "refresh",
+    "fail": "sign.access",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "refresh-fail-sign.refresh",
+    "op": "refresh",
+    "fail": "sign.refresh",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "me-two-reads-null-input",
+    "op": "meSequence",
+    "id": null,
+    "group": "v7-same-input"
+  },
+  {
+    "name": "me-user-disabled-between-reads",
+    "op": "meSequence",
+    "changeBetweenReads": "disable",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "me-user-deleted-between-reads",
+    "op": "meSequence",
+    "changeBetweenReads": "delete",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "me-role-disabled-between-reads",
+    "op": "meSequence",
+    "changeBetweenReads": "role-disable",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "build-invalid-after-seven-empty-reads",
+    "op": "warmInvalid",
+    "id": "a/b",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "roles-invalid-after-seven-empty-reads",
+    "op": "warmInvalid",
+    "id": "a/b",
+    "target": "roles",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "register-same-username-race",
+    "op": "raceRegister",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "assign-same-pair-race",
+    "op": "raceAssign",
+    "group": "v7-same-input"
+  },
+  {
+    "name": "v8-login-status-0-verified-0",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 0
+  },
+  {
+    "name": "v8-build-status-0-verified-0",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 0
+  },
+  {
+    "name": "v8-refresh-status-0-verified-0",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 0
+  },
+  {
+    "name": "v8-login-status-0-verified-1",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 1
+  },
+  {
+    "name": "v8-build-status-0-verified-1",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 1
+  },
+  {
+    "name": "v8-refresh-status-0-verified-1",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 1
+  },
+  {
+    "name": "v8-login-status-0-verified-9",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 9
+  },
+  {
+    "name": "v8-build-status-0-verified-9",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 9
+  },
+  {
+    "name": "v8-refresh-status-0-verified-9",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 0,
+    "verified": 9
+  },
+  {
+    "name": "v8-login-status-1-verified-0",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 0
+  },
+  {
+    "name": "v8-build-status-1-verified-0",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 0
+  },
+  {
+    "name": "v8-refresh-status-1-verified-0",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 0
+  },
+  {
+    "name": "v8-login-status-1-verified-1",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 1
+  },
+  {
+    "name": "v8-build-status-1-verified-1",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 1
+  },
+  {
+    "name": "v8-refresh-status-1-verified-1",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 1
+  },
+  {
+    "name": "v8-login-status-1-verified-9",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 9
+  },
+  {
+    "name": "v8-build-status-1-verified-9",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 9
+  },
+  {
+    "name": "v8-refresh-status-1-verified-9",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 1,
+    "verified": 9
+  },
+  {
+    "name": "v8-login-status-9-verified-0",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 0
+  },
+  {
+    "name": "v8-build-status-9-verified-0",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 0
+  },
+  {
+    "name": "v8-refresh-status-9-verified-0",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 0
+  },
+  {
+    "name": "v8-login-status-9-verified-1",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 1
+  },
+  {
+    "name": "v8-build-status-9-verified-1",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 1
+  },
+  {
+    "name": "v8-refresh-status-9-verified-1",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 1
+  },
+  {
+    "name": "v8-login-status-9-verified-9",
+    "op": "login",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 9
+  },
+  {
+    "name": "v8-build-status-9-verified-9",
+    "op": "build",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 9
+  },
+  {
+    "name": "v8-refresh-status-9-verified-9",
+    "op": "refresh",
+    "group": "v8-identity",
+    "status": 9,
+    "verified": 9
+  },
+  {
+    "name": "v8-email-lookup-167",
+    "op": "findEmail",
+    "group": "v8-identity",
+    "email": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "v8-email-lookup-168",
+    "op": "findEmail",
+    "group": "v8-identity",
+    "email": null
+  },
+  {
+    "name": "v8-email-lookup-169",
+    "op": "findEmail",
+    "group": "v8-identity",
+    "email": ""
+  },
+  {
+    "name": "v8-email-lookup-170",
+    "op": "findEmail",
+    "group": "v8-identity",
+    "email": "alice@example.invalid"
+  },
+  {
+    "name": "v8-email-lookup-171",
+    "op": "findEmail",
+    "group": "v8-identity",
+    "email": "ALICE@example.invalid"
+  },
+  {
+    "name": "v8-email-lookup-172",
+    "op": "findEmail",
+    "group": "v8-identity",
+    "email": "new@example.invalid"
+  },
+  {
+    "name": "v8-direct-register-flag-173",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-174",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-175",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-176",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-177",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": null
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-178",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": null
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-179",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": null
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-180",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": null
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-181",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": false
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-182",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": false
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-183",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": false
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-184",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": false
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-185",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": true
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-186",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": true
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-187",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": true
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-188",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": true
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-189",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": 0
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-190",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": 0
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-191",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": 0
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-192",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": 0
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-193",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": 1
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-194",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": 1
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-195",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": 1
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-196",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": 1
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-197",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": "false"
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-198",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": "false"
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-199",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": "false"
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-200",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": "false"
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-201",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": {
+        "$undefined": true
+      },
+      "requireEmailVerification": ""
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-202",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "requireEmailVerification": ""
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-203",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "requireEmailVerification": ""
+    }
+  },
+  {
+    "name": "v8-direct-register-flag-204",
+    "op": "registerDirect",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid",
+      "requireEmailVerification": ""
+    }
+  },
+  {
+    "name": "v8-register-existing-email-default-flag",
+    "op": "register",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "alice@example.invalid"
+    }
+  },
+  {
+    "name": "v8-register-email-case-distinct",
+    "op": "register",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "ALICE@example.invalid"
+    }
+  },
+  {
+    "name": "v8-register-email-deleted-user-reusable",
+    "op": "register",
+    "group": "v8-identity",
+    "deleted": true,
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "alice@example.invalid"
+    }
+  },
+  {
+    "name": "v8-register-email-find-failure-before-id",
+    "op": "register",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "new@example.invalid"
+    },
+    "failAt": {
+      "stage": "user.findOne",
+      "call": 2
+    }
+  },
+  {
+    "name": "v8-admin-create-default",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-empty-roles",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "roleCodes": []
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-null-roles",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "roleCodes": null
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-all-optionals",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "alice@example.invalid",
+      "realName": "新用户",
+      "avatar": "raw-avatar",
+      "status": 9,
+      "roleCodes": [
+        "ROLE_ADMIN",
+        "ROLE_USER"
+      ]
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-null-status",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "status": null
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-bad-status",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "status": 40000
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-null-text",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "realName": null,
+      "avatar": null
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-repeat-role",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "roleCodes": [
+        "ROLE_USER",
+        "ROLE_USER"
+      ]
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-missing-role",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "roleCodes": [
+        "ROLE_ABSENT"
+      ]
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-admin-create-disabled-role",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "roleCodes": [
+        "ROLE_REVIEWER"
+      ]
+    },
+    "roleDisabled": true
+  },
+  {
+    "name": "v8-admin-create-fail-hash",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "fail": "hash"
+  },
+  {
+    "name": "v8-admin-create-fail-user.save",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "fail": "user.save"
+  },
+  {
+    "name": "v8-admin-create-fail-role.find",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "fail": "role.find"
+  },
+  {
+    "name": "v8-admin-create-fail-link.delete",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "fail": "link.delete"
+  },
+  {
+    "name": "v8-admin-create-fail-link.save",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "fail": "link.save"
+  },
+  {
+    "name": "v8-admin-create-final-read-failure-retains-user",
+    "op": "createUserController",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "failAt": {
+      "stage": "user.findOne",
+      "call": 3
+    }
+  },
+  {
+    "name": "v8-admin-create-controller-shape",
+    "op": "createUserController",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "avatar": "https://example.invalid/synthetic"
+    }
+  },
+  {
+    "name": "v8-admin-create-user-save-trigger",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "trigger": "user-insert"
+  },
+  {
+    "name": "v8-admin-create-link-trigger-retains-user",
+    "op": "createUser",
+    "group": "v8-identity",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    },
+    "trigger": "link-insert"
+  },
+  {
+    "name": "v8-update-empty",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {}
+  },
+  {
+    "name": "v8-update-undefined",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "email": {
+        "$undefined": true
+      },
+      "realName": {
+        "$undefined": true
+      },
+      "avatar": {
+        "$undefined": true
+      },
+      "status": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "v8-update-null",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "email": null,
+      "realName": null,
+      "avatar": null
+    }
+  },
+  {
+    "name": "v8-update-empty-text",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "email": "",
+      "realName": "",
+      "avatar": ""
+    }
+  },
+  {
+    "name": "v8-update-unicode",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "email": "邮箱@example.invalid",
+      "realName": "名字😀\ud800",
+      "avatar": "头像\ud800"
+    }
+  },
+  {
+    "name": "v8-update-long-avatar",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "avatar": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "name": "v8-update-nul-name",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "realName": "a\u0000b"
+    }
+  },
+  {
+    "name": "v8-update-status-null",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "status": null
+    }
+  },
+  {
+    "name": "v8-update-status-nine",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "status": 9
+    }
+  },
+  {
+    "name": "v8-update-status-string",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "status": "1"
+    }
+  },
+  {
+    "name": "v8-profile-empty",
+    "op": "updateProfile",
+    "group": "v8-identity",
+    "input": {},
+    "verified": 0
+  },
+  {
+    "name": "v8-profile-null",
+    "op": "updateProfile",
+    "group": "v8-identity",
+    "input": {
+      "email": null,
+      "realName": null,
+      "avatar": null
+    },
+    "verified": 0
+  },
+  {
+    "name": "v8-profile-email",
+    "op": "updateProfile",
+    "group": "v8-identity",
+    "input": {
+      "email": "new@example.invalid"
+    },
+    "verified": 0
+  },
+  {
+    "name": "v8-update-save-failure",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "avatar": "changed"
+    },
+    "fail": "user.save"
+  },
+  {
+    "name": "v8-update-role-read-failure-after-commit",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "avatar": "changed"
+    },
+    "fail": "roles.query"
+  },
+  {
+    "name": "v8-update-noop-with-concurrent-email",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {},
+    "after": {
+      "stage": "user.findOne",
+      "call": 1,
+      "sql": [
+        "UPDATE kh_user SET email='concurrent@example.invalid' WHERE id=101"
+      ]
+    }
+  },
+  {
+    "name": "v8-update-deleted-between-read-and-save-reinserts",
+    "op": "updateUser",
+    "group": "v8-identity",
+    "input": {
+      "avatar": "changed"
+    },
+    "after": {
+      "stage": "user.findOne",
+      "call": 1,
+      "sql": [
+        "DELETE FROM kh_user_role WHERE user_id=101",
+        "DELETE FROM kh_user WHERE id=101"
+      ]
+    }
+  },
+  {
+    "name": "v8-delete-user-leaves-links-and-documents",
+    "op": "deleteUser",
+    "group": "v8-identity",
+    "documents": true
+  },
+  {
+    "name": "v8-delete-user-second-call",
+    "op": "deleteUserTwice",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-delete-user-save-failure",
+    "op": "deleteUser",
+    "group": "v8-identity",
+    "fail": "user.save"
+  },
+  {
+    "name": "v8-delete-only-admin-user",
+    "op": "deleteUser",
+    "group": "v8-identity",
+    "adminOnly": true
+  },
+  {
+    "name": "v8-user-vo-normal",
+    "op": "getUserVO",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-user-role-codes-leading-zero",
+    "op": "getUserRoleCodes",
+    "group": "v8-identity",
+    "id": "000101"
+  },
+  {
+    "name": "v8-page-default",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {},
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-first",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": 1,
+      "pageSize": 2
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-second",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": 2,
+      "pageSize": 2
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-past",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": 20,
+      "pageSize": 2
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-null-page",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": null,
+      "pageSize": null
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-status-null",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "status": null
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-status-zero",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "status": 0
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-status-nine",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "status": 9
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-keyword-space",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "keyword": "   "
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-keyword-trim",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "keyword": " Alice "
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-wildcard-percent",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "keyword": "%"
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-wildcard-underscore",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "keyword": "_"
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-role-empty",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "roleCode": ""
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-role-space",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "roleCode": " "
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-role-disabled",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "roleCode": "ROLE_REVIEWER"
+    },
+    "pageSeed": true,
+    "roleDisabled": true
+  },
+  {
+    "name": "v8-page-join-page",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "roleCode": "ROLE_USER",
+      "page": 1,
+      "pageSize": 2
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-join-second",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "roleCode": "ROLE_USER",
+      "page": 2,
+      "pageSize": 2
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-zero-page",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": 0,
+      "pageSize": 2
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-negative-size",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": 1,
+      "pageSize": -1
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-string-page",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {
+      "page": "2",
+      "pageSize": "2"
+    },
+    "pageSeed": true,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-page-role-sibling-failure",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {},
+    "pageSeed": true,
+    "failAt": {
+      "stage": "roles.query",
+      "call": 2
+    }
+  },
+  {
+    "name": "v8-page-count-boundary-failure",
+    "op": "pageUsers",
+    "group": "v8-identity",
+    "query": {},
+    "pageSeed": true,
+    "fail": "user.getManyAndCount"
+  },
+  {
+    "name": "v8-replace-roles-one",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ],
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-reverse",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_REVIEWER",
+      "ROLE_USER"
+    ],
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-empty",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [],
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-null",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": null,
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-undefined",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": {
+      "$undefined": true
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-duplicate",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_USER",
+      "ROLE_USER"
+    ],
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-mixed-missing",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_USER",
+      "MISSING",
+      "MISSING"
+    ],
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-all-missing",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "MISSING"
+    ],
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-replace-roles-disabled",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_REVIEWER"
+    ],
+    "roleDisabled": true
+  },
+  {
+    "name": "v8-replace-roles-leading-zero-controller",
+    "op": "replaceRolesController",
+    "group": "v8-identity",
+    "id": "000101",
+    "roleCodes": [
+      "ROLE_ADMIN",
+      "ROLE_USER"
+    ]
+  },
+  {
+    "name": "v8-replace-roles-delete-failure",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ],
+    "fail": "link.delete"
+  },
+  {
+    "name": "v8-replace-roles-second-save-failure",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_ADMIN",
+      "ROLE_USER"
+    ],
+    "failAt": {
+      "stage": "link.save",
+      "call": 2
+    }
+  },
+  {
+    "name": "v8-replace-roles-insert-trigger-after-delete",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ],
+    "trigger": "link-insert"
+  },
+  {
+    "name": "v8-replace-roles-same-id-save",
+    "op": "replaceRoles",
+    "group": "v8-identity",
+    "roleCodes": [
+      "ROLE_ADMIN",
+      "ROLE_USER"
+    ],
+    "idSequence": [
+      "901",
+      "901"
+    ]
+  },
+  {
+    "name": "v8-replace-roles-parallel-distinct",
+    "op": "raceReplace",
+    "group": "v8-identity",
+    "roleSets": [
+      [
+        "ROLE_ADMIN"
+      ],
+      [
+        "ROLE_REVIEWER"
+      ]
+    ]
+  },
+  {
+    "name": "v8-replace-roles-parallel-same",
+    "op": "raceReplace",
+    "group": "v8-identity",
+    "roleSets": [
+      [
+        "ROLE_ADMIN"
+      ],
+      [
+        "ROLE_ADMIN"
+      ]
+    ]
+  },
+  {
+    "name": "v8-register-parallel-same-email-no-unique",
+    "op": "raceEmail",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-role-list-normal",
+    "op": "roleList",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-role-list-disabled-filter",
+    "op": "roleList",
+    "group": "v8-identity",
+    "roleDisabled": true
+  },
+  {
+    "name": "v8-user-list-all-roles",
+    "op": "listAllRoles",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-role-get-disabled",
+    "op": "roleGet",
+    "group": "v8-identity",
+    "roleId": "203",
+    "roleDisabled": true
+  },
+  {
+    "name": "v8-role-get-missing",
+    "op": "roleGet",
+    "group": "v8-identity",
+    "roleId": "999"
+  },
+  {
+    "name": "v8-role-create-normal",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "新角色",
+      "roleCode": "ROLE_NEW"
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-role-create-empty",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "",
+      "roleCode": "",
+      "description": ""
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-role-create-null-description",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "ROLE_NEW",
+      "description": null
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-role-create-duplicate",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "ROLE_USER"
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-role-create-disabled-duplicate",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "ROLE_REVIEWER"
+    },
+    "roleDisabled": true
+  },
+  {
+    "name": "v8-role-create-case-distinct",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "role_user"
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-role-create-long-code",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+    },
+    "roleDisabled": false
+  },
+  {
+    "name": "v8-role-create-controller-no-status",
+    "op": "roleCreateController",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "ROLE_NEW"
+    }
+  },
+  {
+    "name": "v8-role-create-save-failure",
+    "op": "roleCreate",
+    "group": "v8-identity",
+    "input": {
+      "roleName": "new",
+      "roleCode": "ROLE_NEW"
+    },
+    "fail": "role.save"
+  },
+  {
+    "name": "v8-role-update-status-304",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "v8-role-update-status-305",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": null
+    }
+  },
+  {
+    "name": "v8-role-update-status-306",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": 0
+    }
+  },
+  {
+    "name": "v8-role-update-status-307",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": 9
+    }
+  },
+  {
+    "name": "v8-role-update-status-308",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": "1"
+    }
+  },
+  {
+    "name": "v8-role-update-status-309",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": ""
+    }
+  },
+  {
+    "name": "v8-role-update-status-310",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": true
+    }
+  },
+  {
+    "name": "v8-role-update-status-311",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": []
+    }
+  },
+  {
+    "name": "v8-role-update-status-312",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": {}
+    }
+  },
+  {
+    "name": "v8-role-update-status-313",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": 1.5
+    }
+  },
+  {
+    "name": "v8-role-update-status-314",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "status": 40000
+    }
+  },
+  {
+    "name": "v8-role-update-empty",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {}
+  },
+  {
+    "name": "v8-role-update-null-fields",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "roleName": null,
+      "description": null
+    }
+  },
+  {
+    "name": "v8-role-update-controller-shape",
+    "op": "roleUpdateController",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "roleName": "changed",
+      "status": 0
+    }
+  },
+  {
+    "name": "v8-role-update-concurrent-description",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "roleName": "changed"
+    },
+    "after": {
+      "stage": "role.findOne",
+      "call": 1,
+      "sql": [
+        "UPDATE kh_role SET description='concurrent' WHERE id=202"
+      ]
+    }
+  },
+  {
+    "name": "v8-role-update-removed-row-reinserts",
+    "op": "roleUpdate",
+    "group": "v8-identity",
+    "roleId": "202",
+    "input": {
+      "roleName": "changed"
+    },
+    "after": {
+      "stage": "role.findOne",
+      "call": 1,
+      "sql": [
+        "DELETE FROM kh_role WHERE id=202"
+      ]
+    }
+  },
+  {
+    "name": "v8-role-delete-unbound",
+    "op": "roleDelete",
+    "group": "v8-identity",
+    "roleId": "202"
+  },
+  {
+    "name": "v8-role-delete-bound",
+    "op": "roleDelete",
+    "group": "v8-identity",
+    "roleId": "201"
+  },
+  {
+    "name": "v8-role-delete-bound-softdeleted-user",
+    "op": "roleDelete",
+    "group": "v8-identity",
+    "roleId": "201",
+    "deleted": true
+  },
+  {
+    "name": "v8-role-delete-count-then-new-link-fk",
+    "op": "roleDelete",
+    "group": "v8-identity",
+    "roleId": "202",
+    "after": {
+      "stage": "link.count",
+      "call": 1,
+      "sql": [
+        "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(399,101,202)"
+      ]
+    }
+  },
+  {
+    "name": "v8-role-delete-remove-failure",
+    "op": "roleDelete",
+    "group": "v8-identity",
+    "roleId": "202",
+    "fail": "role.remove"
+  },
+  {
+    "name": "v8-password-change-ok",
+    "op": "changePassword",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-password-change-wrong",
+    "op": "changePassword",
+    "group": "v8-identity",
+    "oldPassword": "wrong"
+  },
+  {
+    "name": "v8-password-change-save-failure",
+    "op": "changePassword",
+    "group": "v8-identity",
+    "fail": "user.save"
+  },
+  {
+    "name": "v8-password-reset-admin",
+    "op": "resetPassword",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-password-reset-email",
+    "op": "resetPasswordByEmail",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-password-reset-email-case-missing",
+    "op": "resetPasswordByEmail",
+    "group": "v8-identity",
+    "email": "ALICE@example.invalid"
+  },
+  {
+    "name": "v8-password-reset-email-duplicate",
+    "op": "resetPasswordByEmail",
+    "group": "v8-identity",
+    "duplicateEmail": true
+  },
+  {
+    "name": "v8-password-reset-email-hash-failure",
+    "op": "resetPasswordByEmail",
+    "group": "v8-identity",
+    "fail": "hash"
+  },
+  {
+    "name": "v8-activate-0-0",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 0,
+    "status": 0
+  },
+  {
+    "name": "v8-activate-0-1",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 0,
+    "status": 1
+  },
+  {
+    "name": "v8-activate-1-0",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 1,
+    "status": 0
+  },
+  {
+    "name": "v8-activate-1-1",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 1,
+    "status": 1
+  },
+  {
+    "name": "v8-activate-9-0",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 9,
+    "status": 0
+  },
+  {
+    "name": "v8-activate-9-1",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 9,
+    "status": 1
+  },
+  {
+    "name": "v8-activate-save-failure",
+    "op": "activateEmail",
+    "group": "v8-identity",
+    "verified": 0,
+    "status": 0,
+    "fail": "user.save"
+  },
+  {
+    "name": "v8-password-reset-old-refresh-token",
+    "op": "resetThenRefresh",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-stats-empty",
+    "op": "statistics",
+    "group": "v8-identity"
+  },
+  {
+    "name": "v8-stats-author-deleted-and-all-statuses",
+    "op": "statistics",
+    "group": "v8-identity",
+    "documents": true
+  },
+  {
+    "name": "v8-stats-null-id-different-find-options",
+    "op": "statistics",
+    "group": "v8-identity",
+    "id": null,
+    "documents": true
+  },
+  {
+    "name": "v8-stats-count-then-change",
+    "op": "statistics",
+    "group": "v8-identity",
+    "documents": true,
+    "after": {
+      "stage": "document.count",
+      "call": 1,
+      "sql": [
+        "UPDATE kh_document SET view_count=view_count+10 WHERE author_id=101 AND deleted=false"
+      ]
+    }
+  },
+  {
+    "name": "v8-stats-wide-number-controlled-raw",
+    "op": "statistics",
+    "group": "v8-identity",
+    "documents": true,
+    "rawSum": {
+      "viewCount": "9007199254740993",
+      "likeCount": "9223372036854775807",
+      "commentCount": null
+    }
+  },
+  {
+    "name": "v8-stats-sum-failure",
+    "op": "statistics",
+    "group": "v8-identity",
+    "documents": true,
+    "fail": "document.getRawOne"
+  },
+  {
+    "name": "v8-invalid-id-after-empty-reads-getUserVO",
+    "op": "warmV8",
+    "group": "v8-identity",
+    "target": "getUserVO",
+    "id": "a/b",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ]
+  },
+  {
+    "name": "v8-invalid-id-after-empty-reads-getUserRoleCodes",
+    "op": "warmV8",
+    "group": "v8-identity",
+    "target": "getUserRoleCodes",
+    "id": "a/b",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ]
+  },
+  {
+    "name": "v8-invalid-id-after-empty-reads-roleGet",
+    "op": "warmV8",
+    "group": "v8-identity",
+    "target": "roleGet",
+    "id": "a/b",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ]
+  },
+  {
+    "name": "v8-invalid-id-after-empty-reads-replaceRoles",
+    "op": "warmV8",
+    "group": "v8-identity",
+    "target": "replaceRoles",
+    "id": "a/b",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ]
+  },
+  {
+    "name": "v8-invalid-id-after-empty-reads-statistics",
+    "op": "warmV8",
+    "group": "v8-identity",
+    "target": "statistics",
+    "id": "a/b",
+    "roleCodes": [
+      "ROLE_ADMIN"
+    ]
+  }
+]

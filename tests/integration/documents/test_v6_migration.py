@@ -60,7 +60,7 @@ async def test_v5_upgrade_preserves_documents_and_review_allows_original_partial
             await connection.scalar(text("SELECT title FROM kh_document WHERE id=6001"))
             == "synthetic"
         )
-        assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
+        assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0004"
         # Missing document, duplicate pending and raw SMALLINT values are source-legal.
         await connection.execute(
             text(

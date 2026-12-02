@@ -1,0 +1,7589 @@
+{
+  "boundary": "Original compiled AppModule mail factory, RedisService constructor, AuthService flag with real ConfigService internal raw values; skipProcessEnv=true; intercepted Redis constructor only, no real SMTP/Redis/PG connection claim.",
+  "observations": [
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-0",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-1",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-2",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-3",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-4",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": true,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-5",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-6",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-7",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-8",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-9",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-10",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-11",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-12",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-13",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-14",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REQUIRE_EMAIL_VERIFICATION-15",
+      "key": "REQUIRE_EMAIL_VERIFICATION",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "APP_PUBLIC_URL-0",
+      "key": "APP_PUBLIC_URL",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "APP_PUBLIC_URL-1",
+      "key": "APP_PUBLIC_URL",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": null
+    },
+    {
+      "name": "APP_PUBLIC_URL-2",
+      "key": "APP_PUBLIC_URL",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": ""
+    },
+    {
+      "name": "APP_PUBLIC_URL-3",
+      "key": "APP_PUBLIC_URL",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": " "
+    },
+    {
+      "name": "APP_PUBLIC_URL-4",
+      "key": "APP_PUBLIC_URL",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "true"
+    },
+    {
+      "name": "APP_PUBLIC_URL-5",
+      "key": "APP_PUBLIC_URL",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "false"
+    },
+    {
+      "name": "APP_PUBLIC_URL-6",
+      "key": "APP_PUBLIC_URL",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": true
+    },
+    {
+      "name": "APP_PUBLIC_URL-7",
+      "key": "APP_PUBLIC_URL",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": false
+    },
+    {
+      "name": "APP_PUBLIC_URL-8",
+      "key": "APP_PUBLIC_URL",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": 0
+    },
+    {
+      "name": "APP_PUBLIC_URL-9",
+      "key": "APP_PUBLIC_URL",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": 1
+    },
+    {
+      "name": "APP_PUBLIC_URL-10",
+      "key": "APP_PUBLIC_URL",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "6379"
+    },
+    {
+      "name": "APP_PUBLIC_URL-11",
+      "key": "APP_PUBLIC_URL",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "bad"
+    },
+    {
+      "name": "APP_PUBLIC_URL-12",
+      "key": "APP_PUBLIC_URL",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": []
+    },
+    {
+      "name": "APP_PUBLIC_URL-13",
+      "key": "APP_PUBLIC_URL",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": [
+        "2"
+      ]
+    },
+    {
+      "name": "APP_PUBLIC_URL-14",
+      "key": "APP_PUBLIC_URL",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": {}
+    },
+    {
+      "name": "APP_PUBLIC_URL-15",
+      "key": "APP_PUBLIC_URL",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "Synthetic 中文"
+    },
+    {
+      "name": "MAIL_HOST-0",
+      "key": "MAIL_HOST",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-1",
+      "key": "MAIL_HOST",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": null,
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-2",
+      "key": "MAIL_HOST",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": "",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-3",
+      "key": "MAIL_HOST",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": " ",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-4",
+      "key": "MAIL_HOST",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": "true",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-5",
+      "key": "MAIL_HOST",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": "false",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-6",
+      "key": "MAIL_HOST",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": true,
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-7",
+      "key": "MAIL_HOST",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": false,
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-8",
+      "key": "MAIL_HOST",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": 0,
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-9",
+      "key": "MAIL_HOST",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": 1,
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-10",
+      "key": "MAIL_HOST",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": "6379",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-11",
+      "key": "MAIL_HOST",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": "bad",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-12",
+      "key": "MAIL_HOST",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": [],
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-13",
+      "key": "MAIL_HOST",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": [
+            "2"
+          ],
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-14",
+      "key": "MAIL_HOST",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {},
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_HOST-15",
+      "key": "MAIL_HOST",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": "Synthetic 中文",
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-0",
+      "key": "MAIL_PORT",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-1",
+      "key": "MAIL_PORT",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 0,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-2",
+      "key": "MAIL_PORT",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 0,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-3",
+      "key": "MAIL_PORT",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 0,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-4",
+      "key": "MAIL_PORT",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-5",
+      "key": "MAIL_PORT",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-6",
+      "key": "MAIL_PORT",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 1,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-7",
+      "key": "MAIL_PORT",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 0,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-8",
+      "key": "MAIL_PORT",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 0,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-9",
+      "key": "MAIL_PORT",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 1,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-10",
+      "key": "MAIL_PORT",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 6379,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-11",
+      "key": "MAIL_PORT",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-12",
+      "key": "MAIL_PORT",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 0,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-13",
+      "key": "MAIL_PORT",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": 2,
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-14",
+      "key": "MAIL_PORT",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PORT-15",
+      "key": "MAIL_PORT",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-0",
+      "key": "MAIL_SECURE",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-1",
+      "key": "MAIL_SECURE",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-2",
+      "key": "MAIL_SECURE",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-3",
+      "key": "MAIL_SECURE",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-4",
+      "key": "MAIL_SECURE",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": true,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-5",
+      "key": "MAIL_SECURE",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-6",
+      "key": "MAIL_SECURE",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-7",
+      "key": "MAIL_SECURE",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-8",
+      "key": "MAIL_SECURE",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-9",
+      "key": "MAIL_SECURE",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-10",
+      "key": "MAIL_SECURE",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-11",
+      "key": "MAIL_SECURE",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-12",
+      "key": "MAIL_SECURE",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-13",
+      "key": "MAIL_SECURE",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-14",
+      "key": "MAIL_SECURE",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_SECURE-15",
+      "key": "MAIL_SECURE",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-0",
+      "key": "MAIL_USER",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-1",
+      "key": "MAIL_USER",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": null,
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-2",
+      "key": "MAIL_USER",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": "",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-3",
+      "key": "MAIL_USER",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": " ",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-4",
+      "key": "MAIL_USER",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": "true",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-5",
+      "key": "MAIL_USER",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": "false",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-6",
+      "key": "MAIL_USER",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": true,
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-7",
+      "key": "MAIL_USER",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": false,
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-8",
+      "key": "MAIL_USER",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": 0,
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-9",
+      "key": "MAIL_USER",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": 1,
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-10",
+      "key": "MAIL_USER",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": "6379",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-11",
+      "key": "MAIL_USER",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": "bad",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-12",
+      "key": "MAIL_USER",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": [],
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-13",
+      "key": "MAIL_USER",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": [
+              "2"
+            ],
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-14",
+      "key": "MAIL_USER",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {},
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_USER-15",
+      "key": "MAIL_USER",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": "Synthetic 中文",
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-0",
+      "key": "MAIL_PASS",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-1",
+      "key": "MAIL_PASS",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": null
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-2",
+      "key": "MAIL_PASS",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": ""
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-3",
+      "key": "MAIL_PASS",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": " "
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-4",
+      "key": "MAIL_PASS",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": "true"
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-5",
+      "key": "MAIL_PASS",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": "false"
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-6",
+      "key": "MAIL_PASS",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": true
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-7",
+      "key": "MAIL_PASS",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": false
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-8",
+      "key": "MAIL_PASS",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": 0
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-9",
+      "key": "MAIL_PASS",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": 1
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-10",
+      "key": "MAIL_PASS",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": "6379"
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-11",
+      "key": "MAIL_PASS",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": "bad"
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-12",
+      "key": "MAIL_PASS",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": []
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-13",
+      "key": "MAIL_PASS",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": [
+              "2"
+            ]
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-14",
+      "key": "MAIL_PASS",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {}
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_PASS-15",
+      "key": "MAIL_PASS",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": "Synthetic 中文"
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-0",
+      "key": "MAIL_FROM",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-1",
+      "key": "MAIL_FROM",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": null
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-2",
+      "key": "MAIL_FROM",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": ""
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-3",
+      "key": "MAIL_FROM",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": " "
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-4",
+      "key": "MAIL_FROM",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": "true"
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-5",
+      "key": "MAIL_FROM",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": "false"
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-6",
+      "key": "MAIL_FROM",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": true
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-7",
+      "key": "MAIL_FROM",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": false
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-8",
+      "key": "MAIL_FROM",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": 0
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-9",
+      "key": "MAIL_FROM",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": 1
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-10",
+      "key": "MAIL_FROM",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": "6379"
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-11",
+      "key": "MAIL_FROM",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": "bad"
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-12",
+      "key": "MAIL_FROM",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": []
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-13",
+      "key": "MAIL_FROM",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": [
+            "2"
+          ]
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-14",
+      "key": "MAIL_FROM",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {}
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "MAIL_FROM-15",
+      "key": "MAIL_FROM",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": "Synthetic 中文"
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-0",
+      "key": "REDIS_HOST",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-1",
+      "key": "REDIS_HOST",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": null,
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-2",
+      "key": "REDIS_HOST",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-3",
+      "key": "REDIS_HOST",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": " ",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-4",
+      "key": "REDIS_HOST",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "true",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-5",
+      "key": "REDIS_HOST",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "false",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-6",
+      "key": "REDIS_HOST",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": true,
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-7",
+      "key": "REDIS_HOST",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": false,
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-8",
+      "key": "REDIS_HOST",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": 0,
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-9",
+      "key": "REDIS_HOST",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": 1,
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-10",
+      "key": "REDIS_HOST",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "6379",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-11",
+      "key": "REDIS_HOST",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "bad",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-12",
+      "key": "REDIS_HOST",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": [],
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-13",
+      "key": "REDIS_HOST",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": [
+          "2"
+        ],
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-14",
+      "key": "REDIS_HOST",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": {},
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_HOST-15",
+      "key": "REDIS_HOST",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "Synthetic 中文",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-0",
+      "key": "REDIS_PORT",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-1",
+      "key": "REDIS_PORT",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": null,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-2",
+      "key": "REDIS_PORT",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": "",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-3",
+      "key": "REDIS_PORT",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": " ",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-4",
+      "key": "REDIS_PORT",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": "true",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-5",
+      "key": "REDIS_PORT",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": "false",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-6",
+      "key": "REDIS_PORT",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": true,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-7",
+      "key": "REDIS_PORT",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": false,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-8",
+      "key": "REDIS_PORT",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 0,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-9",
+      "key": "REDIS_PORT",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 1,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-10",
+      "key": "REDIS_PORT",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": "6379",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-11",
+      "key": "REDIS_PORT",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": "bad",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-12",
+      "key": "REDIS_PORT",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": [],
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-13",
+      "key": "REDIS_PORT",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": [
+          "2"
+        ],
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-14",
+      "key": "REDIS_PORT",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": {},
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PORT-15",
+      "key": "REDIS_PORT",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": "Synthetic 中文",
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-0",
+      "key": "REDIS_PASSWORD",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-1",
+      "key": "REDIS_PASSWORD",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-2",
+      "key": "REDIS_PASSWORD",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-3",
+      "key": "REDIS_PASSWORD",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": " ",
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-4",
+      "key": "REDIS_PASSWORD",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": "true",
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-5",
+      "key": "REDIS_PASSWORD",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": "false",
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-6",
+      "key": "REDIS_PASSWORD",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": true,
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-7",
+      "key": "REDIS_PASSWORD",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-8",
+      "key": "REDIS_PASSWORD",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-9",
+      "key": "REDIS_PASSWORD",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": 1,
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-10",
+      "key": "REDIS_PASSWORD",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": "6379",
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-11",
+      "key": "REDIS_PASSWORD",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": "bad",
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-12",
+      "key": "REDIS_PASSWORD",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": [],
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-13",
+      "key": "REDIS_PASSWORD",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": [
+          "2"
+        ],
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-14",
+      "key": "REDIS_PASSWORD",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {},
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_PASSWORD-15",
+      "key": "REDIS_PASSWORD",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": "Synthetic 中文",
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-0",
+      "key": "REDIS_DB",
+      "input": {
+        "$js": "undefined"
+      },
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-1",
+      "key": "REDIS_DB",
+      "input": null,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": null,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-2",
+      "key": "REDIS_DB",
+      "input": "",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": "",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-3",
+      "key": "REDIS_DB",
+      "input": " ",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": " ",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-4",
+      "key": "REDIS_DB",
+      "input": "true",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": "true",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-5",
+      "key": "REDIS_DB",
+      "input": "false",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": "false",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-6",
+      "key": "REDIS_DB",
+      "input": true,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": true,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-7",
+      "key": "REDIS_DB",
+      "input": false,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": false,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-8",
+      "key": "REDIS_DB",
+      "input": 0,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 0,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-9",
+      "key": "REDIS_DB",
+      "input": 1,
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": 1,
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-10",
+      "key": "REDIS_DB",
+      "input": "6379",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": "6379",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-11",
+      "key": "REDIS_DB",
+      "input": "bad",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": "bad",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-12",
+      "key": "REDIS_DB",
+      "input": [],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": [],
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-13",
+      "key": "REDIS_DB",
+      "input": [
+        "2"
+      ],
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": [
+          "2"
+        ],
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-14",
+      "key": "REDIS_DB",
+      "input": {},
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": {},
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    },
+    {
+      "name": "REDIS_DB-15",
+      "key": "REDIS_DB",
+      "input": "Synthetic 中文",
+      "mail": {
+        "transport": {
+          "host": {
+            "$js": "undefined"
+          },
+          "port": {
+            "$js": "NaN"
+          },
+          "secure": false,
+          "auth": {
+            "user": {
+              "$js": "undefined"
+            },
+            "pass": {
+              "$js": "undefined"
+            }
+          }
+        },
+        "defaults": {
+          "from": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "password": {
+          "$js": "undefined"
+        },
+        "db": "Synthetic 中文",
+        "maxRetriesPerRequest": 3
+      },
+      "requireEmailVerification": false,
+      "publicUrl": "http://localhost:3000"
+    }
+  ]
+}

@@ -1,0 +1,5297 @@
+{
+  "boundary": "Fixed compiled original services; controlled Redis/user/mailer ports and entropy/random. No real PG/SMTP/Redis claim.",
+  "observations": [
+    {
+      "name": "createToken-absent-fail0",
+      "operation": "createToken",
+      "state": "absent",
+      "failAt": 0,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-absent-fail1",
+      "operation": "createToken",
+      "state": "absent",
+      "failAt": 1,
+      "before": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "createToken-absent-fail2",
+      "operation": "createToken",
+      "state": "absent",
+      "failAt": 2,
+      "before": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "createToken-absent-fail3",
+      "operation": "createToken",
+      "state": "absent",
+      "failAt": 3,
+      "before": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038"
+      }
+    },
+    {
+      "name": "createToken-absent-fail4",
+      "operation": "createToken",
+      "state": "absent",
+      "failAt": 4,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-present-fail0",
+      "operation": "createToken",
+      "state": "present",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101",
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038"
+      }
+    },
+    {
+      "name": "createToken-present-fail1",
+      "operation": "createToken",
+      "state": "present",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-present-fail2",
+      "operation": "createToken",
+      "state": "present",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-present-fail3",
+      "operation": "createToken",
+      "state": "present",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-present-fail4",
+      "operation": "createToken",
+      "state": "present",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 4",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101",
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038"
+      }
+    },
+    {
+      "name": "createToken-empty-value-fail0",
+      "operation": "createToken",
+      "state": "empty-value",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101",
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038"
+      }
+    },
+    {
+      "name": "createToken-empty-value-fail1",
+      "operation": "createToken",
+      "state": "empty-value",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-empty-value-fail2",
+      "operation": "createToken",
+      "state": "empty-value",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-empty-value-fail3",
+      "operation": "createToken",
+      "state": "empty-value",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-empty-value-fail4",
+      "operation": "createToken",
+      "state": "empty-value",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 4",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101",
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038"
+      }
+    },
+    {
+      "name": "createToken-orphan-token-fail0",
+      "operation": "createToken",
+      "state": "orphan-token",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": true,
+        "value": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:new-token"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "createToken-orphan-token-fail1",
+      "operation": "createToken",
+      "state": "orphan-token",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "createToken-orphan-token-fail2",
+      "operation": "createToken",
+      "state": "orphan-token",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:new-token"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "createToken-orphan-token-fail3",
+      "operation": "createToken",
+      "state": "orphan-token",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:new-token"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "createToken-orphan-token-fail4",
+      "operation": "createToken",
+      "state": "orphan-token",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 4",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:new-token"
+        ],
+        [
+          "set",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0101010101010101010101010101010101010101010101010101010101010101",
+          86400
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "consumeToken-absent-fail0",
+      "operation": "consumeToken",
+      "state": "absent",
+      "failAt": 0,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-absent-fail1",
+      "operation": "consumeToken",
+      "state": "absent",
+      "failAt": 1,
+      "before": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-absent-fail2",
+      "operation": "consumeToken",
+      "state": "absent",
+      "failAt": 2,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-absent-fail3",
+      "operation": "consumeToken",
+      "state": "absent",
+      "failAt": 3,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-absent-fail4",
+      "operation": "consumeToken",
+      "state": "absent",
+      "failAt": 4,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-present-fail0",
+      "operation": "consumeToken",
+      "state": "present",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": "9007199254741038"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-present-fail1",
+      "operation": "consumeToken",
+      "state": "present",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-present-fail2",
+      "operation": "consumeToken",
+      "state": "present",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-present-fail3",
+      "operation": "consumeToken",
+      "state": "present",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-present-fail4",
+      "operation": "consumeToken",
+      "state": "present",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": "9007199254741038"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-empty-value-fail0",
+      "operation": "consumeToken",
+      "state": "empty-value",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-empty-value-fail1",
+      "operation": "consumeToken",
+      "state": "empty-value",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-empty-value-fail2",
+      "operation": "consumeToken",
+      "state": "empty-value",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-empty-value-fail3",
+      "operation": "consumeToken",
+      "state": "empty-value",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-empty-value-fail4",
+      "operation": "consumeToken",
+      "state": "empty-value",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "consumeToken-orphan-token-fail0",
+      "operation": "consumeToken",
+      "state": "orphan-token",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": true,
+        "value": "9007199254741038"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consumeToken-orphan-token-fail1",
+      "operation": "consumeToken",
+      "state": "orphan-token",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "consumeToken-orphan-token-fail2",
+      "operation": "consumeToken",
+      "state": "orphan-token",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "consumeToken-orphan-token-fail3",
+      "operation": "consumeToken",
+      "state": "orphan-token",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "consumeToken-orphan-token-fail4",
+      "operation": "consumeToken",
+      "state": "orphan-token",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": true,
+        "value": "9007199254741038"
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-absent-fail0",
+      "operation": "deleteByToken",
+      "state": "absent",
+      "failAt": 0,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-absent-fail1",
+      "operation": "deleteByToken",
+      "state": "absent",
+      "failAt": 1,
+      "before": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-absent-fail2",
+      "operation": "deleteByToken",
+      "state": "absent",
+      "failAt": 2,
+      "before": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-absent-fail3",
+      "operation": "deleteByToken",
+      "state": "absent",
+      "failAt": 3,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-absent-fail4",
+      "operation": "deleteByToken",
+      "state": "absent",
+      "failAt": 4,
+      "before": {},
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-present-fail0",
+      "operation": "deleteByToken",
+      "state": "present",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-present-fail1",
+      "operation": "deleteByToken",
+      "state": "present",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-present-fail2",
+      "operation": "deleteByToken",
+      "state": "present",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-present-fail3",
+      "operation": "deleteByToken",
+      "state": "present",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-present-fail4",
+      "operation": "deleteByToken",
+      "state": "present",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-empty-value-fail0",
+      "operation": "deleteByToken",
+      "state": "empty-value",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-empty-value-fail1",
+      "operation": "deleteByToken",
+      "state": "empty-value",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-empty-value-fail2",
+      "operation": "deleteByToken",
+      "state": "empty-value",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-empty-value-fail3",
+      "operation": "deleteByToken",
+      "state": "empty-value",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-empty-value-fail4",
+      "operation": "deleteByToken",
+      "state": "empty-value",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "",
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "0101010101010101010101010101010101010101010101010101010101010101"
+      }
+    },
+    {
+      "name": "deleteByToken-orphan-token-fail0",
+      "operation": "deleteByToken",
+      "state": "orphan-token",
+      "failAt": 0,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "deleteByToken-orphan-token-fail1",
+      "operation": "deleteByToken",
+      "state": "orphan-token",
+      "failAt": 1,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 1",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "deleteByToken-orphan-token-fail2",
+      "operation": "deleteByToken",
+      "state": "orphan-token",
+      "failAt": 2,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 2",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "deleteByToken-orphan-token-fail3",
+      "operation": "deleteByToken",
+      "state": "orphan-token",
+      "failAt": 3,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic redis command 3",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:user:9007199254741038": "new-token"
+      }
+    },
+    {
+      "name": "deleteByToken-orphan-token-fail4",
+      "operation": "deleteByToken",
+      "state": "orphan-token",
+      "failAt": 4,
+      "before": {
+        "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101": "9007199254741038",
+        "email:activation:user:9007199254741038": "new-token"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:token:0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "consume-wide-60",
+      "value": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:undefined"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-61",
+      "value": null,
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:null"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-62",
+      "value": "",
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-63",
+      "value": 0,
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:0"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-64",
+      "value": false,
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:false"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-65",
+      "value": [],
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-66",
+      "value": {},
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:[object Object]"
+        ]
+      ]
+    },
+    {
+      "name": "consume-wide-67",
+      "value": {
+        "toString": 1
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot convert object to primitive value",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": []
+    },
+    {
+      "name": "reset-0",
+      "operation": "set",
+      "email": "Synthetic@EXAMPLE.invalid",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "set",
+          "password:reset:code:synthetic@example.invalid",
+          "123456",
+          600
+        ]
+      ],
+      "after": {
+        "password:reset:code:synthetic@example.invalid": "123456"
+      }
+    },
+    {
+      "name": "reset-1",
+      "operation": "get",
+      "email": "Synthetic@EXAMPLE.invalid",
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:synthetic@example.invalid"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-2",
+      "operation": "getTtl",
+      "email": "Synthetic@EXAMPLE.invalid",
+      "result": {
+        "ok": true,
+        "value": -2
+      },
+      "trace": [
+        [
+          "ttl",
+          "password:reset:code:synthetic@example.invalid"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-3",
+      "operation": "verify",
+      "email": "Synthetic@EXAMPLE.invalid",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:synthetic@example.invalid"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-4",
+      "operation": "delete",
+      "email": "Synthetic@EXAMPLE.invalid",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "del",
+          "password:reset:code:synthetic@example.invalid"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-5",
+      "operation": "set",
+      "email": "",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "set",
+          "password:reset:code:",
+          "123456",
+          600
+        ]
+      ],
+      "after": {
+        "password:reset:code:": "123456"
+      }
+    },
+    {
+      "name": "reset-6",
+      "operation": "get",
+      "email": "",
+      "result": {
+        "ok": true,
+        "value": null
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-7",
+      "operation": "getTtl",
+      "email": "",
+      "result": {
+        "ok": true,
+        "value": -2
+      },
+      "trace": [
+        [
+          "ttl",
+          "password:reset:code:"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-8",
+      "operation": "verify",
+      "email": "",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-9",
+      "operation": "delete",
+      "email": "",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        [
+          "del",
+          "password:reset:code:"
+        ]
+      ],
+      "after": {}
+    },
+    {
+      "name": "reset-10",
+      "operation": "set",
+      "email": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of undefined (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-11",
+      "operation": "get",
+      "email": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of undefined (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-12",
+      "operation": "getTtl",
+      "email": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of undefined (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-13",
+      "operation": "verify",
+      "email": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of undefined (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-14",
+      "operation": "delete",
+      "email": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of undefined (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-15",
+      "operation": "set",
+      "email": null,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-16",
+      "operation": "get",
+      "email": null,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-17",
+      "operation": "getTtl",
+      "email": null,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-18",
+      "operation": "verify",
+      "email": null,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-19",
+      "operation": "delete",
+      "email": null,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'toLowerCase')",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-20",
+      "operation": "set",
+      "email": 0,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-21",
+      "operation": "get",
+      "email": 0,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-22",
+      "operation": "getTtl",
+      "email": 0,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-23",
+      "operation": "verify",
+      "email": 0,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-24",
+      "operation": "delete",
+      "email": 0,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-25",
+      "operation": "set",
+      "email": [],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-26",
+      "operation": "get",
+      "email": [],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-27",
+      "operation": "getTtl",
+      "email": [],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-28",
+      "operation": "verify",
+      "email": [],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-29",
+      "operation": "delete",
+      "email": [],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-30",
+      "operation": "set",
+      "email": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-31",
+      "operation": "get",
+      "email": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-32",
+      "operation": "getTtl",
+      "email": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-33",
+      "operation": "verify",
+      "email": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "reset-34",
+      "operation": "delete",
+      "email": {},
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "TypeError",
+          "message": "email.toLowerCase is not a function",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [],
+      "after": {}
+    },
+    {
+      "name": "verify-35",
+      "stored": null,
+      "code": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-36",
+      "stored": null,
+      "code": null,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-37",
+      "stored": null,
+      "code": "",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-38",
+      "stored": null,
+      "code": "123456",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-39",
+      "stored": null,
+      "code": " 123456 ",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-40",
+      "stored": null,
+      "code": 123456,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-41",
+      "stored": null,
+      "code": 0,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-42",
+      "stored": "",
+      "code": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-43",
+      "stored": "",
+      "code": null,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-44",
+      "stored": "",
+      "code": "",
+      "result": {
+        "ok": true,
+        "value": true
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-45",
+      "stored": "",
+      "code": "123456",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-46",
+      "stored": "",
+      "code": " 123456 ",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-47",
+      "stored": "",
+      "code": 123456,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-48",
+      "stored": "",
+      "code": 0,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-49",
+      "stored": "123456",
+      "code": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-50",
+      "stored": "123456",
+      "code": null,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-51",
+      "stored": "123456",
+      "code": "",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-52",
+      "stored": "123456",
+      "code": "123456",
+      "result": {
+        "ok": true,
+        "value": true
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-53",
+      "stored": "123456",
+      "code": " 123456 ",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-54",
+      "stored": "123456",
+      "code": 123456,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-55",
+      "stored": "123456",
+      "code": 0,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-56",
+      "stored": " 123456 ",
+      "code": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-57",
+      "stored": " 123456 ",
+      "code": null,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-58",
+      "stored": " 123456 ",
+      "code": "",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-59",
+      "stored": " 123456 ",
+      "code": "123456",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-60",
+      "stored": " 123456 ",
+      "code": " 123456 ",
+      "result": {
+        "ok": true,
+        "value": true
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-61",
+      "stored": " 123456 ",
+      "code": 123456,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-62",
+      "stored": " 123456 ",
+      "code": 0,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-63",
+      "stored": "0",
+      "code": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-64",
+      "stored": "0",
+      "code": null,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-65",
+      "stored": "0",
+      "code": "",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-66",
+      "stored": "0",
+      "code": "123456",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-67",
+      "stored": "0",
+      "code": " 123456 ",
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-68",
+      "stored": "0",
+      "code": 123456,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "verify-69",
+      "stored": "0",
+      "code": 0,
+      "result": {
+        "ok": true,
+        "value": false
+      },
+      "trace": [
+        [
+          "get",
+          "password:reset:code:a@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "mail-0",
+      "operation": "sendActivationEmail",
+      "publicUrl": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "激活您的知识库账户",
+          "text": "您好 <>&\"用户名，请点击以下链接激活账户（24 小时内有效）：\nhttp://localhost:3000/auth/verify-email?token=a&b?c",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>欢迎注册知识库，请点击下方链接激活账户（24 小时内有效）：</p>\n        <p><a href=\"http://localhost:3000/auth/verify-email?token=a&b?c\">http://localhost:3000/auth/verify-email?token=a&b?c</a></p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-1",
+      "operation": "sendResetCodeEmail",
+      "publicUrl": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "密码重置验证码",
+          "text": "您好 <>&\"用户名，您的密码重置验证码是：a&b?c，10 分钟内有效，请勿泄露。",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>您正在重置密码，验证码为：</p>\n        <p style=\"font-size:24px;font-weight:bold;letter-spacing:4px;\">a&b?c</p>\n        <p>验证码 10 分钟内有效，请勿泄露给他人。</p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-2",
+      "operation": "sendActivationEmail",
+      "publicUrl": null,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "激活您的知识库账户",
+          "text": "您好 <>&\"用户名，请点击以下链接激活账户（24 小时内有效）：\nnull/auth/verify-email?token=a&b?c",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>欢迎注册知识库，请点击下方链接激活账户（24 小时内有效）：</p>\n        <p><a href=\"null/auth/verify-email?token=a&b?c\">null/auth/verify-email?token=a&b?c</a></p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-3",
+      "operation": "sendResetCodeEmail",
+      "publicUrl": null,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "密码重置验证码",
+          "text": "您好 <>&\"用户名，您的密码重置验证码是：a&b?c，10 分钟内有效，请勿泄露。",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>您正在重置密码，验证码为：</p>\n        <p style=\"font-size:24px;font-weight:bold;letter-spacing:4px;\">a&b?c</p>\n        <p>验证码 10 分钟内有效，请勿泄露给他人。</p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-4",
+      "operation": "sendActivationEmail",
+      "publicUrl": "",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "激活您的知识库账户",
+          "text": "您好 <>&\"用户名，请点击以下链接激活账户（24 小时内有效）：\n/auth/verify-email?token=a&b?c",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>欢迎注册知识库，请点击下方链接激活账户（24 小时内有效）：</p>\n        <p><a href=\"/auth/verify-email?token=a&b?c\">/auth/verify-email?token=a&b?c</a></p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-5",
+      "operation": "sendResetCodeEmail",
+      "publicUrl": "",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "密码重置验证码",
+          "text": "您好 <>&\"用户名，您的密码重置验证码是：a&b?c，10 分钟内有效，请勿泄露。",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>您正在重置密码，验证码为：</p>\n        <p style=\"font-size:24px;font-weight:bold;letter-spacing:4px;\">a&b?c</p>\n        <p>验证码 10 分钟内有效，请勿泄露给他人。</p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-6",
+      "operation": "sendActivationEmail",
+      "publicUrl": "http://127.0.0.1:3108/",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "激活您的知识库账户",
+          "text": "您好 <>&\"用户名，请点击以下链接激活账户（24 小时内有效）：\nhttp://127.0.0.1:3108//auth/verify-email?token=a&b?c",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>欢迎注册知识库，请点击下方链接激活账户（24 小时内有效）：</p>\n        <p><a href=\"http://127.0.0.1:3108//auth/verify-email?token=a&b?c\">http://127.0.0.1:3108//auth/verify-email?token=a&b?c</a></p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-7",
+      "operation": "sendResetCodeEmail",
+      "publicUrl": "http://127.0.0.1:3108/",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "密码重置验证码",
+          "text": "您好 <>&\"用户名，您的密码重置验证码是：a&b?c，10 分钟内有效，请勿泄露。",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>您正在重置密码，验证码为：</p>\n        <p style=\"font-size:24px;font-weight:bold;letter-spacing:4px;\">a&b?c</p>\n        <p>验证码 10 分钟内有效，请勿泄露给他人。</p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-8",
+      "operation": "sendActivationEmail",
+      "publicUrl": "synthetic<>&\"",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "激活您的知识库账户",
+          "text": "您好 <>&\"用户名，请点击以下链接激活账户（24 小时内有效）：\nsynthetic<>&\"/auth/verify-email?token=a&b?c",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>欢迎注册知识库，请点击下方链接激活账户（24 小时内有效）：</p>\n        <p><a href=\"synthetic<>&\"/auth/verify-email?token=a&b?c\">synthetic<>&\"/auth/verify-email?token=a&b?c</a></p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "mail-9",
+      "operation": "sendResetCodeEmail",
+      "publicUrl": "synthetic<>&\"",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "messages": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "密码重置验证码",
+          "text": "您好 <>&\"用户名，您的密码重置验证码是：a&b?c，10 分钟内有效，请勿泄露。",
+          "html": "\n        <p>您好 <strong><>&\"用户名</strong>，</p>\n        <p>您正在重置密码，验证码为：</p>\n        <p style=\"font-size:24px;font-weight:bold;letter-spacing:4px;\">a&b?c</p>\n        <p>验证码 10 分钟内有效，请勿泄露给他人。</p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ]
+    },
+    {
+      "name": "register-success-ttl0",
+      "operation": "register",
+      "failure": null,
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "userId": "9007199254741038",
+          "message": "注册成功，请查收邮件激活账户",
+          "emailVerificationRequired": true
+        }
+      },
+      "trace": [
+        [
+          "user-register",
+          {
+            "username": "synthetic-user",
+            "email": "Synthetic@invalid",
+            "password": "Synthetic-only-123",
+            "code": "100000",
+            "newPassword": "Synthetic-next-456",
+            "requireEmailVerification": true
+          }
+        ],
+        [
+          "create-token",
+          "9007199254741038"
+        ],
+        [
+          "mail-activation",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ]
+    },
+    {
+      "name": "register-user-register-ttl0",
+      "operation": "register",
+      "failure": "user-register",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic user-register",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "user-register",
+          {
+            "username": "synthetic-user",
+            "email": "Synthetic@invalid",
+            "password": "Synthetic-only-123",
+            "code": "100000",
+            "newPassword": "Synthetic-next-456",
+            "requireEmailVerification": true
+          }
+        ]
+      ]
+    },
+    {
+      "name": "register-create-token-ttl0",
+      "operation": "register",
+      "failure": "create-token",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic create-token",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "user-register",
+          {
+            "username": "synthetic-user",
+            "email": "Synthetic@invalid",
+            "password": "Synthetic-only-123",
+            "code": "100000",
+            "newPassword": "Synthetic-next-456",
+            "requireEmailVerification": true
+          }
+        ],
+        [
+          "create-token",
+          "9007199254741038"
+        ]
+      ]
+    },
+    {
+      "name": "register-mail-activation-ttl0",
+      "operation": "register",
+      "failure": "mail-activation",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "激活邮件发送失败，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "激活邮件发送失败，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "激活邮件发送失败，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "user-register",
+          {
+            "username": "synthetic-user",
+            "email": "Synthetic@invalid",
+            "password": "Synthetic-only-123",
+            "code": "100000",
+            "newPassword": "Synthetic-next-456",
+            "requireEmailVerification": true
+          }
+        ],
+        [
+          "create-token",
+          "9007199254741038"
+        ],
+        [
+          "mail-activation",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "cleanup-activation",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ]
+    },
+    {
+      "name": "register-cleanup-activation-ttl0",
+      "operation": "register",
+      "failure": "cleanup-activation",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic cleanup-activation",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "user-register",
+          {
+            "username": "synthetic-user",
+            "email": "Synthetic@invalid",
+            "password": "Synthetic-only-123",
+            "code": "100000",
+            "newPassword": "Synthetic-next-456",
+            "requireEmailVerification": true
+          }
+        ],
+        [
+          "create-token",
+          "9007199254741038"
+        ],
+        [
+          "mail-activation",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "cleanup-activation",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ]
+    },
+    {
+      "name": "verifyEmail-success-ttl0",
+      "operation": "verifyEmail",
+      "failure": null,
+      "ttl": 0,
+      "argument": "0101010101010101010101010101010101010101010101010101010101010101",
+      "result": {
+        "ok": true,
+        "value": {
+          "message": "synthetic activated"
+        }
+      },
+      "trace": [
+        [
+          "consume-token",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "activate-user",
+          "9007199254741038"
+        ]
+      ]
+    },
+    {
+      "name": "verifyEmail-consume-token-ttl0",
+      "operation": "verifyEmail",
+      "failure": "consume-token",
+      "ttl": 0,
+      "argument": "0101010101010101010101010101010101010101010101010101010101010101",
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic consume-token",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "consume-token",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ]
+      ]
+    },
+    {
+      "name": "verifyEmail-activate-user-ttl0",
+      "operation": "verifyEmail",
+      "failure": "activate-user",
+      "ttl": 0,
+      "argument": "0101010101010101010101010101010101010101010101010101010101010101",
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic activate-user",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "consume-token",
+          "0101010101010101010101010101010101010101010101010101010101010101"
+        ],
+        [
+          "activate-user",
+          "9007199254741038"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-success-ttl-2",
+      "operation": "sendResetCode",
+      "failure": null,
+      "ttl": -2,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "message": "验证码已发送"
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-success-ttl-1",
+      "operation": "sendResetCode",
+      "failure": null,
+      "ttl": -1,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "message": "验证码已发送"
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-success-ttl0",
+      "operation": "sendResetCode",
+      "failure": null,
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "message": "验证码已发送"
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-success-ttl540",
+      "operation": "sendResetCode",
+      "failure": null,
+      "ttl": 540,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "message": "验证码已发送"
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-success-ttl541",
+      "operation": "sendResetCode",
+      "failure": null,
+      "ttl": 541,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-success-ttl600",
+      "operation": "sendResetCode",
+      "failure": null,
+      "ttl": 600,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-find-email-ttl-2",
+      "operation": "sendResetCode",
+      "failure": "find-email",
+      "ttl": -2,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic find-email",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-find-email-ttl-1",
+      "operation": "sendResetCode",
+      "failure": "find-email",
+      "ttl": -1,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic find-email",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-find-email-ttl0",
+      "operation": "sendResetCode",
+      "failure": "find-email",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic find-email",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-find-email-ttl540",
+      "operation": "sendResetCode",
+      "failure": "find-email",
+      "ttl": 540,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic find-email",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-find-email-ttl541",
+      "operation": "sendResetCode",
+      "failure": "find-email",
+      "ttl": 541,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic find-email",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-find-email-ttl600",
+      "operation": "sendResetCode",
+      "failure": "find-email",
+      "ttl": 600,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic find-email",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-ttl-ttl-2",
+      "operation": "sendResetCode",
+      "failure": "ttl",
+      "ttl": -2,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic ttl",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-ttl-ttl-1",
+      "operation": "sendResetCode",
+      "failure": "ttl",
+      "ttl": -1,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic ttl",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-ttl-ttl0",
+      "operation": "sendResetCode",
+      "failure": "ttl",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic ttl",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-ttl-ttl540",
+      "operation": "sendResetCode",
+      "failure": "ttl",
+      "ttl": 540,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic ttl",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-ttl-ttl541",
+      "operation": "sendResetCode",
+      "failure": "ttl",
+      "ttl": 541,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic ttl",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-ttl-ttl600",
+      "operation": "sendResetCode",
+      "failure": "ttl",
+      "ttl": 600,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic ttl",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-set-code-ttl-2",
+      "operation": "sendResetCode",
+      "failure": "set-code",
+      "ttl": -2,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic set-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-set-code-ttl-1",
+      "operation": "sendResetCode",
+      "failure": "set-code",
+      "ttl": -1,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic set-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-set-code-ttl0",
+      "operation": "sendResetCode",
+      "failure": "set-code",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic set-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-set-code-ttl540",
+      "operation": "sendResetCode",
+      "failure": "set-code",
+      "ttl": 540,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic set-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-set-code-ttl541",
+      "operation": "sendResetCode",
+      "failure": "set-code",
+      "ttl": 541,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-set-code-ttl600",
+      "operation": "sendResetCode",
+      "failure": "set-code",
+      "ttl": 600,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-mail-reset-ttl-2",
+      "operation": "sendResetCode",
+      "failure": "mail-reset",
+      "ttl": -2,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "邮件发送失败，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "邮件发送失败，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "邮件发送失败，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-mail-reset-ttl-1",
+      "operation": "sendResetCode",
+      "failure": "mail-reset",
+      "ttl": -1,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "邮件发送失败，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "邮件发送失败，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "邮件发送失败，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-mail-reset-ttl0",
+      "operation": "sendResetCode",
+      "failure": "mail-reset",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "邮件发送失败，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "邮件发送失败，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "邮件发送失败，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-mail-reset-ttl540",
+      "operation": "sendResetCode",
+      "failure": "mail-reset",
+      "ttl": 540,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "邮件发送失败，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "邮件发送失败，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "邮件发送失败，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-mail-reset-ttl541",
+      "operation": "sendResetCode",
+      "failure": "mail-reset",
+      "ttl": 541,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-mail-reset-ttl600",
+      "operation": "sendResetCode",
+      "failure": "mail-reset",
+      "ttl": 600,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-delete-code-ttl-2",
+      "operation": "sendResetCode",
+      "failure": "delete-code",
+      "ttl": -2,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic delete-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-delete-code-ttl-1",
+      "operation": "sendResetCode",
+      "failure": "delete-code",
+      "ttl": -1,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic delete-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-delete-code-ttl0",
+      "operation": "sendResetCode",
+      "failure": "delete-code",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic delete-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-delete-code-ttl540",
+      "operation": "sendResetCode",
+      "failure": "delete-code",
+      "ttl": 540,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic delete-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ],
+        [
+          "set-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "mail-reset",
+          "Synthetic@invalid",
+          "synthetic-user",
+          "100000"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-delete-code-ttl541",
+      "operation": "sendResetCode",
+      "failure": "delete-code",
+      "ttl": 541,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "sendResetCode-delete-code-ttl600",
+      "operation": "sendResetCode",
+      "failure": "delete-code",
+      "ttl": 600,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "BadRequestException",
+          "message": "验证码已发送，请稍后再试",
+          "properties": {
+            "response": {
+              "message": "验证码已发送，请稍后再试",
+              "error": "Bad Request",
+              "statusCode": 400
+            },
+            "status": 400,
+            "options": {},
+            "message": "验证码已发送，请稍后再试",
+            "name": "BadRequestException"
+          },
+          "status": 400
+        }
+      },
+      "trace": [
+        [
+          "find-email",
+          "Synthetic@invalid"
+        ],
+        [
+          "ttl",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "resetPasswordByEmail-success-ttl0",
+      "operation": "resetPasswordByEmail",
+      "failure": null,
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "message": "密码重置成功，请登录"
+        }
+      },
+      "trace": [
+        [
+          "verify-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "save-password",
+          "Synthetic@invalid",
+          "Synthetic-next-456"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    },
+    {
+      "name": "resetPasswordByEmail-verify-code-ttl0",
+      "operation": "resetPasswordByEmail",
+      "failure": "verify-code",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic verify-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "verify-code",
+          "Synthetic@invalid",
+          "100000"
+        ]
+      ]
+    },
+    {
+      "name": "resetPasswordByEmail-save-password-ttl0",
+      "operation": "resetPasswordByEmail",
+      "failure": "save-password",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic save-password",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "verify-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "save-password",
+          "Synthetic@invalid",
+          "Synthetic-next-456"
+        ]
+      ]
+    },
+    {
+      "name": "resetPasswordByEmail-delete-code-ttl0",
+      "operation": "resetPasswordByEmail",
+      "failure": "delete-code",
+      "ttl": 0,
+      "argument": {
+        "username": "synthetic-user",
+        "email": "Synthetic@invalid",
+        "password": "Synthetic-only-123",
+        "code": "100000",
+        "newPassword": "Synthetic-next-456"
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "synthetic delete-code",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "trace": [
+        [
+          "verify-code",
+          "Synthetic@invalid",
+          "100000"
+        ],
+        [
+          "save-password",
+          "Synthetic@invalid",
+          "Synthetic-next-456"
+        ],
+        [
+          "delete-code",
+          "Synthetic@invalid"
+        ]
+      ]
+    }
+  ]
+}

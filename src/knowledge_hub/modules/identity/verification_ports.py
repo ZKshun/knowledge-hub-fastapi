@@ -1,0 +1,33 @@
+"""The three original verification dependencies of AuthService."""
+
+from typing import Protocol
+
+
+class ActivationTokens(Protocol):
+    async def create_token(self, user_id: object) -> str: ...
+
+    async def consume_token(self, token: object) -> str | None: ...
+
+    async def delete_by_token(self, token: object) -> None: ...
+
+
+class ResetCodes(Protocol):
+    async def set(self, email: object, code: object) -> None: ...
+
+    async def get(self, email: object) -> str | None: ...
+
+    async def get_ttl(self, email: object) -> int: ...
+
+    async def verify(self, email: object, code: object) -> bool: ...
+
+    async def delete(self, email: object) -> None: ...
+
+
+class IdentityEmail(Protocol):
+    async def send_activation_email(
+        self, email: object, username: object, token: object
+    ) -> None: ...
+
+    async def send_reset_code_email(
+        self, email: object, username: object, code: object
+    ) -> None: ...

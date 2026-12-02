@@ -100,6 +100,9 @@ def assert_identity(source, actual, correspondence, before=None, started=None, f
     for name in ("users", "roles", "links"):
         assert len(actual[name]) == len(source[name])
         for expected, row in zip(source[name], actual[name], strict=True):
+            if name == "users" and "email_verified" not in expected:
+                assert row["email_verified"] == 1
+                row = {key: value for key, value in row.items() if key != "email_verified"}
             assert set(row) == set(expected)
             if name == "links" and str(expected["user_id"]) in correspondence.ids:
                 correspondence.bind(expected["id"], row["id"])

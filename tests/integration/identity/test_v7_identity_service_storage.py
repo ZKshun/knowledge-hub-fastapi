@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
+from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.modules.identity.models import RegisterCommand
 from knowledge_hub.modules.identity.service import AuthService, UserService
 from tests.integration.identity.test_v7_identity_store import (
@@ -16,6 +17,7 @@ from tests.integration.identity.test_v7_identity_store import (
     sqlstate,
     store,
 )
+from tests.support.v8_identity_ports import unused_verification_arguments
 
 RECORDS = [
     r
@@ -47,6 +49,10 @@ def wire(item):
         return {
             NAMES.get(field.name, field.name): wire(getattr(item, field.name))
             for field in fields(item)
+            if not (
+                field.name == "email_verification_required"
+                and getattr(item, field.name) is UNDEFINED
+            )
         }
     if isinstance(item, list):
         return [wire(v) for v in item]
@@ -131,6 +137,16 @@ STAGES = {
 
 
 def expected_order(record):
+    # Same-input v8 original retains every old step and adds email duplicate lookup.
+    import json
+    from pathlib import Path
+
+    records = json.loads(
+        (
+            Path(__file__).resolve().parents[2] / "fixtures/contracts/v8/identity/observed.json"
+        ).read_text(encoding="utf-8")
+    )
+    record = next(item for item in records if item["name"] == record["name"])
     result = []
     for event in record["trace"]:
         if event["kind"] == "id":
@@ -144,6 +160,8 @@ def expected_order(record):
             result.append(
                 "find_user_by_username"
                 if "username" in event["args"][0]["where"]
+                else "find_user_by_email"
+                if "email" in event["args"][0]["where"]
                 else "find_user_by_id"
             )
         else:
@@ -157,6 +175,7 @@ def wrap_store(subject, replay, recipe):
         fail_at = "find_user_by_id"
     for name in [
         "find_user_by_username",
+        "find_user_by_email",
         "find_user_by_id",
         "role_codes",
         "save_new_user",
@@ -248,6 +267,11 @@ async def check_snapshot(postgres, record, lower, upper):
             previous = {row["id"]: row for row in record["before"][key]}
             assert len(actual) == len(expected)
             for row, source in zip(actual, expected, strict=True):
+                if key == "users":
+                    assert row.email_verified == 1
+                    row = {
+                        column: item for column, item in row.items() if column != "email_verified"
+                    }
                 assert set(row) == set(source)
                 for field, raw in source.items():
                     observed = row[field]
@@ -294,6 +318,7 @@ async def test_original_identity_service_over_real_postgres(identity_postgres, r
         tokens=replay,
         access_expires=recipe.get("accessExpires", "2h"),
         refresh_expires=recipe.get("refreshExpires", "7d"),
+        **unused_verification_arguments(),
     )
     async with identity_postgres.engine.connect() as connection:
         lower = await connection.scalar(text("SELECT clock_timestamp()"))

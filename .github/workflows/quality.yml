@@ -39,6 +39,8 @@ jobs:
         run: docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml up -d --wait --wait-timeout 240 rabbitmq elasticsearch-python
       - name: Start isolated Neo4j
         run: docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml up -d --wait --wait-timeout 240 neo4j-python
+      - name: Start isolated Redis
+        run: docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml up -d --wait --wait-timeout 90
       - name: Run complete suite
         env:
           NO_PROXY: "127.0.0.1,localhost"
@@ -49,12 +51,17 @@ jobs:
           KH_RUN_VECTOR_ES_TESTS: "1"
           KH_RUN_PIPELINE_TESTS: "1"
           KH_RUN_GRAPH_NEO4J_TESTS: "1"
+          KH_RUN_REDIS_TESTS: "1"
+          REDIS_HOST: "127.0.0.1"
+          REDIS_PORT: "56379"
+          REDIS_DB: "8"
           KH_MQ_MANAGEMENT_USER: kh_pipeline
           KH_MQ_MANAGEMENT_PASSWORD: local-pipeline-contract-only
         run: uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
       - name: Stop isolated test services
         if: always()
         run: |
+          docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml stop
           docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml stop
           docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml stop
           docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml stop

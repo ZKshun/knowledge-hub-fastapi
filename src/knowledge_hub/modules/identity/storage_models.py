@@ -31,6 +31,7 @@ class UserRow(Base):
     email: Mapped[str | None] = mapped_column(String(100))
     real_name: Mapped[str | None] = mapped_column(String(50))
     avatar: Mapped[str | None] = mapped_column(String(500))
+    email_verified: Mapped[int] = mapped_column(SmallInteger, server_default=text("1"))
     status: Mapped[int] = mapped_column(SmallInteger, server_default=text("1"))
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=False))
     created_at: Mapped[datetime] = mapped_column(
@@ -85,6 +86,7 @@ def user_record(row: UserRow) -> UserRecord:
         email=row.email,
         real_name=row.real_name,
         avatar=row.avatar,
+        email_verified=row.email_verified,
         status=row.status,
         last_login_at=node_date(row.last_login_at) if row.last_login_at is not None else None,
         created_at=node_date(row.created_at),

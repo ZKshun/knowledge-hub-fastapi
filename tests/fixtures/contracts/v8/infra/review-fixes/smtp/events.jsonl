@@ -1,0 +1,32 @@
+{"connection": 1, "kind": "connect"}
+{"connection": 1, "kind": "reply", "value": "220 synthetic.invalid capture only"}
+{"connection": 1, "kind": "command", "verb": "EHLO", "argument": "[127.0.0.1]"}
+{"connection": 1, "kind": "reply", "value": "250-synthetic.invalid\r\n250-AUTH PLAIN LOGIN\r\n250 8BITMIME"}
+{"connection": 1, "kind": "command", "verb": "AUTH", "argument": ""}
+{"connection": 1, "kind": "authentication", "valid": true, "method": "PLAIN"}
+{"connection": 1, "kind": "reply", "value": "235 synthetic authenticated"}
+{"connection": 1, "kind": "command", "verb": "MAIL", "argument": "FROM:<noreply@synthetic.invalid>"}
+{"connection": 1, "kind": "reply", "value": "250 envelope accepted"}
+{"connection": 1, "kind": "command", "verb": "RCPT", "argument": "TO:<\u5408\u6210@synthetic.invalid>"}
+{"connection": 1, "kind": "reply", "value": "250 envelope accepted"}
+{"connection": 1, "kind": "command", "verb": "DATA", "argument": ""}
+{"connection": 1, "kind": "reply", "value": "354 end with dot"}
+{"connection": 1, "kind": "message", "path": "message-0001.eml", "sender": "FROM:<noreply@synthetic.invalid>", "recipients": ["TO:<\u5408\u6210@synthetic.invalid>"], "bytes": 1559, "sha256": "a0ceb964db9f08f2b49e828f5740d9b67b58ac0e5f6d7b7aa529089042452eeb", "mode": "accept"}
+{"connection": 1, "kind": "reply", "value": "250 captured"}
+{"connection": 1, "kind": "close"}
+{"connection": 2, "kind": "connect"}
+{"connection": 2, "kind": "reply", "value": "220 synthetic.invalid capture only"}
+{"connection": 2, "kind": "command", "verb": "EHLO", "argument": "[127.0.0.1]"}
+{"connection": 2, "kind": "reply", "value": "250-synthetic.invalid\r\n250-AUTH PLAIN LOGIN\r\n250 8BITMIME"}
+{"connection": 2, "kind": "command", "verb": "AUTH", "argument": ""}
+{"connection": 2, "kind": "authentication", "valid": true, "method": "PLAIN"}
+{"connection": 2, "kind": "reply", "value": "235 synthetic authenticated"}
+{"connection": 2, "kind": "command", "verb": "MAIL", "argument": "FROM:<noreply@synthetic.invalid>"}
+{"connection": 2, "kind": "reply", "value": "250 envelope accepted"}
+{"connection": 2, "kind": "command", "verb": "RCPT", "argument": "TO:<synthetic@xn--fsqu00a.invalid>"}
+{"connection": 2, "kind": "reply", "value": "250 envelope accepted"}
+{"connection": 2, "kind": "command", "verb": "DATA", "argument": ""}
+{"connection": 2, "kind": "reply", "value": "354 end with dot"}
+{"connection": 2, "kind": "message", "path": "message-0002.eml", "sender": "FROM:<noreply@synthetic.invalid>", "recipients": ["TO:<synthetic@xn--fsqu00a.invalid>"], "bytes": 1564, "sha256": "6dd80bda8f9fbd133153b75b32824ae04f1c38750e61ce255e0009ab47016234", "mode": "accept"}
+{"connection": 2, "kind": "reply", "value": "250 captured"}
+{"connection": 2, "kind": "close"}

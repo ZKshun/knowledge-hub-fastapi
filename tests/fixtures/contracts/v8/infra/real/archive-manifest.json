@@ -1,0 +1,13 @@
+{
+  "files": {
+    ".gitattributes": "d04b8f1e7dedd9ee3aac10e80c5b7eb83b5769f26bce020539371adafda39a10",
+    "manifest.json": "81b3f3094640fe7d8b262235e9389fcd4a75d21c93b9fe32aa08cf6c7f8f07de",
+    "message-0001.eml": "30892b7f0d7e8bf9398c07441632e8d6d94f234a19ce527fcd77ff7b3a771549",
+    "message-0002.eml": "451bc61c0675e05b368a5eca6918463dad0b16f850fcddbe64ce43f4a85db761",
+    "observed.json": "3150c5838b951f8f3afe821ea35cd3b5d48645ebd6605c9bfa164e6b10fb4291",
+    "redis-5-trace.json": "ba79acd4539a241d91d82cde21ebb986fa4bd0692750fa2bd42dff2f150e1710",
+    "redis-6-trace.json": "098f46efc9efee361fb68e58de527dbd32183944f75d7ef8709e43b2fe60db66",
+    "smtp-events.jsonl": "231f0a1ffbf06c189e60658429d98eeca76b8f6e0d79e30321c378680d0665be",
+    "source-build-manifest.json": "6ab52365968b6d954b318773da02023281b22990bdb6606a80d09902154ced3b"
+  }
+}

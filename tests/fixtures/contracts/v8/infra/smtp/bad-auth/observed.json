@@ -1,0 +1,82 @@
+{
+  "boundary": "Actual original EmailService/MailerService/Nodemailer against private synthetic loopback SMTP endpoint. No PG/HTTP/AuthService error-conversion claim.",
+  "observations": [
+    {
+      "name": "bad-auth-sendActivationEmail",
+      "method": "sendActivationEmail",
+      "config": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 2195,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "synthetic-wrong"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "Invalid login: 535 synthetic rejected",
+          "properties": {
+            "code": "EAUTH",
+            "response": "535 synthetic rejected",
+            "responseCode": 535,
+            "command": "AUTH PLAIN"
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      }
+    },
+    {
+      "name": "bad-auth-sendResetCodeEmail",
+      "method": "sendResetCodeEmail",
+      "config": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 2195,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "synthetic-wrong"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "Invalid login: 535 synthetic rejected",
+          "properties": {
+            "code": "EAUTH",
+            "response": "535 synthetic rejected",
+            "responseCode": 535,
+            "command": "AUTH PLAIN"
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      }
+    },
+    {
+      "name": "bad-auth-close",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    }
+  ]
+}

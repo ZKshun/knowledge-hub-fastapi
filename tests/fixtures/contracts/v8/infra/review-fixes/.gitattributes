@@ -1,0 +1,4 @@
+**/source-build-manifest.json -text
+*.eml -text
+original.stdout -text
+original.stderr -text

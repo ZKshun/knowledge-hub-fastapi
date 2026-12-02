@@ -1,0 +1,45 @@
+{
+  "boundary": "Fixed original valid Unicode/IDN recipient sends to private SMTP; original INFO NOPERM readiness against controlled RESP. No PG/HTTP/real-Redis ACL claim.",
+  "observations": [
+    {
+      "name": "unicode-local",
+      "kind": "smtp",
+      "recipient": "合成@synthetic.invalid",
+      "dtoValid": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    },
+    {
+      "name": "unicode-domain",
+      "kind": "smtp",
+      "recipient": "synthetic@例子.invalid",
+      "dtoValid": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    },
+    {
+      "name": "info-noperm",
+      "kind": "redis-ready",
+      "database": 5,
+      "result": {
+        "ok": true,
+        "value": "synthetic"
+      },
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{"connection": 1, "kind": "connect"}
+{"connection": 1, "kind": "reply", "value": "220 synthetic.invalid capture only"}
+{"connection": 1, "kind": "command", "verb": "EHLO", "argument": "[127.0.0.1]"}
+{"connection": 1, "kind": "reply", "value": "250-synthetic.invalid\r\n250-AUTH PLAIN LOGIN\r\n250 8BITMIME"}
+{"connection": 1, "kind": "command", "verb": "AUTH", "argument": ""}
+{"connection": 1, "kind": "authentication", "valid": true, "method": "PLAIN"}
+{"connection": 1, "kind": "reply", "value": "235 synthetic authenticated"}
+{"connection": 1, "kind": "command", "verb": "MAIL", "argument": "FROM:<noreply@synthetic.invalid>"}
+{"connection": 1, "kind": "reply", "value": "550 synthetic MAIL rejected"}
+{"connection": 1, "kind": "close"}
+{"connection": 2, "kind": "connect"}
+{"connection": 2, "kind": "reply", "value": "220 synthetic.invalid capture only"}
+{"connection": 2, "kind": "command", "verb": "EHLO", "argument": "[127.0.0.1]"}
+{"connection": 2, "kind": "reply", "value": "250-synthetic.invalid\r\n250-AUTH PLAIN LOGIN\r\n250 8BITMIME"}
+{"connection": 2, "kind": "command", "verb": "AUTH", "argument": ""}
+{"connection": 2, "kind": "authentication", "valid": true, "method": "PLAIN"}
+{"connection": 2, "kind": "reply", "value": "235 synthetic authenticated"}
+{"connection": 2, "kind": "command", "verb": "MAIL", "argument": "FROM:<noreply@synthetic.invalid>"}
+{"connection": 2, "kind": "reply", "value": "550 synthetic MAIL rejected"}
+{"connection": 2, "kind": "close"}

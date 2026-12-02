@@ -2,7 +2,7 @@
 
 2026-12-02。固定 Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，对照 v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。Python v8 从已验收并合并 v7 的 main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，关联 [Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。
 
-这是移植不是重写，不顺便优化；先映射再代码；不确定查固定原版。本稿处于正式映射阶段，**全部 v8 原运行 R 未执行**，没有导出、安装、构建或运行 v8，也没有写生产代码。前版已验收不等于本版新增行为已验证。
+这是移植不是重写，不顺便优化；先映射再代码；不确定查固定原版。本稿初始映射提交 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 时全部原 R 未执行。其后统一静态门禁放行的身份原 R001 已完成，见末节；未标已R的 SDK/HTTP/其他专题仍待证，Python尚未验收。
 
 入口：[规格](spec.md)、[总映射](source-mapping.md)、[共享接口与所有权](interface-mapping.md)、[HTTP/DTO](http-mapping.md)、[迁移](migration-mapping.md)、[Auth流程](auth-flow-mapping.md)、[契约](../../contracts/v8.md)、[实施计划](../../superpowers/plans/2026-12-02-v8.md)。配置、显式迁移和跨 PG/Redis/SMTP 的 AuthService 编排由总映射协调；本稿只拥有身份模型、仓储、UserService、RoleService。
 
@@ -147,9 +147,9 @@
 | 原login/refresh/buildAuthUser与rawsub样本 | login新增status后verified===0检查，compare与role查询可能不发生；build/refresh不增加该检查；旧raw9、未配置store及query绑定边界保留 | A 先按IS8-02逐场原R，正常旧样本verified1；差异只限新列对应分支，不把所有认证错误投影为同一个401 |
 | 原身份并发、文档HTTP/CLI seed登录与旧contract helper | 同username竞态仍依原UNIQUE，新增email读取可能改变交错屏障；新列/DI引起的是上下文变化，旧actor、恢复、SQL副作用仍须检查 | A拥有身份并发；其他旧测试由root分配唯一writer。原v1–v7 fixture bytes全保留，有变化另存v8同输入R；不能只改expected让Python通过 |
 
-这些是映射阶段识别的待验证影响，尚未修改或运行任何旧测试。限定适配完成应在完整suite前独立核其投影和原断言保留；不把失败留到最终全量后才以“旧版用例”整体排除。
+这些是映射阶段识别的待验证影响；当时尚未修改或运行旧测试。已实施的窄衔接见第8.1节。限定适配完成应在完整suite前独立核其投影和原断言保留；不把失败留到最终全量后才以“旧版用例”整体排除。
 
-## 6. 有界原证据与 RED 矩阵（全部未运行）
+## 6. 有界原证据与 RED 矩阵（先行映射时全部未运行，R001结果见第8节）
 
 | ID | 必须先取得的原 R | 之后 Python 断言/负责人交界 |
 | --- | --- | --- |
@@ -170,7 +170,7 @@
 
 ## 7. 固定源与已验收 Python 基线指纹
 
-下表为本轮重新读取 `git show 7c36ac86:<path>` 的原字节 SHA256，不是工作区换行后的导出；v8 实际导出/安装/编译指纹 **未生成**。
+下表为本轮重新读取 `git show 7c36ac86:<path>` 的原字节 SHA256，不是工作区换行后的导出；先行映射时v8实际导出/安装/编译指纹尚未生成；现R001完整绑定见第8节及归档manifest。
 
 | 固定原路径 | bytes | SHA256 |
 | --- | ---: | --- |
@@ -193,3 +193,26 @@
 | `pnpm-lock.yaml` | 378169 | `762ca992b973aba90621a2105530d00567740f7e63335ca90a5e1f995d34b180` |
 
 已验收 Python 基线固定为本稿首部 main；现 `identity/models.py` 的 IdentityStore 9 方法、`store.py` 的参数锚点与 save/reload、`storage_models.py` 的毫秒日期/三表、`service.py` 的 UserService/AuthService 是延展起点，不重新实现密码/JWT或通用PG层。旧实现与证据见 [v7 身份映射](../v7/identity-storage-mapping.md)及[实现记录](../v7/identity-implementation.md)；它们证明旧范围，不填充本版尚空的 R。
+
+## 8. 身份原 R001 与实施前接口收敛
+
+先行映射提交后，全仓Ruff574/mypy229/全部v8 CJS语法门禁通过，2026-12-02执行固定85源/232编译。352输入（140旧v7同输入+212新v8）及6seed场景正常结束，exit0；187成功、165原异常均是实际结果，非Python通过数。[完整原归档](../../../tests/fixtures/contracts/v8/identity/README.md)保存逐SQL/调用/事务、raw对象与JSON.stringify、before/after、recipe/SDK/build hash；manifest SHA `2a8a1db7877e1585fa617a6e0243ad5564c5aa907580430c623732041303e6aa`。专属库保留，没有HTTP/Redis/SMTP/图采证；controlled故障与一项大SUM原值转换补证单独标识。
+
+已证且先于RED的收敛：
+
+- 原空DTO save正常不写UPDATE；若读后有并发email/role description修改，save再读当前DB并回写旧实体值。缺行save重新INSERT；不以current快照diff或CAS替代。因此候选 `save_user(current,target,provided_fields)` / `save_role(...)` 收敛为 `save_user(user:UserRecord)->UserRecord`、`save_role(role:RoleRecord)->RoleRecord`，按源单entity、内部仍独立最新预读/差异/事务；不新增mask协议。
+- 原`status:'1'`成功保存至PG整数1，返回UserVO/Role实体却保留字符串；UserVO.status/RoleRecord.status用object表达该阶段。普通数据库读仍是整数。UserPage的page/pageSize在direct输入字符串时也返回原字符串，不能提前收窄为int。
+- direct注册省flag的返回对象包含undefined属性，JSON省键；HTTP/Auth普通注册本来只返回ID/message。RegisteredUser/RegistrationResult的可省略flag保持UNDEFINED，UserRecord新email_verified默认1对应旧正常模型构造，NewUserValues新增列/可省avatar。
+- 默认验证关闭时truthy email仍实际查询/409；login严格status后verified；build/refresh不检查verified。旧同输入R保留，不改旧fixture。
+- 重复有效role实际404 `角色不存在: `含尾空格；角色替换第2save故障留下第1关系，并发同email注册均成功，旧实体回写/缺行INSERT/FK竞态如源码保留。
+- raw null统计先findOne忽略id、document count忽略authorId条件，得到全部未删文档6；QueryBuilder SUM仍绑定NULL而返回0。两个统计端口必须独立保留各自谓词/绑定语义。
+- JS Number大值来自明确controlled getRawOne补证；真实PG其他统计场景独立记录，不能声称已在PG插入超过int列范围的数据。
+- 四个truthy roleCode分页原R均在发SQL前抛`Cannot read properties of undefined (reading 'databaseName')`：TypeORM0.3.27的JOIN分页排序查找把应用`u.created_at`当entity property。保留这个已证原缺陷，不把角色过滤改成成功查询。无JOIN分页按实际lazyCount：满页或正offset空页另查COUNT，其余以本页行数加offset返回；角色VO仍Promise.all，失败不取消已发起兄弟查询。
+
+后续先建立有效RED，再按唯一writer落模型/仓储/服务；UserService迁出与root同类reexport顺序协调。原身份R与schema可供root0004，不替代迁移/HTTP/整体门禁。
+
+### 8.1 旧身份测试的已证衔接
+
+旧v7身份fixture全部保留。其独立schema在原9条DDL后显式增加本版`email_verified SMALLINT NOT NULL DEFAULT 1`；旧行完整字段继续比较，新增列另外严格断言1。旧AuthService构造显式注入must-not-call新基础设施端口、false验证配置和可控random；旧fake增加原默认verified字段，不以生产getattr替代。旧注册返回的新增UNDEFINED模型成员仅按原Auth wire省略，direct UserService的undefined属性仍另由本版原R断言。旧服务调用顺序使用本版140个同输入R中唯一新增的truthy email查重阶段，旧SQL错误、残留、ID/hash/JWT参数和恢复断言继续保留；不改任何旧golden。
+
+新352回放的源`getRawOne`内层`getRawMany`只是固定SDK同一SUM查询的嵌套追踪，Python公开store边界映射一项SUM端口；仍分别核COUNT与SUM及其顺序/SQL数量。原raw记录不删除该事件。所有源生成时间采用执行前后PG时钟界限，并严格保留原固定2024种子时间；JS Number比较先按已有Node数字文本编码，不能以Python无限精度整数误报原舍入。

@@ -1,0 +1,285 @@
+{
+  "trace": [
+    {
+      "command": "get",
+      "args": [
+        "owner_v8_c_infra"
+      ],
+      "status": "connecting"
+    },
+    {
+      "command": "select",
+      "args": [
+        "6"
+      ],
+      "status": "connect"
+    },
+    {
+      "command": "client",
+      "args": [
+        "SETINFO",
+        "LIB-NAME",
+        "ioredis"
+      ],
+      "status": "connect"
+    },
+    {
+      "command": "client",
+      "args": [
+        "SETINFO",
+        "LIB-VER",
+        "5.11.1"
+      ],
+      "status": "connect"
+    },
+    {
+      "command": "info",
+      "args": [],
+      "status": "connect"
+    },
+    {
+      "command": "get",
+      "args": [
+        "owner_v8_c_infra"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "dbsize",
+      "args": [],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "owner_v8_c_infra",
+        "v8-infra-source-001",
+        "NX"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:user:9007199254741038"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "email:activation:token:81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489",
+        "9007199254741038",
+        "EX",
+        "86400"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "email:activation:user:9007199254741038",
+        "81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489",
+        "EX",
+        "86400"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:user:9007199254741038"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "del",
+      "args": [
+        "email:activation:token:81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379",
+        "9007199254741038",
+        "EX",
+        "86400"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "email:activation:user:9007199254741038",
+        "5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379",
+        "EX",
+        "86400"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:token:81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:user:9007199254741038"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "email:activation:user:9007199254741038"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "del",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "del",
+      "args": [
+        "email:activation:user:9007199254741038"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:user:9007199254741038"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "password:reset:code:synthetic@example.invalid",
+        "123456",
+        "EX",
+        "600"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "del",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "password:reset:code:synthetic@example.invalid"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "quit",
+      "args": [],
+      "status": "ready"
+    }
+  ],
+  "events": [
+    {
+      "event": "connect",
+      "value": {
+        "$js": "undefined"
+      }
+    },
+    {
+      "event": "ready",
+      "value": {
+        "$js": "undefined"
+      }
+    }
+  ]
+}

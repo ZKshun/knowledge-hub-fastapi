@@ -1,0 +1,1376 @@
+{
+  "boundary": "Original RedisService/ioredis on exclusive new loopback Redis DB5/6; original EmailService/MailerService/Nodemailer on synthetic loopback SMTP. No PG/HTTP/MQ claim.",
+  "observations": [
+    {
+      "name": "set-value-0",
+      "database": 5,
+      "value": "Synthetic 中文\u0000value",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "Synthetic 中文\u0000value",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-1",
+      "database": 5,
+      "value": "",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-2",
+      "database": 5,
+      "value": 0,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "0",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-3",
+      "database": 5,
+      "value": 1.25,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "1.25",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-4",
+      "database": 5,
+      "value": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "true",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-5",
+      "database": 5,
+      "value": false,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "false",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-6",
+      "database": 5,
+      "value": null,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-7",
+      "database": 5,
+      "value": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-8",
+      "database": 5,
+      "value": [],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR wrong number of arguments for 'set' command",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:8"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "ttl": -2
+    },
+    {
+      "name": "set-value-9",
+      "database": 5,
+      "value": {},
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "[object Object]",
+      "ttl": -1
+    },
+    {
+      "name": "set-value-10",
+      "database": 5,
+      "value": [
+        "a",
+        "b"
+      ],
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR syntax error",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:10",
+                "a",
+                "b"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "ttl": -2
+    },
+    {
+      "name": "set-ttl-11",
+      "database": 5,
+      "ttl": {
+        "$js": "undefined"
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "value",
+      "actualTtl": -1
+    },
+    {
+      "name": "set-ttl-12",
+      "database": 5,
+      "ttl": 600,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "value",
+      "actualTtl": 600
+    },
+    {
+      "name": "set-ttl-13",
+      "database": 5,
+      "ttl": 1,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "value",
+      "actualTtl": 1
+    },
+    {
+      "name": "set-ttl-14",
+      "database": 5,
+      "ttl": 0,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR invalid expire time in 'set' command",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:ttl:14",
+                "value",
+                "EX",
+                "0"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "actualTtl": -2
+    },
+    {
+      "name": "set-ttl-15",
+      "database": 5,
+      "ttl": -1,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR invalid expire time in 'set' command",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:ttl:15",
+                "value",
+                "EX",
+                "-1"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "actualTtl": -2
+    },
+    {
+      "name": "set-ttl-16",
+      "database": 5,
+      "ttl": 1.5,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR value is not an integer or out of range",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:ttl:16",
+                "value",
+                "EX",
+                "1.5"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "actualTtl": -2
+    },
+    {
+      "name": "set-ttl-17",
+      "database": 5,
+      "ttl": "600",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "stored": "value",
+      "actualTtl": 600
+    },
+    {
+      "name": "set-ttl-18",
+      "database": 5,
+      "ttl": null,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR value is not an integer or out of range",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:ttl:18",
+                "value",
+                "EX",
+                ""
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "actualTtl": -2
+    },
+    {
+      "name": "set-ttl-19",
+      "database": 5,
+      "ttl": false,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR value is not an integer or out of range",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:ttl:19",
+                "value",
+                "EX",
+                "false"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "actualTtl": -2
+    },
+    {
+      "name": "set-ttl-20",
+      "database": 5,
+      "ttl": "bad",
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR value is not an integer or out of range",
+          "properties": {
+            "command": {
+              "name": "set",
+              "args": [
+                "kh_v8_infra:v8-infra-source-001:ttl:20",
+                "value",
+                "EX",
+                "bad"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "stored": null,
+      "actualTtl": -2
+    },
+    {
+      "name": "delete-present",
+      "database": 5,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "value": null,
+      "ttl": -2
+    },
+    {
+      "name": "delete-missing",
+      "database": 5,
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "value": null,
+      "ttl": -2
+    },
+    {
+      "name": "driver-lifecycle-5",
+      "configValues": {
+        "REDIS_HOST": "127.0.0.1",
+        "REDIS_PORT": 56379,
+        "REDIS_DB": 5,
+        "REDIS_PASSWORD": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:0",
+            "Synthetic 中文\u0000value"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:0"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:0"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:1",
+            ""
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:1"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:1"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:2",
+            "0"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:2"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:2"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:3",
+            "1.25"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:3"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:3"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:4",
+            "true"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:4"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:4"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:5",
+            "false"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:5"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:5"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:6",
+            ""
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:6"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:6"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:7",
+            ""
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:7"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:7"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:8"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:8"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:8"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:9",
+            "[object Object]"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:9"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:9"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:10",
+            "a",
+            "b"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:10"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:10"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:11",
+            "value"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:11"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:11"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:12",
+            "value",
+            "EX",
+            "600"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:12"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:12"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:13",
+            "value",
+            "EX",
+            "1"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:13"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:13"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:14",
+            "value",
+            "EX",
+            "0"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:14"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:14"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:15",
+            "value",
+            "EX",
+            "-1"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:15"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:15"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:16",
+            "value",
+            "EX",
+            "1.5"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:16"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:16"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:17",
+            "value",
+            "EX",
+            "600"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:17"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:17"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:18",
+            "value",
+            "EX",
+            ""
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:18"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:18"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:19",
+            "value",
+            "EX",
+            "false"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:19"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:19"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:20",
+            "value",
+            "EX",
+            "bad"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:20"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:ttl:20"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete",
+            "value",
+            "EX",
+            "600"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "del",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "del",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "kh_v8_infra:v8-infra-source-001:delete"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "quit",
+          "args": [],
+          "status": "ready"
+        }
+      ],
+      "events": [
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "ready",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "end",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "closeResult": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "finalStatus": "ready"
+    },
+    {
+      "name": "activation-replaced",
+      "database": 6,
+      "oldToken": "81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489",
+      "newToken": "5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379",
+      "oldValue": null,
+      "tokenValue": "9007199254741038",
+      "userValue": "5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379",
+      "tokenTtl": 86400,
+      "userTtl": 86400
+    },
+    {
+      "name": "activation-consume",
+      "database": 6,
+      "result": {
+        "ok": true,
+        "value": "9007199254741038"
+      },
+      "tokenValue": null,
+      "userValue": null
+    },
+    {
+      "name": "activation-reconsume",
+      "database": 6,
+      "result": {
+        "ok": true,
+        "value": null
+      }
+    },
+    {
+      "name": "reset-lower-key",
+      "database": 6,
+      "stored": "123456",
+      "ttl": 600,
+      "correct": true,
+      "wrongType": false,
+      "padded": false
+    },
+    {
+      "name": "reset-delete",
+      "database": 6,
+      "stored": null,
+      "ttl": -2
+    },
+    {
+      "name": "driver-lifecycle-6",
+      "configValues": {
+        "REDIS_HOST": "127.0.0.1",
+        "REDIS_PORT": 56379,
+        "REDIS_DB": 6,
+        "REDIS_PASSWORD": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "command": "get",
+          "args": [
+            "email:activation:user:9007199254741038"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "email:activation:token:81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489",
+            "9007199254741038",
+            "EX",
+            "86400"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "email:activation:user:9007199254741038",
+            "81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489",
+            "EX",
+            "86400"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:user:9007199254741038"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "del",
+          "args": [
+            "email:activation:token:81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379",
+            "9007199254741038",
+            "EX",
+            "86400"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "email:activation:user:9007199254741038",
+            "5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379",
+            "EX",
+            "86400"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:token:81d29640acf43ff0f43078c2ded72fe2471775768fa8d1ef04b9ec9cc052c489"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:user:9007199254741038"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "email:activation:user:9007199254741038"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "del",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "del",
+          "args": [
+            "email:activation:user:9007199254741038"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:user:9007199254741038"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "email:activation:token:5b5d80f03b0bf164f995165f62eaf7b104446fec996d0f9446c7214de1c1f379"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "set",
+          "args": [
+            "password:reset:code:synthetic@example.invalid",
+            "123456",
+            "EX",
+            "600"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "del",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "get",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "ttl",
+          "args": [
+            "password:reset:code:synthetic@example.invalid"
+          ],
+          "status": "ready"
+        },
+        {
+          "command": "quit",
+          "args": [],
+          "status": "ready"
+        }
+      ],
+      "events": [
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "ready",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "end",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "closeResult": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "finalStatus": "ready"
+    },
+    {
+      "name": "real-smtp-activation",
+      "options": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 58108,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "local-mail-contract-only"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    },
+    {
+      "name": "real-smtp-reset",
+      "options": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 58108,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "local-mail-contract-only"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    },
+    {
+      "name": "mailer-lifecycle",
+      "calls": [
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "激活您的知识库账户",
+          "text": "您好 Synthetic 中文，请点击以下链接激活账户（24 小时内有效）：\nhttp://localhost:3000/auth/verify-email?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "html": "\n        <p>您好 <strong>Synthetic 中文</strong>，</p>\n        <p>欢迎注册知识库，请点击下方链接激活账户（24 小时内有效）：</p>\n        <p><a href=\"http://localhost:3000/auth/verify-email?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\">http://localhost:3000/auth/verify-email?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</a></p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        },
+        {
+          "to": "recipient@synthetic.invalid",
+          "subject": "密码重置验证码",
+          "text": "您好 Synthetic 中文，您的密码重置验证码是：123456，10 分钟内有效，请勿泄露。",
+          "html": "\n        <p>您好 <strong>Synthetic 中文</strong>，</p>\n        <p>您正在重置密码，验证码为：</p>\n        <p style=\"font-size:24px;font-weight:bold;letter-spacing:4px;\">123456</p>\n        <p>验证码 10 分钟内有效，请勿泄露给他人。</p>\n        <p>如非本人操作，请忽略此邮件。</p>\n      "
+        }
+      ],
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    }
+  ]
+}

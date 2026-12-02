@@ -22,7 +22,7 @@ CATALOG = {
 
 
 async def test_identity_schema_and_original_seed_values(databases: Databases) -> None:
-    await databases.migrate()
+    await databases.migrate("0003")
     async with databases.postgres.engine.connect() as connection:
         for name, sql in CATALOG.items():
             result = await connection.execute(text(sql), {"schema": databases.schema})
@@ -79,7 +79,7 @@ async def test_upgrade_preserves_existing_documents_reviews_and_recovery(
                 dict(row)
                 for row in (await connection.execute(text(f"SELECT * FROM {table}"))).mappings()
             ]
-    await databases.migrate()
+    await databases.migrate("0003")
     async with databases.postgres.engine.begin() as connection:
         assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
         for table, expected in before.items():
@@ -89,7 +89,7 @@ async def test_upgrade_preserves_existing_documents_reviews_and_recovery(
             ]
             assert actual == expected
         await connection.execute(text("DELETE FROM kh_user_role WHERE id=3000000000000000004"))
-    await databases.migrate()
+    await databases.migrate("0003")
     async with databases.postgres.engine.connect() as connection:
         assert await connection.scalar(text("SELECT count(*) FROM kh_user_role")) == 3
     async with databases.postgres.engine.begin() as connection:
@@ -106,7 +106,7 @@ async def test_upgrade_preserves_existing_documents_reviews_and_recovery(
             await connection.scalar(text("SELECT title FROM kh_document WHERE id=7001"))
             == "before-auth"
         )
-    await databases.migrate()
+    await databases.migrate("0003")
     async with databases.postgres.engine.connect() as connection:
         assert await connection.scalar(text("SELECT count(*) FROM kh_user_role")) == 4
 
@@ -119,7 +119,7 @@ async def test_unversioned_identity_tables_are_never_adopted(
         await connection.execute(text(f"CREATE TABLE {table}(id BIGINT PRIMARY KEY)"))
         await connection.execute(text(f"INSERT INTO {table} VALUES(7201)"))
     with pytest.raises(RuntimeError, match="unversioned"):
-        await databases.migrate()
+        await databases.migrate("0003")
     async with databases.postgres.engine.connect() as connection:
         assert await connection.scalar(text(f"SELECT id FROM {table}")) == 7201
         assert not await connection.run_sync(
@@ -135,7 +135,7 @@ async def test_explicit_upgrade_rolls_back_new_objects_when_existing_role_confli
         await connection.execute(text("CREATE TABLE kh_role(id BIGINT PRIMARY KEY)"))
         await connection.execute(text("INSERT INTO kh_role VALUES(7301)"))
     with pytest.raises(DBAPIError):
-        await databases.migrate()
+        await databases.migrate("0003")
     async with databases.postgres.engine.connect() as connection:
         assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0002"
         assert await connection.scalar(text("SELECT id FROM kh_role")) == 7301

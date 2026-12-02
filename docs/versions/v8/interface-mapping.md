@@ -2,7 +2,7 @@
 
 2026-12-02；固定 Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。Python v8 从已验收并合并 v7 的 main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，关联 [Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。这是移植不是重写，不顺便优化；先映射再代码；不确定查固定原版。
 
-依据 [总映射](source-mapping.md)、[规格](spec.md)、[身份存储](identity-storage-mapping.md)、[HTTP](http-mapping.md)、[Auth 流程](auth-flow-mapping.md)、[Redis/SMTP](infrastructure-mapping.md)、[迁移](migration-mapping.md)、[契约](../../contracts/v8.md)与[计划](../../superpowers/plans/2026-12-02-v8.md)。本文先确定唯一 writer 和合作接口，**全部 v8 原运行 R 未执行**，没有代码、导出、安装或服务变更。
+依据 [总映射](source-mapping.md)、[规格](spec.md)、[身份存储](identity-storage-mapping.md)、[HTTP](http-mapping.md)、[Auth 流程](auth-flow-mapping.md)、[Redis/SMTP](infrastructure-mapping.md)、[迁移](migration-mapping.md)、[契约](../../contracts/v8.md)与[计划](../../superpowers/plans/2026-12-02-v8.md)。本文初始确定唯一writer和候选接口，映射先行提交时全部原R未执行；后续身份R001的收敛见末节，其他接口依各专题D/R，不把本页候选当实现通过。
 
 **S** 为固定应用/DDL/锁事实，**D** 为已查前版实现或依赖推导，**P** 为目标候选，**R 待证**为原实际运行尚未完成。下列新增接口均 P；注解描述可表达的值，不为原业务增加输入校验。新原 R 改变理解时，先更新本稿再实施。
 
@@ -120,4 +120,18 @@ factory 保留明确 `identity_store` 注入与无PG时的 UnconfiguredIdentityS
 4. 未决必须用原R收敛：TypeORM新save/remove/分页JOIN/lazyCount/并发、rawID泛型计划、SUM Number、role status坏值、direct flag、Primitive String、Redis/SMTP实际SDK/lifecycle/异常；不以候选注解或Python库默认裁定。
 5. 来源指纹见[身份源表](identity-storage-mapping.md#7-固定源与已验收-python-基线指纹)与各专题。任何collector修改先过统一静态门禁再真实重采，保存旧raw/失败；不只换manifest hash冒称来自新配方。
 
-本稿当前仅完成正式候选映射；新增接口、全部 v8 原 R、RED、实现、集成、CLI、独审与验收均未执行/未完成，不标 accepted。
+本节保留初始映射的交接次序；最新原证据与接口收敛见下，不标实现或整版accepted。
+
+## 8. A 身份 R001 后的共享签名收敛（先于 RED/实现）
+
+[身份352输入/6seed原证据](identity-storage-mapping.md#8-身份原-r001-与实施前接口收敛)已完成；A对B/root先通知以下实际差异，其余方法名/writer不变：
+
+- `UserRecord.email_verified:int=1`；`NewUserValues.email_verified`默认1、avatar默认UNDEFINED，旧正常直接构造可表达原默认列，不能把SimpleNamespace缺属性的旧fake当生产宽度自动修补。
+- `RoleRecord.status:object`、`UserVO.status:object`；原save成功返回可保留status字符串，数据库读取仍整数。`UserPage.page/page_size:object`保留direct返回的原类型。
+- `RegisteredUser/RegistrationResult.email_verification_required:object=UNDEFINED`，`MessageResult(message:str)`；普通Auth注册wire不输出false/null键。UserService.register维持keyword `require_email_verification:object=UNDEFINED`。
+- Store两个保存入口收敛为 `save_user(user:UserRecord)->UserRecord`、`save_role(role:RoleRecord)->RoleRecord`；source只接entity，内部按id再读最新行做diff/INSERT，返回源实体与数据库generated字段的合并结果，不是整体reload。撤销初始候选current/target/mask参数，不新增CAS/事务或provided-fields抽象。
+- 统计两个端口签名不变，但 `count_authored_documents(None)` 的find-options忽略author谓词与`sum_authored_document_metrics(None)`的QueryBuilder NULL绑定实际不同，不能合并一套过滤构造。
+
+A先写原R驱动RED，再落公开模型/端口；root独占旧service.py，待A通知UserService新路径可用再顺序移除旧定义并同类reexport。此段不表示代码已落盘或其他scope R已完成。
+
+A身份公开模型/端口现已按上述R收敛落盘：UserRecord.status也保留object以承载save后原实体字符串状态，普通PG读取仍int；UserService已迁入user_service.py，root旧service.py同class重导出。create/update/page/roles/统计与全部原身份R的Python限定验证正在进行，尚不表示整版验收。

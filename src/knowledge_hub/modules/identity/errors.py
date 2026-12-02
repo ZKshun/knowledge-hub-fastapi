@@ -15,3 +15,7 @@ class IdentityForbidden(ApplicationError):
 
 class IdentityConflict(ApplicationError):
     pass
+
+
+class IdentityBadRequest(ApplicationError):
+    pass

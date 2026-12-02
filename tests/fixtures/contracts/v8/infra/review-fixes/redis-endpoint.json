@@ -1,0 +1,49 @@
+{
+  "trace": [
+    {
+      "connection": 1,
+      "args": [
+        "select",
+        "5"
+      ]
+    },
+    {
+      "connection": 1,
+      "args": [
+        "client",
+        "SETINFO",
+        "LIB-NAME",
+        "ioredis"
+      ]
+    },
+    {
+      "connection": 1,
+      "args": [
+        "client",
+        "SETINFO",
+        "LIB-VER",
+        "5.11.1"
+      ]
+    },
+    {
+      "connection": 1,
+      "args": [
+        "info"
+      ]
+    },
+    {
+      "connection": 1,
+      "args": [
+        "get",
+        "synthetic-key"
+      ]
+    },
+    {
+      "connection": 1,
+      "args": [
+        "quit"
+      ]
+    }
+  ],
+  "connections": 1
+}

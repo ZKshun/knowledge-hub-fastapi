@@ -1,0 +1,56 @@
+# v8 验收记录
+
+2026-12-02，状态 **verifying，尚未整版验收或合并**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现尚未提交。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
+
+这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。MIT和逐版Issue/PR/验收合并推送已获授权，仅D039原缺陷修复例外继续保留。原main四份用户注释/文档与docs/study不在本版提交中。
+
+入口：[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)、[计划](../../superpowers/plans/2026-12-02-v8.md)、[教学讲义](implementation-flow-report.md)。环境Python3.12.14/Windows、uv95锁定包、项目0.8.0；Linux完整CI待运行。
+
+## 需求与实际实现
+
+| 需求 | 完整实现与结束状态 | 当前证据 |
+| --- | --- | --- |
+| R8.1 用户资料、管理、改密与角色分配 | 11 users HTTP→原DTO/实时JWT角色→同一UserService/PostgresIdentityStore→UserVO/message；逐条角色替换及部分失败保留 | [身份实现](identity-implementation.md)、[HTTP实现](http-implementation.md)；352原服务/6seed、498原HTTP与实库并发边界 |
+| R8.2 角色管理 | 5 ADMIN操作→RoleService→PG角色/link检查；list/create省status，get/update保留raw返回 | 角色状态/唯一冲突/软删关联/无事务与原服务逐调用对照 |
+| R8.3 用户统计 | 当前身份→查user→按author独立COUNT/SUM，不改成一次事务查询；JS Number返回 | 原统计输入、真实SQL空/NULL/精度与交错验证 |
+| R8.4 邮箱注册激活 | strict配置true且邮箱truthy→PG用户及link→Redis双键EX86400→真实SMTP；激活先删键再PG | [认证编排](auth-flow-mapping.md)、48原trace、实际两模式全链、原邮件/Redis证据 |
+| R8.5 密码重置 | 精确PG邮箱→小写Redis键TTL600/冷却>540→6位code/SMTP；verify→PG改密→DEL | 原catch/cleanup覆盖错误、严格code比较、实际新密码登录/旧密码401，真实邮件绑定 |
+| R8.6 logout与旧token | logout仅message；PG每次构建AuthUser；改密/logout后旧Bearer/refresh仍有效 | 498原HTTP与14步身份链，重置前token贯穿后续文档审核 |
+| R8.7 Redis/SMTP/配置/DDL | 成熟redis-py/aiosmtplib技术协议适配；12raw配置；0004仅加SMALLINT默认1，保留旧行和0003 | [配置192原证据](configuration-evidence.md)、[基础设施](infrastructure-implementation.md)、6真实迁移与旧迁移回归 |
+| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI/完整CI待收口 | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
+
+## 当前验证
+
+所有数量仅代表各次限定范围，不相加冒充完整suite。
+
+| 验证 | 实际结果 |
+| --- | --- |
+| 原隔离构建 | 原锁install/build成功，85 source精确Gitblob/232 compiled，原manifest SHA6ab52365…83b；Node22.23.2/pnpm12.5.1 |
+| 身份作者限定/独审 | 525pass/23skip（skip属于当时C新增Redis目录），另12SQL通过；B独立明确8文件537pass/0skip/202.48秒，C0/I0/M0；A生产覆盖96.09%单独记 |
+| HTTP作者联合/独审 | 作者921pass/0skip/96.81%/263.00秒；root独立同921pass/0skip/210.46秒，C0/I0/M0；含498原HTTP三序列、DTO/primitive/表单和旧传输 |
+| 历史HTTP | B另55pass/0skip/105.73秒，旧匿名53与两真实HTTP序列；旧golden不改 |
+| root配置/Auth/接线/迁移 | 配置192/Auth48/接线3；C独立联合263pass/0skip/12.98秒，C0/I0/M0；包括6新真实迁移与旧14服务单元 |
+| C Redis/SMTP | 初235pass/0skip/93.74%限定，A独立235pass但发现两Important；正式新原3R→实际3RED→窄修后作者239pass/0skip/3.01秒，A独立239pass/0skip/2.90秒，两I均关闭C0/I0/M0 |
+| 原全链 | 013统一全静态/始末hash后，默认14auth20doc18msg2mail、免审14auth16doc35msg2mail，原raw与chat3/6精确归档 |
+| Python全链 | 初3pass/0skip/28.28秒。A独立001两pass一Rabbit setup timeout；默认002遇PG日期被host窗口约束，v8-only比较器改为按真实时钟来源测量，2明确RED→GREEN；A独立新3整链+2时钟回归5pass/0skip/38.64秒，I1关闭 |
+| 最近全静态 | 原补证前014：Ruff format632/check、mypy253、Node、两新recipe始末SHA均通过；之后窄修须最终再全检查 |
+| 锁与许可 | uv95，旧92外部package完整条目不变，仅redis6.4.0/aiosmtplib5.1.3新增；67原许可，旧59不变。独审1306旧fixture/22,757,987bytes与accepted main精确相同 |
+| 全unit | 首001为3628pass/4fail/75.20秒，新增UNDEFINED导出窄修后完整002 **3634pass/0skip/146.47秒**；不是含集成的完整suite |
+| 配置导出限定 | 192原配置+2新export+旧四文件，作者339pass/4.17秒，C独立339pass/12.38秒C0/I0/M0；原工厂raw值保持 |
+| 正式CLI | [完整CLI记录](cli-verification.md)：003通过、40HTTP/20doc/18msg/7管理命令/2SMTP/3embedding/3chat、41OpenAPI，187实际文件三时刻指纹一致，正常关闭 |
+| 最终候选静态 | 015全Ruff format636/check、mypy253通过；锁95/项目0.8.0已同步，全部有效 |
+| 完整suite覆盖 / 双平台包 | 尚未运行，不声明通过 |
+
+## 差异、失败与保留边界
+
+- 保留源 `/users/me` 动态id错误、角色筛选分页TypeORM错误、非原子双键、无事务角色替换、注册PG残留、重置后不撤销JWT。只修Python相对源的偏差；未新增业务outbox/补偿/恢复/重试。
+- 数据升级使用已接受Alembic显式0004；原CREATE IF NOT EXISTS不升级旧表。ADD列物理顺序与从零原DDL不同，但列名/类型/默认/约束、21身份列/7索引/10seed及旧数据逐项核对；没有擅加unique或重seed。
+- Redis INFO NOPERM与合法Unicode邮件地址原wire成功、Python失败，按正式新原证据窄修；A独立239项复核已关闭，证据/三SDK/30冻结指纹全匹配。
+- 表单重复[]原qs合并而旧Python嵌套造成DTO拒绝，六原输入1RED后窄修并保留旧传输回归。比较器leading-zero ID和lastLoginAt问题只修helper，未改生产或golden。
+- 采证保留原失败retry001、config001缺SDK绑定、supplement001晚改recipe的诊断输出；所有正式更改均门禁后真实新R，不改hash冒充重采。
+- 版本号更新离线001/002因cache缺元数据失败，003用原索引锁/同步成功；外部锁条目由独审精确验证未升级。
+- 模型与邮件仅回环合成。真实SMTP/Redis/多库集成不等于外部生产供应商部署或线上故障演练；未部署。
+
+## 集成
+
+PR16仍草稿，Issue15开放；映射已push，候选实现和正式CLI已完成限定验证；实现提交/完整Linux CI和最终资料CI仍未完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。

@@ -1,0 +1,1 @@
+"""Redis technical adapter."""

@@ -2,7 +2,7 @@
 
 2026-12-02，正式先行映射阶段。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，对照v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。v7已验收并经PR14合并，当前v8从main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`创建，关联[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。
 
-**S**=固定原应用/锁事实；**D**=既有工程或拟Python接口/SDK静态旁证；**R**=必须实际运行才能确认。本页所有v8 R均未运行，未导出、安装、构建或启动v8；候选接口不代表实现通过。移植不是重写、不顺便优化；先映射再代码；不确定查固定原项目。
+**S**=固定原应用/锁事实；**D**=既有工程或拟Python接口/SDK静态旁证；**R**=必须实际运行才能确认。初始映射提交前尚无v8 R；提交后的实际补证见第7节及[实施记录](infrastructure-implementation.md)，未列运行项仍待证；候选接口不代表独审或整体验收通过。移植不是重写、不顺便优化；先映射再代码；不确定查固定原项目。
 
 范围对应R8.7及R8.4/R8.5的技术依赖。总入口见[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)；业务顺序见[激活与重置流程](auth-flow-mapping.md)，共享模型/唯一writer见[接口映射](interface-mapping.md)，HTTP阶段见[HTTP映射](http-mapping.md)，PG列与初始化见[身份存储](identity-storage-mapping.md)。
 
@@ -94,4 +94,24 @@
 
 **S/D** Source Compose新增redis:7-alpine/RedisInsight2.50及独立volume；tag没有历史digest。正式测试仅使用新专属回环资源并记录实际版本/digest，不访问旧卷；RedisInsight不是应用必须运行依赖。源码没有SMTP容器，测试sink属于采证设施，不新增业务邮件API。
 
-本页仅正式映射，无代码、依赖安装、源导出或运行结果；须映射独审并提交后按既有授权实施。root承担配置、装配、迁移、总集成/CLI/包/CI，C不同时编辑这些共享文件。
+初始映射独审提交前没有代码、依赖安装、源导出或运行结果；先行提交后已按既有授权实施，当前实际范围见[实施记录](infrastructure-implementation.md)。root承担配置、装配、迁移、总集成/CLI/包/CI，C不同时编辑这些共享文件。
+
+## 7. 首批固定原 R 补证（2026-12-02）
+
+`tests/fixtures/contracts/v8/infra/real`归档33观测：原RedisService/ioredis5.11.1到专属Redis7.4.11回环56379、C独占DB5/6且空库/owner门禁；原EmailService/MailerService2.3.7实际解析nodemailer9.0.5到合成回环SMTP58108。原Redis值/EX坏参数、TTL、激活替换/消费与重置lower key/严格比较、正常邮件/关闭均有完整原返回和command trace。没有PG/HTTP结论。
+
+`infra/retry`4个受控RESP观测：冷GET先排队；连接持续断开4次后pending请求抛MaxRetriesPerRequestError(3)，delay50/100/150/200；首GET断开后新连接重发；服务ERR为ReplyError不重试；源QUIT为void。elapsed/端口是原诊断记录，不能当稳定字节或原应用超时；5秒仅collector上界。调用retry001曾因传相对createRequire路径在sourceInfo失败，失败日志保留；绝对路径002成功且配方未改。AppModule raw12配置由root专属recipe采证，不包含在此33条。该批尚未证明SMTP拒绝/断连，后续18条另证；TLS等未列边界不以正常sink替代。
+
+新增SMTP原R：统一static007（format596/check/mypy242）后运行`infra_mail_capture.py/cjs`，`infra/smtp`归档6模式×2业务send+close共18原观测及各私有sink的events/raw MIME。真实AUTH失败EAUTH、MAIL/RCPT拒绝EENVELOPE、DATA拒绝EMESSAGE、DATA后断连ECONNECTION及精确message/responseCode/command均绑定原SDK。正常发送后关闭socket，无QUIT；Mailer非池transport.close只释放OAuth监听并发close事件，不中断每次send独立连接（SDK源码D，OAuth非本版路径）。Python须保留原text/html原始末尾，不用stdlib自动追加正文换行；MIME动态Date/Message-ID/boundary与稳定headers/decoded parts分开核，不能只以发信成功替代payload。SMTP阶段默认原连接120s、greeting30s、socket600s（Nodemailer固定源码），原无业务sendTimeout；Python默认60s不能直接沿用。
+
+最终补证`infra/supplement`来自统一static011（format615/check/mypy249/Node0，配方始末SHA2bd34e315d1f8d2df1457f407f723931fc08913d53b56217d694381e7b01d9d1一致）后的002完整重采：5个受控transport分支、2个业务barrier竞态、34个ioredis lazyConnect初始化options观测共41条。001写入时刻晚于009部分日志，仅诊断保留且不入金样；不得用001代替002。原SDK对string port/db作parseInt10，omitted/undefined走SDKdefault，null/bool/数值维持原类型，空/坏字符串变NaN；此34条不连接socket，不证明坏socket配置的全部Node错误。SELECT拒绝只emit错误继续、无密码AUTH指定错误warn继续、错误密码立即ReplyError并保留auth命令；空闲断线重连与流水GET逐trace。Python按这些新原观测RED后窄修，不改旧251条。
+
+## 8. 独审两项偏差的限定补证与修复映射
+
+A独审初轮235项后实际原对照确认两项Important，后续按下述门禁补采/RED修正，已获A限定复核关闭：合法`合成@synthetic.invalid`及`synthetic@例子.invalid`均通过原class-validator.isEmail并成功发信，Python默认ASCII envelope失败；固定ioredis `Redis.js:757–760`在INFO错误message包含NOPERM时跳过ready check继续GET，Python仍重连至MaxRetries。独审临时诊断不充作正式golden。
+
+新增独立`infra_review_capture.py/cjs`，经统一静态及SHA前后门禁后，完整重采两个合法邮箱（实际validator/Email/Mailer/Nodemailer+私有SMTP/rawMIME）与一个INFO NOPERM（原RedisService+受控RESP）到新目录；绑定class-validator及其validator.isEmail实际SDK哈希。既有sink、10旧配方、292原观测不改。先正式原R再有效RED，才窄修两项，不追加其他SDK探索。
+
+目标：SMTP只在技术地址/envelope/MIME阶段按固定mime-node的_normalizeAddress处理Unicode local/IDN域名，保留原UTF8/域名Punycode及原是否附加SMTPUTF8选项；不先把已合法邮箱变拒绝，不把整mailbox编码成RFC2047 display word。PG邮箱查询、存储及reset lower key均不因发信规范化而改变。Redis只对原message含NOPERM的INFO错误按源warn后ready继续；其他INFO错误不顺便吞掉。A另做修后限定复核，作者不能自称独立关闭。
+
+两I正式关闭记录：static014两recipe始末SHA一致后，`infra/review-fixes`新采3R，3实际RED→窄修→最终239限定GREEN；A独立239/0skip/2.90s、C0/I0/M0。295原观测及当前实现/验证边界见[实施记录](infrastructure-implementation.md)，不是全SDK/整体CLI或CI验收。

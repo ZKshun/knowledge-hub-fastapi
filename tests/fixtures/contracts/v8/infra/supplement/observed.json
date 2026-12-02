@@ -1,0 +1,987 @@
+{
+  "boundary": "Fixed original RedisService/ioredis on private controlled loopback RESP. No real Redis AUTH/DB mutation; two-second diagnostic bound is not a source timeout.",
+  "observations": [
+    {
+      "name": "idle-close",
+      "result": {
+        "ok": true,
+        "value": "synthetic"
+      },
+      "idleReconnected": true,
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [],
+      "connections": 2
+    },
+    {
+      "name": "pipeline",
+      "result": {
+        "ok": true,
+        "value": [
+          "synthetic",
+          "synthetic"
+        ]
+      },
+      "idleReconnected": null,
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "pipeline-a"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "pipeline-b"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [],
+      "connections": 1
+    },
+    {
+      "name": "select-rejected",
+      "result": {
+        "ok": true,
+        "value": "synthetic"
+      },
+      "idleReconnected": null,
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "ReplyError",
+          "message": "ERR DB index is out of range"
+        }
+      ],
+      "connections": 1
+    },
+    {
+      "name": "auth-not-required",
+      "result": {
+        "ok": true,
+        "value": "synthetic"
+      },
+      "idleReconnected": null,
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "auth",
+            "synthetic-password"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [],
+      "connections": 1
+    },
+    {
+      "name": "auth-wrong-password",
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "WRONGPASS invalid username-password pair or user is disabled.",
+          "properties": {
+            "command": {
+              "name": "auth",
+              "args": [
+                "synthetic-password"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "idleReconnected": null,
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "auth",
+            "synthetic-password"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "ReplyError",
+          "message": "WRONGPASS invalid username-password pair or user is disabled."
+        }
+      ],
+      "connections": 1
+    },
+    {
+      "name": "double-consume",
+      "result": {
+        "ok": true,
+        "value": [
+          "9007199254741038",
+          "9007199254741038"
+        ]
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:old-token"
+        ],
+        [
+          "get",
+          "email:activation:token:old-token"
+        ],
+        [
+          "del",
+          "email:activation:token:old-token"
+        ],
+        [
+          "del",
+          "email:activation:token:old-token"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {},
+      "boundary": "Controlled Redis command barriers, original business class; no real Redis claim."
+    },
+    {
+      "name": "consume-old-after-replacement",
+      "result": {
+        "ok": true,
+        "value": [
+          "0202020202020202020202020202020202020202020202020202020202020202",
+          "9007199254741038"
+        ]
+      },
+      "trace": [
+        [
+          "get",
+          "email:activation:token:old-token"
+        ],
+        [
+          "get",
+          "email:activation:user:9007199254741038"
+        ],
+        [
+          "del",
+          "email:activation:token:old-token"
+        ],
+        [
+          "set",
+          "email:activation:token:0202020202020202020202020202020202020202020202020202020202020202",
+          "9007199254741038",
+          86400
+        ],
+        [
+          "set",
+          "email:activation:user:9007199254741038",
+          "0202020202020202020202020202020202020202020202020202020202020202",
+          86400
+        ],
+        [
+          "del",
+          "email:activation:token:old-token"
+        ],
+        [
+          "del",
+          "email:activation:user:9007199254741038"
+        ]
+      ],
+      "after": {
+        "email:activation:token:0202020202020202020202020202020202020202020202020202020202020202": "9007199254741038"
+      },
+      "boundary": "Controlled Redis command barriers, original business class; no real Redis claim."
+    },
+    {
+      "name": "option-port-0",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": {
+        "$js": "undefined"
+      },
+      "omitted": true,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-1",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": {
+        "$js": "undefined"
+      },
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-2",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": null,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": null,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-3",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": {
+          "$js": "NaN"
+        },
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-4",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": 0,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 0,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-5",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "0",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 0,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-6",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": 5,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 5,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-7",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "5",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 5,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-8",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "5x",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 5,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-9",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "5.9",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 5,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-10",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": " +005x",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 5,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-11",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "-1",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": -1,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-12",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "0x10",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 0,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-13",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": "bad",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": {
+          "$js": "NaN"
+        },
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-14",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": false,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": false,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-15",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": true,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": true,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-port-16",
+      "kind": "sdk-options",
+      "field": "port",
+      "input": 5.5,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 5.5,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-0",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": {
+        "$js": "undefined"
+      },
+      "omitted": true,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-1",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": {
+        "$js": "undefined"
+      },
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-2",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": null,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": null,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-3",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": {
+          "$js": "NaN"
+        },
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-4",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": 0,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-5",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "0",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-6",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": 5,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 5,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-7",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "5",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 5,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-8",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "5x",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 5,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-9",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "5.9",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 5,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-10",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": " +005x",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 5,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-11",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "-1",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": -1,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-12",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "0x10",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 0,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-13",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": "bad",
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": {
+          "$js": "NaN"
+        },
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-14",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": false,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": false,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-15",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": true,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": true,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    },
+    {
+      "name": "option-db-16",
+      "kind": "sdk-options",
+      "field": "db",
+      "input": 5.5,
+      "omitted": false,
+      "status": "wait",
+      "options": {
+        "port": 6379,
+        "db": 5.5,
+        "host": "127.0.0.1",
+        "password": null,
+        "maxRetriesPerRequest": 3
+      }
+    }
+  ]
+}

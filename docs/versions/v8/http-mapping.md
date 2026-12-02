@@ -1,12 +1,12 @@
 # v8 HTTP、DTO与认证顺序映射
 
-2026-12-02，**mapping-only，v8原运行R尚未执行**。v7已通过PR14合并，v8严格从main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`创建；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较固定v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。**这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。**
+2026-12-02，先行mapping已于`2a982086`提交，**原HTTP/DTO第一组R已归档，Python实现尚未验收**。v7已通过PR14合并，v8严格从main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`创建；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较固定v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。**这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。**
 
 导航：[总映射](source-mapping.md)、[规格](spec.md)、[契约](../../contracts/v8.md)、[身份/角色存储](identity-storage-mapping.md)、[共享接口](interface-mapping.md)、[认证编排](auth-flow-mapping.md)、[Redis/邮件](infrastructure-mapping.md)。本表不授权提前实现；须先独审并提交映射，再固定原锁构建、原采证→RED→最小移植。
 
 ## 1. 来源与当前边界
 
-S=固定应用、DDL、锁源码；D=明确版本依赖源码及已验收Python边界；R=固定v8原运行。下列服务分支为S，默认HTTP状态为Nest D推导；**没有任何v8 HTTP/DTO/存储R完成的声明**。原v7通过的认证/transport证据只作前版基线，不能冒充v8运行。
+S=固定应用、DDL、锁源码；D=明确版本依赖源码及已验收Python边界；R=固定v8原运行。下列原映射保持先行S/D描述，新增R范围在第8节逐项收敛；没有执行的分支仍待R。原v7通过的认证/transport证据只作前版基线，不能冒充v8运行。
 
 本版新增20操作（users11、roles5、auth4），旧21操作（auth5、documents16）保留，业务总数41。默认状态均未设置HttpCode：POST201、GET/PUT/PATCH/DELETE200，待R逐路由核实。J=JWT access与当前DB用户/角色；A=J且ROLE_ADMIN；JR=J且ADMIN或REVIEWER任一；P=Public绕JWT，不绕全局body parser和DTO。
 
@@ -122,7 +122,7 @@ UserVO业务模型由A单writer：id、username、email、realName、avatar、st
 - 删除用户仅soft delete，不清角色关联/文档；角色删除count所有关联（含软删用户），非零400“角色仍有关联用户，无法删除”，否则物理remove。无自删或最后ADMIN保护。
 - 统计按authorId且deleted=false，先count再独立SUM三列→JS Number；不只Published、不按createBy、不合并查询。角色分页/排序/TypeORM save/remove的实际SQL与时间范围见A专题待R。
 
-## 6. 原采证与前版承接矩阵（全部待R）
+## 6. 原采证与前版承接矩阵（先行计划，已运行子集见第8节）
 
 | 编号 | 原采证范围 | Python验证边界 |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ UserVO业务模型由A单writer：id、username、email、realName、avatar、st
 | H07 | user/role CRUD缺失/禁用/重复/超长/PG错误、空update、重复email、replaceRoles重复/失败/并发、角色关联软删user | 原HTTP+实际三表/SQL及时间；不把源码推导当实际阶段 |
 | H08 | v7旧21操作相同输入/认证上下文、原JWT/DTO/actor/审核/恢复、三路消费者 | 旧金样不改；变化用v8新R，注册response条件变化及新增构造依赖明确承接 |
 
-固定原source/lock/compiled/SDK/recipe指纹先保存，所有Python recipe经全format/check/strict mypy后运行；改recipe必须新目录重采，失败记录保留。当前未导出/安装/启动v8，正式采证只合成数据、独立库/Redis命名空间/本地SMTP，不能占旧版CLI资料或发真实邮件。对不可确定SDK默认和错误留D/R，不为覆盖数量无界扩展。
+固定原source/lock/compiled/SDK/recipe指纹先保存，所有Python recipe经全format/check/strict mypy后运行；改recipe必须新目录重采，失败记录保留。映射提交时未导出/安装/启动v8；此后正式采证只用合成数据、独立库/Redis命名空间/本地SMTP，不能占旧版CLI资料或发真实邮件。对不可确定SDK默认和错误留D/R，不为覆盖数量无界扩展。
 
 ## 7. 原源指纹
 
@@ -161,4 +161,28 @@ UserVO业务模型由A单writer：id、username、email、realName、avatar、st
 | tsconfig.json | 677 | 8e755a976490a8c311848a89701feb4472c4b72920f43dd5fa911578d07a6caf |
 | pnpm-lock.yaml | 378169 | 762ca992b973aba90621a2105530d00567740f7e63335ca90a5e1f995d34b180 |
 
-锁定Nest/common/core/platform-express11.1.28、class-validator0.15.1、class-transformer0.5.1、TypeORM0.3.27、pg8.22.0、bcryptjs3.0.3、NestJWT11.0.2、passport-jwt4.0.1。primitive String规则另读取既有固定v7安装的同版`@nestjs/common/pipes/validation.pipe.js`（10701 bytes，SHA256 `5be8f691616ebb89f6289783d7323208bbca2f36fdb9015f53e0caf65c42a94c`）；这是D证据，v8安装与compiled仍待正式阶段核验。不得把它写成已运行v8 query结果。
+锁定Nest/common/core/platform-express11.1.28、class-validator0.15.1、class-transformer0.5.1、TypeORM0.3.27、pg8.22.0、bcryptjs3.0.3、NestJWT11.0.2、passport-jwt4.0.1。primitive String规则先读既有固定v7安装的同版`@nestjs/common/pipes/validation.pipe.js`（10701 bytes，SHA256 `5be8f691616ebb89f6289783d7323208bbca2f36fdb9015f53e0caf65c42a94c`），当时仅D；本版独立安装/compiled和实际DTO采集在第8节另有R，不混淆来源。
+
+## 8. 第一组原 R 收敛（代码之前）
+
+[原档案](../../../tests/fixtures/contracts/v8/http/README.md)保存三模式498条HTTP（452/27/19）及632条DTO direct、13条primitive query direct。原Node22.23.2、85源/232compiled逐文件绑定，三个专属数据库与Redis DB1/2/4、回环SMTP；全静态门禁通过后采集，采证时尚未运行Python对照；后续限定验证见[实施记录](http-implementation.md)。完整HTTP/状态/headers是各observed.json中的原输出，不把以上输入数当测试通过数。
+
+- **R H01/H03/H05：** 41操作五种身份均实采；新增管理仅ADMIN。`GET /users/me`进入动态id后PG错误500；`/users/%70age`、`/roles/%6cist`同样是解码后的动态id，不能改为静态page/list；编码根`/%75sers/page`为404。大小写与单尾斜杠、HEAD、错误method、坏URI、坏JSON/gzip与100KB先后见逐行trace。HEAD仍空body，保留原Content-Length与对应GET；Python沿既有JSON语义比较及各自实际GET字节长度，不据ASCII escaping差异删header断言。
+- **R H02/H04：** verifyEmail compiled参数确为String；原pipe对null→`"null"`、[]→`""`、两元素数组→逗号连接、普通object→`"[object Object]"`，toString:null对象抛TypeError，undefined保留。HTTP query每个输入与最终400另存，direct转换不能冒充HTTP解析器返回对象。UpdateRole.status任意本矩阵JSON类型过DTO，HTTP随后进入角色读取；code空串过DTO但真实带空白验证码不匹配。Optional的null跳过校验，constructor/__proto__/prototype均在本矩阵被移除；完整错误顺序保留。首轮Python仍拒绝prototype导致14项差分，按固定ValidationPipe.stripProtoKeys源码纠正，原golden不改。
+- **R DTO返回：** class实例包含own undefined字段，collector显式编码为`__undefined`；null/undefined root可变默认DTO实例，成功primitive/空数组保留原形。Query Number字段的数组不被整体压成数字。候选在identity.validation新增窄`transform_identity_dto(dto,value)->object`保留这个验证/转换边界，路由的Pydantic模型只接已验证字段并以fields_set区分缺省/null；共享commands仍归A。
+- **R H05–H07：** UserVO十字段与AuthUser六字段、角色list/create四字段及get/update五字段、原path前导零、空update、重复email差别均有HTTP与库状态。重复有效roleCodes真实404且message保留尾空格`角色不存在: `；无效角色创建留下user，软删用户的关系仍阻止删role。注册需验证响应true，status0先禁用；显式status1/verified0才未激活。激活重复、验证码冷却/重用/空白、密码修改前后旧token、logout后旧token均实采。
+- **范围限制：** 本组只观察HTTP服务与PG/Mongo/Redis状态；SMTP原始wire/故障、逐SQL内部事务/并发由A/C/root专题另证。旧版本完整same-input承接、图/ES/Rabbit三管线与完整验收未据本组宣称完成。Python RED/GREEN与独审由实施记录单独列明。
+
+### Python 实库回放的动态值边界
+
+498 原 HTTP 请求保留原输入顺序、响应和三存储 before/after；Python 使用独立 PG schema/Mongo collection、Redis DB10/11/12 的唯一 owner，以及测试内 port0 回环 SMTP。只有当前 owner 的键可清理，不 FLUSHALL、不访问原 DB1–6 或整链 DB13–15。
+
+- 雪花 ID/ObjectId 按原行实体和响应绑定，raw path userId 前导零在绑定后仍逐字符保留；JWT 先验证同合成 secret 的 HS256、五 claims 与过期区间，才绑定签名随机时刻。HEAD 保持空 body，并各自核对应同应用 GET bytes 的 Content-Length，沿 v1 JSON 语义比较而不改变全局序列化。
+- 每个首次出现的 bcrypt hash 必须由该次原输入的 password/newPassword 在原、新 hash 上均 compare=true，cost=10 且格式有效，随后同一 hash 不可重新绑定。种子 hash 保持原 bytes；不能删掉 password 列。日期格式与既有行每字段变更/未变关系继续检查。
+- Redis 全键名/type/value 与两键出现/删除逐次比较；token/code 仅在真实原 redis_bind 步骤与新 Redis 实读后绑定，验证原长度/字符域。PTTL 为独立运行时钟：每键必须保留持久/到期类别、源 24h/10min/60s 上界，并核本轮剩余寿命随实际耗时递减；不把键缺失、TTL 重置或数值内容抹去。
+
+这些是测试观测投影，不改生产密码/JWT/随机/时钟，也不把回放成功预写为事实。
+
+### 表单数组 R→实现修正
+
+原 default 的 form-role-array-0..5 六请求固定：重复 `roleCodes[]`、重复标量、`[0]`/`[2]` 均通过 DTO 后404；`[x]` 与空标量保持三项/两项400。锁定 qs6.15.3 `lib/parse.js` 的 parseValues/combine、parseObject 与 compact 将重复[]合并到同一层。Python v1 body_reader 原为标量 DTO 保存拒绝形状，重复[]错误成为嵌套 list；本版真实 HTTP RED 与独立六表单 RED（1失败/5通过）确认。只将两个已解析 list 同层连接，未改变旧 JSON、字符集、大小、参数数量/深度、路由或认证顺序。

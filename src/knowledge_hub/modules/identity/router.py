@@ -1,9 +1,10 @@
-"""The five original v7 authentication endpoints."""
+"""The nine original authentication endpoints, including v8 email flows/logout."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, Body, Depends, Request
 
+from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.modules.documents.schemas import ErrorResponse
 from knowledge_hub.modules.identity.guards import (
     IdentityRoute,
@@ -17,14 +18,20 @@ from knowledge_hub.modules.identity.schemas import (
     AuthUserResponse,
     LoginRequest,
     LoginResponse,
+    MessageResponse,
     RefreshRequest,
     RegisterRequest,
     RegistrationResponse,
+    ResetPasswordByEmailRequest,
+    SendResetCodeRequest,
     auth_user_response,
     login_response,
+    message_response,
     register_command,
     registration_response,
+    request_body,
 )
+from knowledge_hub.modules.identity.transport import primitive_query_string
 
 Services = Annotated[IdentityServices, Depends(get_identity_services)]
 router = APIRouter(
@@ -75,3 +82,37 @@ async def me(request: Request, services: Services) -> AuthUserResponse:
 @roles("ROLE_ADMIN", "ROLE_REVIEWER")
 async def reviewer_ids(services: Services) -> list[str]:
     return await services.auth.get_reviewer_ids()
+
+
+@router.get("/verify-email")
+@router.head("/verify-email", include_in_schema=False)
+@public
+async def verify_email(request: Request, services: Services) -> MessageResponse:
+    values = request.query_params.getlist("token")
+    raw: object = UNDEFINED if not values else values[0] if len(values) == 1 else values
+    return message_response(await services.auth.verify_email(primitive_query_string(raw)))
+
+
+@router.post("/password/reset/send-code", status_code=201)
+@public
+async def send_reset_code(
+    services: Services, payload: Annotated[SendResetCodeRequest | None, Body()] = None
+) -> MessageResponse:
+    body = request_body(payload, SendResetCodeRequest)
+    return message_response(await services.auth.send_reset_code(body.email))
+
+
+@router.post("/password/reset", status_code=201)
+@public
+async def reset_password_by_email(
+    services: Services, payload: Annotated[ResetPasswordByEmailRequest | None, Body()] = None
+) -> MessageResponse:
+    body = request_body(payload, ResetPasswordByEmailRequest)
+    return message_response(
+        await services.auth.reset_password_by_email(body.email, body.code, body.new_password)
+    )
+
+
+@router.post("/logout", status_code=201)
+async def logout() -> MessageResponse:
+    return MessageResponse(message="已退出登录")

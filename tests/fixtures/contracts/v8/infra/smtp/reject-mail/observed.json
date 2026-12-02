@@ -1,0 +1,82 @@
+{
+  "boundary": "Actual original EmailService/MailerService/Nodemailer against private synthetic loopback SMTP endpoint. No PG/HTTP/AuthService error-conversion claim.",
+  "observations": [
+    {
+      "name": "reject-mail-sendActivationEmail",
+      "method": "sendActivationEmail",
+      "config": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 2655,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "local-mail-contract-only"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "Mail command failed: 550 synthetic MAIL rejected",
+          "properties": {
+            "code": "EENVELOPE",
+            "response": "550 synthetic MAIL rejected",
+            "responseCode": 550,
+            "command": "MAIL FROM"
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      }
+    },
+    {
+      "name": "reject-mail-sendResetCodeEmail",
+      "method": "sendResetCodeEmail",
+      "config": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 2655,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "local-mail-contract-only"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "Error",
+          "message": "Mail command failed: 550 synthetic MAIL rejected",
+          "properties": {
+            "code": "EENVELOPE",
+            "response": "550 synthetic MAIL rejected",
+            "responseCode": 550,
+            "command": "MAIL FROM"
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      }
+    },
+    {
+      "name": "reject-mail-close",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    }
+  ]
+}

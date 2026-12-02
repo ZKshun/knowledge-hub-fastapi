@@ -1,5 +1,19 @@
 # 当前重构状态
 
+## 2026-12-02 v8 verifying（当前）
+
+**v7 merged；v8候选0.8.0实现/限定独审/正式CLI通过，等待包和完整Linux CI，未整版验收或合并。** 活动worktree `../knowledge-hub-fastapi-port`，branch v8，HEAD/origin `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61`先行映射；后续实现待提交。起点main `bad3e047`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[草稿PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16) Closes #15。
+
+- **移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。** 已授权持续v1–v21/MIT/逐版Issue/PR验收合并推送，仅D039源缺陷修复例外。原main四用户文件/study、所有stash和备份保留，无用户待决策。
+- 固定原v8 7c36ac86，85source/232compiled原锁构建后正式原R：身份352+6seed、498HTTP/632DTO+13primitive、C295观测、配置192；原完整两模式各14auth/2SMTP，默认20doc18msg、免审16doc35msg，chat3/6。所有recipe经全静态/始末hash才R，失败/诊断输出保留，旧1306fixture与main精确bytes不变。
+- A身份独立537pass/0skip/202.48秒C0/I0/M0；B HTTP联合作者921pass/96.81%，root独立921pass/210.46秒C0/I0/M0，另55旧HTTP通过；root配置/Auth/接线/迁移C独立263pass/12.98秒C0/I0/M0。C先235独审发现Unicode邮件与INFO NOPERM两I，原3新R→实际3RED窄修后A独立239pass/2.90秒，两I关闭。
+- root真实pipeline首3pass/28.28秒；独立001遇Rabbit setup timeout、002遇PG/host时钟窗口偏差，保留失败且不扩大超时/日期容忍。v8-only按源PG默认日期实测PG前后窗口，2RED后A独立3整链+2clock **5pass/38.64秒**，I1关闭；生产/历史helper未改。
+- 完整unit001为3628pass/4fail/75.20秒，Settings新增UNDEFINED无法JSON导出；映射→2新RED→只省略缺失/隐藏rawsecret导出，原192配置不变，C独立339pass/12.38秒。完整unit002 **3634pass/0skip/146.47秒**。最近全静态015 **Ruff636/check、mypy253通过**；uv95只新增redis6.4.0/aiosmtplib5.1.3，旧92外部package完整条目不变，67许可原bytes核验。
+- 正式CLI003 **PASS**：`.local/v8-cli-20261202_071416_2b7eab`，40HTTP/20doc/18msg/7管理命令/2SMTP/3embedding3chat/41OpenAPI；187实际生产/比较器/输入三时刻digest `dc919feeff26400e0ed927cac951c30549165048e2dc620c00be612883b3375a`。正常CTRL_BREAK关闭server3、harness0。CLI001 dotenv MAIL_FROM引号+GBK日志harness问题、002 ES读等待30秒均失败保留；003无业务/timeout改动重跑通过。
+- 原资源43118/43119/43121HTTP，43122/43123全链，SMTP58108；Redis56379专属DB1/2/4/5/6/13/14，Python测试8/9/10–12/15。CLI自有HTTP/模型/SMTP进程已停，DB/vhost/bucket保留；共享PG55432/Mongo57017/RustFS59000/Rabbit55672/ES59200–1/Neo4j57687–8/模型58103–4保留。模型/SMTP均回环合成，无外部邮件或付费模型。
+- [验收记录](../versions/v8/acceptance.md)、[CLI](../versions/v8/cli-verification.md)、[教学讲义](../versions/v8/implementation-flow-report.md)保存逐需求/失败/实际结果。Windows包001在配置修前仅诊断；需新002构建+审计，完整Linux suite/覆盖及精确实现与最终资料CI未运行，不能将限定次数相加当完整suite。
+- **下一步**：CLI产物独审、Windows新包审计、Git证据/敏感/链接审计→实现commit/push→精确head Linux完整CI→最终资料CI→PR16merge/保护用户改动FFmain→从更新main继续v9。
+
 ## 2026-12-02 v8 正式映射（当前，优先于下方历史）
 
 **v7已验收合并；v8 mapping，未原导出/安装/运行或写业务代码。** 活动隔离工作树`../knowledge-hub-fastapi-port`，实际分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，31变化路径。[规格](../versions/v8/spec.md)、[总映射](../versions/v8/source-mapping.md)、[接口](../versions/v8/interface-mapping.md)、[契约](../contracts/v8.md)、[计划](../superpowers/plans/2026-12-02-v8.md)为入口。

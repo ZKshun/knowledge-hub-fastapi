@@ -13,7 +13,9 @@ from knowledge_hub.core.security import JwtCodec
 from knowledge_hub.core.text import JS_WHITESPACE
 from knowledge_hub.modules.identity.errors import IdentityForbidden, IdentityUnauthorized
 from knowledge_hub.modules.identity.models import AuthUser
+from knowledge_hub.modules.identity.role_service import RoleService
 from knowledge_hub.modules.identity.service import AuthService
+from knowledge_hub.modules.identity.user_service import UserService
 
 _SPACE = re.escape(JS_WHITESPACE)
 _AUTH_HEADER = re.compile(rf"([^{_SPACE}]+)[{_SPACE}]+([^{_SPACE}]+)")
@@ -23,6 +25,8 @@ _AUTH_HEADER = re.compile(rf"([^{_SPACE}]+)[{_SPACE}]+([^{_SPACE}]+)")
 class IdentityServices:
     auth: AuthService
     tokens: JwtCodec
+    users: UserService
+    roles: RoleService
 
 
 def get_identity_services(request: Request) -> IdentityServices:

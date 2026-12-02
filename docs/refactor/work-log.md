@@ -402,3 +402,25 @@ Windows完整首轮3714pass/12fail/0skip、93.64%、2239.01秒；未作为完整
 随后严格从更新main创建v8/Issue15，固定源7c36ac86，31路径只读预读转正式规格/总表/迁移与三方专题/共享接口/契约/计划。当前只有Markdown，尚无v8原导出/安装/运行、代码或服务；映射独审并提交后才开始原R与实现，仍按移植/不优化/先映射三原则持续执行。
 
 v8正式先行映射三路独审C0/I0/M0，原31变化blob与A17/B17专题来源均核（交集不相加算唯一源）。根17Markdown/286本地链接/无v8导出/纯文档门禁通过；验证码trim误述按固定源严格相等无trim修正，C表格/授权措辞窄修。没有运行v8或写业务/collector代码，接下来先提交推送映射并关联PR，然后按原锁隔离构建和采证。
+
+## 2026-12-02 v8 映射提交与原版构建
+
+映射2a982086已push并建Closes #15 PR16。此后固定原v8原锁安装/构建成功，85source精确Gitblob/232compiled，manifest 6ab52365…c3b；三路采集器及root launcher准备中，先统一静态再原R。新专属Redis7.4.11容器healthy/56379；SMTP拟回环58108，无外部邮件或付费模型。依赖uv95只新增redis6.4.0/aiosmtplib5.1.3，旧93版本不变。未写业务实现，原main用户4文件/study及所有stash保留。
+
+## 2026-12-02 v8 原R归档与首批实现
+
+身份352+6seed、HTTP498、DTO645、controlled业务196、infra33、RESP4、config192原证据已归档。root Config192、Auth48原trace、0004六PG限定通过；UserService同类迁出handoff完成。原source不修role过滤分页TypeError等问题。UV95旧版本不变、许可64原bytes。原R全仓static007通过596format/check/mypy242后继续实现，当前尚未整版验证。运行服务/PID、旧失败和具体scope见status首节与configuration-evidence。
+
+## 2026-12-02 v8 scope冻结和完整链准备
+
+A身份6生产、C技术与邮件10生产已分别冻结并交叉独审，具体限定计数/skip见status，不合计为全suite。root同users/PG/Redis/SMTP接线及243unit、12迁移、7旧迁移、20wiring匿名限定通过；B498回放正在处理原qs数组接口边界。新全链映射先行，4recipe准备；A发现失败文档请求raw和始末hash两I、SMTP归属一M，root已明确RED→窄修/9探针GREEN，待复核/全静态后才新原R。现仍HEAD2a982086，代码未提交、v8未验收，main/v7及用户原改动未动。
+
+
+### 2026-12-02 v8 整链差分与独审收口中
+
+原全链013统一静态/始末hash后真实运行两模式，原14身份/2mail和20doc18msg、16doc35msg归档，Python实际Redis15/SMTPport0/三管线首轮3pass28.28秒。A身份独立537pass，root限定独立263pass，均C0/I0/M0；C235独立测试通过但两项重要差异（合法Unicode邮件地址与INFO NOPERM）由固定原wire对照发现，交C映射→RED窄修。全suite/CLI/CI未运行，继续执行，无用户待决策。
+
+
+### 2026-12-02 v8 候选完整unit/CLI通过，待全CI
+
+C两I经014门禁正式原3R/3RED窄修，A独立239pass关闭；rootpipeline时钟I1按真实字段PG/host来源窄修，A独立5pass关闭。配置导出全unit首3628pass4fail后原192值不变窄修，C独立339pass，完整unit0023634pass146.47秒。全静态015 Ruff636/check/mypy253过。CLI003 .local/v8-cli-20261202_071416_2b7eab PASS，40HTTP/20doc/18msg/7管理命令/2SMTP，187实际文件三时刻SHA一致，正常关闭；001dotenv/harness编码与002ES超时保留，不伪报通过或改生产超时。0.8.0/uv95/67许可核验，包001为配置修前诊断，需新002及完整LinuxCI。下步实现提交/CI/最终资料后PR16集成，持续下一版本。

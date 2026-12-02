@@ -1,0 +1,3 @@
+source-build-manifest.json -text
+*.eml -text
+*.log -text
