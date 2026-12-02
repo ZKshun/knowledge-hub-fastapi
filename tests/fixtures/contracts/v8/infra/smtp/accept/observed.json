@@ -1,0 +1,62 @@
+{
+  "boundary": "Actual original EmailService/MailerService/Nodemailer against private synthetic loopback SMTP endpoint. No PG/HTTP/AuthService error-conversion claim.",
+  "observations": [
+    {
+      "name": "accept-sendActivationEmail",
+      "method": "sendActivationEmail",
+      "config": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 2635,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "local-mail-contract-only"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    },
+    {
+      "name": "accept-sendResetCodeEmail",
+      "method": "sendResetCodeEmail",
+      "config": {
+        "transport": {
+          "host": "127.0.0.1",
+          "port": 2635,
+          "secure": false,
+          "auth": {
+            "user": "kh-v8-synthetic",
+            "pass": "local-mail-contract-only"
+          }
+        },
+        "defaults": {
+          "from": "Knowledge Hub <noreply@synthetic.invalid>"
+        }
+      },
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    },
+    {
+      "name": "accept-close",
+      "result": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      }
+    }
+  ]
+}

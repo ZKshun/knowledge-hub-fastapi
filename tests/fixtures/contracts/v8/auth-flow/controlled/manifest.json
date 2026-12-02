@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "7c36ac86e3860f240c0dc9740177c6d505aaff52",
+  "node": "v22.23.2",
+  "sourceBuildSha256": "6ab52365968b6d954b318773da02023281b22990bdb6606a80d09902154ced3b",
+  "sourceFiles": 85,
+  "compiledFiles": 232,
+  "dependencies": {
+    "ioredis": {
+      "version": "5.11.1",
+      "entrySha256": "917030e4386dbb1e4f512416f826fcdce9dff041dc163a2dc221e7188d5bb70d",
+      "files": {
+        "package.json": "aab3b06ddef6e6754aaefc35ebce7c0cb76b4d0237d08c965dc21d36d509d89d",
+        "built/Redis.js": "3d2d8a6538470697dc1b7952b2a39ec6dc6862450e812e2cc3676d03a2ef117d",
+        "built/redis/RedisOptions.js": "ba508bba4750eb45fb2a917e01e24833158453d1eb2267b310bc946d2a9b9b92",
+        "built/redis/event_handler.js": "6249ca8246dcc8c6ea8a0d64440622da09d2d2eb1efa81031a26469d253e08fd",
+        "built/Command.js": "57c73809c8fa16deaf8c6a81494f52a08d5d6c0dbd939a1a49a5d8f16c6ef314",
+        "built/connectors/StandaloneConnector.js": "b565f1b9d0c722593bbadd7b9bd1b0dbb6187cd31a1662d2249582ffd035cc26"
+      }
+    },
+    "mailer": {
+      "version": "2.3.7",
+      "entrySha256": "c61a60664d047efae5a425f97bc2c0244f50d85fcb4cb0703e23073ad4980069",
+      "files": {
+        "package.json": "ef75c6a5723ad8d3cc428ccd9d3663c6145b511c66f85e0c8d7bbe5d08182180",
+        "dist/mailer.service.js": "e4c885e1a393711559a2e022c9c04f897c4f4936c9974cf182fbd4dd4e91645b"
+      }
+    },
+    "nodemailer": {
+      "version": "9.0.5",
+      "entrySha256": "ac154398b38aee6760700031ab065d6859fbd3cfeb79ac6d045806d62f0fbdae",
+      "files": {
+        "package.json": "b7a95e4b298e4c840a67cb538f083faee8e907346ca14f93a1ed1f5e7883106f",
+        "lib/smtp-transport/index.js": "776029f846de6bdbfc0229d2fca5a24f6e30c5d45a586f9ba9ffead8cd8d3275",
+        "lib/smtp-connection/index.js": "e21b42bacde6829f8cd9261eb18f07f8c5c3c99d81f1e104a63356700f2fbda5",
+        "lib/mail-composer/index.js": "c545ca9366bf4907c30c095f3d737fb3f91d0cb8d337aec4a512dfe1e4fbbdf7",
+        "lib/mime-node/index.js": "b9524190f5baf6e44589d33e2f7fb3277b6f784b3ed4e579f728834c4da79016"
+      }
+    }
+  },
+  "boundary": "Fixed compiled original services; controlled Redis/user/mailer ports and entropy/random. No real PG/SMTP/Redis claim.",
+  "cases": 196,
+  "observedSha256": "7fe8fc021f01a3ccb11a015ff79a7795a5a94445ac481ff4450bba98e6cecbca",
+  "recipes": {
+    "auth_flow_capture.cjs": "aef070e74db6f6ec2c3b7231b47b79e3dcf07b1f71fc3f2dfd44d70e8151450c",
+    "infra_source.cjs": "b3c841fd266cd1289faee57cb0a56d0f0ea2b6e934906ca61d1cf3dfaa4b0b29",
+    "auth_flow_capture.py": "0f8e24fe3f4cb3eff1625349ed5ca9c3e4ea630ed9406a8a3af394302f8c7be3"
+  }
+}

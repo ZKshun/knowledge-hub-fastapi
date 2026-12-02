@@ -38,6 +38,10 @@ async def identity_postgres():
             # Use archived original DDL, not the new model, for store parity.
             for statement in initialization["statements"][:9]:
                 await connection.execute(text(statement))
+            # v8 adds this one column; v7's archived DDL/rows remain untouched.
+            await connection.execute(
+                text("ALTER TABLE kh_user ADD COLUMN email_verified SMALLINT NOT NULL DEFAULT 1")
+            )
         yield postgres
     finally:
         await postgres.close()

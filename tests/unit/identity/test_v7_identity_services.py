@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from knowledge_hub.core.json_values import UNDEFINED
+from tests.support.v8_identity_ports import unused_verification_arguments
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures/contracts/v7/identity"
 OBSERVED = json.loads((FIXTURES / "observed.json").read_text(encoding="utf-8"))
@@ -30,6 +31,7 @@ class Store:
             email="alice@example.invalid",
             avatar=None,
             status=status,
+            email_verified=1,
         )
         self.missing_role = missing_role
         self.saved_users = []
@@ -130,7 +132,13 @@ def services(*, status=1, missing_role=False):
         ids=Ids(events),
         clock=SimpleNamespace(now=lambda: STAMP),
     )
-    auth = module.AuthService(users=users, tokens=tokens, access_expires="2h", refresh_expires="7d")
+    auth = module.AuthService(
+        users=users,
+        tokens=tokens,
+        access_expires="2h",
+        refresh_expires="7d",
+        **unused_verification_arguments(),
+    )
     return SimpleNamespace(
         users=users, auth=auth, store=store, tokens=tokens, events=events, models=models
     )

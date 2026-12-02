@@ -13,6 +13,7 @@ from knowledge_hub.modules.documents.errors import (
 )
 from knowledge_hub.modules.documents.schemas import LegacyValidationError
 from knowledge_hub.modules.identity.errors import (
+    IdentityBadRequest,
     IdentityConflict,
     IdentityForbidden,
     IdentityNotFound,
@@ -22,6 +23,7 @@ from knowledge_hub.modules.ingestion.errors import UploadError
 from knowledge_hub.modules.reviews.errors import ReviewNotAllowed, ReviewNotFound
 
 _IDENTITY_ERRORS: dict[type[Exception], tuple[int, str]] = {
+    IdentityBadRequest: (400, "Bad Request"),
     IdentityNotFound: (404, "Not Found"),
     IdentityUnauthorized: (401, "Unauthorized"),
     IdentityForbidden: (403, "Forbidden"),

@@ -29,7 +29,8 @@ def parse_form(text: str, charset: str) -> dict[str, object]:
         if not root or root == "__proto__":
             continue
         if "[" in key:
-            # Every v1 DTO field is scalar: preserve nested/array shape for rejection.
+            # Preserve the bracket shape before DTO validation. v8 also accepts
+            # string arrays; repeated [] values combine at the same array level.
             value_object: object = (
                 {"nested": value} if re.search(r"\[[^]0-9][^]]*\]", key) else [value]
             )
@@ -37,6 +38,9 @@ def parse_form(text: str, charset: str) -> dict[str, object]:
             value_object = value
         if root in result:
             previous = result[root]
+            if isinstance(previous, list) and isinstance(value_object, list):
+                result[root] = [*previous, *value_object]
+                continue
             result[root] = (
                 [*previous, value_object]
                 if isinstance(previous, list)

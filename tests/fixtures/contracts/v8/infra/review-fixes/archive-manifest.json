@@ -1,0 +1,14 @@
+{
+  "files": {
+    ".gitattributes": "b970cc6e6dcf293ec8c9a090a1dd4e7e91848c53831160b993a29e9a3fc5145c",
+    "original.stderr": "5930c36a986c4da0ab2c987d3b7311cb1d733d5d96d139b4486e0ac3cb690ae7",
+    "original.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "redis-endpoint.json": "80f23407a90bf30c5d521268d35e10d2a48e79fff492731f6557be89551bd1b7",
+    "capture/manifest.json": "3071af39279f5ae2ebaab1a149ef7037bbe462ec1b049ad6d34f2e8af12c8fc5",
+    "capture/observed.json": "7eaa6ab19e4b39d5fa3966d8b31308675ccf5b8841efa5bfa709432fc9f02451",
+    "capture/source-build-manifest.json": "6ab52365968b6d954b318773da02023281b22990bdb6606a80d09902154ced3b",
+    "smtp/events.jsonl": "5060162baab0f60fcb6c06c0a7f78c00c1eafbbe46bb2fe56568b9460dc9d10c",
+    "smtp/message-0001.eml": "a0ceb964db9f08f2b49e828f5740d9b67b58ac0e5f6d7b7aa529089042452eeb",
+    "smtp/message-0002.eml": "6dd80bda8f9fbd133153b75b32824ae04f1c38750e61ce255e0009ab47016234"
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "statements": [
+    "-- 文档元数据表\nCREATE TABLE IF NOT EXISTS kh_document (\n    id BIGINT PRIMARY KEY,\n    title VARCHAR NOT NULL,\n    content_id VARCHAR NOT NULL UNIQUE,\n    summary VARCHAR,\n    category_id BIGINT,\n    team_id BIGINT,\n    author_id BIGINT,\n    cover_image VARCHAR,\n    tags VARCHAR,\n    status SMALLINT NOT NULL DEFAULT 0,\n    remark VARCHAR,\n    view_count INT NOT NULL DEFAULT 0,\n    like_count INT NOT NULL DEFAULT 0,\n    comment_count INT NOT NULL DEFAULT 0,\n    favourite_count INT NOT NULL DEFAULT 0,\n    word_count INT NOT NULL DEFAULT 0,\n    publish_time TIMESTAMP,\n    is_public BOOLEAN NOT NULL DEFAULT false,\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    create_by BIGINT,\n    update_by BIGINT,\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+    "-- 文档发布审核记录\n-- 一次「提交审核」一行；approve/reject 后 review_result 非空，不再出现在待办列表\nCREATE TABLE IF NOT EXISTS kh_document_review (\n    id BIGINT PRIMARY KEY,                          -- 审核记录 ID（雪花）\n    document_id BIGINT NOT NULL,                    -- 被审文档 ID → kh_document.id\n    reviewer_id BIGINT,                             -- 审核人 ID；待审时为 NULL\n    reviewer_name VARCHAR,                          -- 审核人姓名\n    review_result SMALLINT,                         -- NULL=待审 1=通过 2=驳回\n    review_comment VARCHAR,                         -- 审核意见（驳回必填）\n    before_status SMALLINT NOT NULL,                -- 提审前文档 status（0 草稿 / 1 已发布）\n    reviewed_at TIMESTAMP,                          -- 审核完成时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW()     -- 提交审核时间\n)",
+    "-- 按文档查审核历史\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_document_id ON kh_document_review(document_id)",
+    "-- 待办列表：仅 review_result IS NULL 的行\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_pending ON kh_document_review(review_result) WHERE review_result IS NULL",
+    "-- ==================== 用户与角色（第一期：简化注册，注册后立即可登录） ====================\n\nCREATE TABLE IF NOT EXISTS kh_user (\n    id BIGINT PRIMARY KEY,                          -- 用户 ID（雪花）\n    username VARCHAR(50) NOT NULL,                  -- 登录用户名\n    password VARCHAR(255) NOT NULL,                 -- 密码（bcrypt 哈希）\n    email VARCHAR(100),                             -- 邮箱（可选）\n    real_name VARCHAR(50),                          -- 真实姓名 / 显示名\n    avatar VARCHAR(500),                            -- 头像 URL\n    email_verified SMALLINT NOT NULL DEFAULT 1,     -- 0 未验证 1 已验证\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    last_login_at TIMESTAMP,                        -- 最后登录时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 创建时间\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 更新时间\n    deleted BOOLEAN NOT NULL DEFAULT false          -- 软删除标记\n)",
+    "-- 未删除用户名唯一\nCREATE UNIQUE INDEX IF NOT EXISTS uk_kh_user_username ON kh_user(username) WHERE deleted = false",
+    "CREATE TABLE IF NOT EXISTS kh_role (\n    id BIGINT PRIMARY KEY,                          -- 角色 ID（雪花）\n    role_name VARCHAR(50) NOT NULL,                 -- 角色名称（展示用）\n    role_code VARCHAR(50) NOT NULL UNIQUE,          -- 角色编码，如 ROLE_ADMIN / ROLE_REVIEWER / ROLE_USER\n    description VARCHAR(200),                     -- 角色描述\n    status SMALLINT NOT NULL DEFAULT 1              -- 0 禁用 1 启用\n)",
+    "CREATE TABLE IF NOT EXISTS kh_user_role (\n    id BIGINT PRIMARY KEY,                          -- 关联 ID（雪花）\n    user_id BIGINT NOT NULL REFERENCES kh_user(id), -- 用户 ID\n    role_id BIGINT NOT NULL REFERENCES kh_role(id), -- 角色 ID\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 分配时间\n    UNIQUE (user_id, role_id)\n)",
+    "CREATE INDEX IF NOT EXISTS idx_kh_user_role_user_id ON kh_user_role(user_id)",
+    "-- 预置角色\nINSERT INTO kh_role (id, role_name, role_code, description) VALUES\n    (2000000000000000001, '管理员', 'ROLE_ADMIN', '系统管理'),\n    (2000000000000000002, '审核员', 'ROLE_REVIEWER', '文档审核'),\n    (2000000000000000003, '普通用户', 'ROLE_USER', '默认角色')\nON CONFLICT (id) DO NOTHING",
+    "-- 测试账号（密码均为 123456，bcrypt）\nINSERT INTO kh_user (id, username, password, email, real_name, status) VALUES\n    (1000000000000000001, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'admin@company.com', '系统管理员', 1),\n    (1000000000000000002, 'reviewer', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'reviewer@company.com', '审核员张三', 1),\n    (1000000000000000003, 'user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'user@company.com', '普通用户李四', 1)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_user_role (id, user_id, role_id) VALUES\n    (3000000000000000001, 1000000000000000001, 2000000000000000001),  -- admin → 管理员\n    (3000000000000000002, 1000000000000000001, 2000000000000000002),  -- admin → 审核员\n    (3000000000000000003, 1000000000000000002, 2000000000000000002),  -- reviewer → 审核员\n    (3000000000000000004, 1000000000000000003, 2000000000000000003)   -- user → 普通用户\nON CONFLICT (id) DO NOTHING"
+  ],
+  "trace": [
+    {
+      "kind": "sql",
+      "query": "-- 文档元数据表\nCREATE TABLE IF NOT EXISTS kh_document (\n    id BIGINT PRIMARY KEY,\n    title VARCHAR NOT NULL,\n    content_id VARCHAR NOT NULL UNIQUE,\n    summary VARCHAR,\n    category_id BIGINT,\n    team_id BIGINT,\n    author_id BIGINT,\n    cover_image VARCHAR,\n    tags VARCHAR,\n    status SMALLINT NOT NULL DEFAULT 0,\n    remark VARCHAR,\n    view_count INT NOT NULL DEFAULT 0,\n    like_count INT NOT NULL DEFAULT 0,\n    comment_count INT NOT NULL DEFAULT 0,\n    favourite_count INT NOT NULL DEFAULT 0,\n    word_count INT NOT NULL DEFAULT 0,\n    publish_time TIMESTAMP,\n    is_public BOOLEAN NOT NULL DEFAULT false,\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    create_by BIGINT,\n    update_by BIGINT,\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 文档发布审核记录\n-- 一次「提交审核」一行；approve/reject 后 review_result 非空，不再出现在待办列表\nCREATE TABLE IF NOT EXISTS kh_document_review (\n    id BIGINT PRIMARY KEY,                          -- 审核记录 ID（雪花）\n    document_id BIGINT NOT NULL,                    -- 被审文档 ID → kh_document.id\n    reviewer_id BIGINT,                             -- 审核人 ID；待审时为 NULL\n    reviewer_name VARCHAR,                          -- 审核人姓名\n    review_result SMALLINT,                         -- NULL=待审 1=通过 2=驳回\n    review_comment VARCHAR,                         -- 审核意见（驳回必填）\n    before_status SMALLINT NOT NULL,                -- 提审前文档 status（0 草稿 / 1 已发布）\n    reviewed_at TIMESTAMP,                          -- 审核完成时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW()     -- 提交审核时间\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 按文档查审核历史\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_document_id ON kh_document_review(document_id)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 待办列表：仅 review_result IS NULL 的行\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_pending ON kh_document_review(review_result) WHERE review_result IS NULL",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- ==================== 用户与角色（第一期：简化注册，注册后立即可登录） ====================\n\nCREATE TABLE IF NOT EXISTS kh_user (\n    id BIGINT PRIMARY KEY,                          -- 用户 ID（雪花）\n    username VARCHAR(50) NOT NULL,                  -- 登录用户名\n    password VARCHAR(255) NOT NULL,                 -- 密码（bcrypt 哈希）\n    email VARCHAR(100),                             -- 邮箱（可选）\n    real_name VARCHAR(50),                          -- 真实姓名 / 显示名\n    avatar VARCHAR(500),                            -- 头像 URL\n    email_verified SMALLINT NOT NULL DEFAULT 1,     -- 0 未验证 1 已验证\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    last_login_at TIMESTAMP,                        -- 最后登录时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 创建时间\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 更新时间\n    deleted BOOLEAN NOT NULL DEFAULT false          -- 软删除标记\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 未删除用户名唯一\nCREATE UNIQUE INDEX IF NOT EXISTS uk_kh_user_username ON kh_user(username) WHERE deleted = false",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_role (\n    id BIGINT PRIMARY KEY,                          -- 角色 ID（雪花）\n    role_name VARCHAR(50) NOT NULL,                 -- 角色名称（展示用）\n    role_code VARCHAR(50) NOT NULL UNIQUE,          -- 角色编码，如 ROLE_ADMIN / ROLE_REVIEWER / ROLE_USER\n    description VARCHAR(200),                     -- 角色描述\n    status SMALLINT NOT NULL DEFAULT 1              -- 0 禁用 1 启用\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_user_role (\n    id BIGINT PRIMARY KEY,                          -- 关联 ID（雪花）\n    user_id BIGINT NOT NULL REFERENCES kh_user(id), -- 用户 ID\n    role_id BIGINT NOT NULL REFERENCES kh_role(id), -- 角色 ID\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 分配时间\n    UNIQUE (user_id, role_id)\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE INDEX IF NOT EXISTS idx_kh_user_role_user_id ON kh_user_role(user_id)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 预置角色\nINSERT INTO kh_role (id, role_name, role_code, description) VALUES\n    (2000000000000000001, '管理员', 'ROLE_ADMIN', '系统管理'),\n    (2000000000000000002, '审核员', 'ROLE_REVIEWER', '文档审核'),\n    (2000000000000000003, '普通用户', 'ROLE_USER', '默认角色')\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 测试账号（密码均为 123456，bcrypt）\nINSERT INTO kh_user (id, username, password, email, real_name, status) VALUES\n    (1000000000000000001, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'admin@company.com', '系统管理员', 1),\n    (1000000000000000002, 'reviewer', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'reviewer@company.com', '审核员张三', 1),\n    (1000000000000000003, 'user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'user@company.com', '普通用户李四', 1)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_user_role (id, user_id, role_id) VALUES\n    (3000000000000000001, 1000000000000000001, 2000000000000000001),  -- admin → 管理员\n    (3000000000000000002, 1000000000000000001, 2000000000000000002),  -- admin → 审核员\n    (3000000000000000003, 1000000000000000002, 2000000000000000002),  -- reviewer → 审核员\n    (3000000000000000004, 1000000000000000003, 2000000000000000003)   -- user → 普通用户\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    }
+  ],
+  "snapshot": {
+    "users": [
+      {
+        "id": "1000000000000000001",
+        "username": "admin",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "email": "admin@company.com",
+        "real_name": "系统管理员",
+        "avatar": null,
+        "email_verified": 1,
+        "status": 1,
+        "last_login_at": null,
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.846Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-02T06:12:34.846Z"
+        },
+        "deleted": false
+      },
+      {
+        "id": "1000000000000000002",
+        "username": "reviewer",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "email": "reviewer@company.com",
+        "real_name": "审核员张三",
+        "avatar": null,
+        "email_verified": 1,
+        "status": 1,
+        "last_login_at": null,
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.846Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-02T06:12:34.846Z"
+        },
+        "deleted": false
+      },
+      {
+        "id": "1000000000000000003",
+        "username": "user",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "email": "user@company.com",
+        "real_name": "普通用户李四",
+        "avatar": null,
+        "email_verified": 1,
+        "status": 1,
+        "last_login_at": null,
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.846Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-02T06:12:34.846Z"
+        },
+        "deleted": false
+      }
+    ],
+    "documents": [],
+    "roles": [
+      {
+        "id": "2000000000000000001",
+        "role_name": "管理员",
+        "role_code": "ROLE_ADMIN",
+        "description": "系统管理",
+        "status": 1
+      },
+      {
+        "id": "2000000000000000002",
+        "role_name": "审核员",
+        "role_code": "ROLE_REVIEWER",
+        "description": "文档审核",
+        "status": 1
+      },
+      {
+        "id": "2000000000000000003",
+        "role_name": "普通用户",
+        "role_code": "ROLE_USER",
+        "description": "默认角色",
+        "status": 1
+      }
+    ],
+    "links": [
+      {
+        "id": "3000000000000000001",
+        "user_id": "1000000000000000001",
+        "role_id": "2000000000000000001",
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.854Z"
+        }
+      },
+      {
+        "id": "3000000000000000002",
+        "user_id": "1000000000000000001",
+        "role_id": "2000000000000000002",
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.854Z"
+        }
+      },
+      {
+        "id": "3000000000000000003",
+        "user_id": "1000000000000000002",
+        "role_id": "2000000000000000002",
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.854Z"
+        }
+      },
+      {
+        "id": "3000000000000000004",
+        "user_id": "1000000000000000003",
+        "role_id": "2000000000000000003",
+        "created_at": {
+          "$date": "2026-12-02T06:12:34.854Z"
+        }
+      }
+    ],
+    "userTimeText": [
+      {
+        "id": "1000000000000000001",
+        "last_login_at": null,
+        "created_at": "2026-12-02 06:12:34.846099",
+        "updated_at": "2026-12-02 06:12:34.846099"
+      },
+      {
+        "id": "1000000000000000002",
+        "last_login_at": null,
+        "created_at": "2026-12-02 06:12:34.846099",
+        "updated_at": "2026-12-02 06:12:34.846099"
+      },
+      {
+        "id": "1000000000000000003",
+        "last_login_at": null,
+        "created_at": "2026-12-02 06:12:34.846099",
+        "updated_at": "2026-12-02 06:12:34.846099"
+      }
+    ]
+  },
+  "catalog": {
+    "columns": [
+      {
+        "table_name": "kh_role",
+        "column_name": "id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_role",
+        "column_name": "role_name",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 50
+      },
+      {
+        "table_name": "kh_role",
+        "column_name": "role_code",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 50
+      },
+      {
+        "table_name": "kh_role",
+        "column_name": "description",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 200
+      },
+      {
+        "table_name": "kh_role",
+        "column_name": "status",
+        "data_type": "smallint",
+        "is_nullable": "NO",
+        "column_default": "1",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "username",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 50
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "password",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 255
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "email",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 100
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "real_name",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 50
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "avatar",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 500
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "email_verified",
+        "data_type": "smallint",
+        "is_nullable": "NO",
+        "column_default": "1",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "status",
+        "data_type": "smallint",
+        "is_nullable": "NO",
+        "column_default": "1",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "last_login_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "created_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "updated_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user",
+        "column_name": "deleted",
+        "data_type": "boolean",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user_role",
+        "column_name": "id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user_role",
+        "column_name": "user_id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user_role",
+        "column_name": "role_id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_user_role",
+        "column_name": "created_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      }
+    ],
+    "indexes": [
+      {
+        "tablename": "kh_role",
+        "indexname": "kh_role_pkey",
+        "indexdef": "CREATE UNIQUE INDEX kh_role_pkey ON public.kh_role USING btree (id)"
+      },
+      {
+        "tablename": "kh_role",
+        "indexname": "kh_role_role_code_key",
+        "indexdef": "CREATE UNIQUE INDEX kh_role_role_code_key ON public.kh_role USING btree (role_code)"
+      },
+      {
+        "tablename": "kh_user",
+        "indexname": "kh_user_pkey",
+        "indexdef": "CREATE UNIQUE INDEX kh_user_pkey ON public.kh_user USING btree (id)"
+      },
+      {
+        "tablename": "kh_user",
+        "indexname": "uk_kh_user_username",
+        "indexdef": "CREATE UNIQUE INDEX uk_kh_user_username ON public.kh_user USING btree (username) WHERE (deleted = false)"
+      },
+      {
+        "tablename": "kh_user_role",
+        "indexname": "idx_kh_user_role_user_id",
+        "indexdef": "CREATE INDEX idx_kh_user_role_user_id ON public.kh_user_role USING btree (user_id)"
+      },
+      {
+        "tablename": "kh_user_role",
+        "indexname": "kh_user_role_pkey",
+        "indexdef": "CREATE UNIQUE INDEX kh_user_role_pkey ON public.kh_user_role USING btree (id)"
+      },
+      {
+        "tablename": "kh_user_role",
+        "indexname": "kh_user_role_user_id_role_id_key",
+        "indexdef": "CREATE UNIQUE INDEX kh_user_role_user_id_role_id_key ON public.kh_user_role USING btree (user_id, role_id)"
+      }
+    ],
+    "constraints": [
+      {
+        "table_name": "kh_role",
+        "conname": "kh_role_pkey",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "kh_role",
+        "conname": "kh_role_role_code_key",
+        "contype": "u",
+        "definition": "UNIQUE (role_code)"
+      },
+      {
+        "table_name": "kh_user",
+        "conname": "kh_user_pkey",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "kh_user_role",
+        "conname": "kh_user_role_pkey",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "kh_user_role",
+        "conname": "kh_user_role_role_id_fkey",
+        "contype": "f",
+        "definition": "FOREIGN KEY (role_id) REFERENCES kh_role(id)"
+      },
+      {
+        "table_name": "kh_user_role",
+        "conname": "kh_user_role_user_id_fkey",
+        "contype": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES kh_user(id)"
+      },
+      {
+        "table_name": "kh_user_role",
+        "conname": "kh_user_role_user_id_role_id_key",
+        "contype": "u",
+        "definition": "UNIQUE (user_id, role_id)"
+      }
+    ],
+    "postgres": [
+      {
+        "version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "timezone": "UTC"
+      }
+    ],
+    "seedPasswordChecks": [
+      {
+        "id": "1000000000000000001",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "commentPasswordMatches": true
+      },
+      {
+        "id": "1000000000000000002",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "commentPasswordMatches": true
+      },
+      {
+        "id": "1000000000000000003",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "commentPasswordMatches": true
+      }
+    ]
+  }
+}

@@ -33,12 +33,112 @@ jobs:
           uv lock --check --offline
       - name: Build source and platform wheel
         run: uv build --out-dir .local/dist
+      - name: Verify source and platform wheel contents
+        run: |
+          uv run --locked python - .local/dist <<'PY'
+          """Stdlib-only distribution gate; run from repository root after uv build."""
+
+          import base64
+          import csv
+          import hashlib
+          import io
+          import json
+          import subprocess
+          import sys
+          import sysconfig
+          import tarfile
+          import tomllib
+          import zipfile
+          from email.parser import Parser
+          from pathlib import Path, PurePosixPath
+
+          root = Path.cwd()
+          dist = Path(sys.argv[1])
+          project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+          version = project["project"]["version"]
+          licenses = json.loads((root / "licenses/third-party/manifest.json").read_bytes())
+          assert len(licenses) == 67
+          production = {
+              p.relative_to(root / "src").as_posix(): p.read_bytes()
+              for p in (root / "src/knowledge_hub").rglob("*.py")
+          }
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
+          ).decode("utf-8").split("\0")
+          includes = [name.lstrip("/") for name in project["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]]
+          expected = {name for name in tracked if name and any(name == p or name.startswith(p + "/") for p in includes)}
+          archives = sorted(p for p in dist.iterdir() if p.name.endswith((".whl", ".tar.gz")))
+          assert len(archives) == 2 and sum(p.suffix == ".whl" for p in archives) == 1
+          summary = {"head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(), "packages": {}}
+          for archive in archives:
+              assert version in archive.name
+              if archive.suffix == ".whl":
+                  with zipfile.ZipFile(archive) as package:
+                      names = [name for name in package.namelist() if not name.endswith("/")]
+                      assert len(names) == len(set(names))
+                      files = {name: package.read(name) for name in names}
+                  records = [name for name in files if name.endswith(".dist-info/RECORD")]
+                  assert len(records) == 1
+                  record = records[0]
+                  rows = list(csv.reader(io.StringIO(files[record].decode("utf-8"))))
+                  assert len(rows) == len(files) and {row[0] for row in rows} == set(files)
+                  for name, checksum, size in rows:
+                      if name == record:
+                          assert not checksum and not size
+                      else:
+                          digest = base64.urlsafe_b64encode(hashlib.sha256(files[name]).digest()).decode().rstrip("=")
+                          assert checksum == "sha256=" + digest and int(size) == len(files[name]), name
+                  assert {n: b for n, b in files.items() if n.startswith("knowledge_hub/") and n.endswith(".py")} == production
+                  metadata = Parser().parsestr(next(b.decode("utf-8") for n, b in files.items() if n.endswith(".dist-info/METADATA")))
+                  assert metadata["Name"] == "knowledge-hub-fastapi" and metadata["Version"] == version
+                  assert set(metadata.get_all("License-File", [])) == {"LICENSE", "THIRD_PARTY_NOTICES.md", *("licenses/third-party/" + n for n in licenses)}
+                  wheel = Parser().parsestr(next(b.decode("utf-8") for n, b in files.items() if n.endswith(".dist-info/WHEEL")))
+                  platform = sysconfig.get_platform().replace("-", "_").replace(".", "_")
+                  assert wheel["Root-Is-Purelib"] == "false" and wheel.get_all("Tag") == [f"py3-none-{platform}"]
+                  binary = {n for n in files if n.endswith((".so", ".dylib", ".dll", ".pyd"))}
+                  assert sys.platform in {"win32", "linux"}
+                  assert binary == (set() if sys.platform == "win32" else {"knowledge_hub/integrations/png_codec/_chromium_zlib.so"})
+                  assert not any(n.endswith((".js", ".cjs", ".mjs", ".node", ".exe")) for n in files)
+                  details = {"recordFiles": len(rows), "recordVerified": True, "tag": wheel["Tag"], "nativeFiles": sorted(binary)}
+              else:
+                  with tarfile.open(archive) as package:
+                      members = package.getmembers()
+                      assert all(m.isfile() or m.isdir() for m in members)
+                      regular = [m for m in members if m.isfile()]
+                      assert len(regular) == len({m.name for m in regular})
+                      roots = {m.name.split("/", 1)[0] for m in regular}
+                      assert roots == {f"knowledge_hub_fastapi-{version}"}
+                      files = {m.name: package.extractfile(m).read() for m in regular}
+                  relative = {name.split("/", 1)[1]: raw for name, raw in files.items()}
+                  assert not expected - relative.keys(), sorted(expected - relative.keys())
+                  assert relative.keys() - expected == {".gitignore", "PKG-INFO"}
+                  for name in expected | {".gitignore"}:
+                      assert relative[name] == (root / name).read_bytes(), name
+                  assert "migrations/versions/0004_identity_email_verification.py" in relative
+                  assert not any(n.endswith((".so", ".dylib", ".dll", ".pyd", ".exe", ".node")) for n in files)
+                  details = {"completeSourceInputs": len(expected), "docs": sum(n.startswith("docs/") for n in expected), "contractFixtures": sum(n.startswith("tests/fixtures/contracts/") for n in expected)}
+              for name in files:
+                  p = PurePosixPath(name)
+                  assert not p.is_absolute() and ".." not in p.parts and ":" not in name and "\\" not in name
+                  assert not {".local", ".venv", "node_modules", "volumes", "study", ".git", "__pycache__", ".ruff_cache", ".pytest_cache", ".mypy_cache"}.intersection(p.parts)
+                  assert p.name != ".env" and p.suffix not in {".pyc", ".pyo", ".tmp"}
+              for name, item in licenses.items():
+                  matches = [raw for n, raw in files.items() if n.endswith("/licenses/third-party/" + name)]
+                  assert len(matches) == 1 and hashlib.sha256(matches[0]).hexdigest() == item["sha256"], name
+                  assert matches[0] == (root / "licenses/third-party" / name).read_bytes(), name
+              for name in ["LICENSE", "THIRD_PARTY_NOTICES.md"]:
+                  assert any(n.endswith("/" + name) and raw == (root / name).read_bytes() for n, raw in files.items()), name
+              summary["packages"][archive.name] = {"sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "files": len(files), "productionPythonFiles": len(production), "licenses": len(licenses), **details}
+          print(json.dumps(summary, indent=2))
+          PY
       - name: Start isolated PostgreSQL, MongoDB and RustFS
         run: docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml up -d --wait --wait-timeout 120
       - name: Start isolated RabbitMQ and Elasticsearch
         run: docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml up -d --wait --wait-timeout 240 rabbitmq elasticsearch-python
       - name: Start isolated Neo4j
         run: docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml up -d --wait --wait-timeout 240 neo4j-python
+      - name: Start isolated Redis
+        run: docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml up -d --wait --wait-timeout 90
       - name: Run complete suite
         env:
           NO_PROXY: "127.0.0.1,localhost"
@@ -49,12 +149,17 @@ jobs:
           KH_RUN_VECTOR_ES_TESTS: "1"
           KH_RUN_PIPELINE_TESTS: "1"
           KH_RUN_GRAPH_NEO4J_TESTS: "1"
+          KH_RUN_REDIS_TESTS: "1"
+          REDIS_HOST: "127.0.0.1"
+          REDIS_PORT: "56379"
+          REDIS_DB: "8"
           KH_MQ_MANAGEMENT_USER: kh_pipeline
           KH_MQ_MANAGEMENT_PASSWORD: local-pipeline-contract-only
         run: uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
       - name: Stop isolated test services
         if: always()
         run: |
+          docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml stop
           docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml stop
           docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml stop
           docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml stop

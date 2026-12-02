@@ -8,17 +8,22 @@ from sqlalchemy import text
 from knowledge_hub.app.identity import build_identity_services
 from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.identity.router import router as identity_router
+from tests.support.v8_identity_ports import UnexpectedVerificationIO
 
 REVIEWER_ID = "1000000000000000002"
 
 
 def configure_storage_identity(app, documents, ids, clock):
+    verification = UnexpectedVerificationIO()
     app.state.identity_services = build_identity_services(
         documents=documents,
         store=None,
         config=Settings(_env_file=None),
         ids=ids,
         clock=clock,
+        email=verification,
+        activation=verification,
+        reset_codes=verification,
     )
     app.include_router(identity_router)
 

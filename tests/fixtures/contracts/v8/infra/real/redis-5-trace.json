@@ -1,0 +1,613 @@
+{
+  "trace": [
+    {
+      "command": "get",
+      "args": [
+        "owner_v8_c_infra"
+      ],
+      "status": "connecting"
+    },
+    {
+      "command": "select",
+      "args": [
+        "5"
+      ],
+      "status": "connect"
+    },
+    {
+      "command": "client",
+      "args": [
+        "SETINFO",
+        "LIB-NAME",
+        "ioredis"
+      ],
+      "status": "connect"
+    },
+    {
+      "command": "client",
+      "args": [
+        "SETINFO",
+        "LIB-VER",
+        "5.11.1"
+      ],
+      "status": "connect"
+    },
+    {
+      "command": "info",
+      "args": [],
+      "status": "connect"
+    },
+    {
+      "command": "get",
+      "args": [
+        "owner_v8_c_infra"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "dbsize",
+      "args": [],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "owner_v8_c_infra",
+        "v8-infra-source-001",
+        "NX"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:0",
+        "Synthetic 中文\u0000value"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:0"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:0"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:1",
+        ""
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:1"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:1"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:2",
+        "0"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:2"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:2"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:3",
+        "1.25"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:3"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:3"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:4",
+        "true"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:4"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:4"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:5",
+        "false"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:5"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:5"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:6",
+        ""
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:6"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:6"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:7",
+        ""
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:7"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:7"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:8"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:8"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:8"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:9",
+        "[object Object]"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:9"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:9"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:10",
+        "a",
+        "b"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:10"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:10"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:11",
+        "value"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:11"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:11"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:12",
+        "value",
+        "EX",
+        "600"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:12"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:12"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:13",
+        "value",
+        "EX",
+        "1"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:13"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:13"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:14",
+        "value",
+        "EX",
+        "0"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:14"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:14"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:15",
+        "value",
+        "EX",
+        "-1"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:15"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:15"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:16",
+        "value",
+        "EX",
+        "1.5"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:16"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:16"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:17",
+        "value",
+        "EX",
+        "600"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:17"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:17"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:18",
+        "value",
+        "EX",
+        ""
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:18"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:18"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:19",
+        "value",
+        "EX",
+        "false"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:19"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:19"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:20",
+        "value",
+        "EX",
+        "bad"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:20"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:ttl:20"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "set",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete",
+        "value",
+        "EX",
+        "600"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "del",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "del",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "get",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "ttl",
+      "args": [
+        "kh_v8_infra:v8-infra-source-001:delete"
+      ],
+      "status": "ready"
+    },
+    {
+      "command": "quit",
+      "args": [],
+      "status": "ready"
+    }
+  ],
+  "events": [
+    {
+      "event": "connect",
+      "value": {
+        "$js": "undefined"
+      }
+    },
+    {
+      "event": "ready",
+      "value": {
+        "$js": "undefined"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "7c36ac86e3860f240c0dc9740177c6d505aaff52",
+  "files": {
+    "tests/fixtures/contracts/v8/pipeline/default.json": "dd1c39123b6ecd33b41f4217df6e2ab16d3d6507cb2a73bc078d95fe00e644cf",
+    "tests/fixtures/contracts/v8/pipeline/default-chat-requests.jsonl": "a2a7d2fd54656f9835b9b213cd8368e398fb4c0b7ee590a70eea7907a94ba6d0",
+    "tests/fixtures/contracts/v8/pipeline/no-review.json": "d2040b45a42883986677fa48f2dd1d2d24755d4bdca0a62099cbe11ce5d69370",
+    "tests/fixtures/contracts/v8/pipeline/no-review-chat-requests.jsonl": "6ee147c23aeac3fb0be65fa03f19052bd7d8893613c1209f3da27509cb0d9769"
+  }
+}

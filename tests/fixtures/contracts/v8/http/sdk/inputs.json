@@ -1,0 +1,6122 @@
+{
+  "dtos": [
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-missing",
+      "value": {
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-0",
+      "value": {
+        "username": null,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-1",
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-2",
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-3",
+      "value": {
+        "username": "1",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-4",
+      "value": {
+        "username": 1,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-5",
+      "value": {
+        "username": 1.5,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-6",
+      "value": {
+        "username": false,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-7",
+      "value": {
+        "username": [],
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-8",
+      "value": {
+        "username": [
+          "ROLE_USER"
+        ],
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-username-9",
+      "value": {
+        "username": {},
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-missing",
+      "value": {
+        "username": "v8-dto-missing"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-0",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": null
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-1",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": ""
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-2",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": " "
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-3",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": "1"
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-4",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": 1
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-5",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": 1.5
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-6",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": false
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-7",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": []
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-8",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-password-9",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": {}
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-mixed-errors",
+      "value": {
+        "username": {},
+        "password": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-constructor",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": "synthetic-pass-8",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-__proto__",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": "synthetic-pass-8",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "LoginDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "LoginDto-prototype",
+      "value": {
+        "username": "v8-dto-missing",
+        "password": "synthetic-pass-8",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-missing",
+      "value": {
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-0",
+      "value": {
+        "username": null,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-1",
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-2",
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-3",
+      "value": {
+        "username": "1",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-4",
+      "value": {
+        "username": 1,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-5",
+      "value": {
+        "username": 1.5,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-6",
+      "value": {
+        "username": false,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-7",
+      "value": {
+        "username": [],
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-8",
+      "value": {
+        "username": [
+          "ROLE_USER"
+        ],
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-username-9",
+      "value": {
+        "username": {},
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-missing",
+      "value": {
+        "username": "v8-dto-register"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-0",
+      "value": {
+        "username": "v8-dto-register",
+        "password": null
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-1",
+      "value": {
+        "username": "v8-dto-register",
+        "password": ""
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-2",
+      "value": {
+        "username": "v8-dto-register",
+        "password": " "
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-3",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "1"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-4",
+      "value": {
+        "username": "v8-dto-register",
+        "password": 1
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-5",
+      "value": {
+        "username": "v8-dto-register",
+        "password": 1.5
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-6",
+      "value": {
+        "username": "v8-dto-register",
+        "password": false
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-7",
+      "value": {
+        "username": "v8-dto-register",
+        "password": []
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-8",
+      "value": {
+        "username": "v8-dto-register",
+        "password": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-password-9",
+      "value": {
+        "username": "v8-dto-register",
+        "password": {}
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-missing",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-0",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": null
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-1",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": ""
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-2",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": " "
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-3",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": "1"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-4",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": 1
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-5",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": 1.5
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-6",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": false
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-7",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": []
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-8",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-email-9",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "email": {}
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-missing",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-0",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": null
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-1",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": ""
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-2",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": " "
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-3",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": "1"
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-4",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": 1
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-5",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": 1.5
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-6",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": false
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-7",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": []
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-8",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-realName-9",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "realName": {}
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-mixed-errors",
+      "value": {
+        "username": {},
+        "password": {},
+        "email": {},
+        "realName": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-constructor",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-__proto__",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "RegisterDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RegisterDto-prototype",
+      "value": {
+        "username": "v8-dto-register",
+        "password": "synthetic-pass-8",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-missing",
+      "value": {}
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-0",
+      "value": {
+        "refreshToken": null
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-1",
+      "value": {
+        "refreshToken": ""
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-2",
+      "value": {
+        "refreshToken": " "
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-3",
+      "value": {
+        "refreshToken": "1"
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-4",
+      "value": {
+        "refreshToken": 1
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-5",
+      "value": {
+        "refreshToken": 1.5
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-6",
+      "value": {
+        "refreshToken": false
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-7",
+      "value": {
+        "refreshToken": []
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-8",
+      "value": {
+        "refreshToken": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-refreshToken-9",
+      "value": {
+        "refreshToken": {}
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-mixed-errors",
+      "value": {
+        "refreshToken": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-constructor",
+      "value": {
+        "refreshToken": "synthetic.invalid",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-__proto__",
+      "value": {
+        "refreshToken": "synthetic.invalid",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "RefreshTokenDto",
+      "module": "auth/dto/auth.dto",
+      "type": "body",
+      "name": "RefreshTokenDto-prototype",
+      "value": {
+        "refreshToken": "synthetic.invalid",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-missing",
+      "value": {
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-0",
+      "value": {
+        "username": null,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-1",
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-2",
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-3",
+      "value": {
+        "username": "1",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-4",
+      "value": {
+        "username": 1,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-5",
+      "value": {
+        "username": 1.5,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-6",
+      "value": {
+        "username": false,
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-7",
+      "value": {
+        "username": [],
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-8",
+      "value": {
+        "username": [
+          "ROLE_USER"
+        ],
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-username-9",
+      "value": {
+        "username": {},
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-missing",
+      "value": {
+        "username": "v8-dto-create"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-0",
+      "value": {
+        "username": "v8-dto-create",
+        "password": null
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-1",
+      "value": {
+        "username": "v8-dto-create",
+        "password": ""
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-2",
+      "value": {
+        "username": "v8-dto-create",
+        "password": " "
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-3",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "1"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-4",
+      "value": {
+        "username": "v8-dto-create",
+        "password": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-5",
+      "value": {
+        "username": "v8-dto-create",
+        "password": 1.5
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-6",
+      "value": {
+        "username": "v8-dto-create",
+        "password": false
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-7",
+      "value": {
+        "username": "v8-dto-create",
+        "password": []
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-8",
+      "value": {
+        "username": "v8-dto-create",
+        "password": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-password-9",
+      "value": {
+        "username": "v8-dto-create",
+        "password": {}
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-missing",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-0",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": null
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-1",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": ""
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-2",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": " "
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-3",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": "1"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-4",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-5",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": 1.5
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-6",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": false
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-7",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": []
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-8",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-email-9",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "email": {}
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-missing",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-0",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": null
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-1",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": ""
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-2",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": " "
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-3",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": "1"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-4",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-5",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": 1.5
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-6",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": false
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-7",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": []
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-8",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-realName-9",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "realName": {}
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-missing",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-0",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": null
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-1",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": ""
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-2",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": " "
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-3",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": "1"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-4",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-5",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": 1.5
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-6",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": false
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-7",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": []
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-8",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-avatar-9",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "avatar": {}
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-missing",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-0",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": null
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-1",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": ""
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-2",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": " "
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-3",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": "1"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-4",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-5",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": 1.5
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-6",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": false
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-7",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": []
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-8",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-status-9",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "status": {}
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-missing",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-0",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": null
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-1",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": ""
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-2",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": " "
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-3",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": "1"
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-4",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-5",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": 1.5
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-6",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": false
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-7",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": []
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-8",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-roleCodes-9",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "roleCodes": {}
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-mixed-errors",
+      "value": {
+        "username": {},
+        "password": {},
+        "email": {},
+        "realName": {},
+        "avatar": {},
+        "status": {},
+        "roleCodes": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-constructor",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-__proto__",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "CreateUserDto",
+      "module": "user/dto/create-user.dto",
+      "type": "body",
+      "name": "CreateUserDto-prototype",
+      "value": {
+        "username": "v8-dto-create",
+        "password": "synthetic-pass-8",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-0",
+      "value": {
+        "email": null
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-1",
+      "value": {
+        "email": ""
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-2",
+      "value": {
+        "email": " "
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-3",
+      "value": {
+        "email": "1"
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-4",
+      "value": {
+        "email": 1
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-5",
+      "value": {
+        "email": 1.5
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-6",
+      "value": {
+        "email": false
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-7",
+      "value": {
+        "email": []
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-8",
+      "value": {
+        "email": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-email-9",
+      "value": {
+        "email": {}
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-0",
+      "value": {
+        "realName": null
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-1",
+      "value": {
+        "realName": ""
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-2",
+      "value": {
+        "realName": " "
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-3",
+      "value": {
+        "realName": "1"
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-4",
+      "value": {
+        "realName": 1
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-5",
+      "value": {
+        "realName": 1.5
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-6",
+      "value": {
+        "realName": false
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-7",
+      "value": {
+        "realName": []
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-8",
+      "value": {
+        "realName": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-realName-9",
+      "value": {
+        "realName": {}
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-0",
+      "value": {
+        "avatar": null
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-1",
+      "value": {
+        "avatar": ""
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-2",
+      "value": {
+        "avatar": " "
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-3",
+      "value": {
+        "avatar": "1"
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-4",
+      "value": {
+        "avatar": 1
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-5",
+      "value": {
+        "avatar": 1.5
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-6",
+      "value": {
+        "avatar": false
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-7",
+      "value": {
+        "avatar": []
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-8",
+      "value": {
+        "avatar": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-avatar-9",
+      "value": {
+        "avatar": {}
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-0",
+      "value": {
+        "status": null
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-1",
+      "value": {
+        "status": ""
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-2",
+      "value": {
+        "status": " "
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-3",
+      "value": {
+        "status": "1"
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-4",
+      "value": {
+        "status": 1
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-5",
+      "value": {
+        "status": 1.5
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-6",
+      "value": {
+        "status": false
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-7",
+      "value": {
+        "status": []
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-8",
+      "value": {
+        "status": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-status-9",
+      "value": {
+        "status": {}
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-mixed-errors",
+      "value": {
+        "email": {},
+        "realName": {},
+        "avatar": {},
+        "status": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-constructor",
+      "value": {
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-__proto__",
+      "value": {
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateUserDto",
+      "module": "user/dto/update-user.dto",
+      "type": "body",
+      "name": "UpdateUserDto-prototype",
+      "value": {
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-0",
+      "value": {
+        "email": null
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-1",
+      "value": {
+        "email": ""
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-2",
+      "value": {
+        "email": " "
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-3",
+      "value": {
+        "email": "1"
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-4",
+      "value": {
+        "email": 1
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-5",
+      "value": {
+        "email": 1.5
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-6",
+      "value": {
+        "email": false
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-7",
+      "value": {
+        "email": []
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-8",
+      "value": {
+        "email": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-email-9",
+      "value": {
+        "email": {}
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-0",
+      "value": {
+        "realName": null
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-1",
+      "value": {
+        "realName": ""
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-2",
+      "value": {
+        "realName": " "
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-3",
+      "value": {
+        "realName": "1"
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-4",
+      "value": {
+        "realName": 1
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-5",
+      "value": {
+        "realName": 1.5
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-6",
+      "value": {
+        "realName": false
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-7",
+      "value": {
+        "realName": []
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-8",
+      "value": {
+        "realName": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-realName-9",
+      "value": {
+        "realName": {}
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-0",
+      "value": {
+        "avatar": null
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-1",
+      "value": {
+        "avatar": ""
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-2",
+      "value": {
+        "avatar": " "
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-3",
+      "value": {
+        "avatar": "1"
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-4",
+      "value": {
+        "avatar": 1
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-5",
+      "value": {
+        "avatar": 1.5
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-6",
+      "value": {
+        "avatar": false
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-7",
+      "value": {
+        "avatar": []
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-8",
+      "value": {
+        "avatar": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-avatar-9",
+      "value": {
+        "avatar": {}
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-mixed-errors",
+      "value": {
+        "email": {},
+        "realName": {},
+        "avatar": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-constructor",
+      "value": {
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-__proto__",
+      "value": {
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateProfileDto",
+      "module": "user/dto/profile.dto",
+      "type": "body",
+      "name": "UpdateProfileDto-prototype",
+      "value": {
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-missing",
+      "value": {}
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-0",
+      "value": {
+        "keyword": null
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-1",
+      "value": {
+        "keyword": ""
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-2",
+      "value": {
+        "keyword": " "
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-3",
+      "value": {
+        "keyword": "1"
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-4",
+      "value": {
+        "keyword": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-5",
+      "value": {
+        "keyword": 1.5
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-6",
+      "value": {
+        "keyword": false
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-7",
+      "value": {
+        "keyword": []
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-8",
+      "value": {
+        "keyword": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-keyword-9",
+      "value": {
+        "keyword": {}
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-missing",
+      "value": {}
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-0",
+      "value": {
+        "roleCode": null
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-1",
+      "value": {
+        "roleCode": ""
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-2",
+      "value": {
+        "roleCode": " "
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-3",
+      "value": {
+        "roleCode": "1"
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-4",
+      "value": {
+        "roleCode": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-5",
+      "value": {
+        "roleCode": 1.5
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-6",
+      "value": {
+        "roleCode": false
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-7",
+      "value": {
+        "roleCode": []
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-8",
+      "value": {
+        "roleCode": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-roleCode-9",
+      "value": {
+        "roleCode": {}
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-missing",
+      "value": {}
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-0",
+      "value": {
+        "status": null
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-1",
+      "value": {
+        "status": ""
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-2",
+      "value": {
+        "status": " "
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-3",
+      "value": {
+        "status": "1"
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-4",
+      "value": {
+        "status": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-5",
+      "value": {
+        "status": 1.5
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-6",
+      "value": {
+        "status": false
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-7",
+      "value": {
+        "status": []
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-8",
+      "value": {
+        "status": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-status-9",
+      "value": {
+        "status": {}
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-missing",
+      "value": {}
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-0",
+      "value": {
+        "page": null
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-1",
+      "value": {
+        "page": ""
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-2",
+      "value": {
+        "page": " "
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-3",
+      "value": {
+        "page": "1"
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-4",
+      "value": {
+        "page": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-5",
+      "value": {
+        "page": 1.5
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-6",
+      "value": {
+        "page": false
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-7",
+      "value": {
+        "page": []
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-8",
+      "value": {
+        "page": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-page-9",
+      "value": {
+        "page": {}
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-missing",
+      "value": {}
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-0",
+      "value": {
+        "pageSize": null
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-1",
+      "value": {
+        "pageSize": ""
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-2",
+      "value": {
+        "pageSize": " "
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-3",
+      "value": {
+        "pageSize": "1"
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-4",
+      "value": {
+        "pageSize": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-5",
+      "value": {
+        "pageSize": 1.5
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-6",
+      "value": {
+        "pageSize": false
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-7",
+      "value": {
+        "pageSize": []
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-8",
+      "value": {
+        "pageSize": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-pageSize-9",
+      "value": {
+        "pageSize": {}
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-mixed-errors",
+      "value": {
+        "keyword": {},
+        "roleCode": {},
+        "status": {},
+        "page": {},
+        "pageSize": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-constructor",
+      "value": {
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-__proto__",
+      "value": {
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "QueryUserDto",
+      "module": "user/dto/query-user.dto",
+      "type": "query",
+      "name": "QueryUserDto-prototype",
+      "value": {
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-missing",
+      "value": {}
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-0",
+      "value": {
+        "roleCodes": null
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-1",
+      "value": {
+        "roleCodes": ""
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-2",
+      "value": {
+        "roleCodes": " "
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-3",
+      "value": {
+        "roleCodes": "1"
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-4",
+      "value": {
+        "roleCodes": 1
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-5",
+      "value": {
+        "roleCodes": 1.5
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-6",
+      "value": {
+        "roleCodes": false
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-7",
+      "value": {
+        "roleCodes": []
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-8",
+      "value": {
+        "roleCodes": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-roleCodes-9",
+      "value": {
+        "roleCodes": {}
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-mixed-errors",
+      "value": {
+        "roleCodes": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-constructor",
+      "value": {
+        "roleCodes": [
+          "ROLE_USER"
+        ],
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-__proto__",
+      "value": {
+        "roleCodes": [
+          "ROLE_USER"
+        ],
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "AssignRolesDto-prototype",
+      "value": {
+        "roleCodes": [
+          "ROLE_USER"
+        ],
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-missing",
+      "value": {
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-0",
+      "value": {
+        "oldPassword": null,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-1",
+      "value": {
+        "oldPassword": "",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-2",
+      "value": {
+        "oldPassword": " ",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-3",
+      "value": {
+        "oldPassword": "1",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-4",
+      "value": {
+        "oldPassword": 1,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-5",
+      "value": {
+        "oldPassword": 1.5,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-6",
+      "value": {
+        "oldPassword": false,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-7",
+      "value": {
+        "oldPassword": [],
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-8",
+      "value": {
+        "oldPassword": [
+          "ROLE_USER"
+        ],
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-oldPassword-9",
+      "value": {
+        "oldPassword": {},
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-missing",
+      "value": {
+        "oldPassword": "deliberately-wrong"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-0",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": null
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-1",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": ""
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-2",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": " "
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-3",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": "1"
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-4",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": 1
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-5",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": 1.5
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-6",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": false
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-7",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": []
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-8",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-newPassword-9",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": {}
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-mixed-errors",
+      "value": {
+        "oldPassword": {},
+        "newPassword": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-constructor",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": "new-pass-8",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-__proto__",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": "new-pass-8",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ChangePasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ChangePasswordDto-prototype",
+      "value": {
+        "oldPassword": "deliberately-wrong",
+        "newPassword": "new-pass-8",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-missing",
+      "value": {}
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-0",
+      "value": {
+        "newPassword": null
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-1",
+      "value": {
+        "newPassword": ""
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-2",
+      "value": {
+        "newPassword": " "
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-3",
+      "value": {
+        "newPassword": "1"
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-4",
+      "value": {
+        "newPassword": 1
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-5",
+      "value": {
+        "newPassword": 1.5
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-6",
+      "value": {
+        "newPassword": false
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-7",
+      "value": {
+        "newPassword": []
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-8",
+      "value": {
+        "newPassword": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-newPassword-9",
+      "value": {
+        "newPassword": {}
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-mixed-errors",
+      "value": {
+        "newPassword": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-constructor",
+      "value": {
+        "newPassword": "new-pass-8",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-__proto__",
+      "value": {
+        "newPassword": "new-pass-8",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "ResetPasswordDto-prototype",
+      "value": {
+        "newPassword": "new-pass-8",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-missing",
+      "value": {
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-0",
+      "value": {
+        "roleName": null,
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-1",
+      "value": {
+        "roleName": "",
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-2",
+      "value": {
+        "roleName": " ",
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-3",
+      "value": {
+        "roleName": "1",
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-4",
+      "value": {
+        "roleName": 1,
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-5",
+      "value": {
+        "roleName": 1.5,
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-6",
+      "value": {
+        "roleName": false,
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-7",
+      "value": {
+        "roleName": [],
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-8",
+      "value": {
+        "roleName": [
+          "ROLE_USER"
+        ],
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleName-9",
+      "value": {
+        "roleName": {},
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-missing",
+      "value": {
+        "roleName": "Synthetic DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-0",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": null
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-1",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": ""
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-2",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": " "
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-3",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "1"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-4",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": 1
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-5",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": 1.5
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-6",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": false
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-7",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": []
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-8",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-roleCode-9",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": {}
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-missing",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-0",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": null
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-1",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": ""
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-2",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": " "
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-3",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": "1"
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-4",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": 1
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-5",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": 1.5
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-6",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": false
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-7",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": []
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-8",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-description-9",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "description": {}
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-mixed-errors",
+      "value": {
+        "roleName": {},
+        "roleCode": {},
+        "description": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-constructor",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-__proto__",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "CreateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "CreateRoleDto-prototype",
+      "value": {
+        "roleName": "Synthetic DTO",
+        "roleCode": "ROLE_V8_DTO",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-0",
+      "value": {
+        "roleName": null
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-1",
+      "value": {
+        "roleName": ""
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-2",
+      "value": {
+        "roleName": " "
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-3",
+      "value": {
+        "roleName": "1"
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-4",
+      "value": {
+        "roleName": 1
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-5",
+      "value": {
+        "roleName": 1.5
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-6",
+      "value": {
+        "roleName": false
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-7",
+      "value": {
+        "roleName": []
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-8",
+      "value": {
+        "roleName": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-roleName-9",
+      "value": {
+        "roleName": {}
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-0",
+      "value": {
+        "description": null
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-1",
+      "value": {
+        "description": ""
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-2",
+      "value": {
+        "description": " "
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-3",
+      "value": {
+        "description": "1"
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-4",
+      "value": {
+        "description": 1
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-5",
+      "value": {
+        "description": 1.5
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-6",
+      "value": {
+        "description": false
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-7",
+      "value": {
+        "description": []
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-8",
+      "value": {
+        "description": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-description-9",
+      "value": {
+        "description": {}
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-missing",
+      "value": {}
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-0",
+      "value": {
+        "status": null
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-1",
+      "value": {
+        "status": ""
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-2",
+      "value": {
+        "status": " "
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-3",
+      "value": {
+        "status": "1"
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-4",
+      "value": {
+        "status": 1
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-5",
+      "value": {
+        "status": 1.5
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-6",
+      "value": {
+        "status": false
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-7",
+      "value": {
+        "status": []
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-8",
+      "value": {
+        "status": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-status-9",
+      "value": {
+        "status": {}
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-mixed-errors",
+      "value": {
+        "roleName": {},
+        "description": {},
+        "status": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-constructor",
+      "value": {
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-__proto__",
+      "value": {
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "UpdateRoleDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "UpdateRoleDto-prototype",
+      "value": {
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-missing",
+      "value": {}
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-0",
+      "value": {
+        "email": null
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-1",
+      "value": {
+        "email": ""
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-2",
+      "value": {
+        "email": " "
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-3",
+      "value": {
+        "email": "1"
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-4",
+      "value": {
+        "email": 1
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-5",
+      "value": {
+        "email": 1.5
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-6",
+      "value": {
+        "email": false
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-7",
+      "value": {
+        "email": []
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-8",
+      "value": {
+        "email": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-email-9",
+      "value": {
+        "email": {}
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-mixed-errors",
+      "value": {
+        "email": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-constructor",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-__proto__",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "SendResetCodeDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "SendResetCodeDto-prototype",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-undefined",
+      "undefined": true
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-0",
+      "value": null
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-1",
+      "value": 0
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-2",
+      "value": false
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-3",
+      "value": []
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-4",
+      "value": [
+        "x"
+      ]
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-5",
+      "value": ""
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-6",
+      "value": {}
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-root-7",
+      "value": {
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-missing",
+      "value": {
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-0",
+      "value": {
+        "email": null,
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-1",
+      "value": {
+        "email": "",
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-2",
+      "value": {
+        "email": " ",
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-3",
+      "value": {
+        "email": "1",
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-4",
+      "value": {
+        "email": 1,
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-5",
+      "value": {
+        "email": 1.5,
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-6",
+      "value": {
+        "email": false,
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-7",
+      "value": {
+        "email": [],
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-8",
+      "value": {
+        "email": [
+          "ROLE_USER"
+        ],
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-email-9",
+      "value": {
+        "email": {},
+        "code": "123456",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-missing",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-0",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": null,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-1",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-2",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": " ",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-3",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "1",
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-4",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": 1,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-5",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": 1.5,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-6",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": false,
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-7",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": [],
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-8",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": [
+          "ROLE_USER"
+        ],
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-code-9",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": {},
+        "newPassword": "new-pass-8"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-missing",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-0",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": null
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-1",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": ""
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-2",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": " "
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-3",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": "1"
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-4",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": 1
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-5",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": 1.5
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-6",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": false
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-7",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": []
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-8",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-newPassword-9",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": {}
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-mixed-errors",
+      "value": {
+        "email": {},
+        "code": {},
+        "newPassword": {},
+        "unknown": 1
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-constructor",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": "new-pass-8",
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-__proto__",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": "new-pass-8",
+        "__proto__": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordByEmailDto",
+      "module": "user/dto/extra.dto",
+      "type": "body",
+      "name": "ResetPasswordByEmailDto-prototype",
+      "value": {
+        "email": "missing-v8@example.invalid",
+        "code": "123456",
+        "newPassword": "new-pass-8",
+        "prototype": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "password-unicode-abcde",
+      "value": {
+        "newPassword": "abcde"
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "password-unicode-abcdef",
+      "value": {
+        "newPassword": "abcdef"
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "password-unicode-\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+      "value": {
+        "newPassword": "\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "password-unicode-\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+      "value": {
+        "newPassword": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      }
+    },
+    {
+      "dto": "ResetPasswordDto",
+      "module": "user/dto/password.dto",
+      "type": "body",
+      "name": "password-unicode-e\u0301e\u0301e\u0301",
+      "value": {
+        "newPassword": "e\u0301e\u0301e\u0301"
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "role-array-[]",
+      "value": {
+        "roleCodes": []
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "role-array-['ROLE_USER', 'ROLE_USER']",
+      "value": {
+        "roleCodes": [
+          "ROLE_USER",
+          "ROLE_USER"
+        ]
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "role-array-[None]",
+      "value": {
+        "roleCodes": [
+          null
+        ]
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "role-array-[1]",
+      "value": {
+        "roleCodes": [
+          1
+        ]
+      }
+    },
+    {
+      "dto": "AssignRolesDto",
+      "module": "user/dto/assign-roles.dto",
+      "type": "body",
+      "name": "role-array-[['ROLE_USER']]",
+      "value": {
+        "roleCodes": [
+          [
+            "ROLE_USER"
+          ]
+        ]
+      }
+    }
+  ],
+  "primitives": [
+    {
+      "name": "undefined",
+      "undefined": true
+    },
+    {
+      "name": "primitive-0",
+      "value": null
+    },
+    {
+      "name": "primitive-1",
+      "value": ""
+    },
+    {
+      "name": "primitive-2",
+      "value": " "
+    },
+    {
+      "name": "primitive-3",
+      "value": "a"
+    },
+    {
+      "name": "primitive-4",
+      "value": 0
+    },
+    {
+      "name": "primitive-5",
+      "value": false
+    },
+    {
+      "name": "primitive-6",
+      "value": []
+    },
+    {
+      "name": "primitive-7",
+      "value": [
+        "a"
+      ]
+    },
+    {
+      "name": "primitive-8",
+      "value": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "name": "primitive-9",
+      "value": {}
+    },
+    {
+      "name": "primitive-10",
+      "value": {
+        "toString": null
+      }
+    },
+    {
+      "name": "primitive-11",
+      "value": "\u4e2d"
+    }
+  ]
+}

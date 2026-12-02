@@ -1,108 +1,30 @@
-from typing import cast
+import math
+from collections.abc import Callable
 
-from knowledge_hub.core.clock import Clock
-from knowledge_hub.core.ids import IdGenerator
-from knowledge_hub.core.js_values import js_property, js_string
-from knowledge_hub.core.json_values import UNDEFINED
-from knowledge_hub.core.security import JwtCodec, PasswordCodec, access_expires_seconds
+from knowledge_hub.core.js_values import js_property
+from knowledge_hub.core.security import JwtCodec, access_expires_seconds, js_truthy
 from knowledge_hub.modules.identity.errors import (
-    IdentityConflict,
+    IdentityBadRequest,
     IdentityNotFound,
     IdentityUnauthorized,
 )
 from knowledge_hub.modules.identity.models import (
     AuthUser,
-    IdentityStore,
     LoginResult,
-    NewLinkValues,
-    NewUserValues,
+    MessageResult,
     RegisterCommand,
-    RegisteredUser,
     RegistrationResult,
-    UserRecord,
 )
-
-
-class UserService:
-    def __init__(
-        self, *, store: IdentityStore, passwords: PasswordCodec, ids: IdGenerator, clock: Clock
-    ) -> None:
-        self.store = store
-        self.passwords = passwords
-        self.ids = ids
-        self.clock = clock
-
-    async def find_by_username(self, username: object) -> UserRecord | None:
-        return await self.store.find_user_by_username(username)
-
-    async def find_by_id_or_throw(self, raw_id: object) -> UserRecord:
-        user = await self.store.find_user_by_id(raw_id)
-        if user is None:
-            raise IdentityNotFound("用户不存在")
-        return user
-
-    @staticmethod
-    def to_auth_user(user: UserRecord, roles: list[str]) -> AuthUser:
-        return AuthUser(
-            user_id=user.id,
-            username=user.username,
-            real_name=user.real_name,
-            email=user.email,
-            avatar=user.avatar,
-            roles=roles,
-        )
-
-    async def build_auth_user(self, raw_id: object) -> AuthUser:
-        user = await self.find_by_id_or_throw(raw_id)
-        if user.status != 1:
-            raise IdentityUnauthorized("账户已禁用")
-        roles = await self.store.role_codes(raw_id)
-        return self.to_auth_user(user, roles)
-
-    async def validate_credentials(self, username: object, password: object) -> AuthUser:
-        user = await self.find_by_username(username)
-        if user is None:
-            raise IdentityUnauthorized("用户名或密码错误")
-        if user.status != 1:
-            raise IdentityUnauthorized("账户已禁用")
-        if not await self.passwords.compare(cast(str, password), user.password):
-            raise IdentityUnauthorized("用户名或密码错误")
-        roles = await self.store.role_codes(user.id)
-        return self.to_auth_user(user, roles)
-
-    async def register(self, command: RegisterCommand) -> RegisteredUser:
-        if await self.find_by_username(command.username) is not None:
-            raise IdentityConflict("用户名已存在")
-        user_id = self.ids.next_id()
-        encoded = await self.passwords.hash(cast(str, command.password), 10)
-        await self.store.save_new_user(
-            NewUserValues(
-                id=user_id,
-                username=command.username,
-                password=encoded,
-                email=None if command.email is UNDEFINED else command.email,
-                real_name=None if command.real_name is UNDEFINED else command.real_name,
-                status=1,
-            )
-        )
-        await self.assign_role(user_id, "ROLE_USER")
-        return RegisteredUser(user_id=user_id)
-
-    async def assign_role(self, user_id: object, role_code: object) -> None:
-        role = await self.store.find_role_by_code(role_code)
-        if role is None:
-            raise IdentityNotFound(f"角色 {js_string(role_code)} 不存在")
-        if await self.store.find_user_role(user_id, role.id) is not None:
-            return
-        await self.store.save_new_link(
-            NewLinkValues(id=self.ids.next_id(), user_id=user_id, role_id=role.id)
-        )
-
-    async def touch_last_login(self, raw_id: object) -> None:
-        await self.store.touch_last_login(raw_id, self.clock.now())
-
-    async def get_user_ids_by_role_code(self, code: object) -> list[str]:
-        return await self.store.user_ids_by_role_code(code)
+from knowledge_hub.modules.identity.password_reset import (
+    RESET_CODE_COOLDOWN_SECONDS,
+    RESET_CODE_TTL_SECONDS,
+)
+from knowledge_hub.modules.identity.user_service import UserService as UserService
+from knowledge_hub.modules.identity.verification_ports import (
+    ActivationTokens,
+    IdentityEmail,
+    ResetCodes,
+)
 
 
 class AuthService:
@@ -113,11 +35,21 @@ class AuthService:
         tokens: JwtCodec,
         access_expires: object,
         refresh_expires: object,
+        email: IdentityEmail,
+        activation: ActivationTokens,
+        reset_codes: ResetCodes,
+        require_email_verification: bool,
+        random: Callable[[], float],
     ) -> None:
         self.users = users
         self.tokens = tokens
         self.access_expires = access_expires
         self.refresh_expires = refresh_expires
+        self.email = email
+        self.activation = activation
+        self.reset_codes = reset_codes
+        self.require_email_verification = require_email_verification
+        self.random = random
 
     async def login(self, username: object, password: object) -> LoginResult:
         user = await self.users.validate_credentials(username, password)
@@ -125,8 +57,53 @@ class AuthService:
         return self._build_login_result(user)
 
     async def register(self, command: RegisterCommand) -> RegistrationResult:
-        result = await self.users.register(command)
+        result = await self.users.register(
+            command, require_email_verification=self.require_email_verification
+        )
+        if js_truthy(result.email_verification_required) and js_truthy(command.email):
+            token = await self.activation.create_token(result.user_id)
+            try:
+                await self.email.send_activation_email(command.email, command.username, token)
+            except Exception:
+                await self.activation.delete_by_token(token)
+                raise IdentityBadRequest("激活邮件发送失败，请稍后再试") from None
+            return RegistrationResult(
+                user_id=result.user_id,
+                message="注册成功，请查收邮件激活账户",
+                email_verification_required=True,
+            )
         return RegistrationResult(user_id=result.user_id, message="注册成功，请登录")
+
+    async def verify_email(self, token: object) -> MessageResult:
+        user_id = await self.activation.consume_token(token)
+        if not js_truthy(user_id):
+            raise IdentityBadRequest("激活链接无效或已过期")
+        return MessageResult(message=await self.users.activate_email(user_id))
+
+    async def send_reset_code(self, email: object) -> MessageResult:
+        user = await self.users.find_by_email(email)
+        if user is None:
+            raise IdentityNotFound("该邮箱未注册")
+        ttl = await self.reset_codes.get_ttl(email)
+        if ttl > RESET_CODE_TTL_SECONDS - RESET_CODE_COOLDOWN_SECONDS:
+            raise IdentityBadRequest("验证码已发送，请稍后再试")
+        code = str(math.floor(100000 + self.random() * 900000))
+        await self.reset_codes.set(email, code)
+        try:
+            await self.email.send_reset_code_email(email, user.username, code)
+        except Exception:
+            await self.reset_codes.delete(email)
+            raise IdentityBadRequest("邮件发送失败，请稍后再试") from None
+        return MessageResult(message="验证码已发送")
+
+    async def reset_password_by_email(
+        self, email: object, code: object, new_password: object
+    ) -> MessageResult:
+        if not await self.reset_codes.verify(email, code):
+            raise IdentityBadRequest("验证码错误或已过期")
+        await self.users.reset_password_by_email(email, new_password)
+        await self.reset_codes.delete(email)
+        return MessageResult(message="密码重置成功，请登录")
 
     async def refresh(self, refresh_token: object) -> LoginResult:
         try:

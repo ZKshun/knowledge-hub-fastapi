@@ -293,5 +293,45 @@
     "source": ".local/legacy-v7/node_modules/.pnpm/ecdsa-sig-formatter@1.0.11/node_modules/ecdsa-sig-formatter/LICENSE",
     "sha256": "50a6b24f8defc31a078aa9799a91d776f83948071574854f12473362aee74d0d",
     "extraction": "full original license file"
+  },
+  "redis-python-6.4.0-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/redis-6.4.0.dist-info/licenses/LICENSE",
+    "sha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8",
+    "extraction": "full original license file"
+  },
+  "aiosmtplib-python-5.1.3-LICENSE.txt.txt": {
+    "source": ".venv/Lib/site-packages/aiosmtplib-5.1.3.dist-info/licenses/LICENSE.txt",
+    "sha256": "4096585cf0343b0713e8e7d6df73e90bb97797428b160f305e4c326f93c9b802",
+    "extraction": "full original license file"
+  },
+  "ioredis-5.11.1.txt": {
+    "source": ".local/legacy-v8/node_modules/.pnpm/ioredis@5.11.1/node_modules/ioredis/LICENSE",
+    "sha256": "7c1ed12e0891c08e5ed645b684235f13cdcefcce83000da91568375231e58469",
+    "extraction": "full original license file"
+  },
+  "nestjs-mailer-2.3.7.txt": {
+    "source": ".local/legacy-v8/node_modules/.pnpm/@nestjs-modules+mailer@2.3._0c3033e4258d72139a917a59ca5c1382/node_modules/@nestjs-modules/mailer/LICENSE",
+    "sha256": "60041c40478ab001fd1dace0ef3f6a04e2249edea0b8e1bee220a7d15ec11c1c",
+    "extraction": "full original license file"
+  },
+  "nodemailer-9.0.5.txt": {
+    "source": ".local/legacy-v8/node_modules/.pnpm/nodemailer@9.0.5/node_modules/nodemailer/LICENSE",
+    "sha256": "4f814dcacd2da618d62829ea1f6238701cf421f18a6b36c91c5d8212245e2c78",
+    "extraction": "full original license file"
+  },
+  "nestjs-common-11.1.28.txt": {
+    "source": ".local/legacy-v8/node_modules/@nestjs/common/LICENSE",
+    "sha256": "56967de93525b12a30717e4446ccef3bbe32fafdbe2350f143c1cc6971b19ed3",
+    "extraction": "full original license file"
+  },
+  "class-transformer-0.5.1.txt": {
+    "source": ".local/legacy-v8/node_modules/class-transformer/LICENSE",
+    "sha256": "40fb2182a242493ce32f6211c3400f2dcf6787c9c68cd261bfb61461d69780ef",
+    "extraction": "full original license file"
+  },
+  "class-validator-0.15.1.txt": {
+    "source": ".local/legacy-v8/node_modules/class-validator/LICENSE",
+    "sha256": "ef7c4bc854ad6f0ee0ea4bdae8dee790ed65edd22713d2806d423b8e0727328a",
+    "extraction": "full original license file"
   }
 }

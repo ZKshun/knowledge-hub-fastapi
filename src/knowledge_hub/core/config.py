@@ -1,6 +1,7 @@
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.core.numbers import javascript_number
 
 
@@ -37,6 +38,50 @@ class Settings(BaseSettings):
     )
     jwt_access_expires: object = Field(default="2h", validation_alias="JWT_ACCESS_EXPIRES")
     jwt_refresh_expires: object = Field(default="7d", validation_alias="JWT_REFRESH_EXPIRES")
+
+    require_email_verification: object = Field(
+        default="false", validation_alias="REQUIRE_EMAIL_VERIFICATION"
+    )
+    app_public_url: object = Field(
+        default="http://localhost:3000", validation_alias="APP_PUBLIC_URL"
+    )
+    mail_host: object = Field(
+        default_factory=lambda: UNDEFINED,
+        validation_alias="MAIL_HOST",
+        exclude_if=lambda value: value is UNDEFINED,
+    )
+    mail_port: object = Field(
+        default_factory=lambda: UNDEFINED,
+        validation_alias="MAIL_PORT",
+        exclude_if=lambda value: value is UNDEFINED,
+    )
+    mail_secure: object = Field(
+        default_factory=lambda: UNDEFINED,
+        validation_alias="MAIL_SECURE",
+        exclude_if=lambda value: value is UNDEFINED,
+    )
+    mail_user: object = Field(
+        default_factory=lambda: UNDEFINED,
+        validation_alias="MAIL_USER",
+        exclude_if=lambda value: value is UNDEFINED,
+    )
+    mail_pass: object = Field(
+        default_factory=lambda: UNDEFINED, validation_alias="MAIL_PASS", repr=False, exclude=True
+    )
+    mail_from: object = Field(
+        default_factory=lambda: UNDEFINED,
+        validation_alias="MAIL_FROM",
+        exclude_if=lambda value: value is UNDEFINED,
+    )
+    redis_host: object = Field(default="localhost", validation_alias="REDIS_HOST")
+    redis_port: object = Field(default=6379, validation_alias="REDIS_PORT")
+    redis_password: object = Field(
+        default_factory=lambda: UNDEFINED,
+        validation_alias="REDIS_PASSWORD",
+        repr=False,
+        exclude=True,
+    )
+    redis_db: object = Field(default=0, validation_alias="REDIS_DB")
 
     document_require_approval: bool = Field(
         default=True, validation_alias="DOCUMENT_REQUIRE_APPROVAL"

@@ -1,0 +1,32 @@
+{
+  "typeorm": {
+    "version": "0.3.27",
+    "entry": "node_modules/.pnpm/typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2/node_modules/typeorm/index.js",
+    "entrySha256": "1a7373bbb66d3d2f454ff0acd50f5d810198a88d1cc1679d726cf51f00e41d1c",
+    "packageSha256": "578c8b3ee0fff6f76e3f33b0414f1f5dbf56edb6e7bdc51aedba2265c83d4308"
+  },
+  "pg": {
+    "version": "8.22.0",
+    "entry": "node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/index.js",
+    "entrySha256": "3fad6e6d3d976edbabe0cbc9e1d39f4340bcb719bbbb186a0d3a24f3dbd4a94c",
+    "packageSha256": "bab5faf4410151a463078fffa326d10979150bfc330f0a29bd08948378ed3421"
+  },
+  "bcryptjs": {
+    "version": "3.0.3",
+    "entry": "node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/umd/index.js",
+    "entrySha256": "ed01b52b436504d8bb7086d93fee4bd8edbb22d8ed88e1b456e0c604f30e79c4",
+    "packageSha256": "ddeec15021f8f246928cc914f665266e60d0f1eaec05a1c333ece29e2bc30195"
+  },
+  "@nestjs/jwt": {
+    "version": "11.0.2",
+    "entry": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/index.js",
+    "entrySha256": "f654b5aa2ae694e9cb10a3eef9b249331bc95e63bf9590cbb62a9f8e40c585c9",
+    "packageSha256": "657d6440ed6ed5d3540d04f88c74c5939d3151391d023e812e9b85ec90b7fa8b"
+  },
+  "@nestjs/config": {
+    "version": "4.0.4",
+    "entry": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/index.js",
+    "entrySha256": "f654b5aa2ae694e9cb10a3eef9b249331bc95e63bf9590cbb62a9f8e40c585c9",
+    "packageSha256": "494b1ec68391feba844d9e40db8889125cfbf09a43090b217b1e4e750810c97e"
+  }
+}

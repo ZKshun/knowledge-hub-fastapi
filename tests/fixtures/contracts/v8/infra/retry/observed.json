@@ -1,0 +1,460 @@
+{
+  "boundary": "Original RedisService/ioredis against controlled loopback RESP endpoint. Startup/queue/retry/QUIT observed; bounded five-second diagnostic deadline is not an application timeout.",
+  "observations": [
+    {
+      "name": "healthy",
+      "port": 49939,
+      "result": {
+        "ok": true,
+        "value": "synthetic"
+      },
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "ready",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "end",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "connections": 1,
+      "elapsedMs": 31.047500000000014,
+      "statusBeforeSafetyDisconnect": "ready"
+    },
+    {
+      "name": "always-disconnect",
+      "port": 49941,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "MaxRetriesPerRequestError",
+          "message": "Reached the max retries per request limit (which is 3). Refer to \"maxRetriesPerRequest\" option for details.",
+          "properties": {},
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [],
+      "events": [
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "error",
+          "value": {
+            "name": "Error",
+            "message": "write ECONNABORTED"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "reconnecting",
+          "value": 50
+        },
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "error",
+          "value": {
+            "name": "Error",
+            "message": "write ECONNABORTED"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "reconnecting",
+          "value": 100
+        },
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "error",
+          "value": {
+            "name": "Error",
+            "message": "write ECONNABORTED"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "reconnecting",
+          "value": 150
+        },
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "error",
+          "value": {
+            "name": "Error",
+            "message": "write ECONNABORTED"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "reconnecting",
+          "value": 200
+        },
+        {
+          "event": "error",
+          "value": {
+            "name": "MaxRetriesPerRequestError",
+            "message": "Reached the max retries per request limit (which is 3). Refer to \"maxRetriesPerRequest\" option for details."
+          }
+        }
+      ],
+      "connections": 4,
+      "elapsedMs": 328.0372,
+      "statusBeforeSafetyDisconnect": "reconnecting"
+    },
+    {
+      "name": "drop-first-get",
+      "port": 49946,
+      "result": {
+        "ok": true,
+        "value": "synthetic"
+      },
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 2,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "ready",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "reconnecting",
+          "value": 50
+        },
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "ready",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "close",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "end",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "connections": 2,
+      "elapsedMs": 59.26189999999997,
+      "statusBeforeSafetyDisconnect": "ready"
+    },
+    {
+      "name": "server-error",
+      "port": 49949,
+      "result": {
+        "ok": false,
+        "error": {
+          "name": "ReplyError",
+          "message": "ERR synthetic get rejected",
+          "properties": {
+            "command": {
+              "name": "get",
+              "args": [
+                "synthetic-key"
+              ]
+            }
+          },
+          "status": {
+            "$js": "undefined"
+          }
+        }
+      },
+      "close": {
+        "ok": true,
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "trace": [
+        {
+          "connection": 1,
+          "args": [
+            "select",
+            "5"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-NAME",
+            "ioredis"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "client",
+            "SETINFO",
+            "LIB-VER",
+            "5.11.1"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "info"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "get",
+            "synthetic-key"
+          ]
+        },
+        {
+          "connection": 1,
+          "args": [
+            "quit"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "event": "connect",
+          "value": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "event": "ready",
+          "value": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "connections": 1,
+      "elapsedMs": 3.384800000000041,
+      "statusBeforeSafetyDisconnect": "ready"
+    }
+  ]
+}

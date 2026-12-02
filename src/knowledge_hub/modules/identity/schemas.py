@@ -3,46 +3,56 @@
 import json
 import math
 from dataclasses import asdict
-from typing import cast
+from typing import ClassVar, cast
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_serializer, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializationInfo,
+    StrictStr,
+    field_serializer,
+    model_serializer,
+    model_validator,
+)
 from pydantic.alias_generators import to_camel
 
-from knowledge_hub.core.json_values import number_text
-from knowledge_hub.modules.documents.schemas import LegacyValidationError, WireModel, object_fields
+from knowledge_hub.core.json_values import UNDEFINED, number_text
+from knowledge_hub.modules.documents.schemas import WireModel
 from knowledge_hub.modules.identity.models import (
     AuthUser,
     LoginResult,
+    MessageResult,
     RegisterCommand,
     RegistrationResult,
 )
-from knowledge_hub.modules.identity.validation import email_address, minimum_length
-
-_FIELDS = {
-    "LoginDto": ("username", "password"),
-    "RegisterDto": ("username", "password", "email", "realName"),
-    "RefreshTokenDto": ("refreshToken",),
-}
+from knowledge_hub.modules.identity.validation import identity_dto_fields
 
 
 def validate_auth_body(dto: str, value: object) -> dict[str, object]:
-    data = object_fields(value)
-    fields = _FIELDS[dto]
-    messages = [f"property {key} should not exist" for key in data if key not in fields]
-    for field in fields:
-        item = data.get(field)
-        if field in ("email", "realName") and item is None:
-            continue
-        if dto == "RegisterDto" and field == "password" and not minimum_length(item, 6):
-            messages.append("password must be longer than or equal to 6 characters")
-        if field == "email":
-            if not email_address(item):
-                messages.append("email must be an email")
-        elif not isinstance(item, str):
-            messages.append(f"{field} must be a string")
-    if messages:
-        raise LegacyValidationError(messages)
-    return data
+    return identity_dto_fields(dto, value)
+
+
+class IdentityRequest(BaseModel):
+    model_config = ConfigDict(alias_generator=to_camel, extra="forbid")
+    dto_name: ClassVar[str]
+
+    @model_validator(mode="before")
+    @classmethod
+    def validate_input(cls, value: object) -> dict[str, object]:
+        return identity_dto_fields(cls.dto_name, value)
+
+
+class SendResetCodeRequest(IdentityRequest):
+    dto_name = "SendResetCodeDto"
+    email: StrictStr
+
+
+class ResetPasswordByEmailRequest(IdentityRequest):
+    dto_name = "ResetPasswordByEmailDto"
+    email: StrictStr
+    code: StrictStr
+    new_password: StrictStr
 
 
 class LoginRequest(BaseModel):
@@ -105,15 +115,40 @@ class LoginResponse(WireModel):
 class RegistrationResponse(WireModel):
     user_id: str
     message: str
+    email_verification_required: object = Field(default_factory=lambda: UNDEFINED)
+
+    @model_serializer(mode="plain")
+    def serialize_result(self, info: SerializationInfo) -> dict[str, object]:
+        result: dict[str, object] = {
+            "userId" if info.by_alias else "user_id": self.user_id,
+            "message": self.message,
+        }
+        if self.email_verification_required is not UNDEFINED:
+            key = "emailVerificationRequired" if info.by_alias else "email_verification_required"
+            result[key] = self.email_verification_required
+        return result
+
+
+class MessageResponse(WireModel):
+    message: str
+
+
+def command_fields(request: BaseModel) -> dict[str, object]:
+    return {field: getattr(request, field) for field in request.model_fields_set}
+
+
+def request_body[T: BaseModel](value: T | None, model: type[T]) -> T:
+    return model.model_validate({}) if value is None else value
+
+
+def wire_number(value: object) -> object:
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        return json.loads(number_text(value)) if math.isfinite(value) else None
+    return value
 
 
 def register_command(request: RegisterRequest) -> RegisterCommand:
-    return RegisterCommand(
-        username=request.username,
-        password=request.password,
-        email=request.email,
-        real_name=request.real_name,
-    )
+    return RegisterCommand(**command_fields(request))
 
 
 def auth_user_response(user: AuthUser) -> AuthUserResponse:
@@ -125,4 +160,13 @@ def login_response(result: LoginResult) -> LoginResponse:
 
 
 def registration_response(result: RegistrationResult) -> RegistrationResponse:
-    return RegistrationResponse.model_validate(asdict(result))
+    # dataclasses.asdict would deepcopy the shared UNDEFINED sentinel.
+    return RegistrationResponse(
+        user_id=result.user_id,
+        message=result.message,
+        email_verification_required=result.email_verification_required,
+    )
+
+
+def message_response(result: MessageResult) -> MessageResponse:
+    return MessageResponse(message=result.message)

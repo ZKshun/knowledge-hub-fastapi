@@ -1,5 +1,56 @@
 # 当前重构状态
 
+## 2026-12-02 v8完整实现验收（当前）
+
+**v7 merged；v8实现完整验收通过，最终资料CI/PR16集成待完成，尚未merge。** 隔离worktree `../knowledge-hub-fastapi-port`，v8，核验HEAD/origin `339b226a94e75f83a50be51b2cee8d24ba1e9952`；初始实现fffce7a、先行映射2a982086，起点accepted main bad3e047。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16) Closes #15。
+
+- **移植不是重写，不顺便优化；先映射再代码；不确定查固定源。** 用户授权持续v1–v21/MIT/逐版Issue/PR验收合并推送，仅D039源缺陷修复例外；不得新增业务outbox/补偿/撤销/重试。原main用户四文件和study不提交。
+- 固定Nest v8 7c36ac86。范围41操作、用户/角色管理、统计、激活/重置/logout、Redis/SMTP、0004单列迁移；原352身份/498HTTP/632DTO+13primitive/295infra/192配置及默认/免审全链已采证，领域/真实链/文档独审C0/I0/M0。[规格](../versions/v8/spec.md)、[验收](../versions/v8/acceptance.md)、[讲义](../versions/v8/implementation-flow-report.md)、[CLI](../versions/v8/cli-verification.md)、[计划](../superpowers/plans/2026-12-02-v8.md)。
+- **完整实现CI通过**：[46834311057](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)/job143298835081，对应339b226、merge preview7336308b：**5279passed/0skipped/94.32%/866.25秒**，与本地收集5279一致。17步骤全部success，Ruff637/mypy253/uv95/真实八开关/正常关闭成功。证据`.local/v8-implementation-ci-summary.json`及完整log。
+- 首CI46833034048仅采证脚本I001失败，缓存ruff曾误报；无缓存复现后仅排序，旧136HTTP/135manifest entries及recipe快照保留，再实际重采632+13，新旧inputs/observed原bytes相同。647限定与root647独立通过。后续原采证门禁使用无缓存Ruff；不只更新hash。
+- Windows004与Linux平台包实际内容门禁成功：163生产PY/67许可、Windows235RECORD、Linux236含唯一预期zlib.so；sdist2354files/133docs/1557fixtures。旧1306fixture/59许可/92外部锁条目不变，只新增redis6.4.0和aiosmtplib5.1.3。001诊断/002中断/003历史包均保留。
+- 正式CLI003 PASS，40HTTP（34raw+6parsed）/20doc/18msg/7管理命令/2SMTP/3embedding3chat/41OpenAPI；187文件startup-ready-ending/current同digest dc919fee…b3375a，正常CTRL_BREAK/server3/harness0。001dotenv/GBK及002ES超时失败保留；后续对象复读连接拒绝不冒称通过。生产和实际比较器未随文案/SDK修复改变，无须重复CLI。
+- Docker引擎曾停止，已启动原安装程序并仅恢复九个任务容器全部healthy；原数据卷与其他项目不动。PG55432/Mongo57017/RustFS59000/Rabbit55672/ES59200–1/Neo4j57687–8/Redis56379保留。模型/SMTP只用回环合成，不使用付费模型或真实邮件。
+- 新v8用户备份`.local/v8-user-before-sync-files`及patch SHA6ee3528c8109cef5d1756ca5fab36f473186bb118609e7fe5eae8effc80fac73；四文件20+/1−、两Python AST/study两hash不变，恢复器内存预检通过。尚未stash或同步原main；merge后必须重新核当前bytes再保护/FF/恢复，保留所有stash备份。
+- v9固定源64dedb2f、27变化路径，服务/HTTP/DDL四份只读预览在.local；只预读，不曾创建v9正式分支/代码。必须v8合并并同步main后才派生v9。
+- **下一步**：仅提交最终验收Markdown并等待精确head完整CI；成功后PR16 ready/merge、核Issue closed与远端main/v8同树、保护用户改动FFmain；从更新accepted main继续v9。无待用户问题，不在小阶段询问继续。
+
+## 2026-12-02 v8 implementing与首轮CI（历史）
+
+**v7 merged；v8候选0.8.0实现/限定独审/正式CLI通过，Windows包003通过，首轮Linux CI采证脚本静态问题已修并重采，修复head完整CI运行中，未整版验收或合并。** 活动worktree `../knowledge-hub-fastapi-port`，branch v8，HEAD/origin `339b226a94e75f83a50be51b2cee8d24ba1e9952`修复已推送，初始实现fffce7a；先行映射2a982086。起点main `bad3e047`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[草稿PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16) Closes #15。
+
+- **移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。** 已授权持续v1–v21/MIT/逐版Issue/PR验收合并推送，仅D039源缺陷修复例外。原main四用户文件/study、所有stash和备份保留，无用户待决策。
+- 固定原v8 7c36ac86，85source/232compiled原锁构建后正式原R：身份352+6seed、498HTTP/632DTO+13primitive、C295观测、配置192；原完整两模式各14auth/2SMTP，默认20doc18msg、免审16doc35msg，chat3/6。所有recipe经全静态/始末hash才R，失败/诊断输出保留，旧1306fixture与main精确bytes不变。
+- A身份独立537pass/0skip/202.48秒C0/I0/M0；B HTTP联合作者921pass/96.81%，root独立921pass/210.46秒C0/I0/M0，另55旧HTTP通过；root配置/Auth/接线/迁移C独立263pass/12.98秒C0/I0/M0。C先235独审发现Unicode邮件与INFO NOPERM两I，原3新R→实际3RED窄修后A独立239pass/2.90秒，两I关闭。
+- root真实pipeline首3pass/28.28秒；独立001遇Rabbit setup timeout、002遇PG/host时钟窗口偏差，保留失败且不扩大超时/日期容忍。v8-only按源PG默认日期实测PG前后窗口，2RED后A独立3整链+2clock **5pass/38.64秒**，I1关闭；生产/历史helper未改。
+- 完整unit001为3628pass/4fail/75.20秒，Settings新增UNDEFINED无法JSON导出；映射→2新RED→只省略缺失/隐藏rawsecret导出，原192配置不变，C独立339pass/12.38秒。完整unit002 **3634pass/0skip/146.47秒**。历史015缓存静态曾通过，首CI暴露I001后已修；最新无缓存 **Ruff637/check、mypy253通过**；uv95只新增redis6.4.0/aiosmtplib5.1.3，旧92外部package完整条目不变，67许可原bytes核验。
+- 正式CLI003 **PASS**：`.local/v8-cli-20261202_071416_2b7eab`，40HTTP/20doc/18msg/7管理命令/2SMTP/3embedding3chat/41OpenAPI；187实际生产/比较器/输入三时刻digest `dc919feeff26400e0ed927cac951c30549165048e2dc620c00be612883b3375a`。正常CTRL_BREAK关闭server3、harness0。CLI001 dotenv MAIL_FROM引号+GBK日志harness问题、002 ES读等待30秒均失败保留；003无业务/timeout改动重跑通过。
+- 原资源43118/43119/43121HTTP，43122/43123全链，SMTP58108；Redis56379专属DB1/2/4/5/6/13/14，Python测试8/9/10–12/15。CLI自有HTTP/模型/SMTP进程已停，DB/vhost/bucket保留；共享PG55432/Mongo57017/RustFS59000/Rabbit55672/ES59200–1/Neo4j57687–8/模型58103–4保留。模型/SMTP均回环合成，无外部邮件或付费模型。
+- [验收记录](../versions/v8/acceptance.md)、[CLI](../versions/v8/cli-verification.md)、[教学讲义](../versions/v8/implementation-flow-report.md)保存逐需求/失败/实际结果。Windows包001仅诊断、002中断、003与004实际构建/审计通过；339b226完整Linux suite运行中，覆盖率和最终资料CI仍待结果，不能将限定次数相加当完整suite。
+- **下一步**：等待339b226完整Linux CI；成功后记录实际数量/覆盖并提交最终验收资料、等待最终head CI→PR16merge/保护用户改动FFmain→从更新main继续v9。CLI/Windows004/发布独审均已完成。
+
+- 续核：CLI产物独审C0/I0/M1（四处旧文案已修且窄复核关闭）；发布审查C0/I0/M0、386候选/287原始stage字节一致。Windows003构建exit0、163生产PY/67许可/235RECORD/2349sdist/133docs/1553fixture审计通过，绑定fffce7a。002中断日志及审计缓存集合初次失败保留。
+- 实现CI46833034048/job143294595909在采证脚本http_sdk_capture.py唯一I001停止，未运行suite。已复现缓存ruff0而--no-cache1；已排序、保留136旧HTTP文件及配方快照、真实重采632DTO+13primitive，与旧inputs/observed精确bytes相同；647限定通过及root独立647/1.34秒通过，生产无改动。完整无缓存静态及新head CI必须通过。
+- 新v8用户保护备份已建立，patch SHA `6ee3528c8109cef5d1756ca5fab36f473186bb118609e7fe5eae8effc80fac73`，四文件仍20+/1−/Python AST不变、study原hash相同；恢复器内存预检通过。尚未stash或写原main。
+
+- SDK修复后无缓存全静态Ruff637/mypy253/Node/锁95通过。CI已在uv build后增加已要求的纯标准库包RECORD/完整源与许可/平台/排除规则验证；Windows004实际同门禁exit0；新head Linux静态/锁/构建/包检查通过，完整suite运行中。当前未整版验收。
+
+- 当前CI [46834311057](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)/job143298835081对应339b226，全部服务启动成功、完整suite运行中。Windows004 2355输入不变、2354sdist/1557fixture，wheel同003，sdist SHAb15ad75f…b2e7c，独审C0/I0/M0。Docker引擎曾停，已仅恢复原九个任务容器且healthy，数据卷保留。v9只读27路径及服务/HTTP/DDL预览在.local，尚未创建分支或正式实现。
+
+## 2026-12-02 v8 正式映射（当前，优先于下方历史）
+
+**v7已验收合并；v8 mapping，未原导出/安装/运行或写业务代码。** 活动隔离工作树`../knowledge-hub-fastapi-port`，实际分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，31变化路径。[规格](../versions/v8/spec.md)、[总映射](../versions/v8/source-mapping.md)、[接口](../versions/v8/interface-mapping.md)、[契约](../contracts/v8.md)、[计划](../superpowers/plans/2026-12-02-v8.md)为入口。
+
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。** 压缩和交接必须保留。已授权持续v1–v21、MIT公开仓库、每版Issue/PR/验收合并推送；仅D039批准PDF共享图片挂起修复。除原v1 CRUD恢复外不加身份/Redis/邮件补偿、outbox、原子消费、token撤销或业务重试。
+- v7 [PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)已merge、Issue13closed；保留v7 `2b4cff97452492ff2cc03143c3d6877e01dc6b39` 与main同树 `e01bbeaef447f496888dad076d57d510375239f0`。最终 [CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)/job143244311556：**3726pass/0skip/94.17%/352.02秒**，全部静态/锁/平台包/隔离服务成功；实现CI46816535735为3726pass/94.14%/378.22秒。最终资料只12Markdown差异，独审C0/I0/M0。
+- Windows完整001仍按事实保留3714pass/12fail/93.64%/2239.01秒；11旧测试漏认证已窄修并独审，D039曾ObjectStorageError，具体存储根因未确诊，未改生产/PDF/超时；原单项与后续两次完整Linux皆通过。CLI/包/许可结果见[v7验收](../versions/v7/acceptance.md)，不把失败改写为通过。
+- 原Python main已FF后恢复四份用户改动，仍未暂存20+/1−，两Python AST等于已验收main；study两原hash不变。新stash`ea0365eb5076d479d8f3a624130832aca10e3357`、`.local/v7-user-before-sync-files/`、patch SHA`25426d41a3fa9d560627b79e06c0b8dba1516330774a8316925b1b7c3c368ba9`及所有旧备份保留。恢复脚本先dry-run通过，sandbox写原文件拒绝且写入0；正式宿主权限应用后完整验证成功，`.local/v7-user-restore-audit.json`。未改用户文字或提交study。
+- v8范围：新11users+5roles+4auth操作，候选业务总41；email_verified SMALLINT默认1、Redis双键/TTL、回环SMTP、原logout仅消息。源现无邮箱unique/角色替换事务/激活原子消费；保持待激活login先status再verified、PG邮箱精确匹配与Redis lowercase差异。原新增列只在CREATE，Python沿显式0004升级，保留0003和旧数据。
+- 正式映射唯一writer：A identity-storage/interface；B http/contract；C infrastructure/auth-flow；root spec/source/migration/plan/状态。之后生产分界按总表：A身份模型/store/UserService/RoleService；B HTTP/DTO/guards；C Redis/SMTP/activation/reset/email；root AuthService/config/迁移/装配/整体。仅最小迁出UserService且同对象重导出，统计唯一同store的两个文档只读查询，不另造模块。
+- 所有v8 R未执行；只读本地四预盘点草案已转正式资料中。必须完整映射独审、Git仅Markdown和源/链接核验、提交push并建Closes #15 PR后，才导出/安装/采证/写代码。旧v7服务/专属库/卷保留，无v8服务已启动；SMTP未来硬限回环合成sink，模型不付费。
+- 三路正式映射独审已收口C0/I0/M0。仅文案/呈现问题：C表格管道转义、授权沿既有授权而非再询问、B误写验证码trim已按源严格相等且不trim修正；均窄修关闭。根17Markdown/286本地链接/31固定源blob及无v8导出、Git docs-only门禁通过。
+- **下一步：先提交push映射并建Closes #15 PR；之后固定v8原锁导出构建，原R→RED→最小移植、完整门禁、逐版继续。** 无待用户问题，不在小阶段询问继续。
+
 ## 2026-12-02 v7 原实现与完整链路验证（当前，优先于下方历史）
 
 **v6 merged；v7实现已accepted，最终资料CI与PR14集成待完成。** 活动隔离工作树`../knowledge-hub-fastapi-port`，v7严格从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46`派生；HEAD/origin/v7为实现`5a9c147653c401b81dee3f3eccdbf76740a79e2f`；先行映射48c65e96早于代码。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[草稿PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)，Closes #13。以Git核对，不能把映射CI当实现验收。

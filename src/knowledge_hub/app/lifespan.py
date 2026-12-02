@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from pymongo.asynchronous.collection import AsyncCollection
 from sqlalchemy import text
 
-from knowledge_hub.app.identity import build_identity_services
+from knowledge_hub.app.identity import build_identity_services, verification_resources
 from knowledge_hub.app.pipeline import PipelineRuntime, UnconfiguredDocumentReader
 from knowledge_hub.app.reviews import build_review_service
 from knowledge_hub.core.clock import SystemClock
@@ -15,9 +15,11 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.core.ids import SnowflakeIdGenerator
 from knowledge_hub.core.logging import configure_logging
 from knowledge_hub.core.security import validate_strategy_secret
+from knowledge_hub.integrations.mail.models import Mailer
 from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.integrations.object_storage.client import RustfsStorage
 from knowledge_hub.integrations.postgres.database import PostgresDatabase
+from knowledge_hub.integrations.redis.models import RedisStore
 from knowledge_hub.modules.documents.models import DocumentPipelinePublisher, DocumentStore
 from knowledge_hub.modules.documents.pipeline_reader import PostgresMongoDocumentReader
 from knowledge_hub.modules.documents.router import DocumentServices
@@ -42,13 +44,19 @@ async def application_lifespan(
     document_reader: DocumentReader | None = None,
     review_store: ReviewStore | None = None,
     identity_store: IdentityStore | None = None,
+    redis_store: RedisStore | None = None,
+    mailer: Mailer | None = None,
 ) -> AsyncIterator[None]:
     config = settings if settings is not None else Settings()
     validate_strategy_secret(config.jwt_secret.get_secret_value())
     configure_logging()
     clock = SystemClock()
     pipeline = PipelineRuntime(config, clock)
-    async with AsyncExitStack() as resources, AsyncExitStack() as pipeline_resources:
+    async with (
+        AsyncExitStack() as resources,
+        AsyncExitStack() as pipeline_resources,
+        verification_resources(config, redis_store, mailer) as (email, activation, reset_codes),
+    ):
         pipeline_resources.push_async_callback(pipeline.close)
         if document_store is None:
             postgres = PostgresDatabase(config)
@@ -81,7 +89,14 @@ async def application_lifespan(
             documents=document_store, store=review_store, publisher=publisher, ids=ids, clock=clock
         )
         identity_services = build_identity_services(
-            documents=document_store, store=identity_store, config=config, ids=ids, clock=clock
+            documents=document_store,
+            store=identity_store,
+            config=config,
+            ids=ids,
+            clock=clock,
+            email=email,
+            activation=activation,
+            reset_codes=reset_codes,
         )
         document_services = DocumentServices(
             store=document_store,

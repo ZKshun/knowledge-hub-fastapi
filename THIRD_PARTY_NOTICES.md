@@ -126,3 +126,16 @@ it does not replace the cryptographic verifier.
 Python dependency distributions retain their own notices and bundled native
 component terms. No Node runtime, private test signing key, or original dependency
 folder is distributed in the application package.
+
+## v8 Redis and mail adapters
+
+| Package | Use | Original terms |
+| --- | --- | --- |
+| ioredis5.11.1 | Original command conversion, connection/retry and QUIT behavior used by the narrow Redis adapter | [MIT](licenses/third-party/ioredis-5.11.1.txt) |
+| Nest mailer2.3.7 / nodemailer9.0.5 | Original mail configuration, SMTP envelope/DATA and errors | [Mailer MIT](licenses/third-party/nestjs-mailer-2.3.7.txt), [Nodemailer MIT](licenses/third-party/nodemailer-9.0.5.txt) |
+| redis6.4.0 | Independently installed Python RESP/client protocol implementation | [MIT](licenses/third-party/redis-python-6.4.0-LICENSE.txt) |
+| aiosmtplib5.1.3 | Independently installed Python SMTP/TLS implementation | [MIT](licenses/third-party/aiosmtplib-python-5.1.3-LICENSE.txt.txt) |
+
+These files retain the distribution's original bytes. The Node packages are evidence/reference dependencies and are not shipped as the application runtime.
+
+v8 DTO and primitive query semantics also follow [nestjs-common-11.1.28 MIT](licenses/third-party/nestjs-common-11.1.28.txt), [class-transformer-0.5.1 MIT](licenses/third-party/class-transformer-0.5.1.txt), [class-validator-0.15.1 MIT](licenses/third-party/class-validator-0.15.1.txt).

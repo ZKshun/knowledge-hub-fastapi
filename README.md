@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v7认证、角色与操作者移植已通过实现验收，最终资料CI与[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并待完成。** 实现`5a9c147`的[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)：3726 passed、0 skipped、覆盖94.14%；固定原版差分、正式CLI、独审及双平台构建通过。逐项需求、失败记录和边界见[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)。 v6最终提交`78c4ace`的[Linux CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)全部通过：2964 passed、0 skipped、覆盖94.05%；原版差分、正式CLI、独审、静态/依赖锁及双平台构建通过。[v6验收](docs/versions/v6/acceptance.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[CLI](docs/versions/v6/cli-verification.md)保存范围与历史失败记录。
+2026-12-02：**v7已验收并通过[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并main；v8已从更新main创建，先行映射2a982086已提交，原版证据已归档，实现fffce7a及修复339b226已推送，完整Linux5279项/0skip/94.32%通过，最终资料CI与PR16集成待完成。** v7最终[Linux CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)全部通过：3726 passed、0 skipped、覆盖94.17%；原版差分、正式CLI、独审、静态/锁及平台构建通过。[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)保存范围与历史失败。
 
-main=`a9d9a55`与保留的v6同树；原工作区四份用户改动和学习资料已完整恢复。v7严格从该main创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v7.md)。v7映射48c65e96先提交，原身份/HTTP/actor/密码JWT证据已归档，实现及完整Linux验收已通过；PR合并后保留main/v7，再从更新main开始v8。下一步见[状态](docs/refactor/status.md)。
+main=`bad3e047`与保留v7同树；原工作区四份用户改动和学习资料已完整恢复。v8固定源7c36ac86，范围为用户/角色管理、邮箱激活、密码重置和Redis；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[规格](docs/versions/v8/spec.md)、[总映射](docs/versions/v8/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v8.md)。v8原R与候选0.8.0实现/限定独审已完成，完整unit3634和[正式CLI](docs/versions/v8/cli-verification.md)通过，Windows004与Linux包门禁已核验，修复head339b226的[完整CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)通过5279项/0skip/94.32%/866.25秒；[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联Issue15，下一步以[状态](docs/refactor/status.md)为准。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -83,24 +83,25 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
 | v6 文档状态与发布审核 | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
-| v7 认证、角色与操作者（实现已验收） | [规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[契约](docs/contracts/v7.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[验收进度](docs/versions/v7/acceptance.md)、[CLI](docs/versions/v7/cli-verification.md) |
+| v7 认证、角色与操作者（已合并） | [规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[契约](docs/contracts/v7.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[验收进度](docs/versions/v7/acceptance.md)、[CLI](docs/versions/v7/cli-verification.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
 
 Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get install build-essential libegl1 libfontconfig1`。构建时将原版固定的 Chromium zlib 编译为包内私有 PNG 依赖，以保持跨平台图片字节一致；Windows 使用现有 Skia 内置依赖，无需编译器。来源、安装包方式和平台验证范围见[固定依赖说明](vendor/chromium-zlib/README.md)。
 
-需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
+需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/56379/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
 
 从空闲环境新建专用服务时使用下方 `kh-fastapi-v2-test` 项目。PostgreSQL 的[旧版 SQL 夹具](tests/fixtures/legacy_v1/postgresql/init.sql)仅用于原版契约库；FastAPI 自身另建全新命名的空库，迁移不接管已有无版本业务表。环境文件显式生成在 `.local/`，不读取真实 `.env`：
 
 ```powershell
 uv sync --locked --all-groups --link-mode=copy
 docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml up -d --wait --wait-timeout 120
+docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml up -d --wait --wait-timeout 90
 $runTag = (Get-Date -Format 'yyyyMMddHHmmss') + [guid]::NewGuid().ToString('N').Substring(0, 6)
-$cliDb = "knowledge_hub_fastapi_v7_cli_$runTag"
-$cliBucket = "kh-v7-cli-$runTag"
-$cliEnv = ".local/v7-cli-$runTag.env"
+$cliDb = "knowledge_hub_fastapi_v8_cli_$runTag"
+$cliBucket = "kh-v8-cli-$runTag"
+$cliEnv = ".local/v8-cli-$runTag.env"
 New-Item -ItemType Directory -Force .local | Out-Null
 $env:KH_CLI_DATABASE = $cliDb
 uv run --locked python -c "import os, psycopg; from psycopg import sql; c = psycopg.connect(host='127.0.0.1', port=55432, user='kh_test', password='local-contract-only', dbname='postgres', autocommit=True); c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(os.environ['KH_CLI_DATABASE']))); c.close()"
@@ -109,6 +110,12 @@ PORT=38122
 JWT_SECRET=synthetic-local-cli-secret
 JWT_ACCESS_EXPIRES=2h
 JWT_REFRESH_EXPIRES=7d
+REQUIRE_EMAIL_VERIFICATION=false
+APP_PUBLIC_URL=http://127.0.0.1:38122
+REDIS_HOST=127.0.0.1
+REDIS_PORT=56379
+REDIS_DB=8
+REDIS_PASSWORD=
 POSTGRES_HOST=127.0.0.1
 POSTGRES_PORT=55432
 POSTGRES_USER=kh_test
@@ -137,7 +144,7 @@ uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 
 `CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
 
-v7保留16项文档操作，新增注册、登录、刷新、当前身份和审核人名单五项操作。文档请求需要Bearer；审核人名单、待办、待审计数、批准/驳回要求ADMIN或REVIEWER。默认开启审核，Draft/Published调用publish会进入PendingReview，批准后才投递RAG/Search/KG索引；只有环境值`DOCUMENT_REQUIRE_APPROVAL=false`精确匹配时免审。Archived仍可直接publish，这是保留的原行为。
+v8在已验收v7基础上新增用户/角色管理、邮箱激活、验证码密码重置和退出，共41项业务操作；完整验收尚在进行，见[当前状态](docs/refactor/status.md)。Redis无论邮箱验证开关都构造；开启验证或发送重置码前须配置[SMTP字段](.env.example)，示例关闭验证只演示文档流程。原logout不撤销JWT。v7保留16项文档操作，新增注册、登录、刷新、当前身份和审核人名单五项操作。文档请求需要Bearer；审核人名单、待办、待审计数、批准/驳回要求ADMIN或REVIEWER。默认开启审核，Draft/Published调用publish会进入PendingReview，批准后才投递RAG/Search/KG索引；只有环境值`DOCUMENT_REQUIRE_APPROVAL=false`精确匹配时免审。Archived仍可直接publish，这是保留的原行为。
 
 三路索引触发随v6改变：免审Published创建/正文修改会INDEX，已发布转待审、归档或草稿会DELETE；Published删除先投递再执行软删，其他状态删除无消息。上传仍只创建Draft。Search读消息快照，RAG/KG按消费时的库内容处理；HTTP成功不承诺三索引都成功。细节见[v6契约](docs/contracts/v6.md)和[学习讲义](docs/versions/v6/implementation-flow-report.md)。上面的演示关闭MQ，因此不生成索引；完整六存储与默认审核的正式启动实测见[v6 CLI记录](docs/versions/v6/cli-verification.md)。`GET /docs`和`GET /openapi.json`可检查接口定义。
 
@@ -183,17 +190,23 @@ $env:KH_RUN_MQ_TESTS='1'
 $env:KH_RUN_VECTOR_ES_TESTS='1'
 $env:KH_RUN_PIPELINE_TESTS='1'
 $env:KH_RUN_GRAPH_NEO4J_TESTS='1'
+$env:KH_RUN_REDIS_TESTS='1'
+$env:REDIS_HOST='127.0.0.1'
+$env:REDIS_PORT='56379'
+$env:REDIS_DB='8'
 $env:KH_MQ_MANAGEMENT_USER='kh_pipeline'
 $env:KH_MQ_MANAGEMENT_PASSWORD='local-pipeline-contract-only'
 docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml up -d --wait --wait-timeout 240 rabbitmq elasticsearch-python
 docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml up -d --wait --wait-timeout 240 neo4j-python
+docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml up -d --wait --wait-timeout 90
 uv run --locked pytest tests/unit tests/integration tests/contract tests/e2e -q --cov=knowledge_hub --cov-report=term-missing --cov-fail-under=85
+docker compose -p kh-fastapi-v8-identity-test -f deploy/compose.identity.test.yml stop
 docker compose -p kh-fastapi-v5-graph-test -f deploy/compose.graph.test.yml stop
 docker compose -p kh-fastapi-v3-pipeline-test -f deploy/compose.pipeline.test.yml stop
 docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml stop
 ```
 
-Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`及`-o cache_dir=.local/pytest-caches/<标识>`，先建父目录。七个开关分别启用真实应用双库、原版双库探针、RustFS、RabbitMQ、ES、完整管线和Neo4j；MQ凭据仅属于专用合成测试broker。模型全部由loopback合成服务响应，不使用付费模型。缺少服务或开关造成的跳过不能算完整验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1–v5证据均在`tests/fixtures/contracts/`版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)、[v2基线](docs/versions/v2/contract-baseline.md)及各版验收。
+Windows临时目录权限不同时给pytest增加新的项目内`--basetemp=.local/pytest-runs/<标识>`及`-o cache_dir=.local/pytest-caches/<标识>`，先建父目录。八个开关分别启用真实应用双库、原版双库探针、RustFS、RabbitMQ、ES、完整管线、Neo4j和Redis；MQ凭据仅属于专用合成测试broker。模型全部由loopback合成服务响应，不使用付费模型。缺少服务或开关造成的跳过不能算完整验收。[质量工作流](.github/workflows/quality.yml)复用这些命令；实际云端结果记录在[当前状态](docs/refactor/status.md)。只停止自己启动的Compose项目，CLI退出不要求停止共享测试服务。`stop`保留测试卷、数据库及bucket，不使用`down -v`。原版v1–v5证据均在`tests/fixtures/contracts/`版本化，重采入口见[v1基线](docs/versions/v1/contract-baseline.md)、[v2基线](docs/versions/v2/contract-baseline.md)及各版验收。
 
 测试进程明确设置`NO_PROXY=127.0.0.1,localhost`，避免Windows系统代理将合成断链转换成502；这不修改生产网络设置。
 

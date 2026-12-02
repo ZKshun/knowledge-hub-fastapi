@@ -394,3 +394,47 @@ Windows完整首轮3714pass/12fail/0skip、93.64%、2239.01秒；未作为完整
 ### 2026-12-02 v7 实现验收
 
 实现5a9c147已push，精确head [Linux CI46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)/job143239450791完整3726passed、0skip、94.14%、378.22秒，全部静态/锁/平台构建/隔离服务步骤成功。Windows首轮12失败如实保留；11项漏认证已窄修和独审，D039未经生产调整在单项及Linux完整中通过，原存储错误具体根因未确诊。包独审C0/I0/M0，146生产/59许可/RECORD及wheel导入验证通过；1165旧golden、CLI168指纹不变。现实现accepted，最终验收文档head CI与PR14merge仍待完成。新四用户文件备份/patch/guarded恢复预案已准备，未修改原main。
+
+### 2026-12-02 v7 最终集成与v8映射启动
+
+最终v7 2b4cff9的CI46817983629/job143244311556实际3726passed/0skip/94.17%/352.02秒；PR14已merge为bad3e047b8635bb67f32628c6b695a2be0f2ca91，Issue13closed，main/v7同树e01bbeae且远端分支保留。原用户四文件经新备份/stash保护后FF，按guarded恢复保持20+/1−、两个AST相同、study两hash不变。首次Git宿主账户dubious ownership用精确单命令safe.directory处理；首次sandbox恢复写入0后经正式宿主权限完成，不改全局信任。所有旧stash/备份保留，新stash ea0365eb5076d479d8f3a624130832aca10e3357。
+
+随后严格从更新main创建v8/Issue15，固定源7c36ac86，31路径只读预读转正式规格/总表/迁移与三方专题/共享接口/契约/计划。当前只有Markdown，尚无v8原导出/安装/运行、代码或服务；映射独审并提交后才开始原R与实现，仍按移植/不优化/先映射三原则持续执行。
+
+v8正式先行映射三路独审C0/I0/M0，原31变化blob与A17/B17专题来源均核（交集不相加算唯一源）。根17Markdown/286本地链接/无v8导出/纯文档门禁通过；验证码trim误述按固定源严格相等无trim修正，C表格/授权措辞窄修。没有运行v8或写业务/collector代码，接下来先提交推送映射并关联PR，然后按原锁隔离构建和采证。
+
+## 2026-12-02 v8 映射提交与原版构建
+
+映射2a982086已push并建Closes #15 PR16。此后固定原v8原锁安装/构建成功，85source精确Gitblob/232compiled，manifest 6ab52365…c3b；三路采集器及root launcher准备中，先统一静态再原R。新专属Redis7.4.11容器healthy/56379；SMTP拟回环58108，无外部邮件或付费模型。依赖uv95只新增redis6.4.0/aiosmtplib5.1.3，旧93版本不变。未写业务实现，原main用户4文件/study及所有stash保留。
+
+## 2026-12-02 v8 原R归档与首批实现
+
+身份352+6seed、HTTP498、DTO645、controlled业务196、infra33、RESP4、config192原证据已归档。root Config192、Auth48原trace、0004六PG限定通过；UserService同类迁出handoff完成。原source不修role过滤分页TypeError等问题。UV95旧版本不变、许可64原bytes。原R全仓static007通过596format/check/mypy242后继续实现，当前尚未整版验证。运行服务/PID、旧失败和具体scope见status首节与configuration-evidence。
+
+## 2026-12-02 v8 scope冻结和完整链准备
+
+A身份6生产、C技术与邮件10生产已分别冻结并交叉独审，具体限定计数/skip见status，不合计为全suite。root同users/PG/Redis/SMTP接线及243unit、12迁移、7旧迁移、20wiring匿名限定通过；B498回放正在处理原qs数组接口边界。新全链映射先行，4recipe准备；A发现失败文档请求raw和始末hash两I、SMTP归属一M，root已明确RED→窄修/9探针GREEN，待复核/全静态后才新原R。现仍HEAD2a982086，代码未提交、v8未验收，main/v7及用户原改动未动。
+
+
+### 2026-12-02 v8 整链差分与独审收口中
+
+原全链013统一静态/始末hash后真实运行两模式，原14身份/2mail和20doc18msg、16doc35msg归档，Python实际Redis15/SMTPport0/三管线首轮3pass28.28秒。A身份独立537pass，root限定独立263pass，均C0/I0/M0；C235独立测试通过但两项重要差异（合法Unicode邮件地址与INFO NOPERM）由固定原wire对照发现，交C映射→RED窄修。全suite/CLI/CI未运行，继续执行，无用户待决策。
+
+
+### 2026-12-02 v8 候选完整unit/CLI通过，待全CI
+
+C两I经014门禁正式原3R/3RED窄修，A独立239pass关闭；rootpipeline时钟I1按真实字段PG/host来源窄修，A独立5pass关闭。配置导出全unit首3628pass4fail后原192值不变窄修，C独立339pass，完整unit0023634pass146.47秒。全静态015 Ruff636/check/mypy253过。CLI003 .local/v8-cli-20261202_071416_2b7eab PASS，40HTTP/20doc/18msg/7管理命令/2SMTP，187实际文件三时刻SHA一致，正常关闭；001dotenv/harness编码与002ES超时保留，不伪报通过或改生产超时。0.8.0/uv95/67许可核验，包001为配置修前诊断，需新002及完整LinuxCI。下步实现提交/CI/最终资料后PR16集成，持续下一版本。
+
+
+## 2026-12-02 v8实现推送与首轮CI诊断
+
+实现fffce7a已推送v8/PR16，386候选及287原始暂存文件字节一致，原main未改。完整unit3634、正式CLI003及独审证据保留；Windows包003构建和内容审计通过。首轮LinuxCI46833034048/job143294595909仅采证脚本I001失败、suite未运行，本地无缓存已复现，旧缓存通过不能作为新的lint证据；按原配方变更规则排序后需真实新R。新v8用户备份/恢复内存预检通过，尚未stash或FF。继续修复、实际CI和PR集成，不提前验收。
+
+采证排序修复后已无缓存全Ruff637/全mypy253/Node语法/锁95通过，正式SDK重采exit0且632+13输入观察与旧字节相同；136旧HTTP文件和旧配方快照保留。作者647/1.17秒、root独立647/1.34秒均0skip通过。CLI187绑定不变；CLI文案M1经窄复核关闭。Linux包内容门禁按依赖映射追加，待Windows004执行同片段及新head CI。
+
+修复339b226已push；Windows004及quality.yml实际纯stdlib包门禁exit0，2355输入前后不变、2354sdist/1557fixture，新证据入包，生产wheel同003。LinuxCI46834311057/job143298835081静态/锁/构建/包内容门禁及真实服务启动通过，完整suite运行中。宿主Docker引擎曾未运行，已启动原安装Docker和九个任务容器，全部healthy；其他项目未动。v9仅只读源码预盘点，未建分支或实施。
+
+
+## 2026-12-02 v8完整Linux实现验收通过
+
+339b226对应CI46834311057/job143298835081全部17步骤成功，5279passed/0skipped/94.32%/866.25秒，与本地collection5279一致。源码/Linux平台wheel实际RECORD/完整输入/许可/原生依赖/排除验证通过。Windows004同门禁、CLI003及187绑定、全部领域与最终文档独审已通过。当前仅更新验收Markdown，不改变生产/比较器/原证据；最终资料提交CI与PR16 merge、用户保护同步main仍待完成。v9仍仅.local只读预读，遵守先合并再派生。
