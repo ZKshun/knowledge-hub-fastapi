@@ -1,6 +1,19 @@
 # 当前重构状态
 
-## 2026-12-02 v8完整实现验收（当前）
+## 2026-12-02 v9 正式映射（当前）
+
+**v8已验收合并，v9 mapping；v9原R和Python实现未执行。** 活动隔离工作树`../knowledge-hub-fastapi-port`，分支v9从accepted main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe`派生；当前HEAD仍该起点。[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)已建立，映射冻结提交后创建关联PR。固定Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，对照v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，27变化路径。
+
+- **这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目。** 用户已授权持续v1–v21/MIT/逐版Issue/PR验收合并推送；仅D039源缺陷修复例外。原main用户四文件与study不提交，不新增业务事务/补偿/重试/撤销。
+- v8 [PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)于08:19:21Z merge，Issue15closed；main为752fe61f，保留v8 `9bc29858cab1a7723ba80fd8166d9390dbe75641`，远端同树 `8097bc049763e8636dc35c4a168a4cf0a2cabb11`。最终[CI46837605656](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)/job143309819661：**5279passed/0skipped/94.29%/798.36秒**，17步骤全部成功；实现CI为5279/94.32%/866.25秒。正式CLI/双平台包/独审见[v8验收](../versions/v8/acceptance.md)，不重复已通过业务验证。
+- 原Python main已保护后FF至752fe61f并恢复四份用户文字：status3+/1−、work-log6+、factory5+、lifespan6+，共20+/1−且未暂存；两Python AST等于新main，study两hash不变。stash `368cb87a72d423165b1703e9f8bf3d0395df2794`及所有旧stash/备份保留；patch SHA6ee3528c8109cef5d1756ca5fab36f473186bb118609e7fe5eae8effc80fac73，`.local/v8-user-restore-audit.json`成功。不要重跑v8恢复器，下一次同步需新备份。
+- v9范围为权限CRUD/赋权/身份码/guard、团队CRUD/树/成员及5新表。旧41+21候选操作=62；AuthUser增加permissions，JWT claims不增加。Public只跳过JWT、角色仍执行；团队树可能403须原R；经角色权限查询不筛role.status。先删后逐保存/部分失败不优化。
+- [规格](../versions/v9/spec.md)、[总表](../versions/v9/source-mapping.md)、[权限](../versions/v9/permission-storage-mapping.md)、[团队](../versions/v9/team-storage-mapping.md)、[HTTP](../versions/v9/http-mapping.md)、[迁移](../versions/v9/migration-mapping.md)、[接口](../versions/v9/interface-mapping.md)、[契约](../contracts/v9.md)、[计划](../superpowers/plans/2026-12-02-v9.md)为正式先行映射入口。权限留identity、团队使用teams；未来organizations占位落实为teams，access_control保留未来文档可见性，D045/架构同步。
+- 单writer：A权限model/store/service+AuthUser/UserService；B HTTP/DTO/guards及IdentityServices；C团队model/store/service/errors；root迁移/装配/全链/公共tests。共享同PG，显式permission_store/team_store，UserService必需PermissionReader，不默认为空权限，team_service独立app.state字段。
+- 当前只有S/D/P，无原v9导出/安装/运行、collector或生产代码。三路正式映射独审均C0/I0/M0；五处Minor（写权、团队术语、LF、契约导航、表格转义）均窄修复核关闭。root20Markdown/317本地链接/27固定源blob及docs-only门禁通过；报告.local/v9-*-mapping-review.md/json。下一步先提交push映射、创建Closes #17草稿PR，再原R→RED→最小实现。没有待用户问题。
+- 九个任务Docker服务已恢复healthy（上次核验07:40Z）：PG55432/Mongo57017/RustFS59000/Rabbit55672/ES59200–1/Neo4j57687–8/Redis56379；新采证前重新检查。原v8 Node/合成模型/SMTP进程不可假定存活或代替v9；分配新专属资源，不清旧卷。模型/SMTP硬限回环合成。
+
+## 2026-12-02 v8完整实现验收（历史，最终集成见上节）
 
 **v7 merged；v8实现完整验收通过，最终资料CI/PR16集成待完成，尚未merge。** 隔离worktree `../knowledge-hub-fastapi-port`，v8，核验HEAD/origin `339b226a94e75f83a50be51b2cee8d24ba1e9952`；初始实现fffce7a、先行映射2a982086，起点accepted main bad3e047。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16) Closes #15。
 

@@ -97,3 +97,9 @@
 原16文档操作均JWT，只有reviewer-ids、tasks、pending-count、approve、reject五路需ROLE_ADMIN或ROLE_REVIEWER；不增加作者/团队/公开性/ownership过滤。身份和角色实时查库，reviewer-ids只查REVIEWER且不筛role.status；create/upload/PATCH的显式审计值按原优先，reviewer取当前用户。原弱secret默认、原seed文本和独立保存的局部失败保持，不借迁移优化。
 
 既有Python工程OpenAPI入口保持；原HelloWorld沿已接受v1文档API范围排除，原先没有专门决定号，不虚构历史授权。原初始化与显式Alembic迁移事务边界需分别采证，启动不修复seed；现仅S/D映射，R仍未运行。见[v7总表](../versions/v7/source-mapping.md)和[契约](../contracts/v7.md)。D039继续是唯一获准原缺陷修复。
+
+### D045 · 2026-12-02 · 固定 v9 权限与团队目录落实
+
+按D038与固定64dedb2f源码落实既有架构：权限CRUD和身份码计算属于原UserModule，使用identity/permission_*；TeamModule对应modules/teams，取代未实施organizations占位。access_control保留后续文档可见性，v9不提前实现。公开UserRow/RoleRow/UserRoleRow仅作原同PG join/FK投影复用，不导入私有repository或新增连接池。这是目录/接口工程裁决，不是新用户业务决定。
+
+严格保留JWT→Roles→Permissions，Public仅跳过JWT、原角色规则仍执行；raw/DTO边界、五次身份读、经role_permission查询不筛role.status、赋权和成员逐次提交均先原R再移植。团队树可能403不得依curl说明修正；D039仍为唯一获准源缺陷修复。见[v9总映射](../versions/v9/source-mapping.md)。

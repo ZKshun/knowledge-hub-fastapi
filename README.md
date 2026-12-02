@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v7已验收并通过[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并main；v8已从更新main创建，先行映射2a982086已提交，原版证据已归档，实现fffce7a及修复339b226已推送，完整Linux5279项/0skip/94.32%通过，最终资料CI与PR16集成待完成。** v7最终[Linux CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)全部通过：3726 passed、0 skipped、覆盖94.17%；原版差分、正式CLI、独审、静态/锁及平台构建通过。[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)保存范围与历史失败。
+2026-12-02：**v8已验收并通过[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)合并main；v9从更新main752fe61f创建，正在权限与团队的先行映射，原采证和实现尚未开始。** v8最终[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)全部通过：5279 passed、0 skipped、覆盖94.29%；正式CLI、Windows/Linux包内容门禁与独审通过。[v8验收](docs/versions/v8/acceptance.md)、[讲义](docs/versions/v8/implementation-flow-report.md)、[CLI](docs/versions/v8/cli-verification.md)保留范围及历史失败。
 
-main=`bad3e047`与保留v7同树；原工作区四份用户改动和学习资料已完整恢复。v8固定源7c36ac86，范围为用户/角色管理、邮箱激活、密码重置和Redis；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[规格](docs/versions/v8/spec.md)、[总映射](docs/versions/v8/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v8.md)。v8原R与候选0.8.0实现/限定独审已完成，完整unit3634和[正式CLI](docs/versions/v8/cli-verification.md)通过，Windows004与Linux包门禁已核验，修复head339b226的[完整CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)通过5279项/0skip/94.32%/866.25秒；[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联Issue15，下一步以[状态](docs/refactor/status.md)为准。
+远程main与保留v8同树，原工作区四份用户改动和学习资料已恢复。v9固定源64dedb2f，范围为权限CRUD/赋权/身份权限码与团队CRUD/成员/树；[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[规格](docs/versions/v9/spec.md)、[总映射](docs/versions/v9/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v9.md)。下一步以[状态](docs/refactor/status.md)为准；映射先行，未将v9规划当作可用功能。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 

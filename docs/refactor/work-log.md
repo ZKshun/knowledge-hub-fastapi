@@ -438,3 +438,12 @@ C两I经014门禁正式原3R/3RED窄修，A独立239pass关闭；rootpipeline时
 ## 2026-12-02 v8完整Linux实现验收通过
 
 339b226对应CI46834311057/job143298835081全部17步骤成功，5279passed/0skipped/94.32%/866.25秒，与本地collection5279一致。源码/Linux平台wheel实际RECORD/完整输入/许可/原生依赖/排除验证通过。Windows004同门禁、CLI003及187绑定、全部领域与最终文档独审已通过。当前仅更新验收Markdown，不改变生产/比较器/原证据；最终资料提交CI与PR16 merge、用户保护同步main仍待完成。v9仍仅.local只读预读，遵守先合并再派生。
+
+## 2026-12-02 v8合并完成与v9正式映射
+
+- v8最终9bc29858完整Linux CI46837605656/job143309819661为5279pass/0skip/94.29%/798.36秒，17步骤success；独审C0/I0/M0。PR16已merge为752fe61f，Issue15closed，main/v8远端同树8097bc04，版本分支保留。PR描述已补最终结果。
+- 原main保护stash368cb87a及新备份/patch均保留，FF752fe61后四文件20+/1−文字与两个Python AST、study hashes核验成功；.local/v8-user-restore-audit.json，无用户内容提交。下一版需重新保护当前文件。
+- v9从已验收main派生，Issue17已建；固定源64dedb2f的27路径先读。A权限/接口、B HTTP/契约、C团队、root规格/总表/迁移/计划/导航，正式映射独审中；只有Markdown，未导出原v9或写collector/生产。工程目录裁决D045同步architecture。
+- 下一步独审/源与链接核验→映射提交push/Closes #17 PR→固定原R→RED→移植。所有v9运行验证未执行，无用户待决策。九任务Docker服务此前恢复healthy，新R前重核，不清卷或启动其他项目服务。
+
+- v9先行映射三路独审C0/I0/M0，所有文案/格式Minor关闭；root20Markdown/317链接/27固定源blob及无v9导出门禁通过。08:36Z仅TCP预检现数据库端口可连，旧模型58103/58104与SMTP58108超时；不把端口检查算v9原R，后续新回环实例另建。
