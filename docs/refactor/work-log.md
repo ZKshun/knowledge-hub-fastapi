@@ -358,3 +358,7 @@ C确认新增v6历史消息driver两处同类_score恒等判断，使用同真�
 历史观测helper随后仅两处复用已独审stored_index_state，保持旧v5函数与40步/39消息原字节；同一AST离线2RED/5.17秒→2GREEN/3.83秒，真实旧三入口联合4passed/0skip/10.43秒。CLI002全部143路径和digest前后精确一致，审计.local/v6-historical-retention-final-audit.json。此限定执行发生在完整003之后，最终exact-head CI将覆盖最后测试版本。根重核Ruff466格式/check、mypy186与离线90包通过；首次mypy调用漏显式目标仅usage失败，按CI原命令补目标后通过，不涉及代码修正。
 
 最终历史helper限定独审已关闭（A，C0/I0/M0，.local/v6-historical-retention-final-review.md）：将单个导入与四处纯投影调用还原后整文件AST等于修改前，raw/Graph/双库断言不变；4case日志/JUnit与CLI143指纹独立重核一致。代码已冻结，待本地资料打包、实现提交推送及最终Linux门禁。
+
+v6实现已提交并推送50a04a80ef899ff56cc006285ce96b229b1bccb2，工作树干净。234提交文件/141原证据recipe逐字节审计通过，7非绑定文件仅CRLF→LF；文档25份/289本地链接有效。最终包0031750源码文件SHA3da07cecb5c9024b68e85da60134e2a5522e697e0c0f3f2bc915cba2fbda8be9，Windows wheel176文件/130生产PY/41许可和RECORD通过，wheel f7f29905539659b86cf8b194be2cb7716e9bd3826a7cfea46ba37e04d4780db8与前两次相同。首次普通build仅网络沙箱拒绝PyPI，随后沿既有缓存offline构建成功，生产/锁不变，日志分别保留。
+
+实现Linux CI https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652 job143179211125已success，针对上述精确PR head（checkout临时merge50a04a80到97f4d58）。完整2964passed/0skip/94.05%/226.33秒，覆盖历史helper最终修改；Ruff466/mypy186/uv90、源包/Linux wheel、六存储启动与关闭15步骤全部success。摘要.local/v6-implementation-ci-summary.json，原始日志可从job复取。v6进入accepted；最后验收资料提交和其exact-head CI、PR12合并、Issue11关闭及用户改动保护同步仍待完成，之后从更新main进入v7。

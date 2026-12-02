@@ -1,8 +1,10 @@
 # 当前重构状态
 
-## 2026-12-02 v6 实施与验证（当前，优先于下方历史）
+## 2026-12-02 v6 已验收、待最终资料CI与集成（当前，优先于下方历史）
 
-**当前：v5 merged；v6 verifying，正式CLI002独审及Windows完整003已通过；其后历史测试helper两处比较调整已单独通过真实4项回放。整版001/002失败记录保留，实现尚未提交/推送，Linux CI与PR验收合并待完成。** 活动隔离工作树 `../knowledge-hub-fastapi-port`、分支v6，严格从最新已验收main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建。[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[草稿PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，关联Closes #11；映射head=`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`，后续未提交实现不可把该SHA当代码指纹。
+**当前：v5 merged；v6 accepted，实现已提交推送且Linux完整CI通过，未关闭独审问题为0；待最终资料head CI、PR12合并与main/v6同步。** 活动隔离工作树 `../knowledge-hub-fastapi-port`、分支v6，严格从最新已验收main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建。[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，关联Closes #11；先行映射head=`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`，实现head=`50a04a80ef899ff56cc006285ce96b229b1bccb2`，不能将映射SHA当实现指纹。
+
+- **实现Linux CI成功**：[run46798694652](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)/[job143179211125](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652/job/143179211125)，对应PR head50a04a80：2964 passed/0 skipped/94.05%/226.33秒；Ruff466、strict mypy186、uv90锁、源码/Linux wheel构建、真实七开关与服务关闭共15步骤全部成功。原始摘要`.local/v6-implementation-ci-summary.json`；该完整运行已覆盖下述历史helper最后修正。本次只更新验收资料，最终资料head CI尚待执行。
 
 - **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 已授权持续自主完成v1–v21及逐版Issue/PR/验收合并/推送，不在小阶段停下征询。D039仅授权已确认PDF共享跨页图片挂起修复。
 - 固定源v6=`95917a30f695cb8df97e1f7f0060aeba033b50ab`；[规格](../versions/v6/spec.md)、[总映射](../versions/v6/source-mapping.md)、[HTTP/DTO](../versions/v6/http-dto-mapping.md)、[审核持久化](../versions/v6/review-persistence-mapping.md)、[文档流程](../versions/v6/document-flow-mapping.md)、[契约](../contracts/v6.md)、[计划](../superpowers/plans/2026-12-01-v6.md)。14路径/9新HTTP/审核表与两索引；包锁、Compose、pipeline/MQ不变。原隔离构建52源/133编译，Node22.23.2/pnpm12.5.1原锁install13.9秒/Nest build0；manifest `.local/v6-source-build-manifest.json` SHAa97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da。
@@ -28,7 +30,9 @@
 - **完整002：2951pass/1fail/0skip/93.48%/1007.59秒**，唯一default published-edit-stale-index的chunks保留比较失败；日志截断不能恢复exact diff。新私有ES诊断仅_score从0.2876821变4.2096553而GET源/版本/seq完全不变，证实原比较器把查询评分当存储状态的误拒绝；不是宣称已找回full002具体值。原probe .local/v6-retention-score-probe-001.json，私有新索引kh_v6_retention_probe_1796178140937437700保留。
 - 比较器先补[映射](../versions/v6/pipeline-verification-mapping.md)，有效RED002为2fail/9pass（RED001另有fixture缺runtime version setup失败）；v6-only浅拷贝仅去hit顶层_score，原raw/所有_source/ID/时间/向量/Search版本/Graph仍严格，生产/旧v5helper/原golden不改。新12GREEN/2.60秒，A独立12/2.75秒+10离线assert C0/I0/M0；真实两模式+新unit15pass/14.46秒。原失败自有ID386340324353511424残留4图节点/1chunk先归档，再精确清理；没动无关ID，.local/v6-full002-owned-residue.json保留。首次清理脚本仅PYTHONPATH导入失败，补运行环境后执行成功。
 - **正式CLI002已PASS并独审；Windows完整003为2964 passed/0 failed/0 skipped/93.49%/984.76秒。** CLI002目录`.local/v6-cli-20261202_022804_e3cf5f`，143文件三时刻digest `e8a13c092b791fbf38aa04dd54721cf2b02b1d5277a10d6b51bd24325b47d67d`，25HTTP/19步/18消息/七管理命令与六存储通过；独审C0/I0/M0，Windows正常关闭exit3。完整003日志/JUnit/coverage保留`.local/v6-full-003-*`，Ruff466/check通过。CLI001旧指纹与前两轮完整失败均保留，不用于冒称本轮结果。
-- 完整003结束后，历史消息helper两条比较按已补映射复用`stored_index_state`，仅排除hit顶层查询_score，原39消息/40步与所有存储断言保持；真实旧3入口4case/0skip/10.43秒通过。`.local/v6-historical-retention-final-audit.json`精确核CLI143文件仍与002一致；历史helper不在该指纹范围。最新限定独审`.local/v6-historical-retention-final-review.md`已关闭，C0/I0/M0。该限定结果不等于helper修改后重新跑过全套，最终exact-head Linux CI须覆盖最新代码；实现提交/push、最终资料与PR12合并仍未完成，无待用户决定事项。
+- 完整003结束后，历史消息helper两条比较按已补映射复用`stored_index_state`，仅排除hit顶层查询_score，原39消息/40步与所有存储断言保持；真实旧3入口4case/0skip/10.43秒通过。`.local/v6-historical-retention-final-audit.json`精确核CLI143文件仍与002一致；历史helper不在该指纹范围。最新限定独审`.local/v6-historical-retention-final-review.md`已关闭，C0/I0/M0。该4项结果不是修改后再次Windows全套；随后实现head50a04a80的Linux完整2964项已覆盖最新helper。整版001/002和各轮采证失败记录保留。
+- 资料构建003已审计：源码包1750文件，SHA256 `3da07cecb5c9024b68e85da60134e2a5522e697e0c0f3f2bc915cba2fbda8be9`；Windows wheel176文件，130生产PY/41原许可bytes与RECORD通过，SHA256仍为`f7f29905539659b86cf8b194be2cb7716e9bd3826a7cfea46ba37e04d4780db8`，见`.local/dist-v6-003/audit.json`。最终资料CI将重新构建最新文档，不把003包当成本次文案更新后的产物。
+- **下一步：提交推送最终验收资料，核其精确head CI后合并PR12、确认Issue11关闭/main-v6远端同树；保留原四用户文件及study再同步本地main。** 完成后从更新main创建v7，继续至v21；无待用户决定事项。
 - v7仅.local只读草稿准备：source-inventory及identity-storage/http/actor/security四专题，已交叉审查C0/I0/M0，全部v7 R仍未运行；无导出/安装/分支/Issue/正式docs/代码。必须v6验收合并后从新main正式映射，继续至v21。
 
 ## 2026-12-01 v5 最终验证（历史现场，集成结果以上节为准）

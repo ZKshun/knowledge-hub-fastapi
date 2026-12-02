@@ -8,7 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v5 已验收并通过 PR10 合并 main，v6 文档状态与审核实现已完成，仍为 verifying，尚未验收**。v5 [最终 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043) 2401项/0跳过/93.71%，本地2401项/93.08%，原版差分、正式CLI与独审通过；main=`97f4d58`，保留v5=`18495ed`，两者文件树一致。[v5验收](docs/versions/v5/acceptance.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[CLI记录](docs/versions/v5/cli-verification.md)。v6从该main创建，[先行映射](docs/versions/v6/spec.md)0d7de57先提交推送，关联Issue11的[草稿PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)。原版差分、两配置真实链路与正式CLI002独审已通过；Windows完整003为2964项通过/0失败/0跳过/93.49%。完整001/002的失败记录保留。完整003之后仅历史测试helper两处比较调整，另经真实4项通过，CLI143文件指纹仍一致；该限定结果不冒称修改后又跑过完整套件。实现提交、Linux CI及PR合并仍待完成。当前步骤见[状态](docs/refactor/status.md)与[v6验收记录](docs/versions/v6/acceptance.md)。下文旧版数值保留为历史记录。
+2026-12-02：**v6 文档状态与审核已验收（accepted），待最终资料CI与PR集成；main仍为已合并的v5。** v6实现 `50a04a80ef899ff56cc006285ce96b229b1bccb2` 已提交推送，对应[实现 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)成功：**2964 passed、0 skipped、覆盖94.05%、226.33秒**；Ruff466、strict mypy186、uv90包锁、源码/Linux wheel构建及隔离服务关闭全部通过。原版差分、两配置真实链路、正式CLI002和独审均通过，未关闭问题为0。关联Issue11的[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)尚未合并，最后资料提交仍须其对应CI验证。
+
+Windows完整003为2964项通过/0失败/0跳过/93.49%；其后历史helper两处比较调整另有真实4项通过，CLI143文件指纹仍一致。上述本地结果的时间边界保留，最新实现Linux完整运行已覆盖修改后的helper；完整001/002失败记录仍保留。源码包003及Windows wheel的文件、130份生产Python与41份许可审计见[v6验收](docs/versions/v6/acceptance.md)，最终资料CI将重新构建更新后的文档。v6从v5合并main `97f4d58`创建，先行映射 `0d7de57` 早于实现；[v5验收](docs/versions/v5/acceptance.md)与[v6当前状态](docs/refactor/status.md)保留接续依据。下文旧版数值为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 

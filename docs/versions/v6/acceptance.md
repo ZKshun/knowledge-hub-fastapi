@@ -1,9 +1,9 @@
 # v6 验收记录
 
-- 日期：2026-12-02；状态：**verifying，尚未整版验收/合并**。
-- Python分支v6，映射先行提交`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`；以下实现仍未提交，不能把映射SHA当实现指纹。
+- 日期：2026-12-02；状态：**accepted，待最终资料head CI与PR集成，尚未合并**。
+- Python分支v6，映射先行提交`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`；实现`50a04a80ef899ff56cc006285ce96b229b1bccb2`已提交推送，对应实现Linux CI成功，不能把映射SHA当实现指纹。
 - 固定源`95917a30f695cb8df97e1f7f0060aeba033b50ab`；起点main`97f4d5807c079c1028277f40914a3c4738c011ca`。
-- [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[草稿PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，`Closes #11`。
+- [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，`Closes #11`；已标记ready，尚未合并。
 - [规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v6.md)、[计划](../../superpowers/plans/2026-12-01-v6.md)、[学习讲义](implementation-flow-report.md)。
 
 ## 需求与实现对照
@@ -36,14 +36,18 @@
 | 全类型初跑 | 186文件4错，均为两个collector的类型声明/Optional处理；生产无报错，窄修后重新采证 | `.local/v6-mypy-001.log`；后续通过结果见本表静态门禁 |
 | 正式CLI001 | 25HTTP/19原步骤/18消息/七管理命令/六存储通过；证据独审C0/I0/M0 | [CLI记录](cli-verification.md)、`.local/v6-cli-20261202_013848_412b36/` |
 | 最新静态门禁 | Ruff466格式/check、strict mypy186、uv offline90包锁全部通过 | 根实际门禁命令输出 |
-| 源码包/Windows wheel001 | 1749/176文件，130生产Python与41许可bytes、RECORD核验通过 | `.local/dist-v6-001/audit.json`；最终资料源包还需重建 |
+| 源码包/Windows wheel001（历史） | 1749/176文件，130生产Python与41许可bytes、RECORD核验通过 | `.local/dist-v6-001/audit.json`；后续构建见003 |
+| 源码包/Windows wheel003 | 1750/176文件，130生产Python与41许可bytes、RECORD核验通过；wheel字节与前轮相同 | `.local/dist-v6-003/audit.json`；最终资料CI将重新构建最新文档 |
 | Windows全仓七服务/覆盖率001 | 2951 passed、1 failed、0skip、93.48%、1018.00秒；唯一旧lifecycle PATCH发布路径与原v6不符，单项修正1pass/5.22秒及独审C0/I0/M0 | `.local/v6-full-001.log`、`v6-full-001-junit.xml`、`v6-lifecycle-green-001.log` |
 | Windows全仓七服务/覆盖率002 | 2951 passed、1 failed、0skip、93.48%、1007.59秒；默认链retained chunks差异日志截断。私有ES确定性复现仅动态_score误拒绝，窄修后15项真实联合通过/14.46秒 | `.local/v6-full-002.log`、`v6-retention-score-probe-001.json`、`v6-retention-real-001.log` |
 | 比较器限定独审 | 新12项独立通过/2.75秒；额外10离线断言保留所有业务字段与raw，C0/I0/M0 | `.local/v6-retention-comparator-review.md` |
 | 正式CLI002 | PASS，25HTTP/19步/18消息；独审C0/I0/M0，143文件新digest `e8a13c092b791fbf38aa04dd54721cf2b02b1d5277a10d6b51bd24325b47d67d`一致 | [CLI记录](cli-verification.md)、`.local/v6-cli-002-independent-review.md`；不沿用001旧指纹 |
 | Windows全仓七服务/覆盖率003 | 2964 passed、0 failed、0 skipped、93.49%、984.76秒；发生在后续历史helper两处比较修改之前 | `.local/v6-full-003.log`、`v6-full-003-junit.xml`、`v6-full-003-coverage.xml` |
 | 后续历史helper限定回放与独审 | 旧3入口4case passed、0skip、10.43秒；40步/39原消息与旧入口/golden保留；CLI143当前指纹仍等于002；独审ADDRESSED，C0/I0/M0 | `.local/v6-historical-retention-real-001.log`、`v6-historical-retention-final-audit.json`、`v6-historical-retention-final-review.md`；不是再跑完整套件 |
-| 最终Linux CI | 尚未运行 | 不据局部结果声明通过 |
+| 实现head Linux CI | **2964 passed、0 skipped、94.05%、226.33秒**；覆盖最新历史helper；Ruff466、strict mypy186、uv90锁、源码/Linux wheel、隔离服务启动/关闭共15步骤全部成功 | [run46798694652](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)、[job143179211125](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652/job/143179211125)；`.local/v6-implementation-ci-summary.json`，PR head50a04a80 |
+| 最终资料head CI | 待本次文档提交推送后执行 | 不把实现CI当成最后资料head已验证 |
+
+003源码包SHA256为`3da07cecb5c9024b68e85da60134e2a5522e697e0c0f3f2bc915cba2fbda8be9`；Windows wheel为`f7f29905539659b86cf8b194be2cb7716e9bd3826a7cfea46ba37e04d4780db8`。它们记录本次最终文案更新前的构建；最后资料CI会重新构建源码及Linux平台包。
 
 ## 差异与审查
 
@@ -53,8 +57,8 @@ BIGINT输入在原Node参数绑定时校验；初始Python文本CAST可能在gen
 
 根应用/迁移、审核和文档范围独审C0/I0/M0；pipeline/CLI比较器及新采证guard独审完成；003原链路证据回放与正式CLI001/002均通过，CLI证据独审C0/I0/M0。原采证001错误及002旧版本、所有hash和备份保留；不得只改manifest掩盖旧输出来源。旧HTTP/发布集成/历史消息回放已通过且限定独审C0/I0/M0；包001与文档链接通过。完整001保留唯一旧测试失败；旧15assert保留、新增2项，合法PUT发布衔接后单项1pass/5.22秒并独审C0/I0/M0。完整002保留一次chunks比较失败；其日志精确字段被截断，不能反推_score已确认为那次唯一差异。独立私有ES证明_score非存储状态且会误拒绝；v6-only只投影该顶层字段，其余业务/raw严格，12项独审及15项真实联合通过。
 
-Windows完整003通过之后，同类历史helper两处比较按映射窄修，真实旧3入口4case/0skip/10.43秒通过；生产、原golden和旧3入口字节不改。最新限定独审已关闭，ADDRESSED，C0/I0/M0。CLI143文件已精确复核仍一致，但完整003早于这两处修改，不能将其称为最新helper的完整验收；最终Linux CI必须覆盖最新代码。最终资料与CI尚未关闭。
+Windows完整003通过之后，同类历史helper两处比较按映射窄修，真实旧3入口4case/0skip/10.43秒通过；生产、原golden和旧3入口字节不改。最新限定独审已关闭，ADDRESSED，C0/I0/M0，全部范围未关闭问题为0。CLI143文件已精确复核仍一致；Windows完整003早于这两处修改，其历史范围不变。随后实现head50a04a80的Linux完整2964项已经覆盖最新helper，满足本版实现验收门禁；仅最终资料head CI与PR集成待完成。
 
 ## 集成与下一步
 
-v6实现尚未提交、推送或合并；main保持已验收v5。现有公开MIT仓库与v1–v5远端版本分支保留。验收与最终CI通过后，以PR12合并并核Issue11关闭，再同步远端/本地main和v6，保留原工作区四用户文件与学习资料。随后从更新main创建v7并继续至v21，无需逐阶段再次确认。
+v6实现50a04a80已提交推送且验收通过，PR12尚未合并；main保持已验收v5。现有公开MIT仓库与v1–v5远端版本分支保留。提交本次最终验收资料并确认其精确head CI通过后，以PR12合并并核Issue11关闭，再同步远端/本地main和v6，保留原工作区四用户文件与学习资料。随后从更新main创建v7并继续至v21，无需逐阶段再次确认。

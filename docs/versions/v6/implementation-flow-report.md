@@ -1,6 +1,6 @@
 # v6 学习讲义：一篇文档如何经过审核再进入知识索引
 
-固定 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，Python 起点为已合并的 v5 main `97f4d58`。**这是移植不是重写，不顺便优化；先映射再写代码；不确定先查原版。** 当前仍在实施验证，正式CLI已通过；完整验收和最终CI尚未完成。阅读[总映射](source-mapping.md)了解源文件对应关系，[计划](../../superpowers/plans/2026-12-01-v6.md)列出剩余门禁。
+固定 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，Python 起点为已合并的 v5 main `97f4d58`。**这是移植不是重写，不顺便优化；先映射再写代码；不确定先查原版。** v6已验收（accepted），实现Linux完整CI、正式CLI与独审通过；最终资料head CI和PR集成仍待完成。阅读[总映射](source-mapping.md)了解源文件对应关系，[计划](../../superpowers/plans/2026-12-01-v6.md)列出剩余集成步骤。
 
 ## 一、主要需求闭环
 
@@ -126,4 +126,6 @@ flowchart TD
 
 原版完整链路两配置共35步、53条消息；Python首次逐步回放3项通过，比较HTTP全部字段、PG/Mongo/审核行、时间与ID对应、消息属性、双ES与Neo4j，以及合成Chat请求。原失败采证与后续有效采证分开保留。文档范围独立247项、审核旧冻结范围独立142项、根配置/迁移/接线独立45项等是各自的限定验证，不能相加当成一次完整套件。
 
-完整HTTP回放发现的 PostgreSQL generic plan 非法BIGINT校验偏差，已按原80读与7并发写补证修复并通过限定独审。正式CLI002已用当前比较器指纹再次通过默认19步/18消息与上传附件实测，CLI001历史成功保留，见[CLI记录](cli-verification.md)。旧版回归衔接、打包许可已验证并独审；全仓覆盖率与最终Linux CI仍须关闭。当前未验收或合并v6，完成后按Issue11/PR12流程合并并继续v7。
+完整HTTP回放发现的 PostgreSQL generic plan 非法BIGINT校验偏差，已按原80读与7并发写补证修复并通过限定独审。正式CLI002已用当前比较器指纹再次通过默认19步/18消息与上传附件实测，CLI001历史成功保留，见[CLI记录](cli-verification.md)。Windows完整003为2964 passed/0 skipped/93.49%/984.76秒；其后历史helper两处比较修正另有4项真实回放通过，CLI143文件指纹未变。完整001/002的失败和修正依据继续保留，不能把不同时间的结果相加。
+
+实现`50a04a80ef899ff56cc006285ce96b229b1bccb2`已提交推送；对应[Linux CI46798694652](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)完整2964项通过、0跳过、覆盖94.05%、226.33秒，已覆盖最新历史helper。Ruff466、strict mypy186、uv90包锁、源码/Linux wheel构建和隔离服务关闭全部成功；旧版回归、原差分与独审均通过，未关闭问题为0。源码包003为1750文件，Windows wheel176文件、130份生产Python和41份原许可字节审计通过，完整hash见[验收记录](acceptance.md)。本版已accepted，最后资料CI将重新构建更新后的文档；通过后按Issue11/PR12流程合并、同步main/v6并保护用户资料，再从更新main进入v7。
