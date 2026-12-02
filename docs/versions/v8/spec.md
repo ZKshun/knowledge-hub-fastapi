@@ -1,12 +1,12 @@
 # v8 规格：用户角色管理、邮箱激活与密码重置
 
-2026-12-02，状态verifying；原v8已固定导出构建并采证，候选0.8.0实现和限定验证完成，正式整版门禁仍按[验收记录](acceptance.md)收口。v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。
+2026-12-02，状态为实现完整验收通过、最终资料CI与PR集成待完成；原v8已固定构建采证，0.8.0完整Linux5279项/94.32%、正式CLI和双平台包门禁通过，详见[验收记录](acceptance.md)。v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。
 
 **这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目，仍无答案的关键问题才询问。** 用户已授权持续完成v1–v21、MIT公开仓库和逐版Issue/PR合并推送，不在小阶段询问继续。
 
 ## 目标与证据
 
-v7已通过PR14合并，最终CI46817983629为3726pass/0skip/94.17%/352.02秒，main与保留v7同树。v8源增量31路径，新增16项用户/角色操作及4项auth操作，旧21项继续保留；41项业务操作的HTTP实效仍需原R，不因统计补造路由。
+v7已通过PR14合并，最终CI46817983629为3726pass/0skip/94.17%/352.02秒，main与保留v7同树。v8源增量31路径，新增16项用户/角色操作及4项auth操作，旧21项继续保留；41项业务操作已完成固定原R与Python回放，不因统计补造路由；实际498HTTP证据与完整CLI集合核验见验收记录。
 
 S=固定应用/DDL/锁事实；D=实际同版本SDK或既有Python架构；R=真实运行证据。原映射阶段仅S/D；当前原R及限定Python结果见[验收记录](acceptance.md)，未运行范围不计通过。[总映射](source-mapping.md)、[身份仓储](identity-storage-mapping.md)、[HTTP](http-mapping.md)、[基础设施](infrastructure-mapping.md)、[认证编排](auth-flow-mapping.md)、[迁移](migration-mapping.md)、[共享接口](interface-mapping.md)、[契约](../../contracts/v8.md)共同约束实现。
 

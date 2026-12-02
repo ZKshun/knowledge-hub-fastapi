@@ -1,10 +1,10 @@
 # v8 验收记录
 
-2026-12-02，状态 **verifying，尚未整版验收或合并**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现已提交推送为 `fffce7a0062b0b5916abcb52d0bfddc97446ff34`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
+2026-12-02，状态 **实现完整验收通过，最终资料CI与PR集成待完成，尚未合并**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现已提交推送为 `fffce7a0062b0b5916abcb52d0bfddc97446ff34`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
 
 这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。MIT和逐版Issue/PR/验收合并推送已获授权，仅D039原缺陷修复例外继续保留。原main四份用户注释/文档与docs/study不在本版提交中。
 
-入口：[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)、[计划](../../superpowers/plans/2026-12-02-v8.md)、[教学讲义](implementation-flow-report.md)。环境Python3.12.14/Windows、uv95锁定包、项目0.8.0；首轮Linux CI静态失败，完整suite待修复后运行。
+入口：[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)、[计划](../../superpowers/plans/2026-12-02-v8.md)、[教学讲义](implementation-flow-report.md)。环境Python3.12.14/Windows、uv95锁定包、项目0.8.0；首轮Linux CI静态失败已修，修复head339b226完整Linux suite **5279pass/0skip/94.32%/866.25秒**。
 
 ## 需求与实际实现
 
@@ -17,7 +17,7 @@
 | R8.5 密码重置 | 精确PG邮箱→小写Redis键TTL600/冷却>540→6位code/SMTP；verify→PG改密→DEL | 原catch/cleanup覆盖错误、严格code比较、实际新密码登录/旧密码401，真实邮件绑定 |
 | R8.6 logout与旧token | logout仅message；PG每次构建AuthUser；改密/logout后旧Bearer/refresh仍有效 | 498原HTTP与14步身份链，重置前token贯穿后续文档审核 |
 | R8.7 Redis/SMTP/配置/DDL | 成熟redis-py/aiosmtplib技术协议适配；12raw配置；0004仅加SMALLINT默认1，保留旧行和0003 | [配置192原证据](configuration-evidence.md)、[基础设施](infrastructure-implementation.md)、6真实迁移与旧迁移回归 |
-| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI003已通过；完整CI待收口 | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
+| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI003及完整Linux CI均通过，最终资料CI/PR集成待完成 | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
 
 ## 当前验证
 
@@ -38,9 +38,11 @@
 | 全unit | 首001为3628pass/4fail/75.20秒，新增UNDEFINED导出窄修后完整002 **3634pass/0skip/146.47秒**；不是含集成的完整suite |
 | 配置导出限定 | 192原配置+2新export+旧四文件，作者339pass/4.17秒，C独立339pass/12.38秒C0/I0/M0；原工厂raw值保持 |
 | 正式CLI | [完整CLI记录](cli-verification.md)：003通过、40HTTP/20doc/18msg/7管理命令/2SMTP/3embedding/3chat、41OpenAPI，187实际文件三时刻指纹一致，正常关闭 |
-| 最终候选静态 | 015全Ruff format636/check、mypy253通过；锁95/项目0.8.0已同步，全部有效 |
+| 静态历史与最终修复门禁 | 015缓存模式曾通过，但首次CI发现采证脚本I001，不能把该lint结果当最终证据；修复后全无缓存Ruff637、no-incremental mypy253、Node语法、锁95通过，root独立018全无缓存Ruff637通过，339b226的Linux全静态也成功 |
 | Windows包003 | uv build exit0；163生产PY、67许可、235项RECORD、2349个sdist文件、133docs/1553合同fixture核验，独立隔离导入9模块通过；构建绑定实现fffce7a，后续文案/采证脚本修订不在此快照中 |
-| 完整suite覆盖 / Linux包 | 首轮[CI46833034048](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46833034048)在Ruff I001失败，后续构建与suite均未执行；待新head完整运行 |
+| Windows包004 | 2355输入构建始末不变；实际CI同片段exit0，235RECORD/163PY/67许可、2354sdist/133docs/1557fixture完整核验，绑定339b226；生产wheel与003同hash |
+| Linux包 / 静态 | 修复head339b226的[CI46834311057](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)/job143298835081：静态/锁、Linux构建与新增完整包内容门禁均成功，真实服务已启动 |
+| 完整suite覆盖 | 上述CI **5279passed/0skipped/94.32%/866.25秒**，与本地收集5279一致；17步骤全部success，包括服务关闭。完整范围为unit/integration/contract/e2e及8服务开关 |
 
 ## 差异、失败与保留边界
 
@@ -60,6 +62,18 @@ Windows包001在配置修复前只作诊断；002进程已终止，仅留下构�
 
 CLI独立复核涵盖34份raw HTTP与6份仅解析JSON的补充HTTP、两实际EML及10JWT签名，187当前/三时刻/ZIP字节一致。后续对象复读因59000连接拒绝未到GET，未重启服务；正式003及先前实际在线GET证据保留，不能声称这次再次在线GET通过。四处旧完成状态文案已纠正并独立窄复核关闭M1，C0/I0/M0。发布审查C0/I0/M0，386候选无运行数据/真实env/study，旧1306fixture与59许可原bytes不变。
 
+Windows004于07:38:15–07:39:18UTC从修复后冻结字节成功构建，2355输入无变化；wheel与003同hash，sdist SHA `b15ad75fb7ee303da422d07664d4c73ccd13aa4126208a11906533bb4a9b2e7c`。实际提取quality.yml校验代码运行exit0，独立包审查C0/I0/M0；新增原SDK归档与历史快照已包含，242生产/许可/迁移构建输入和CLI187未变。此后验收文案更新由最终Linux包门禁检查，不声称004包含未来文案。
+
+后续只读对象复核受阻时，确认宿主Docker引擎未运行。重新启动已安装Docker Desktop及原九个专用测试容器后均healthy，保留容器与数据卷，未触碰其他项目或重跑CLI。原先连接拒绝仍如实保留。
+
+## 完整Linux实现验收
+
+[CI46834311057](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)/job143298835081 对应PR head `339b226a94e75f83a50be51b2cee8d24ba1e9952`，实际checkout为GitHub合并预览 `7336308bbac6aa1cab41671870e4ff5819cb1e9a`，base仍bad3e047。完整 **5279 passed、0 skipped、94.32%、866.25秒**，与独立收集5279项一致；全部17步骤成功。Ruff637/strict mypy253/uv95、真实八开关服务、完整suite与正常服务关闭均通过。首次I001失败不删除，当前通过覆盖采证排序修复与原证据归档。
+
+Linux wheel为py3-none-linux_x86_64，236个RECORD全部hash/size验证、163生产Python/67许可相符，唯一新增二进制为预期Chromium zlib .so；SHA `0704926902ecaf08690b8db493d514ac91183e77ee97f6270d1cad7ee278f99e`。sdist2354文件/2352输入/133docs/1557合同fixture均核对，SHA `f638e0501e722a5f2a89a8c8b06205f059bbb341ce8f8213cd57887385073e3a`。这些数值来自实际CI日志中的包门禁输出，不把构建成功代替内容核验。
+
+最终独立文档预审C0/I0/M0，151本地链接有效；四部分教学讲义包含八条完整需求链，未关闭实现/交付问题为0。此次待提交变更仅验收Markdown，不修改187个CLI绑定文件或已验证生产代码。最终资料精确head CI仍必须通过才合并PR。
+
 ## 集成
 
-PR16仍草稿，Issue15开放；映射与实现fffce7a均已push。正式CLI及其产物独审、Windows包003和发布范围审查已完成；完整Linux CI和最终资料CI仍未完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。
+PR16仍草稿，Issue15开放；映射与实现fffce7a均已push。正式CLI及其产物独审、Windows包003和发布范围审查已完成；修复head339b226完整Linux CI已通过，最终资料CI仍待完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。

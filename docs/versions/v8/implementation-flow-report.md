@@ -1,6 +1,6 @@
 # v8 实现链路讲义：从邮箱注册到文档三管线
 
-2026-12-02，**教学草案，v8尚未整版验收**。固定原Nest版本为`7c36ac86e3860f240c0dc9740177c6d505aaff52`，Python分支从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`建立；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联本版。本文解释当前代码与已归档原证据，不以代码存在或局部测试通过代替完整门禁。
+2026-12-02，**实现完整验收通过，最终资料CI与PR集成待完成**。固定原Nest版本为`7c36ac86e3860f240c0dc9740177c6d505aaff52`，Python分支从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`建立；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联本版。本文解释当前代码与已归档原证据，不以代码存在或局部测试通过代替完整门禁。
 
 这是移植不是重写，不顺便优化；先映射再代码；不确定查固定原版。阅读依据为[规格](spec.md)、[总映射](source-mapping.md)、[HTTP契约](../../contracts/v8.md)和[实施计划](../../superpowers/plans/2026-12-02-v8.md)。
 
@@ -19,7 +19,7 @@ FastAPI路由负责接收HTTP和生成原响应，guard负责当前身份与角�
 | R8.5 邮箱重置 | 查邮箱、检查TTL、发验证码；验证后改PG密码，再删除验证码 | 与激活共用Redis/邮件技术资源，保留独立业务键与逐await顺序 |
 | R8.6 logout及旧身份 | logout返回提示；已有token继续按原验签并读取当前身份 | 没有token撤销记录；登录、refresh和Bearer各自的检查范围不合并 |
 | R8.7 配置与迁移 | 显式升级email_verified列，装配并关闭Redis/SMTP资源 | [迁移映射](migration-mapping.md)、[配置证据](configuration-evidence.md)、[依赖映射](dependency-mapping.md) |
-| R8.8 完整交付 | 激活后的员工进入原上传、审核、Rabbit与三管线，再验证CLI和产物 | [完整链路映射](pipeline-verification-mapping.md)；两模式原证据与独立5项回放/时钟回归已完成，正式CLI003已通过，完整suite与最终CI仍待收口 |
+| R8.8 完整交付 | 激活后的员工进入原上传、审核、Rabbit与三管线，再验证CLI和产物 | [完整链路映射](pipeline-verification-mapping.md)；两模式原证据与独立5项回放/时钟回归已完成，正式CLI003及完整Linux5279项/94.32%已通过，最终资料CI与PR集成待完成 |
 
 本版共有41项业务HTTP操作：9项auth、11项users、5项roles和既有16项文档/上传/审核操作。GET的HEAD行为也按原版保留，但不作为另一项业务需求重复计数。用户管理没有新增ownership、最后一个管理员保护或邮箱唯一约束；修改资料中的邮箱也不会清除验证状态或自动重发激活邮件。这些是固定源的边界，不在移植时补新业务。
 
@@ -239,4 +239,4 @@ v1双库journal与恢复继续只服务其原文档范围，不能借此为身�
 
 **两项基础设施差异已独立关闭**：初审真实原对照发现合法Unicode邮箱原SMTP成功而Python ASCII发送失败，以及INFO NOPERM原继续GET而Python重连失败。正式补3个原场景并产生针对性3RED后，邮件技术层保留Unicode/IDN地址与UTF8 envelope，Redis只对原NOPERM分支跳过ready check；独立239项回归通过。原失败记录保留，DTO、PG邮箱、Redis权限及其他错误范围均未为规避问题而改变。
 
-[正式CLI003](cli-verification.md)已完成40条HTTP、20文档步骤、18消息和7管理命令，187绑定文件一致且正常关闭；独立产物审查已通过。Windows0.8.0包003已构建并审计，完整Linux suite、Linux包核验、最终资料CI和PR合并仍待完成。首轮Linux CI在采证脚本导入排序检查停止，业务suite未运行，失败记录见[验收记录](acceptance.md)。本讲义不把局部覆盖率当全仓覆盖率，也未声明PR16已合并main或下一版已开始。
+[正式CLI003](cli-verification.md)已完成40条HTTP、20文档步骤、18消息和7管理命令，187绑定文件一致且正常关闭；独立产物审查已通过。Windows0.8.0包004已构建并通过实际CI同片段审计；修复head339b226的Linux构建与包内容核验也成功。完整Linux suite已通过5279项/0skip/94.32%/866.25秒，最终资料CI和PR合并仍待完成。首轮Linux CI在采证脚本导入排序检查停止，业务suite未运行，失败记录见[验收记录](acceptance.md)。本讲义不把局部覆盖率当全仓覆盖率，也未声明PR16已合并main或下一版已开始。
