@@ -186,3 +186,25 @@ UserVO业务模型由A单writer：id、username、email、realName、avatar、st
 ### 表单数组 R→实现修正
 
 原 default 的 form-role-array-0..5 六请求固定：重复 `roleCodes[]`、重复标量、`[0]`/`[2]` 均通过 DTO 后404；`[x]` 与空标量保持三项/两项400。锁定 qs6.15.3 `lib/parse.js` 的 parseValues/combine、parseObject 与 compact 将重复[]合并到同一层。Python v1 body_reader 原为标量 DTO 保存拒绝形状，重复[]错误成为嵌套 list；本版真实 HTTP RED 与独立六表单 RED（1失败/5通过）确认。只将两个已解析 list 同层连接，未改变旧 JSON、字符集、大小、参数数量/深度、路由或认证顺序。
+
+## 9. 首次实现 CI 的 SDK recipe 导入排序修复映射（代码之前）
+
+2026-12-02，实现提交 `fffce7a` 的 [CI46833034048](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46833034048) / job143294595909 在 Ruff I001 停止：`scripts/legacy_v8/http_sdk_capture.py` 将同包 `launch` 导入放在 `http_dto_cases` 之前，并以空行分开。root 的 `.local/v8-static-check-cached-diagnostic-017.log` 显示缓存检查通过，`v8-static-check-nocache-017.log` 与本次独立 `ruff check --no-cache scripts/legacy_v8/http_sdk_capture.py` 均复现唯一 I001；缓存最初形成原因未确定，不推断业务或原输出有误。失败 CI 未执行后续完整 suite，不能记为验收通过。
+
+| 固定原事实 / 失败 | 本次最窄调整 | 必须保留与验证 |
+| --- | --- | --- |
+| 原固定 v8 `7c36ac86` 的 ValidationPipe、632 DTO 和 13 primitive 输入不变 | recipe 仅按 Ruff 交换两条同包 import 并去掉中间空行 | 不改 collector、输入生成、生产实现或原 expected；全仓 format/check 均 `--no-cache`、全范围 mypy、Node 语法通过后才重采 |
+| 旧 `sdk/manifest.json` 及 default/email-verify/no-review 的 provenance 均绑定排序前 recipe SHA `3ecb340bda2013730ca4f72e177f4fd549ad0ff768c32c5d9692f65de8a3185c` | 先按原 bytes 保存 `scripts/legacy_v8/archives/http_sdk_capture-before-ci.py.txt`；四份旧 provenance 中只有此 recipe 显式指向历史快照 | 旧 `sdk` 三文件和其余 HTTP 档案、旧 manifest 条目原值/字节保留；其余旧 recipe 仍验证实际文件，不放宽校验 |
+| 改 recipe 后必须由实际原程序重新生成 R | 在不存在的 `tests/fixtures/contracts/v8/http/sdk-ci/` 运行固定原 SDK collector；外层 `capture-run.json` 保留运行时间、退出码和始末绑定 | 四 recipe 运行前后 hash 相同；新 manifest 绑定当前 recipe，inputs 与全部 observed 原 bytes 均须等于旧 632+13；顶层 manifest 只新增新档案条目 |
+| 正式 CLI 三时刻绑定 187 文件 | 只读核验本次 scope 与绑定文件交集及当前 digest | 不修改 CLI、生产、全链路、CI 配置或其他版本；不以此限定修复替代完整 Linux CI |
+
+本节先于 recipe/测试改动记录；新 R、静态和限定测试此刻均未执行，后续实际结果追加至本节。
+
+### 本次实际修复与验证
+
+- 排序前 recipe 已原 bytes 保存到上述 `.py.txt` 历史快照，SHA 仍为 `3ecb340b...8a3185c`。当前 recipe 只调整两条 import 顺序/间隔，SHA 为 `a4e67a574ea98677260a2e1b5b70ab2a4ef5553d2b96814964ca3ed81ba4dff2`；无生产或 collector 算法变动。
+- 新重采测试先真实 RED：`sdk-ci` 尚不存在，1 failed/646 deselected；日志 `.local/v8-sdk-ci-red.log`。历史四份 provenance 仅该 recipe 改为读取明确的原快照，其余仍核实际文件；632+13 原断言未改。
+- 正式重采前，全仓 `ruff format --check --no-cache .` **637文件通过**、`ruff check --no-cache .` 通过；`mypy --no-incremental src scripts migrations tests/contract/comparison.py` **253文件通过**，`node --check scripts/legacy_v8/http_sdk.cjs` 通过。额外锁检查首次因宿主 uv cache 访问权限失败，保留诊断；改用独立 `.local/uv-sdk-ci-cache` 执行 `uv lock --check --offline` **95包通过**，未改锁或依赖。证据 `.local/v8-sdk-ci-pre-capture-002-gates.json` 及对应日志；测试补全始末绑定断言后，全仓无缓存 Ruff 再通过才启动 collector。
+- Node **v22.23.2** 实际执行固定原 collector，exit **0**，输出 **632 DTO / 13 primitive**。新 [sdk-ci/manifest](../../../tests/fixtures/contracts/v8/http/sdk-ci/manifest.json) 和 [运行始末绑定](../../../tests/fixtures/contracts/v8/http/sdk-ci/capture-run.json) 保存当前四 recipe/source manifest/collector manifest 的绑定；四 recipe 始末 hash 一致，源85文件/compiled232文件由原 launcher 在运行前后逐文件核验。新 inputs/observed 与旧 `sdk` **精确 bytes 相同**，不是复制旧结果或只更新 hash。
+- 顶层 HTTP manifest 仅插入四个 `sdk-ci` 条目，旧条目文本、值和其余字节不变；旧 `sdk` 三文件及所有既有 HTTP 档案不重写。最终限定 `tests/unit/identity/test_v8_http_dto.py` **647 passed / 0 skipped / 1.17秒**（645行为+2 provenance）；日志/XML `.local/v8-sdk-ci-green.*`。
+- 正式 CLI startup/ready/ending 三份各187绑定全部仍与实际文件一致，digest 均为 `dc919feeff26400e0ed927cac951c30549165048e2dc620c00be612883b3375a`，不绑定此次 recipe；详见 `.local/v8-sdk-ci-cli-bindings.json`。本次未重跑完整多服务 suite 或声明新 CI 通过，root 独立复核与新实现提交 Linux CI 仍待完成。

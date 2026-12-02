@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "7c36ac86e3860f240c0dc9740177c6d505aaff52",
+  "capturedAt": "2026-12-02T07:35:47.284743+00:00",
+  "kind": "original-v8-ValidationPipe-direct-not-HTTP",
+  "sourceManifestSha256": "6ab52365968b6d954b318773da02023281b22990bdb6606a80d09902154ced3b",
+  "recipes": {
+    "scripts/legacy_v8/http_sdk_capture.py": "a4e67a574ea98677260a2e1b5b70ab2a4ef5553d2b96814964ca3ed81ba4dff2",
+    "scripts/legacy_v8/http_sdk.cjs": "4af7dbc903ae388a94711da421303dc15dd78b9e7a44a2d0a88e6619d7246784",
+    "scripts/legacy_v8/http_dto_cases.py": "49209cfb952d3eb36055636a39c0640452ef57404a5b1c4b236695847cb474ae",
+    "scripts/legacy_v8/launch.py": "7d28baae59b2f5c60df470abdcbb9e86b031ca759e55e00315b2908d70c25aba"
+  },
+  "outputs": {
+    "inputs.json": "6fc4df4910bf23f2dad371405c9804da31c20399b9510711c3a4e058240581fe",
+    "observed.json": "fdd76453c0238e93cf3e50a0bf3f48ca11acfbc878b4f2cf34bfb8ae6a8bbc4b"
+  }
+}

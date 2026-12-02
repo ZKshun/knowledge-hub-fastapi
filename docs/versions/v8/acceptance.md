@@ -1,10 +1,10 @@
 # v8 验收记录
 
-2026-12-02，状态 **verifying，尚未整版验收或合并**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现尚未提交。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
+2026-12-02，状态 **verifying，尚未整版验收或合并**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现已提交推送为 `fffce7a0062b0b5916abcb52d0bfddc97446ff34`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
 
 这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。MIT和逐版Issue/PR/验收合并推送已获授权，仅D039原缺陷修复例外继续保留。原main四份用户注释/文档与docs/study不在本版提交中。
 
-入口：[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)、[计划](../../superpowers/plans/2026-12-02-v8.md)、[教学讲义](implementation-flow-report.md)。环境Python3.12.14/Windows、uv95锁定包、项目0.8.0；Linux完整CI待运行。
+入口：[规格](spec.md)、[总映射](source-mapping.md)、[契约](../../contracts/v8.md)、[计划](../../superpowers/plans/2026-12-02-v8.md)、[教学讲义](implementation-flow-report.md)。环境Python3.12.14/Windows、uv95锁定包、项目0.8.0；首轮Linux CI静态失败，完整suite待修复后运行。
 
 ## 需求与实际实现
 
@@ -17,7 +17,7 @@
 | R8.5 密码重置 | 精确PG邮箱→小写Redis键TTL600/冷却>540→6位code/SMTP；verify→PG改密→DEL | 原catch/cleanup覆盖错误、严格code比较、实际新密码登录/旧密码401，真实邮件绑定 |
 | R8.6 logout与旧token | logout仅message；PG每次构建AuthUser；改密/logout后旧Bearer/refresh仍有效 | 498原HTTP与14步身份链，重置前token贯穿后续文档审核 |
 | R8.7 Redis/SMTP/配置/DDL | 成熟redis-py/aiosmtplib技术协议适配；12raw配置；0004仅加SMALLINT默认1，保留旧行和0003 | [配置192原证据](configuration-evidence.md)、[基础设施](infrastructure-implementation.md)、6真实迁移与旧迁移回归 |
-| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI/完整CI待收口 | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
+| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI003已通过；完整CI待收口 | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
 
 ## 当前验证
 
@@ -39,7 +39,8 @@
 | 配置导出限定 | 192原配置+2新export+旧四文件，作者339pass/4.17秒，C独立339pass/12.38秒C0/I0/M0；原工厂raw值保持 |
 | 正式CLI | [完整CLI记录](cli-verification.md)：003通过、40HTTP/20doc/18msg/7管理命令/2SMTP/3embedding/3chat、41OpenAPI，187实际文件三时刻指纹一致，正常关闭 |
 | 最终候选静态 | 015全Ruff format636/check、mypy253通过；锁95/项目0.8.0已同步，全部有效 |
-| 完整suite覆盖 / 双平台包 | 尚未运行，不声明通过 |
+| Windows包003 | uv build exit0；163生产PY、67许可、235项RECORD、2349个sdist文件、133docs/1553合同fixture核验，独立隔离导入9模块通过；构建绑定实现fffce7a，后续文案/采证脚本修订不在此快照中 |
+| 完整suite覆盖 / Linux包 | 首轮[CI46833034048](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46833034048)在Ruff I001失败，后续构建与suite均未执行；待新head完整运行 |
 
 ## 差异、失败与保留边界
 
@@ -51,6 +52,14 @@
 - 版本号更新离线001/002因cache缺元数据失败，003用原索引锁/同步成功；外部锁条目由独审精确验证未升级。
 - 模型与邮件仅回环合成。真实SMTP/Redis/多库集成不等于外部生产供应商部署或线上故障演练；未部署。
 
+## 首轮CI、包与产物独审
+
+实现fffce7a的[CI46833034048](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46833034048)/job143294595909在 `scripts/legacy_v8/http_sdk_capture.py` 导入排序I001失败。本地同一文件 `ruff check .` 缓存模式exit0、`ruff check --no-cache .` exit1已复现；缓存初始成因未确定，不能归咎于Linux业务差异。只修采证脚本排序，旧原结果与配方留存，新配方已通过全无缓存Ruff637/no-incremental mypy253/Node语法/锁95，再真实重采632DTO+13primitive；新inputs/observed与旧SDK精确bytes相同。旧136HTTP文件、135原manifest条目及旧配方快照均保留，新目录sdk-ci保存实际始末hash/exit0；作者647pass/0skip/1.17秒，root独立647pass/0skip/1.34秒。不是只更新hash。此轮未运行任何业务suite。
+
+Windows包001在配置修复前只作诊断；002进程已终止，仅留下构建开始日志，无产物/exit；均保留。003于07:27:12–07:28:14UTC成功，2350输入前后hash不变；wheel SHA `18c29832e1fc429a9fc9be2e39dc015e8d670bb1b3e377c0ce15565ccbaf0b36`，sdist SHA `c14dbee578fbab98414e8cff092003cade6ff52f65d9a1a05c9a0b9ab070ecb2`。审计首次把被Git忽略的ruff缓存当fixture而失败，只修本地审计集合为受控输入，随后实际包审计通过；不修改包或产品。
+
+CLI独立复核涵盖34份raw HTTP与6份仅解析JSON的补充HTTP、两实际EML及10JWT签名，187当前/三时刻/ZIP字节一致。后续对象复读因59000连接拒绝未到GET，未重启服务；正式003及先前实际在线GET证据保留，不能声称这次再次在线GET通过。四处旧完成状态文案已纠正并独立窄复核关闭M1，C0/I0/M0。发布审查C0/I0/M0，386候选无运行数据/真实env/study，旧1306fixture与59许可原bytes不变。
+
 ## 集成
 
-PR16仍草稿，Issue15开放；映射已push，候选实现和正式CLI已完成限定验证；实现提交/完整Linux CI和最终资料CI仍未完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。
+PR16仍草稿，Issue15开放；映射与实现fffce7a均已push。正式CLI及其产物独审、Windows包003和发布范围审查已完成；完整Linux CI和最终资料CI仍未完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。

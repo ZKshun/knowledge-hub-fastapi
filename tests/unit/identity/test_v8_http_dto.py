@@ -46,7 +46,47 @@ def test_v8_original_http_archives_and_recipes_are_frozen() -> None:
         )
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         for name, expected in provenance["recipes"].items():
-            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+            recipe = ROOT / name
+            if name == "scripts/legacy_v8/http_sdk_capture.py":
+                recipe = ROOT / "scripts/legacy_v8/archives/http_sdk_capture-before-ci.py.txt"
+            assert hashlib.sha256(recipe.read_bytes()).hexdigest() == expected, name
+
+
+def test_sorted_sdk_recipe_recapture_preserves_all_original_observations() -> None:
+    current = FIXTURES / "sdk-ci"
+    assert current.is_dir(), "The sorted recipe requires a new actual original SDK capture"
+    provenance = json.loads((current / "manifest.json").read_bytes())
+    original = json.loads((FIXTURES / "sdk/manifest.json").read_bytes())
+    for field in ("sourceCommit", "kind", "sourceManifestSha256"):
+        assert provenance[field] == original[field]
+    assert provenance["capturedAt"] > original["capturedAt"]
+    assert set(provenance["recipes"]) == set(original["recipes"])
+    for name, expected in provenance["recipes"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+    assert (
+        provenance["recipes"]["scripts/legacy_v8/http_sdk_capture.py"]
+        != original["recipes"]["scripts/legacy_v8/http_sdk_capture.py"]
+    )
+    assert set(provenance["outputs"]) == {"inputs.json", "observed.json"}
+    for name, expected in provenance["outputs"].items():
+        actual = (current / name).read_bytes()
+        assert hashlib.sha256(actual).hexdigest() == expected, name
+        assert actual == (FIXTURES / "sdk" / name).read_bytes(), name
+    observed = json.loads((current / "observed.json").read_bytes())
+    assert len(observed["dtos"]) == 632 and len(observed["primitives"]) == 13
+    run = json.loads((current / "capture-run.json").read_bytes())
+    assert run["exitCode"] == 0
+    assert run["recipeHashesBefore"] == run["recipeHashesAfter"] == provenance["recipes"]
+    assert (
+        run["sourceManifestSha256Before"]
+        == run["sourceManifestSha256After"]
+        == provenance["sourceManifestSha256"]
+    )
+    assert run["node"] == observed["node"] == "v22.23.2"
+    assert (
+        run["collectorManifestSha256"]
+        == hashlib.sha256((current / "manifest.json").read_bytes()).hexdigest()
+    )
 
 
 @pytest.mark.parametrize("case", INPUT["dtos"], ids=lambda row: row["name"])

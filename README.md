@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v7已验收并通过[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并main；v8已从更新main创建，先行映射2a982086已提交，原版证据已归档，正在分模块移植和整链验证。** v7最终[Linux CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)全部通过：3726 passed、0 skipped、覆盖94.17%；原版差分、正式CLI、独审、静态/锁及平台构建通过。[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)保存范围与历史失败。
+2026-12-02：**v7已验收并通过[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并main；v8已从更新main创建，先行映射2a982086已提交，原版证据已归档，候选实现fffce7a已推送，正在完整CI验收。** v7最终[Linux CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)全部通过：3726 passed、0 skipped、覆盖94.17%；原版差分、正式CLI、独审、静态/锁及平台构建通过。[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)保存范围与历史失败。
 
-main=`bad3e047`与保留v7同树；原工作区四份用户改动和学习资料已完整恢复。v8固定源7c36ac86，范围为用户/角色管理、邮箱激活、密码重置和Redis；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[规格](docs/versions/v8/spec.md)、[总映射](docs/versions/v8/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v8.md)。v8原R与候选0.8.0实现/限定独审已完成，完整unit3634和[正式CLI](docs/versions/v8/cli-verification.md)通过，完整Linux CI待运行；[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联Issue15，下一步以[状态](docs/refactor/status.md)为准。
+main=`bad3e047`与保留v7同树；原工作区四份用户改动和学习资料已完整恢复。v8固定源7c36ac86，范围为用户/角色管理、邮箱激活、密码重置和Redis；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[规格](docs/versions/v8/spec.md)、[总映射](docs/versions/v8/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v8.md)。v8原R与候选0.8.0实现/限定独审已完成，完整unit3634和[正式CLI](docs/versions/v8/cli-verification.md)通过，Windows包003已核验；首轮Linux CI静态失败正修复，完整suite尚未运行；[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联Issue15，下一步以[状态](docs/refactor/status.md)为准。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 

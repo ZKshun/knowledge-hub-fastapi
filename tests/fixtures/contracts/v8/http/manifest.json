@@ -2,6 +2,10 @@
   "sourceCommit": "7c36ac86e3860f240c0dc9740177c6d505aaff52",
   "kind": "original-v8-http-and-direct-validation-unmodified-bytes",
   "files": {
+    "sdk-ci/capture-run.json": "36b7eb77f906f21efa8c3b1ebb759fc3c1ef5235db1887f7d63c05da84b6fb8b",
+    "sdk-ci/inputs.json": "6fc4df4910bf23f2dad371405c9804da31c20399b9510711c3a4e058240581fe",
+    "sdk-ci/manifest.json": "bd4b3b355b27e088e23b2a9cb44a83c0ceac305db2144110793b1dcaa396a854",
+    "sdk-ci/observed.json": "fdd76453c0238e93cf3e50a0bf3f48ca11acfbc878b4f2cf34bfb8ae6a8bbc4b",
     "default/bindings.jsonl": "f2c655bc3178953843223506a1b0aee1507b44ab4fd8095581a012e1e0053d4e",
     "default/inputs.json": "257f80d014544a3154ebc29dc1b43dd54a3ec130c80b83bb1f1d719dcb19828a",
     "default/manifest.json": "9549952daed8d416490cb7815a367cf15b6ecc3a31dd81cdb107cce62157dc9c",

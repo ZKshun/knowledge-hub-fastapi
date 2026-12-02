@@ -7,9 +7,8 @@ import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
-from scripts.legacy_v8.launch import ROOT, SOURCE_COMMIT, digest, verify_source
-
 from scripts.legacy_v8.http_dto_cases import inputs
+from scripts.legacy_v8.launch import ROOT, SOURCE_COMMIT, digest, verify_source
 
 
 def main() -> None:

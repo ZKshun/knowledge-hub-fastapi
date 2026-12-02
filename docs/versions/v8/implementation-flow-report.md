@@ -19,7 +19,7 @@ FastAPI路由负责接收HTTP和生成原响应，guard负责当前身份与角�
 | R8.5 邮箱重置 | 查邮箱、检查TTL、发验证码；验证后改PG密码，再删除验证码 | 与激活共用Redis/邮件技术资源，保留独立业务键与逐await顺序 |
 | R8.6 logout及旧身份 | logout返回提示；已有token继续按原验签并读取当前身份 | 没有token撤销记录；登录、refresh和Bearer各自的检查范围不合并 |
 | R8.7 配置与迁移 | 显式升级email_verified列，装配并关闭Redis/SMTP资源 | [迁移映射](migration-mapping.md)、[配置证据](configuration-evidence.md)、[依赖映射](dependency-mapping.md) |
-| R8.8 完整交付 | 激活后的员工进入原上传、审核、Rabbit与三管线，再验证CLI和产物 | [完整链路映射](pipeline-verification-mapping.md)；两模式原证据与独立5项回放/时钟回归已完成，CLI和最终门禁尚未收口 |
+| R8.8 完整交付 | 激活后的员工进入原上传、审核、Rabbit与三管线，再验证CLI和产物 | [完整链路映射](pipeline-verification-mapping.md)；两模式原证据与独立5项回放/时钟回归已完成，正式CLI003已通过，完整suite与最终CI仍待收口 |
 
 本版共有41项业务HTTP操作：9项auth、11项users、5项roles和既有16项文档/上传/审核操作。GET的HEAD行为也按原版保留，但不作为另一项业务需求重复计数。用户管理没有新增ownership、最后一个管理员保护或邮箱唯一约束；修改资料中的邮箱也不会清除验证状态或自动重发激活邮件。这些是固定源的边界，不在移植时补新业务。
 
@@ -233,10 +233,10 @@ v1双库journal与恢复继续只服务其原文档范围，不能借此为身�
 | --- | --- |
 | 身份独立审查：537 passed / 0 skip / 202.48s，C0/I0/M0 | 精确8文件的新旧身份/真实PG范围；实现阶段525与后补12的历史结果仍分别保留在[身份记录](identity-implementation.md) |
 | 基础设施独立复核：239 passed / 0 skip / 2.90s，C0/I0/M0 | 初轮235通过仍发现两个额外差异；正式补3个原场景及对应RED后，8文件独立回归关闭两项，不代替全仓门禁 |
-| root完整链路首轮回放：3 passed / 0 skip / 28.28s | 默认14身份/20文档步骤/18消息/2邮件，免审14身份/16文档步骤/35消息/2邮件；独立复核待完成，不是CLI或全suite |
+| root完整链路首轮回放：3 passed / 0 skip / 28.28s | 默认14身份/20文档步骤/18消息/2邮件，免审14身份/16文档步骤/35消息/2邮件；这是独审前的首轮历史结果，后续独审见下一行；不是CLI或全suite |
 | 独立完整链路复跑 | 首轮2通过/1失败40.21s（默认模式Rabbit管理API初始化超时）；仅重跑默认模式1失败16.30s（PG默认时间与宿主窗口比较），均保留；限定修复后独立5通过/0skip/38.64s，两种时间来源分开测量且持续值严格，I1已关闭 |
 | 完整链路配方修复独立复核：9 passed / 0 skip / 1.16s | 证明失败raw提前保存、始末recipe指纹、邮件与本轮Redis动态值绑定；不是实际完整管线回放 |
 
 **两项基础设施差异已独立关闭**：初审真实原对照发现合法Unicode邮箱原SMTP成功而Python ASCII发送失败，以及INFO NOPERM原继续GET而Python重连失败。正式补3个原场景并产生针对性3RED后，邮件技术层保留Unicode/IDN地址与UTF8 envelope，Redis只对原NOPERM分支跳过ready check；独立239项回归通过。原失败记录保留，DTO、PG邮箱、Redis权限及其他错误范围均未为规避问题而改变。
 
-整版完整suite、正式CLI、许可与包审计、精确head CI和PR合并仍待root统一记录。本讲义不填未经完成的通过数、不把局部覆盖率当全仓覆盖率；最终数值及逐命令证据将由本版验收记录和CLI记录补齐。PR16仍处于开发交付流程，未声明已合并main，也没有开始下一版。
+[正式CLI003](cli-verification.md)已完成40条HTTP、20文档步骤、18消息和7管理命令，187绑定文件一致且正常关闭；独立产物审查已通过。Windows0.8.0包003已构建并审计，完整Linux suite、Linux包核验、最终资料CI和PR合并仍待完成。首轮Linux CI在采证脚本导入排序检查停止，业务suite未运行，失败记录见[验收记录](acceptance.md)。本讲义不把局部覆盖率当全仓覆盖率，也未声明PR16已合并main或下一版已开始。

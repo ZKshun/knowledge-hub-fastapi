@@ -2,7 +2,7 @@
 
 ## 2026-12-02 v8 verifying（当前）
 
-**v7 merged；v8候选0.8.0实现/限定独审/正式CLI通过，等待包和完整Linux CI，未整版验收或合并。** 活动worktree `../knowledge-hub-fastapi-port`，branch v8，HEAD/origin `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61`先行映射；后续实现待提交。起点main `bad3e047`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[草稿PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16) Closes #15。
+**v7 merged；v8候选0.8.0实现/限定独审/正式CLI通过，Windows包003通过，首轮Linux CI采证脚本静态问题已修并重采，等待新head完整CI，未整版验收或合并。** 活动worktree `../knowledge-hub-fastapi-port`，branch v8，HEAD/origin `fffce7a0062b0b5916abcb52d0bfddc97446ff34`实现已提交推送；先行映射2a982086。起点main `bad3e047`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[草稿PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16) Closes #15。
 
 - **移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。** 已授权持续v1–v21/MIT/逐版Issue/PR验收合并推送，仅D039源缺陷修复例外。原main四用户文件/study、所有stash和备份保留，无用户待决策。
 - 固定原v8 7c36ac86，85source/232compiled原锁构建后正式原R：身份352+6seed、498HTTP/632DTO+13primitive、C295观测、配置192；原完整两模式各14auth/2SMTP，默认20doc18msg、免审16doc35msg，chat3/6。所有recipe经全静态/始末hash才R，失败/诊断输出保留，旧1306fixture与main精确bytes不变。
@@ -13,6 +13,12 @@
 - 原资源43118/43119/43121HTTP，43122/43123全链，SMTP58108；Redis56379专属DB1/2/4/5/6/13/14，Python测试8/9/10–12/15。CLI自有HTTP/模型/SMTP进程已停，DB/vhost/bucket保留；共享PG55432/Mongo57017/RustFS59000/Rabbit55672/ES59200–1/Neo4j57687–8/模型58103–4保留。模型/SMTP均回环合成，无外部邮件或付费模型。
 - [验收记录](../versions/v8/acceptance.md)、[CLI](../versions/v8/cli-verification.md)、[教学讲义](../versions/v8/implementation-flow-report.md)保存逐需求/失败/实际结果。Windows包001在配置修前仅诊断；需新002构建+审计，完整Linux suite/覆盖及精确实现与最终资料CI未运行，不能将限定次数相加当完整suite。
 - **下一步**：CLI产物独审、Windows新包审计、Git证据/敏感/链接审计→实现commit/push→精确head Linux完整CI→最终资料CI→PR16merge/保护用户改动FFmain→从更新main继续v9。
+
+- 续核：CLI产物独审C0/I0/M1（四处旧文案已修且窄复核关闭）；发布审查C0/I0/M0、386候选/287原始stage字节一致。Windows003构建exit0、163生产PY/67许可/235RECORD/2349sdist/133docs/1553fixture审计通过，绑定fffce7a。002中断日志及审计缓存集合初次失败保留。
+- 实现CI46833034048/job143294595909在采证脚本http_sdk_capture.py唯一I001停止，未运行suite。已复现缓存ruff0而--no-cache1；已排序、保留136旧HTTP文件及配方快照、真实重采632DTO+13primitive，与旧inputs/observed精确bytes相同；647限定通过及root独立647/1.34秒通过，生产无改动。完整无缓存静态及新head CI必须通过。
+- 新v8用户保护备份已建立，patch SHA `6ee3528c8109cef5d1756ca5fab36f473186bb118609e7fe5eae8effc80fac73`，四文件仍20+/1−/Python AST不变、study原hash相同；恢复器内存预检通过。尚未stash或写原main。
+
+- SDK修复后无缓存全静态Ruff637/mypy253/Node/锁95通过。CI已在uv build后增加已要求的纯标准库包RECORD/完整源与许可/平台/排除规则验证；Windows004与新head Linux实际执行待完成。当前未整版验收。
 
 ## 2026-12-02 v8 正式映射（当前，优先于下方历史）
 
