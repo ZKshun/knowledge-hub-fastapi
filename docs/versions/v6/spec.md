@@ -1,8 +1,8 @@
 # v6 文档状态与发布审核规格
 
-2026-12-01，阶段 **planned / 正式先行映射**。**这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目。**
+2026-12-02，阶段 **verifying / Windows完整验证通过，最终Linux CI与PR验收待完成**。**这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目。**
 
-来源为 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，对比固定 v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa` 的最终树。Python v6 严格从已验收 main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建；前版 [PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10) 已合并，[最终 Linux CI46619240043](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043) 2401 passed / 0 skipped / 93.71%。本版 [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)，PR 在映射提交后创建并关联 `Closes #11`。
+来源为 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，对比固定 v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa` 的最终树。Python v6 严格从已验收 main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建；前版 [PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10) 已合并，[最终 Linux CI46619240043](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043) 2401 passed / 0 skipped / 93.71%。本版 [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)，[草稿PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)已在映射提交后创建并关联 `Closes #11`。
 
 ## 需求与边界
 
@@ -32,4 +32,4 @@
 
 迁移新空库及从 v5 升级、旧 CRUD 恢复、全真实服务回归、Ruff/mypy/锁、覆盖率≥85%、源码/平台 wheel/第三方许可、独立审查、正式 CLI、Linux CI 全部通过后才 accepted。通过关联 PR 合并、核对 main/v6 远端同树、保护用户改动后从新 main 进入 v7，持续执行至 v21。
 
-此时所有 v6 运行验证均 **未运行**，没有 v6 生产/测试/采证实现；原固定依赖静态分析不冒充 v6 runtime。D039 仍是唯一授权原缺陷修复。
+映射提交时尚未运行 v6；此后已完成固定原版采证、最小移植、限定回放与正式CLI002独审。Windows完整003为2964项通过/0失败/0跳过/93.49%/984.76秒；其后历史测试helper两处比较调整另经真实4项通过，CLI143文件指纹仍一致，不能冒称修改后重跑了完整套件。完整001/002失败记录保留；实现尚未提交/推送，Linux CI与PR合并未完成。各项证据与待关闭门禁见[验收记录](acceptance.md)，不以源码推导代替运行证据。D039 仍是唯一授权原缺陷修复。

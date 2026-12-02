@@ -1,0 +1,226 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "sourceManifestSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "recipeSha256": "adc691788f196c19810f02086ddafdd30cec9431b627d28baf49799f7386076e",
+  "node": "v22.23.2",
+  "documentStatus": {
+    "0": "Draft",
+    "1": "Published",
+    "2": "Archived",
+    "3": "PendingReview",
+    "Draft": 0,
+    "Published": 1,
+    "Archived": 2,
+    "PendingReview": 3
+  },
+  "observations": [
+    {
+      "input": {
+        "name": "missing",
+        "missing": true
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:false",
+        "value": "false"
+      },
+      "output": false,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:true",
+        "value": "true"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:",
+        "value": ""
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:False",
+        "value": "False"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:FALSE",
+        "value": "FALSE"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string: false ",
+        "value": " false "
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:0",
+        "value": "0"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:off",
+        "value": "off"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:no",
+        "value": "no"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "string:null",
+        "value": "null"
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "direct:false",
+        "value": false
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "direct:true",
+        "value": true
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "direct:null",
+        "value": null
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "direct:0",
+        "value": 0
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    },
+    {
+      "input": {
+        "name": "direct:1",
+        "value": 1
+      },
+      "output": true,
+      "calls": [
+        {
+          "key": "DOCUMENT_REQUIRE_APPROVAL",
+          "fallback": "true"
+        }
+      ]
+    }
+  ]
+}

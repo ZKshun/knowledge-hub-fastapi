@@ -1,10 +1,10 @@
 # v6 文档状态、发布与CRUD副作用映射
 
-2026-12-01；正式实现前映射，**仅S（固定源/当前Python静态规则）与D（已接受决策）推导，v6全部R采证待运行**。这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原版。
+2026-12-01正式实现前映射，**当时仅S（固定源/当前Python静态规则）与D（已接受决策）推导，v6全部R采证待运行**。此后采证和验证见[文档实施记录](document-implementation.md)与[验收记录](acceptance.md)。这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原版。
 
 固定原v6=`95917a30f695cb8df97e1f7f0060aeba033b50ab`，对照固定原v5=`bb867d5e75d1c62d0d25243dd2f636492663b0fa`最终树。Python从已验收v5合并main `97f4d5807c079c1028277f40914a3c4738c011ca`创建v6，[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)。本文负责旧文档入口的状态/三路投递与新归档、保存草稿、发布审核交界；审核持久化/查询/三审核动作细则见[review专题](review-persistence-mapping.md)，传输见[HTTP/DTO专题](http-dto-mapping.md)，总范围见[总映射](source-mapping.md)。
 
-本轮未导出、安装、构建、启动或运行原v6/Python新行为；不以v5通过倒推v6通过。仅写本文，不创建生产模块/测试占位、迁移或服务。
+映射提交时未导出、安装、构建、启动或运行原v6/Python新行为，未创建生产模块/测试占位、迁移或服务；不以v5通过倒推v6通过。后续实际结果单独记录，保留本表的先行依据。
 
 ## 1. 当前Python与已接受规则
 
@@ -155,7 +155,7 @@ metadata-only最终正文来自PG后raw读取，不能用writer原预读内容�
 若R探针否定某个候选接点，先更新本映射和具体反例，再最小调整；不添加review journal、Outbox、自动恢复或撤回已发送消息。
 
 
-## 7. 必要原探针矩阵（全部未运行）
+## 7. 必要原探针矩阵（先行映射时未运行，后续结果见实施记录）
 
 每条记录绑定固定源码Git LF/export/compiled/原锁/SDK/recipe；分别记录HTTP body/status、每次PG查询/commit、Mongo调用、publisher入参及三路raw bytes、日志/完成时间。先原观测，再Python RED，不从v5成功推导v6。
 
@@ -217,4 +217,4 @@ DTO/全局body解析错误先于下表。4状态为0Draft/1Published/2Archived/3
 | src/document/dto/update-document.dto.ts | 73c7e68bd93d4e08631a3b72fdae1977f83ee9b39126faf5457d9a9b4192380a |
 | src/document/entities/document.entity.ts | 8af6e99c124fee1c3642af19690bdd6702f89aeeffaad949197b5362991ae66c |
 
-独立mapping审核重点：①publish两次读取与Archived需审直发；②metadata-only retain prepare/SQL+completed而post-read失败不回滚；③DELETE early callback只一次/raw请求ID/不在恢复；④新metadata无Mongo/noCRUD门禁、raw未知状态先判分支；⑤三审核save分别提交、旧v1恢复保证和原review不补偿分开；⑥旧v5golden不改、接口变化不靠silent no-op/全局测试开关掩盖。未运行第7节任一探针，不以本文静态签名宣称实现或验收。
+独立mapping审核重点：①publish两次读取与Archived需审直发；②metadata-only retain prepare/SQL+completed而post-read失败不回滚；③DELETE early callback只一次/raw请求ID/不在恢复；④新metadata无Mongo/noCRUD门禁、raw未知状态先判分支；⑤三审核save分别提交、旧v1恢复保证和原review不补偿分开；⑥旧v5golden不改、接口变化不靠silent no-op/全局测试开关掩盖。映射提交时尚未运行第7节探针；后续证据见文档实施与验收记录，不以本文静态签名宣称实现或验收。

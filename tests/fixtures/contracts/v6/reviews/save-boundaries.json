@@ -1,0 +1,335 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "records": [
+    {
+      "name": "no-op",
+      "before": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "concurrent": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "target": {
+        "id": "201",
+        "documentId": "101",
+        "reviewerId": null,
+        "reviewerName": "old name",
+        "reviewResult": null,
+        "reviewComment": null,
+        "beforeStatus": 0,
+        "reviewedAt": null,
+        "createdAt": "2024-01-02T03:04:05.678Z"
+      },
+      "result": {
+        "id": "201",
+        "documentId": "101",
+        "reviewerId": null,
+        "reviewerName": "old name",
+        "reviewResult": null,
+        "reviewComment": null,
+        "beforeStatus": 0,
+        "reviewedAt": null,
+        "createdAt": "2024-01-02T03:04:05.678Z"
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ]
+    },
+    {
+      "name": "whole-snapshot-overwrite",
+      "before": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "concurrent": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "concurrent name",
+          "review_result": 2,
+          "review_comment": "other decision",
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "target": {
+        "id": "201",
+        "documentId": "101",
+        "reviewerId": null,
+        "reviewerName": "old name",
+        "reviewResult": 1,
+        "reviewComment": null,
+        "beforeStatus": 0,
+        "reviewedAt": "2024-02-03T04:05:06.789Z",
+        "createdAt": "2024-01-02T03:04:05.678Z"
+      },
+      "result": {
+        "id": "201",
+        "documentId": "101",
+        "reviewerId": null,
+        "reviewerName": "old name",
+        "reviewResult": 1,
+        "reviewComment": null,
+        "beforeStatus": 0,
+        "reviewedAt": "2024-02-03T04:05:06.789Z",
+        "createdAt": "2024-01-02T03:04:05.678Z"
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_name\" = $1, \"review_result\" = $2, \"review_comment\" = $3, \"reviewed_at\" = $4 WHERE ((\"id\" = $5))",
+          "parameters": [
+            "old name",
+            1,
+            null,
+            "2024-02-03T04:05:06.789Z",
+            "201"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": []
+        }
+      ],
+      "after": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": 1,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": "2024-02-03T04:05:06.789Z",
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ]
+    },
+    {
+      "name": "deleted-after-read",
+      "before": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "concurrent": [],
+      "target": {
+        "id": "201",
+        "documentId": "101",
+        "reviewerId": null,
+        "reviewerName": "old name",
+        "reviewResult": 1,
+        "reviewComment": null,
+        "beforeStatus": 0,
+        "reviewedAt": "2024-02-03T04:05:06.789Z",
+        "createdAt": "2024-01-02T03:04:05.678Z"
+      },
+      "result": {
+        "id": "201",
+        "documentId": "101",
+        "reviewerId": null,
+        "reviewerName": "old name",
+        "reviewResult": 1,
+        "reviewComment": null,
+        "beforeStatus": 0,
+        "reviewedAt": "2024-02-03T04:05:06.789Z",
+        "createdAt": "2024-01-02T03:04:05.678Z"
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "INSERT INTO \"kh_document_review\"(\"id\", \"document_id\", \"reviewer_id\", \"reviewer_name\", \"review_result\", \"review_comment\", \"before_status\", \"reviewed_at\", \"created_at\") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING \"created_at\"",
+          "parameters": [
+            "201",
+            "101",
+            null,
+            "old name",
+            1,
+            null,
+            0,
+            "2024-02-03T04:05:06.789Z",
+            "2024-01-02T03:04:05.678Z"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": []
+        }
+      ],
+      "after": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": 1,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": "2024-02-03T04:05:06.789Z",
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ]
+    },
+    {
+      "name": "insert-id-collision",
+      "before": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "concurrent": [
+        {
+          "id": "201",
+          "document_id": "101",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 0,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ],
+      "target": {
+        "id": "201",
+        "documentId": "000202",
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewResult": null,
+        "reviewComment": null,
+        "beforeStatus": 1,
+        "reviewedAt": null
+      },
+      "result": {
+        "id": "201",
+        "documentId": "000202",
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewResult": null,
+        "reviewComment": null,
+        "beforeStatus": 1,
+        "reviewedAt": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"document_id\" = $1, \"before_status\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "000202",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": []
+        }
+      ],
+      "after": [
+        {
+          "id": "201",
+          "document_id": "202",
+          "reviewer_id": null,
+          "reviewer_name": "old name",
+          "review_result": null,
+          "review_comment": null,
+          "before_status": 1,
+          "reviewed_at": null,
+          "created_at": "2024-01-02T03:04:05.678Z"
+        }
+      ]
+    }
+  ]
+}

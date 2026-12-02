@@ -17,14 +17,12 @@ from pydantic import (
 )
 from pydantic.alias_generators import to_camel
 
-from knowledge_hub.modules.documents.errors import InvalidDocumentChange
 from knowledge_hub.modules.documents.models import (
     CreateDocumentCommand,
     DocumentDetail,
     DocumentFieldValue,
     DocumentPage,
     DocumentQuery,
-    DocumentStatus,
     JsonValue,
     PublishedDocumentDetail,
     UpdateDocumentCommand,
@@ -52,7 +50,7 @@ BODY_FIELDS = (
     "isPublic",
     "createBy",
 )
-ENUM_LABELS = ("Draft", "Published", "Archived")
+ENUM_LABELS = ("Draft", "Published", "Archived", "PendingReview")
 
 
 def object_fields(value: object) -> dict[str, object]:
@@ -97,9 +95,9 @@ def validate_body(value: object, *, partial: bool) -> dict[str, object]:
 
 def _field_error(field: str, value: object) -> str | None:
     if field == "status":
-        if type(value) in (int, float) and value in (0, 1, 2) or value in ENUM_LABELS:
+        if type(value) in (int, float) and value in (0, 1, 2, 3) or value in ENUM_LABELS:
             return None
-        return "status must be one of the following values: 0, 1, 2"
+        return "status must be one of the following values: 0, 1, 2, 3"
     if field == "isPublic":
         return None if isinstance(value, bool) else "isPublic must be a boolean value"
     return None if isinstance(value, str) else f"{field} must be a string"
@@ -138,7 +136,7 @@ def validate_query(value: object) -> dict[str, object]:
             continue
         if field in ("status", "page", "pageSize"):
             number = javascript_number(data[field])
-            messages.extend(_number_errors(field, number))
+            messages.extend(query_number_errors(field, number))
             if math.isfinite(number) and number.is_integer():
                 data[field] = int(number)
         elif not isinstance(data[field], str):
@@ -148,7 +146,7 @@ def validate_query(value: object) -> dict[str, object]:
     return data
 
 
-def _number_errors(field: str, value: float) -> list[str]:
+def query_number_errors(field: str, value: float) -> list[str]:
     errors = []
     if field == "pageSize" and not value <= 100:
         errors.append("pageSize must not be greater than 100")
@@ -169,7 +167,7 @@ def query_parameters() -> list[dict[str, object]]:
     ]
 
 
-type StatusInput = StrictInt | Literal["Draft", "Published", "Archived"] | None
+type StatusInput = StrictInt | Literal["Draft", "Published", "Archived", "PendingReview"] | None
 
 
 class DocumentFields(BaseModel):
@@ -288,10 +286,6 @@ class ErrorResponse(WireModel):
 
 
 def create_command(request: CreateDocumentRequest) -> CreateDocumentCommand:
-    status = request.status
-    if isinstance(status, str):
-        # Numeric TypeScript enums also validate their labels; legacy SQL then fails.
-        raise InvalidDocumentChange("Document status label cannot be persisted")
     return CreateDocumentCommand(
         title=request.title,
         content=request.content,
@@ -302,7 +296,8 @@ def create_command(request: CreateDocumentRequest) -> CreateDocumentCommand:
         cover_image=request.cover_image,
         tags=request.tags,
         remark=request.remark,
-        status=DocumentStatus(status) if status is not None else None,
+        # v6 rejects valid enum labels in the service, before allocating or writing.
+        status=request.status,
         is_public=request.is_public,
         create_by=request.create_by,
     )

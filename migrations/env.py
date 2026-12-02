@@ -25,6 +25,7 @@ def run_migrations(connection: Connection) -> None:
         for name in (
             "kh_document",
             "kh_document_operation",
+            "kh_document_review",
         )
     ):
         raise RuntimeError(

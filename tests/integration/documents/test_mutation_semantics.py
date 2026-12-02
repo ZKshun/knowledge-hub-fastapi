@@ -70,25 +70,29 @@ async def test_soft_delete_retains_original_body_and_version_and_excludes_reads(
         assert row is not None and row.deleted
     with pytest.raises(DocumentNotFound):
         await delete_document(DocumentId("101"), store=store, publisher=publisher)
-    assert publisher.ids == ["101"]
+    assert publisher.ids == []
     with pytest.raises(DocumentNotFound):
         await change(store)
 
 
-async def test_delete_delivery_starts_after_lock_release_and_recovery_never_redelivers(
+async def test_published_delete_delivery_precedes_writes_and_recovery_never_redelivers(
     storage: Databases,
 ) -> None:
     store = await seeded(storage)
     calls = []
 
+    async with storage.postgres.sessions.begin() as session:
+        row = await session.get(DocumentRow, 101)
+        row.status = 1
+
     class Publisher:
         async def after_unpublish(self, document_id):
-            async with store.lock.acquire(document_id):
-                calls.append(document_id)
-                async with storage.postgres.sessions() as session:
-                    assert await store.metadata.get(session, document_id) is None
+            calls.append(document_id)
+            async with storage.postgres.sessions() as session:
+                assert await store.metadata.get(session, document_id) is not None
+            assert not (await storage.collection.find_one({"documentId": "101"}))["deleted"]
 
-    # Acquiring the same session lock would hang if the new hook moved inside storage.
+    # Fixed v6 sends the normal Published cleanup before either store write.
     publisher = Publisher()
     await asyncio.wait_for(
         delete_document(DocumentId("00101"), store=store, publisher=publisher), 5
@@ -98,13 +102,16 @@ async def test_delete_delivery_starts_after_lock_release_and_recovery_never_rede
     assert calls == ["00101"]
 
 
-async def test_commit_success_response_loss_and_recovery_do_not_deliver_delete(
+async def test_commit_success_response_loss_and_recovery_do_not_redeliver_delete(
     storage: Databases, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from knowledge_hub.modules.documents import writes
 
     store = await seeded(storage)
     publisher = RecordingPublisher()
+    async with storage.postgres.sessions.begin() as session:
+        row = await session.get(DocumentRow, 101)
+        row.status = 1
 
     async def uncertain_commit(session):
         await session.commit()
@@ -114,9 +121,9 @@ async def test_commit_success_response_loss_and_recovery_do_not_deliver_delete(
     with pytest.raises(RuntimeError, match="synthetic-response-loss"):
         await delete_document(DocumentId("101"), store=store, publisher=publisher)
     assert await store.get(DocumentId("101")) is None
-    assert publisher.ids == []
+    assert publisher.ids == ["101"]
     await store.recover_pending()
-    assert publisher.ids == []
+    assert publisher.ids == ["101"]
 
 
 async def test_missing_body_allows_metadata_summary_and_delete_but_not_content(

@@ -1,6 +1,6 @@
 # v6 原版 → Python 总映射
 
-2026-12-01。**这是移植，不重写、不顺便优化；先映射再代码；疑问先查原项目。** 固定源 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，Python 起点 main `97f4d5807c079c1028277f40914a3c4738c011ca`。[规格](spec.md)、[契约](../../contracts/v6.md)、[计划](../../superpowers/plans/2026-12-01-v6.md)。本表及专题为先行映射；所有 R（实际运行）仍待完成。
+2026-12-01。**这是移植，不重写、不顺便优化；先映射再代码；疑问先查原项目。** 固定源 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，Python 起点 main `97f4d5807c079c1028277f40914a3c4738c011ca`。[规格](spec.md)、[契约](../../contracts/v6.md)、[计划](../../superpowers/plans/2026-12-01-v6.md)。本表及专题先于代码提交；后续原R、限定验证与独审已完成，整版门禁进行中，实际证据见[验收记录](acceptance.md)。
 
 ## 固定树与落点
 
@@ -25,8 +25,8 @@ Python 模块路径以下相对 `src/knowledge_hub`；新增文件按功能聚�
 
 1. 新状态/审核用例需分开的 `get_metadata(document_id) -> Document | None`、`save_metadata(current, target) -> Document`、`load_publication_content(content_id) -> JsonValue`。前两项只读/写PG，最后才读Mongo；每次save独立提交。保留原 TypeORM save 重读、全实体diff及DB updatedAt规则，可窄复用已验收 `_save_publication`。不调用会读Mongo/取锁/查pending的 `store.get`。
 2. 新元数据读取保留原 smallint，即使是未知状态也先走业务检查；不能在 `DocumentStatus(...)` 提前500。既有 CRUD 原有转换/恢复行为不能因此悄悄改变。实际最小类型表达与原probe一起确认。
-3. `ReviewStore` 只负责审核记录：find pending/by id、insert/save、page/current/history/count。用例接同一IDs/Clock及文档元数据端口；不共享跨save事务，不包装review+document原子性，不新增重试。
-4. 按已接受架构使用 `modules/reviews`；`ReviewServices` 独立注入审核路由，`DocumentServices` 增最小提审依赖和 require_approval 配置；root统一接factory/lifespan，避免owner并改。审核组合documents的公开元数据端口，documents只需最小submit端口，避免互相导入具体service。状态/正文规则仍属documents，审核DTO/表/仓储属reviews，不放通用pipeline或技术HTTP层。
+3. `reviews.models.ReviewStore` 是只负责审核记录的Protocol：find pending/by id、insert/save、page/current/history/count；`reviews.store.PostgresReviewStore`为具体适配。用例接同一IDs/Clock及文档元数据端口；不共享跨save事务，不包装review+document原子性，不新增重试。审核文本需要相同Node UTF8替换，现有`node_utf8_string`纯函数公开到`core.text`，旧storage_models路径显式重导出，算法/旧调用不变。
+4. 按已接受架构使用 `modules/reviews`；`ReviewServices` 独立注入审核路由，`DocumentServices` 增最小提审依赖和 require_approval 配置；root统一接factory/lifespan，避免owner并改。`app/reviews.py`可聚合装配和明确未配置的ReviewStore适配：自定义文档store场景需显式注入审核store，否则审核动作抛未配置错误，不偷偷打开默认PG或返回空成功。审核组合documents的公开元数据端口，documents只需最小submit端口，避免互相导入具体service。状态/正文规则仍属documents，审核DTO/表/仓储属reviews，不放通用pipeline或技术HTTP层。
 5. 旧 CRUD 保留 D011/D019–D025 的锁、pending、CAS、journal及恢复。必要扩展仅让 v6 状态检查在首Mongo前、DELETE的本次 `before_delete(metadata)` callback在Mongo快照/prepare前执行一次；恢复服务不保存/调用此callback。
 6. metadata-only PATCH须保留原PG保存→Mongo读取→消息顺序；涉及正文/摘要Mongo变更的旧流程仍保持恢复。最终正文可能是raw BSON值，沿既有publication内容视图/codec，不强塞 `DocumentDetail.content: str` 或先转换后投消息。具体拆分见[流程映射](document-flow-mapping.md)，原probe先证明触发分类和失败时刻；不能借此取消全部journal或新增审核补偿。
 7. 全部 INDEX/DELETE 复用 v5 publisher，无新wire/consumer类型。日志/错误以源为准，普通投递失败被原safe函数捕获；不能把已返回改为报MQ错，也不能在故障恢复重新投递。

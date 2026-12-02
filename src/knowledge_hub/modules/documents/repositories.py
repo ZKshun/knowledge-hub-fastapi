@@ -28,14 +28,16 @@ class MetadataRepository:
             )
         )
 
-    async def get(self, session: AsyncSession, document_id: DocumentId) -> Document | None:
+    async def get(
+        self, session: AsyncSession, document_id: DocumentId, *, raw_status: bool = False
+    ) -> Document | None:
         row = await session.scalar(
             select(DocumentRow).where(
                 DocumentRow.id == bigint_parameter(document_id),
                 DocumentRow.deleted.is_(False),
             )
         )
-        return to_document(row) if row is not None else None
+        return to_document(row, raw_status=raw_status) if row is not None else None
 
     async def page(self, session: AsyncSession, query: DocumentQuery) -> DocumentPage:
         filters = self._filters(query)

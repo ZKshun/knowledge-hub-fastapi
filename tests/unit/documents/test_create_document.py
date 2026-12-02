@@ -4,6 +4,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.modules.documents.errors import DocumentWorkflowRejected
 from knowledge_hub.modules.documents.models import (
     CreateDocumentCommand,
     DocumentDetail,
@@ -12,6 +13,15 @@ from knowledge_hub.modules.documents.models import (
 from knowledge_hub.modules.documents.service import create_document
 
 NOW = datetime(2026, 1, 1, 2, 3, 4, tzinfo=UTC)
+
+
+class RecordingPublisher:
+    async def after_publish(self, document, content):
+        if document.status != 1 or not isinstance(content, str):
+            pytest.fail("Only an explicitly published creation may index")
+
+    async def after_unpublish(self, identity):
+        pytest.fail("Creation must not delete an index")
 
 
 class FixedClock:
@@ -39,6 +49,8 @@ async def test_create_defaults_without_inventing_postgres_summary() -> None:
         store=store,
         ids=FixedIds(),
         clock=FixedClock(),
+        publisher=RecordingPublisher(),
+        require_approval=False,
     )
     assert store.draft is not None
     document = saved.document
@@ -62,6 +74,18 @@ async def test_create_defaults_without_inventing_postgres_summary() -> None:
 async def test_create_preserves_optional_metadata_and_publication_time(
     status: DocumentStatus,
 ) -> None:
+    if status == DocumentStatus.ARCHIVED:
+        # Fixed v6 now rejects archived creation; the historical input is retained.
+        with pytest.raises(DocumentWorkflowRejected, match="创建文档仅允许草稿或已发布状态"):
+            await create_document(
+                CreateDocumentCommand(title="Full", content="body", status=status),
+                store=SavingStore(),
+                ids=FixedIds(),
+                clock=FixedClock(),
+                publisher=RecordingPublisher(),
+                require_approval=False,
+            )
+        return
     saved = await create_document(
         CreateDocumentCommand(
             title="Full",
@@ -80,6 +104,8 @@ async def test_create_preserves_optional_metadata_and_publication_time(
         store=SavingStore(),
         ids=FixedIds(),
         clock=FixedClock(),
+        publisher=RecordingPublisher(),
+        require_approval=False,
     )
     doc = saved.document
     assert (doc.category_id, doc.team_id, doc.author_id) == ("12", "13", "14")
@@ -95,6 +121,8 @@ async def test_explicit_null_defaults_preserve_legacy_creation_semantics() -> No
         store=SavingStore(),
         ids=FixedIds(),
         clock=FixedClock(),
+        publisher=RecordingPublisher(),
+        require_approval=False,
     )
     assert saved.document.status == 0 and saved.document.is_public is False
 
@@ -109,6 +137,8 @@ async def test_publication_uses_javascript_date_millisecond_precision() -> None:
         store=SavingStore(),
         ids=FixedIds(),
         clock=PreciseClock(),
+        publisher=RecordingPublisher(),
+        require_approval=False,
     )
     assert saved.document.publish_time == datetime(2026, 1, 1, 2, 3, 4, 123000, tzinfo=UTC)
 
@@ -124,4 +154,6 @@ async def test_store_failure_is_not_reported_as_success() -> None:
             store=FailingStore(),
             ids=FixedIds(),
             clock=FixedClock(),
+            publisher=RecordingPublisher(),
+            require_approval=False,
         )

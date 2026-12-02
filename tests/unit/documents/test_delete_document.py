@@ -1,18 +1,32 @@
 import asyncio
+from datetime import UTC, datetime
 
 import pytest
 
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.modules.documents.errors import DocumentNotFound
+from knowledge_hub.modules.documents.models import Document
 from knowledge_hub.modules.documents.service import delete_document
+
+
+def metadata():
+    return Document(
+        id=DocumentId("101"),
+        title="Published",
+        status=1,
+        created_at=datetime(2026, 1, 1, tzinfo=UTC),
+        updated_at=datetime(2026, 1, 1, tzinfo=UTC),
+    )
 
 
 class DeletingStore:
     deleted = False
 
-    async def soft_delete(self, document_id: DocumentId) -> None:
+    async def soft_delete(self, document_id: DocumentId, *, before_delete=None) -> None:
         if self.deleted or document_id != "101":
             raise DocumentNotFound(document_id)
+        if before_delete:
+            await before_delete(metadata())
         self.deleted = True
 
 
@@ -51,11 +65,12 @@ async def test_mq_failure_keeps_successful_delete() -> None:
     assert result.deleted and store.deleted and publisher.ids == ["101"]
 
 
-async def test_hook_runs_after_store_returns_and_uses_raw_request_id() -> None:
+async def test_hook_precedes_writes_and_uses_raw_request_id() -> None:
     events = []
 
     class Store:
-        async def soft_delete(self, document_id):
+        async def soft_delete(self, document_id, *, before_delete=None):
+            await before_delete(metadata())
             events.append(("stored", document_id))
 
     class Publisher:
@@ -63,13 +78,13 @@ async def test_hook_runs_after_store_returns_and_uses_raw_request_id() -> None:
             events.append(("published", document_id))
 
     result = await delete_document(DocumentId("000101"), store=Store(), publisher=Publisher())
-    assert events == [("stored", "000101"), ("published", "000101")]
+    assert events == [("published", "000101"), ("stored", "000101")]
     assert result.document_id == "000101"
 
 
 async def test_cancelled_storage_never_delivers_delete() -> None:
     class Store:
-        async def soft_delete(self, document_id):
+        async def soft_delete(self, document_id, *, before_delete=None):
             raise asyncio.CancelledError
 
     publisher = RecordingPublisher()
@@ -78,7 +93,7 @@ async def test_cancelled_storage_never_delivers_delete() -> None:
     assert publisher.ids == []
 
 
-async def test_cancelled_delivery_propagates_after_store_success() -> None:
+async def test_cancelled_early_delivery_propagates_before_storage_write() -> None:
     class Publisher:
         async def after_unpublish(self, document_id):
             raise asyncio.CancelledError
@@ -86,4 +101,4 @@ async def test_cancelled_delivery_propagates_after_store_success() -> None:
     store = DeletingStore()
     with pytest.raises(asyncio.CancelledError):
         await delete_document(DocumentId("101"), store=store, publisher=Publisher())
-    assert store.deleted
+    assert not store.deleted

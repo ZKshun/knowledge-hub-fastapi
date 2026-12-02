@@ -12,6 +12,7 @@ from sqlalchemy.sql.elements import Cast
 
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.core.text import content_length
+from knowledge_hub.core.text import node_utf8_string as node_utf8_string
 from knowledge_hub.integrations.postgres.database import Base
 from knowledge_hub.integrations.postgres.identifiers import bigint_parameter
 from knowledge_hub.modules.documents.errors import OperationRecoveryError
@@ -125,11 +126,6 @@ def as_utc(value: datetime) -> datetime:
     return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
 
 
-def node_utf8_string(value: str) -> str:
-    # Node's pg/BSON UTF-8 encoders replace unpaired UTF-16 surrogates with U+FFFD.
-    return value.encode("utf-16-le", errors="surrogatepass").decode("utf-16-le", errors="replace")
-
-
 def optional_id(value: int | None) -> str | None:
     return str(value) if value is not None else None
 
@@ -148,7 +144,7 @@ def to_operation_record(row: OperationRow) -> OperationRecord:
     )
 
 
-def to_document(row: DocumentRow) -> Document:
+def to_document(row: DocumentRow, *, raw_status: bool = False) -> Document:
     return Document(
         id=DocumentId(str(row.id)),
         title=row.title,
@@ -159,7 +155,7 @@ def to_document(row: DocumentRow) -> Document:
         author_id=optional_id(row.author_id),
         cover_image=row.cover_image,
         tags=row.tags,
-        status=DocumentStatus(row.status),
+        status=row.status if raw_status else DocumentStatus(row.status),
         remark=row.remark,
         view_count=row.view_count,
         like_count=row.like_count,

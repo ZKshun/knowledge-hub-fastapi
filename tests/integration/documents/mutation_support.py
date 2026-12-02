@@ -1,11 +1,21 @@
 from datetime import UTC, datetime
 
+import pytest
+
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.modules.documents.models import UpdateDocumentCommand
 from knowledge_hub.modules.documents.service import update_document
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.integration.documents.conftest import Databases
 from tests.integration.documents.create_support import draft
+
+
+class UnpublishedPublisher:
+    async def after_publish(self, document, content):
+        pytest.fail("These original CRUD recovery cases stay drafts")
+
+    async def after_unpublish(self, identity):
+        pytest.fail("These original CRUD recovery cases stay drafts")
 
 
 class FixedClock:
@@ -25,4 +35,6 @@ async def change(store: PostgresMongoDocumentStore, changes=None):
         UpdateDocumentCommand(changes={"content": "new body"} if changes is None else changes),
         store=store,
         clock=FixedClock(),
+        publisher=UnpublishedPublisher(),
+        require_approval=True,
     )

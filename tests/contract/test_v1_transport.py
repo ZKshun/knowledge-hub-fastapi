@@ -11,6 +11,13 @@ from tests.contract.api_support import MemoryStore
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts"
 SUPPLEMENT = json.loads((FIXTURES / "v1-http-boundaries.json").read_text(encoding="utf-8"))
+V6_FORM = next(
+    case
+    for case in json.loads(
+        (FIXTURES / "v6/http/regression-extra.json").read_text(encoding="utf-8")
+    )["observations"]
+    if case["name"] == "form-status-string"
+)
 
 
 @pytest.mark.parametrize(
@@ -50,7 +57,14 @@ async def test_real_legacy_transport_behavior_is_preserved(case):
     assert response.headers["content-type"] == case["contentType"]
     assert response.headers.get("allow") == case["allow"]
     if case["body"] is not None:
-        assert response.json() == json.loads(case["body"])
+        expected = json.loads(case["body"])
+        if case["rawBody"] == "title=T&content=B&status=1":
+            # The transport is unchanged; v6's status enum adds 3 to this DTO error.
+            assert encoded.hex() == V6_FORM["bodyHex"]
+            assert response.status_code == V6_FORM["status"]
+            assert response.headers["content-type"] == V6_FORM["contentType"]
+            expected = json.loads(bytes.fromhex(V6_FORM["responseHex"]))
+        assert response.json() == expected
     if case["method"] == "HEAD":
         assert response.content == b""
     if case.get("reviewSupplement") == "review-final-rootless-form":

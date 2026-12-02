@@ -1,13 +1,13 @@
 # v6 HTTP、DTO 与响应映射
 
-2026-12-01，状态：**mapping，全部 v6 运行证据 R 待采集**。
+2026-12-01，状态：**先行映射已提交；第9节已补真实 HTTP R，Python 限定联合回放已通过，整版门禁另计**。
 固定原 v6：`95917a30f695cb8df97e1f7f0060aeba033b50ab`，原 v5 比较点：
 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`。Python 起点为已通过 PR10 合并的 main
 `97f4d5807c079c1028277f40914a3c4738c011ca`；本版从该 main 创建 v6，关联
 [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)。
 
 **这是移植不是重写，不许顺便优化；先产出映射再写代码；不确定先查固定原项目。**
-本次只固定映射，不导出、安装、构建或运行 v6，不创建生产代码/测试，不把源码推导写成兼容验收。
+初始映射阶段只固定关系，未导出、安装、构建或运行 v6，未创建生产代码/测试；后续采证与实施进展见第9节及[实施记录](http-implementation.md)，不把源码推导写成兼容验收。
 本文覆盖 R6.6 HTTP/DTO，并标出 R6.1 状态配置、R6.2 审核动作、R6.3 查询、R6.5 文档动作的接口边界。
 总范围见[规格](spec.md)、[总映射](source-mapping.md)与[契约](../../contracts/v6.md)；
 持久化/并发/状态副作用分别见[审核持久化](review-persistence-mapping.md)和
@@ -268,7 +268,7 @@ approve透传三项nullable值，由服务执行原`??`默认。ReviewRecord的�
 是源实际分支；不修这个绕过。固定`.env.example`没有新key，仅源码使用它；候选Python文档可
 说明默认，不能误写原env示例有声明。DocumentStatus中文label表只有定义，无响应附加使用。
 
-## 7. 原采证矩阵（全部 R 未运行）
+## 7. 原采证矩阵（先行映射时全部未运行；后续状态见第9节）
 
 采用固定v6导出/锁/编译manifest后，先Nest真实HTTP（含全局ValidationPipe）取原status/raw
 body/headers，再PythonRED；仅直接DTO调用不能证明HTTP root/Content-Type/默认状态码。
@@ -315,6 +315,82 @@ review notfound404/已处理400、document notfound404及原数据库500。此�
 | `@nestjs/mapped-types/dist/partial-type.helper.js` | `8cfa2baf80c32d082f01076818bacb9bf0e2c7e7b456cd965e821e79f435b273` |
 | `@nestjs/mapped-types/dist/omit-type.helper.js` | `fb29816a6e48429b1a1c0f74332492fda81fff911b141c32fe2ca5e5b9390627` |
 
-未完成：所有 v6 真实 HTTP/DTO/配置 R、映射独立审查、生产实现与测试。v6 分支及 Issue 已由主任务建立；本文是先行正式映射，不是实现或验收。
+先行映射提交时：所有 v6 真实 HTTP/DTO/配置 R、映射独立审查、生产实现与测试均未完成。
+后续运行进度以第9节和[实施记录](http-implementation.md)为准；本节保留当时的待采证清单。
 优先采H01/H02/H06/H07/H10/H12/H13，以确认默认状态码、primitive/null响应与校验/业务顺序，
 再展开有界矩阵。不存在因这份草稿就授权改变原缺陷、状态规则或审核权限的结论。
+
+## 9. 原 HTTP 运行补证与窄 URI 适配（2026-12-01，先于该适配代码）
+
+先行映射提交 `0d7de5731011666a83a9fb8db8ff0a1a6455cf40` 后，固定 v6 导出/原锁构建
+52源/133编译。原 3107 默认审核开启，专属 PG/Mongo 数据库，RustFS/MQ/ES/Graph关闭；
+原 3108 为精确 `false` 配置，后续补证使用。没有以禁用的索引服务冒充真实 MQ/索引验收。
+
+`tests/fixtures/contracts/v6/http/observed.json` 保存215次真实原HTTP，108×400、52×404、
+47×200、6×201、2×500；manifest绑定原build与两个recipe，输入/响应raw bytes保留。
+确认count为200 `text/html; charset=utf-8`数字文本；current无记录为200空bytes且无Content-Type；
+三个新POST201、metadata-only无content、错误数组次序、root[]与非空数组、标签DTO→业务400
+均有原记录。上传这里只验证缺file旧入口，真实上传由全链路验收覆盖。
+
+另以 `http_uri_capture.py` 采集18次URI/优先级补证，归档 `http/uri.json` 与独立manifest。
+这是原未修改应用的真实HTTP，非依赖mock；第一份采集保留.local，正式002在recipe格式检查后归档。
+
+| 原 R 行为 | Python 最小适配落点 |
+| --- | --- |
+| 参数`a%2Fb`仍为一个参数，解码成`a/b`交PG，原500 | documents.transport仅对新v6路径保留raw参数段；review路由读取一次解码后的值，不能把ASGI已解码斜杠当多段404 |
+| `%2531`只解码成`%31`，不重复解码成1 | 同一raw参数仅解码一次，保存在scope；不反复unquote |
+| `%ZZ`/坏UTF8返回400 `Failed to decode param '<raw>'` | `validate_document_path(scope)`校验新路由参数，沿用BodyDecodingError/Bad Request响应 |
+| 把PUT投到POST approve，坏参数仍先400；正常坏method仍404 | URI匹配/参数校验按新路径形状，不因method错误跳过 |
+| 同时坏JSON与坏URI，JSON错误先返回 | app.transport在prepare_request_body之后、路由/DTO之前调用validate_document_path；normalize阶段不抛URI错误 |
+| 静态`%72eviews`、`%74asks`、`%63urrent`、`%61rchive`不匹配；错误保留rawURL | 新路径静态段只做原大小写/单尾斜杠兼容，不解码静态名字；scope保留原raw路径供404文案 |
+
+仅覆盖新增审核七路及archive/save-draft；旧路由匹配、全局JSON/form算法保持原已验收实现。
+审核DTO接口声明后的真实行为RED为78failed/51passed，最小校验后129passed；另4个create标签
+command RED与新URI真实DB/HTTP回放RED已保存。18URI已与真实Python PG/Mongo联合回放全匹配（连同133DTO/command共134passed）；
+该轮阶段完整215回放及其他配置/故障矩阵尚待模块装配完成，不能把当时这些原证据数量写成Python全通过；后续完整回放结果见[HTTP实施记录](http-implementation.md)与[验收记录](acceptance.md)。
+
+另以精确免审配置3108保存18个原HTTP至`http/no-review.json`，覆盖免审创建Published、
+重复publish、正文PATCH、显式submit仍生效、审核中publish仍400、批准/归档/草稿/删除和历史。
+原reviewerId前导零由PG回读为规范字符串，空审核名与null意见保留。无真实MQ/索引验收声明。
+
+完整回放首轮另证：原GET无current返回Content-Length:0，而HEAD同入口不发送该header；
+Starlette空Response默认添加0造成一项实际RED，需在该空HEAD响应去掉此header，保持GET原样。
+免审测试也必须传原字符串`'false'`，不能误把ConfigService直接boolean false输入当关闭。
+
+### 历史输入的 v6 再观测
+
+原3109专用回归库逐项植入旧75请求的before-state，再发送完全相同的历史请求；
+`http/regression/`绑定每个旧文件hash、原v6响应bytes及完整双库状态。
+已变状态/错误为009、011、012、018、019、035、036、061、063，测试依据新原证据适应；
+010重复Published PATCH的publishTime实际未变，不按猜测更新。原旧75文件保持不变。
+另9项手写回归补证确认status:null改为新业务400、合法enum标签转业务400、status3不再产生
+enum校验错误，以及form数字字符串仍400但enum列表增加3。测试输入、传输断言及未变字段仍保留。
+
+主215顺序回放还暴露新审核查询的移植差异：经过多次查询后，PG通用计划可跳过空partial-index
+结果上的text→bigint CAST，非法`a/b`变空200；原Node把参数按bigint绑定，在Bind阶段始终500。
+此行为属于仓储参数边界，由审核仓储范围修复并单独证明；不能在HTTP层特判ID或停用prepared缓存。
+审核仓储窄修后，251观测完整回放全部匹配；连同133 DTO为137passed/0skip/21.58秒，
+4模块branch95.71%。这是限定范围通过，不是整版验收。
+
+### 旧发布集成回归的 v6 衔接映射（先于衔接代码）
+
+旧 `test_publish_http` 公共测试装配需要新 `require_approval/review` 依赖。该组明确选择 v6 原支持的
+精确字符串 `false`，只隔离 directPublish/原 BSON codec/TypeORM save 竞态机制；不改变生产默认，
+不对全部旧测试全局关审。默认开审与显式审核路径继续由新251及完整三管线证据覆盖。
+
+| 历史范围 | v6 判定与证据方案 |
+| --- | --- |
+| v3 的32 HTTP/原双库 before | 用固定v6 Nest、真实PG/Mongo、免审重新发送完全相同输入；原Archived/未知状态发布的新结果以R为准，不强套旧400 |
+| v4 的55 HTTP/原双库 before | 同样重采；保留所有raw内容/响应/新publisher wire，尤其Draft删除不再投清除、PATCH status变更改400 |
+| v3两次 save 交错、BSON扩展值 | 补装配后重放未变直接发布边界；原竞态/codec金样保持，不因新审核流程删除断言 |
+| 手写Published创建→标题PATCH→GET→删除 | 免审下create投索引，标题-only PATCH与GET无投递，只有正文输入才contentChanged；删除Published投清除；使用已归档v6 pipeline no-review及新观测对照 |
+
+重采 harness 使用原 AppModule 和同 main 的 ValidationPipe，临时回环HTTP监听，原服务代码不改。
+只在 Rabbit channel 边界替换确认成功的受控端口，使用原 ChannelWrapper JSON 编码采消息bytes；
+明确这是实际HTTP/双库与受控消息边界证据，不冒充真实broker。整版真实broker由根pipeline证据承担。
+目标仅我方独占 `knowledge_hub_legacy_v6_regression`，逐项重建指定原合成ID，不清共享资源。
+
+2026-12-02发布衔接原R已补：32+55同before/request在固定Nest真实双库重采；受控channel保留原三路编码，
+Archived可发布、Draft删除不清除、两种跨状态PATCH拒绝均由raw确定。四integration共107passed；
+Search失败仍消耗UUID但不发自身消息，回放按三路槽位绑定，三路已发bytes均严格比较。
+格式修正后的215重新采集及旧raw完整备份见[实施记录](http-implementation.md)，未改单个hash伪造证据。

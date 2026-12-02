@@ -59,7 +59,7 @@ are fixed by the original v3/v4 unchanged lockfile; Python versions are fixed by
 | amqp-connection-manager 5.0.0 | `integrations/rabbitmq/client.py`: connection/channel lifecycle and publication result rules | Jason Walton; upstream declares MIT in [original package metadata](licenses/third-party/amqp-connection-manager-5.0.0-metadata.txt) |
 | amqplib 2.0.1 | `integrations/rabbitmq/connection.py`: heartbeat URL coercion and negotiation | [Original copyright and license notice](licenses/third-party/amqplib-2.0.1.txt), [MIT terms](licenses/third-party/amqplib-2.0.1-MIT.txt) |
 | aio-pika 9.5.5 / aiormq 6.8.1 | `integrations/rabbitmq/connection.py` and `wire.py`: local SDK hooks preserving connection callbacks and internal confirms while matching original wire fields | [aio-pika Apache-2.0](licenses/third-party/aio-pika-9.5.5.txt), [aiormq Apache-2.0](licenses/third-party/aiormq-6.8.1.txt) |
-| TypeORM 0.3.27 | `modules/documents/store.py`: publication-specific save/reload and changed-field semantics | [Original fixed-tag MIT notice](licenses/third-party/typeorm-0.3.27.txt) |
+| TypeORM 0.3.27 | `modules/documents/store.py` and `modules/reviews/store.py`: entity save/reload, changed-field semantics and review items-first/lazy-count pagination | [Original fixed-tag MIT notice](licenses/third-party/typeorm-0.3.27.txt) |
 | pg 8.22.0 | `modules/documents/pipeline_reader.py`: original PostgreSQL parameter preparation | [Original MIT notice](licenses/third-party/pg-8.22.0.txt) |
 | bson 7.3.1 | `modules/documents/publication_content.py`: original BSON-to-JSON publication values | [Apache-2.0](licenses/third-party/bson-7.3.1.txt) |
 

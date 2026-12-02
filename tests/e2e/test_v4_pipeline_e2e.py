@@ -7,15 +7,10 @@ from pathlib import Path
 from uuid import UUID
 
 import aio_pika
-import httpx
 import pytest
 from sqlalchemy import select
 
-from knowledge_hub.app.factory import create_app
-from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.storage_models import DocumentRow
-from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
-from tests.support.v3_pipeline import embedding_http, isolated_vhost
 
 SOURCE = json.loads(Path("tests/fixtures/contracts/v4/pipeline/end-to-end.json").read_text("utf-8"))
 ES = "http://127.0.0.1:59201"
@@ -206,47 +201,9 @@ async def replay_steps(client, external, probe, exchange, storage):
     return list(identities.values())
 
 
-async def test_original_v4_two_indexes_deletion_and_late_snapshot(storage):
+async def test_historical_v4_messages_through_real_consumers(storage):
     if os.environ.get("KH_RUN_PIPELINE_TESTS") != "1":
-        pytest.skip("Requires isolated MQ/ES/DB and KH_RUN_PIPELINE_TESTS=1")
-    async with embedding_http() as (provider, calls), isolated_vhost() as amqp:
-        settings = Settings(
-            rustfs_enabled=False,
-            rabbitmq_enabled=True,
-            rabbitmq_url=amqp,
-            elasticsearch_enabled=True,
-            elasticsearch_node=ES,
-            embedding_api_key="synthetic-v4-local-only",
-            embedding_base_url=provider,
-            embedding_model="synthetic-v4",
-            embedding_dimension=4,
-        )
-        app = create_app(
-            settings,
-            document_store=PostgresMongoDocumentStore(storage.postgres, storage.collection),
-        )
-        async with app.router.lifespan_context(app), await aio_pika.connect(amqp) as connection:
-            channel = await connection.channel()
-            probe = await channel.declare_queue(exclusive=True, auto_delete=True)
-            await probe.bind("rag.reindex.exchange", "rag.reindex.*")
-            await probe.bind("search.index.exchange", "search.index.*")
-            exchange = await channel.get_exchange("search.index.exchange")
-            async with (
-                httpx.AsyncClient(
-                    transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-                    base_url="http://test",
-                ) as client,
-                httpx.AsyncClient(trust_env=False) as external,
-            ):
-                identities = await replay_steps(client, external, probe, exchange, storage)
-                for identity in identities:
-                    await external.delete(
-                        ES + "/kh_document/_doc/" + identity, params={"refresh": "true"}
-                    )
-                    response = await external.post(
-                        ES + "/kh_chunk/_delete_by_query",
-                        params={"refresh": "true"},
-                        json={"query": {"term": {"document_id": identity}}},
-                    )
-                    response.raise_for_status()
-            assert len(calls) == 3
+        pytest.skip("Requires isolated services and the historical pipeline switches")
+    from tests.support.v6_historical_pipeline import replay_history
+
+    await replay_history(storage, 4)

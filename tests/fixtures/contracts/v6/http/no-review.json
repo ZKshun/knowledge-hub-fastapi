@@ -1,0 +1,478 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "sourceManifest": {
+    "path": "v6-source-build-manifest.json",
+    "sha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da"
+  },
+  "requireApproval": "false",
+  "bindings": {
+    "doc": "386100823031050240",
+    "content": "6b0ea0e991070dda41e8de3f",
+    "review": "386100824218038272"
+  },
+  "observations": [
+    {
+      "case": {
+        "name": "count-before",
+        "method": "GET",
+        "path": "/documents/reviews/tasks/pending-count",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/reviews/tasks/pending-count",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "1",
+          "etag": "W/\"1-tlifxqsNyCzxIJnRwtQKuZToQQw\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    {
+      "case": {
+        "name": "create-published",
+        "method": "POST",
+        "path": "/documents",
+        "body_hex": "7b227469746c65223a202276362d687474702d6e6f2d726576696577222c2022636f6e74656e74223a202273796e746865746963222c2022737461747573223a20317d",
+        "content_type": "application/json",
+        "bind": [
+          [
+            "doc",
+            "id"
+          ],
+          [
+            "content",
+            "contentId"
+          ]
+        ]
+      },
+      "path": "/documents",
+      "response": {
+        "status": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "496",
+          "etag": "W/\"1f0-mPQF4GGB3PClTA6G6QSc8L6Etck\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3638315a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "09f9b2d1d21b948d4cfccba7e6698b401b14326072837dabeff484bc46cd1650"
+      }
+    },
+    {
+      "case": {
+        "name": "detail-published",
+        "method": "GET",
+        "path": "/documents/{doc}",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "496",
+          "etag": "W/\"1f0-mPQF4GGB3PClTA6G6QSc8L6Etck\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3638315a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "09f9b2d1d21b948d4cfccba7e6698b401b14326072837dabeff484bc46cd1650"
+      }
+    },
+    {
+      "case": {
+        "name": "publish-published",
+        "method": "PUT",
+        "path": "/documents/{doc}/publish",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/publish",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "496",
+          "etag": "W/\"1f0-1QSsvwkJcjSBTffnf2c/YUugSTc\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3830325a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a34392e3830365a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "80d94024b9f7cc1c11070a47a2aa1affd403111fc3a662ab257ae421e88bf97d"
+      }
+    },
+    {
+      "case": {
+        "name": "current-after-publish",
+        "method": "GET",
+        "path": "/documents/{doc}/reviews/current",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/reviews/current",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "0"
+        },
+        "bodyHex": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "case": {
+        "name": "patch-published",
+        "method": "PATCH",
+        "path": "/documents/{doc}",
+        "body_hex": "7b22636f6e74656e74223a20226368616e676564227d",
+        "content_type": "application/json",
+        "bind": []
+      },
+      "path": "/documents/386100823031050240",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "494",
+          "etag": "W/\"1ee-6gjsc9h1zgR0ZqzbTQGjbTeFLVA\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3830325a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a34392e3830365a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a226368616e676564227d",
+        "sha256": "e5c01ab03d6114747310948c6e3c6fda91de9720f9aa32381473d8a0403f1465"
+      }
+    },
+    {
+      "case": {
+        "name": "explicit-submit",
+        "method": "POST",
+        "path": "/documents/{doc}/reviews/submit",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/reviews/submit",
+      "response": {
+        "status": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "474",
+          "etag": "W/\"1da-6sYHKlxMBpPod61SRmhsVYgtIxs\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a332c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3830325a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a34392e3931385a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73657d",
+        "sha256": "8d47f7c2f399a3134141359a39f5f82ca3ea28426548ef6270a424f3d7a38a6b"
+      }
+    },
+    {
+      "case": {
+        "name": "publish-pending",
+        "method": "PUT",
+        "path": "/documents/{doc}/publish",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/publish",
+      "response": {
+        "status": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "92",
+          "etag": "W/\"5c-Y1hMoRY/GOhBdw4D+K3kTor+C/A\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226d657373616765223a22e69687e6a1a3e5aea1e6a0b8e4b8adefbc8ce8afb7e7ad89e5be85e5aea1e6a0b8e7bb93e69e9c222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d",
+        "sha256": "f34b2a7c68df407d16310c05ba4de04ef25d06b915acc2d5d0f68206ea82aa1a"
+      }
+    },
+    {
+      "case": {
+        "name": "current",
+        "method": "GET",
+        "path": "/documents/{doc}/reviews/current",
+        "body_hex": "",
+        "content_type": null,
+        "bind": [
+          [
+            "review",
+            "id"
+          ]
+        ]
+      },
+      "path": "/documents/386100823031050240/reviews/current",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "214",
+          "etag": "W/\"d6-zFcaDb0vqXr6OPP7sWtp18AnARg\"",
+          "date": "Tue, 01 Dec 2026 10:26:49 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383234323138303338323732222c22646f63756d656e744964223a22333836313030383233303331303530323430222c2272657669657765724964223a6e756c6c2c2272657669657765724e616d65223a6e756c6c2c22726576696577526573756c74223a6e756c6c2c22726576696577436f6d6d656e74223a6e756c6c2c226265666f7265537461747573223a312c2272657669657765644174223a6e756c6c2c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3930355a227d",
+        "sha256": "4c96a4a0032a97e4689c26492a2763d3e8d658fe1bd164f07c1a8c61e792d981"
+      }
+    },
+    {
+      "case": {
+        "name": "approve",
+        "method": "POST",
+        "path": "/documents/reviews/tasks/{review}/approve",
+        "body_hex": "7b2272657669657765724964223a2022303030303031222c202272657669657765724e616d65223a2022222c2022726576696577436f6d6d656e74223a206e756c6c7d",
+        "content_type": "application/json",
+        "bind": []
+      },
+      "path": "/documents/reviews/tasks/386100824218038272/approve",
+      "response": {
+        "status": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "474",
+          "etag": "W/\"1da-q5Aaiwuq8RvCLpRftUrVXcaMuzI\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3939305a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a34392e3939335a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73657d",
+        "sha256": "a007e5d10fe09af5c9960f3e9d4e082c463c1e7eb6f49388858e77a8464c672e"
+      }
+    },
+    {
+      "case": {
+        "name": "history",
+        "method": "GET",
+        "path": "/documents/{doc}/reviews/history",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/reviews/history",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "232",
+          "etag": "W/\"e8-jFAu8K0Tb+UP73HDVWsy8Sojal0\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "5b7b226964223a22333836313030383234323138303338323732222c22646f63756d656e744964223a22333836313030383233303331303530323430222c2272657669657765724964223a2231222c2272657669657765724e616d65223a22222c22726576696577526573756c74223a312c22726576696577436f6d6d656e74223a6e756c6c2c226265666f7265537461747573223a312c2272657669657765644174223a22323032362d31322d30315431303a32363a34392e3937355a222c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3930355a227d5d",
+        "sha256": "67eb1067db6459e2f74a6a3459ed87db7fa18833255b5b4463827f4d6979e0bc"
+      }
+    },
+    {
+      "case": {
+        "name": "archive",
+        "method": "PUT",
+        "path": "/documents/{doc}/archive",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/archive",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "474",
+          "etag": "W/\"1da-yTag//yGFIyFzHsi/W4vPnz9zAE\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a322c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a34392e3939305a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a35302e3033335a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73657d",
+        "sha256": "b5c58926031fbac29af3a94522cd21e6cb899409d5d1abf93456a79daefebab6"
+      }
+    },
+    {
+      "case": {
+        "name": "publish-archived",
+        "method": "PUT",
+        "path": "/documents/{doc}/publish",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/publish",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "494",
+          "etag": "W/\"1ee-YcwH+2wMUz6VmmkAR3wGwHm2hLs\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a35302e3035375a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a35302e3036325a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a226368616e676564227d",
+        "sha256": "8eba64ecb1e256fc047c42f209e4454cdf7c7a1ed574a5684c468caf6d80a8ba"
+      }
+    },
+    {
+      "case": {
+        "name": "save-draft",
+        "method": "PUT",
+        "path": "/documents/{doc}/save-draft",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/save-draft",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "474",
+          "etag": "W/\"1da-zzRZSpX55+5boJL3Zx2fSaFeHfo\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a35302e3035375a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a35302e3039355a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73657d",
+        "sha256": "a3191e2fdddfdf7a63d31732132e188eda6d39b7119c03dca364262262041154"
+      }
+    },
+    {
+      "case": {
+        "name": "publish-draft",
+        "method": "PUT",
+        "path": "/documents/{doc}/publish",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/publish",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "494",
+          "etag": "W/\"1ee-v76fV7mhqSw1Cadv31FGVArVGd4\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c227469746c65223a2276362d687474702d6e6f2d726576696577222c22636f6e74656e744964223a22366230656130653939313037306464613431653864653366222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30315431303a32363a35302e3132305a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3730345a222c22757064617465644174223a22323032362d31322d30315431303a32363a35302e3132345a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a226368616e676564227d",
+        "sha256": "8cf977808949aeeaa47edbf81e8ccade7fae69a8b6205a4010e19fdab8f1e360"
+      }
+    },
+    {
+      "case": {
+        "name": "delete-published",
+        "method": "DELETE",
+        "path": "/documents/{doc}",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "42",
+          "etag": "W/\"2a-vdFu7tliaQcVXvy5uWAYOIfB0HI\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "7b226964223a22333836313030383233303331303530323430222c2264656c65746564223a747275657d",
+        "sha256": "711693a76626f092e151e586f559fdf793d582912ccc5c4790f077b3307d9cfb"
+      }
+    },
+    {
+      "case": {
+        "name": "deleted-history",
+        "method": "GET",
+        "path": "/documents/{doc}/reviews/history",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/386100823031050240/reviews/history",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "232",
+          "etag": "W/\"e8-jFAu8K0Tb+UP73HDVWsy8Sojal0\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "5b7b226964223a22333836313030383234323138303338323732222c22646f63756d656e744964223a22333836313030383233303331303530323430222c2272657669657765724964223a2231222c2272657669657765724e616d65223a22222c22726576696577526573756c74223a312c22726576696577436f6d6d656e74223a6e756c6c2c226265666f7265537461747573223a312c2272657669657765644174223a22323032362d31322d30315431303a32363a34392e3937355a222c22637265617465644174223a22323032362d31322d30315431303a32363a34392e3930355a227d5d",
+        "sha256": "67eb1067db6459e2f74a6a3459ed87db7fa18833255b5b4463827f4d6979e0bc"
+      }
+    },
+    {
+      "case": {
+        "name": "count-after",
+        "method": "GET",
+        "path": "/documents/reviews/tasks/pending-count",
+        "body_hex": "",
+        "content_type": null,
+        "bind": []
+      },
+      "path": "/documents/reviews/tasks/pending-count",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "1",
+          "etag": "W/\"1-tlifxqsNyCzxIJnRwtQKuZToQQw\"",
+          "date": "Tue, 01 Dec 2026 10:26:50 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "bodyHex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    }
+  ],
+  "recipeSha256": "bf205fa55a389cc2c7beb12621afc764749db105be3b6456f18630cf73646635"
+}

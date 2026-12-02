@@ -3,7 +3,10 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from knowledge_hub.app.body_reader import prepare_request_body
 from knowledge_hub.app.responses import LegacyJSONResponse
 from knowledge_hub.integrations.http.errors import BodyDecodingError
-from knowledge_hub.modules.documents.transport import normalize_document_path
+from knowledge_hub.modules.documents.transport import (
+    normalize_document_path,
+    validate_document_path,
+)
 
 
 class LegacyTransportMiddleware:
@@ -17,6 +20,7 @@ class LegacyTransportMiddleware:
         normalize_document_path(scope)
         try:
             prepared, body = await prepare_request_body(scope, receive)
+            validate_document_path(scope)
         except BodyDecodingError as error:
             payload: dict[str, object] = {"statusCode": error.status_code, "message": error.message}
             if error.error_label is not None:

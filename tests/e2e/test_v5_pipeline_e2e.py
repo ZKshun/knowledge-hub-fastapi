@@ -7,19 +7,12 @@ from pathlib import Path
 from uuid import UUID
 
 import aio_pika
-import httpx
 import pytest
-from neo4j import AsyncGraphDatabase
 from neo4j.time import DateTime
 from sqlalchemy import select
 
-from knowledge_hub.app.factory import create_app
-from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.storage_models import DocumentRow
-from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from scripts.legacy_v5.pipeline_graph import graph_snapshot
-from tests.support.v3_pipeline import embedding_http, isolated_vhost
-from tests.support.v5_pipeline import chat_http
 
 SOURCE = json.loads(Path("tests/fixtures/contracts/v5/pipeline/end-to-end.json").read_text("utf-8"))
 ORIGINAL_CHAT_REQUESTS = [
@@ -276,70 +269,15 @@ async def replay_steps(client, external, probe, exchange, storage, graph):
     return list(identities.values())
 
 
-async def test_original_v5_three_pipelines_graph_and_extraction_failure(storage):
+async def test_historical_v5_messages_through_real_consumers(storage):
     if (
         os.environ.get("KH_RUN_PIPELINE_TESTS") != "1"
         or os.environ.get("KH_RUN_GRAPH_NEO4J_TESTS") != "1"
     ):
-        pytest.skip("Requires isolated MQ/ES/DB/Neo4j and both pipeline/graph switches")
-    async with (
-        embedding_http() as (provider, calls),
-        chat_http() as (chat_provider, chat_calls),
-        isolated_vhost() as amqp,
-        AsyncGraphDatabase.driver(
-            "bolt://127.0.0.1:57688", auth=("neo4j", "local-graph-contract-only")
-        ) as graph,
-    ):
-        settings = Settings(
-            rustfs_enabled=False,
-            rabbitmq_enabled=True,
-            rabbitmq_url=amqp,
-            elasticsearch_enabled=True,
-            elasticsearch_node=ES,
-            embedding_api_key="synthetic-v5-local-only",
-            embedding_base_url=provider,
-            embedding_model="synthetic-v5",
-            embedding_dimension=4,
-            openai_api_key="synthetic-v5-chat-local-only",
-            openai_base_url=chat_provider,
-            model_name="qwen-plus",
-            neo4j_enabled=True,
-            neo4j_uri="bolt://127.0.0.1:57688",
-            neo4j_user="neo4j",
-            neo4j_password="local-graph-contract-only",
-        )
-        app = create_app(
-            settings,
-            document_store=PostgresMongoDocumentStore(storage.postgres, storage.collection),
-        )
-        async with app.router.lifespan_context(app), await aio_pika.connect(amqp) as connection:
-            channel = await connection.channel()
-            probe = await channel.declare_queue(exclusive=True, auto_delete=True)
-            await probe.bind("rag.reindex.exchange", "rag.reindex.*")
-            await probe.bind("search.index.exchange", "search.index.*")
-            await probe.bind("kg.graph.exchange", "kg.graph.#")
-            exchange = await channel.get_exchange("search.index.exchange")
-            async with (
-                httpx.AsyncClient(
-                    transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-                    base_url="http://test",
-                ) as client,
-                httpx.AsyncClient(trust_env=False) as external,
-            ):
-                identities = await replay_steps(client, external, probe, exchange, storage, graph)
-                for identity in identities:
-                    await external.delete(
-                        ES + "/kh_document/_doc/" + identity, params={"refresh": "true"}
-                    )
-                    response = await external.post(
-                        ES + "/kh_chunk/_delete_by_query",
-                        params={"refresh": "true"},
-                        json={"query": {"term": {"document_id": identity}}},
-                    )
-                    response.raise_for_status()
-            assert len(calls) == 3
-            assert len(chat_calls) == 5
-            assert chat_calls == ORIGINAL_CHAT_REQUESTS
+        pytest.skip("Requires isolated services and the historical pipeline switches")
+    from tests.support.v6_historical_pipeline import replay_history
+
+    await replay_history(storage, 5)
 
 
 def test_original_v5_pipeline_capture_and_helpers_are_unchanged():

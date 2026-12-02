@@ -1,9 +1,9 @@
 # v6 审核记录、持久化与失败顺序映射
 
-2026-12-01，**mapping-only，全部R待采证**。Python v6从已验收合并的main
+2026-12-01映射提交时为 **mapping-only，全部R待采证**。此后实际采证、实现和审查见[审核实施记录](review-implementation.md)与[验收记录](acceptance.md)。Python v6从已验收合并的main
 `97f4d5807c079c1028277f40914a3c4738c011ca`创建，关联
-[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)。本专题只完成正式映射；
-尚未导出、构建或运行原v6，没有v6生产/测试/采集实现。
+[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)。本文保留实现前正式映射；
+当时尚未导出、构建或运行原v6，没有v6生产/测试/采集实现。
 
 **这是移植不是重写，不顺便优化；先映射再代码，不确定先查固定原版。**
 先读[规格](spec.md)、[文档状态与入口流程](document-flow-mapping.md)、
@@ -15,8 +15,8 @@ create/PATCH/publish/archive/save-draft/DELETE的完整状态与三管线边界�
 `D:/lxs-projects/knowledge-hub-project/knowledge-hub/knowledge-hub-backend`，每条Git读取均明确
 使用该路径的safe.directory和-C，没有checkout。应用引用行号均为v6 Git blob。
 
-证据级别：**S**=固定应用/SQL源码；**D**=固定依赖源码；**R**=实际原运行。本文只有S/D，
-所有R待本轮正式映射审核提交后采集。下方SQL是按S/D整理的查询形状，**不是实际抓取的SQL**；
+证据级别：**S**=固定应用/SQL源码；**D**=固定依赖源码；**R**=实际原运行。本文初始依据只有S/D，
+R在正式映射审核提交后采集，结果见上述实施与验收记录。下方SQL是按S/D整理的查询形状，**不是实际抓取的SQL**；
 别名/引号/参数序号/RETURNING及错误时点仍须原运行绑定。
 
 ## 1. v5→v6数据库与实体增量
@@ -177,7 +177,7 @@ UPDATE、SELECT FOR UPDATE、整流程串行锁或仅凭应用意图字段更新
 | `modules/documents/store.py:71` | get含v1锁、journal并读正文 | 审核找doc只需无锁PG元数据，不能调用这个get附加Mongo/恢复/新错误路径 |
 | `modules/documents/store.py:129–164` | publication save已模拟load→diff→独立commit，无journal；返回保存后的快照 | 窄公开/提取save_metadata复用已有TypeORM整entity reload/diff/save；不能直接调用publish，因为它限0/1并读取Mongo |
 | `integrations/postgres/identifiers.py:5` | 以Text literal cast BigInteger，把语法/范围交PG | reviewerId及review/document路径ID可沿该边界；null用NULL；不能int()或新增正整数/雪花长度校验 |
-| `storage_models.py:128/133` | Node UTF8替换及可选ID string转换 | reviewerName/comment写PG保留原UTF8/NUL边界；reviewID读string；timestamp沿现有UTC/ms规则，需R确认 |
+| `documents/storage_models.py:128/133` | Node UTF8替换及可选ID string转换 | reviewerName/comment写PG保留原UTF8/NUL边界；现纯node_utf8_string由根移到core.text并保留旧路径显式重导出，算法不变，reviews不依赖documents私有存储模块。reviewID读string；timestamp沿现有UTC/ms规则，需R确认 |
 | `app/lifespan.py:45–75`、`router.py:38` | PG/Mongo/IDs/Clock/publisher由应用拥有与注入 | 新review用例复用同一个Snowflake IDs和Clock、publisher；createdAt仍由数据库时钟，不另开生成器或统一两次new Date |
 | `migrations/versions/0001_documents.py:5–83` | 唯一revision0001，显式建文档/恢复表和索引，down删除它们 | 新增0002_document_reviews候选，down_revision0001，仅建新9列/2非唯一索引；不改已发布0001、不删旧业务表/恢复表 |
 | `migrations/env.py:18–35` | 拒绝无版本旧业务表、target_metadata=None、在线事务迁移 | 保留显式迁移，不auto-create-all。正式映射评估新table纳入同一baseline拒绝清单；不自动接管已有表 |
@@ -202,13 +202,15 @@ UPDATE、SELECT FOR UPDATE、整流程串行锁或仅凭应用意图字段更新
 
 | 候选位置 | 职责 |
 | --- | --- |
-| `modules/reviews/models.py` | immutable ReviewRecord、ReviewTaskQuery/Page；9列对应字段。id/documentId/reviewerId的对外string和null，reviewResult/beforeStatus保留int；Query.status保留未知字符串而非Literal枚举限制 |
-| `modules/reviews/storage_models.py`、`store.py` | 仅review ORM行、查询、插入、单次save与TypeORM兼容；复用PostgresDatabase.sessions。不拥有/关闭app连接池，不依赖Mongo/publisher，不加应用锁 |
+| `modules/reviews/models.py` | immutable ReviewRecord、ReviewTaskQuery/Page及下表七方法ReviewStore Protocol；9列对应字段。id/documentId/reviewerId的对外string和null，reviewResult/beforeStatus保留int；Query.status保留未知字符串而非Literal枚举限制 |
+| `modules/reviews/storage_models.py`、`store.py` | ReviewRow和具体PostgresReviewStore(postgres)，实现ReviewStore协议；仅review ORM行、查询、插入、单次save与TypeORM兼容；复用PostgresDatabase.sessions。不拥有/关闭app连接池，不依赖Mongo/publisher，不加应用锁 |
 | `modules/reviews/service.py` | submit/approve/reject及四查询用例，组合ReviewStore、三个文档端口、原publisher、共享IDs/Clock；错误/日志/保存顺序由本映射约束 |
 | `modules/reviews/schemas.py`、`router.py` | 七条审核路由、审核DTO、9字段camelCase响应及元数据Document响应；submit/approve/reject返回Document而不是Review或含content的详情；接口校验与空值响应按HTTP专题及后续R确定 |
 | 根app依赖装配 | 在reviews.router提供独立`ReviewServices`依赖，复用同一Snowflake生成器/Clock/publisher与PG资源。documents发布用例只依赖ReviewService或最小submit端口，避免双向服务依赖；不在store内创建另一套资源 |
 
-ReviewStore的最小候选调用面如下，均为async，不预先冻结具体文件划分：
+ReviewStore的最小调用面如下，均为async。2026-12-01根确认其为models中的Protocol，
+具体实现为store.PostgresReviewStore；ReviewService依赖协议。app显式注入未配置实现时应
+报未配置错误，不能因fake文档store暗中新建真实数据库或静默返回空审核结果：
 
 | 方法 | 输入/返回与原路径 |
 | --- | --- |
@@ -247,10 +249,10 @@ review.createdAt仍由DB默认生成。ReviewRecord序列化不增加statusLabel
 - 提审insert后读取的NULL字段如何全部出现在原HTTP Review中、数据库返回的createdAt和
   ID转换细节都列入R；不以TS可选属性推断JSON省略。reviewer/comment值规则见第3节。
 - 根已裁定三个metadata端口、raw status新路径与旧CRUD行为隔离；ReviewStore不含文档事务。
-  仍待R收敛的是单次TypeORM save的实际SQL/字段diff、pagination查询次数/并发快照和raw
-  时间/ID序列化。若影响签名先修映射；不能以R未运行自行加入锁、补偿或唯一pending。
+  映射提交时待R收敛的是单次TypeORM save的实际SQL/字段diff、pagination查询次数/并发快照和raw
+  时间/ID序列化；后续原证据与验证见[审核实施记录](review-implementation.md)。若影响签名先修映射；不能以当时R未运行自行加入锁、补偿或唯一pending。
 
-## 6. 原运行证据清单（全部R未运行）
+## 6. 原运行证据清单（先行映射时未运行，后续结果见第7/8节与实施记录）
 
 1. **DDL/默认值**：新表information_schema、两个index定义、NULL字段、createdAt来源；
    submit后直查review及GET JSON；bigint string、timestamp精度/时区；无FK/unique的实际边界。
@@ -291,5 +293,33 @@ expected，动态ID/时钟仅在明确的比较层处理，不改原记录或靠
 | `entity-manager/EntityManager.js` | `30c87f865eac58f94f42528b52a103f2c23056e8dd659a726e8bc38e3609a53f` |
 | `persistence/EntityPersistExecutor.js` | `89a75bb9a1dcaca1e0c15e808b3de234a10ce16da869c789fdc88a7160cab83b` |
 
-本版已从v5验收合并后的main建立；当前仅映射阶段。必须先完成本轮映射审核/提交，再开始
-固定原v6导出/构建、以上R采证、RED及最小移植。既有v1 CRUD恢复保留，新review没有自动恢复。
+本版已从v5验收合并后的main建立；本节记录映射提交时阶段，要求先完成映射审核/提交，再开始
+固定原v6导出/构建、以上R采证、RED及最小移植。后续执行结果见[审核实施记录](review-implementation.md)；既有v1 CRUD恢复保留，新review没有自动恢复。
+
+## 8. R 补证：BIGINT 参数在无匹配行时仍须校验
+
+本节是先行映射提交后的限定补证，不改变上文历史阶段记录。固定 v6 编译源、Node
+22.23.2 与实际 PostgreSQL 的 `review_bigint_capture.cjs` 已运行，原始记录归档
+`tests/fixtures/contracts/v6/reviews/bigint.json`，配方/输出/build hash 见同目录
+`bigint-manifest.json`。原 81 顺序、3 并发和 4 save 记录不改。
+
+- 四条真实读路径（current、history、审核 ID findOne、无排序 pending）各先执行 7 次合法
+  空查询，再测 20 种原字符串，共 80 观测。保留 PostgreSQL 的空白、正号、进制前缀、
+  下划线、int64 边界、非法语法、越界、NUL 和孤立 UTF16 处理；不经 Python `int()`。
+- 源 TypeORM/pg 将 BIGINT 参数在 Bind 阶段交服务器解析；即使筛选后的集合为空，
+  `a/b` 仍是 `22P02`。Python 原有 `CAST(text AS bigint)` 位于 WHERE 时，预备语句
+  切到 generic plan 后可能被空索引扫描短路，使原 500 变为空 200。已由真实专用 schema
+  复现 custom 5 → generic；这是移植差异，不能通过关闭 prepared statements 掩盖。
+- 另 7 次原 TypeORM save 在 reload 后、UPDATE 前，由独立连接删除该行。合法 reviewerId
+  成功返回原 entity；非法/越界/孤立 UTF16 仍在零行 UPDATE 时失败，外部已提交的删除保留。
+  因而只修读取 WHERE 不足，SET 中的 BIGINT 参数也须保持相同校验。
+- 最小局部适配：reviews/store 的 ID 读取使用单行参数锚点 LEFT JOIN，并同时投影锚值，
+  在没有 ReviewRow 时仍由 PostgreSQL 求值；空实体映射回 None/空历史，不新增查询。
+  UPDATE 使用数据修改 CTE，外层投影同一组 BIGINT 参数，以保持零行时的 PG 校验；仍为
+  一次 SQL 执行、原独立写事务，既有 SELECT→UPDATE 顺序和竞态不变。用于 ID 的文本先
+  复用 `core.text.node_utf8_string`，与 Node 发送替换后的 UTF8 字节一致。
+- 不改共享 bigint helper、连接 codec、预备缓存、schema 或 service；COUNT/分页没有外部
+  ID 参数，沿原 SQL/lazy-count 逻辑保留。后续回归明确区分 CTE 的逻辑 UPDATE 和外层
+  SELECT，不把 SQL 形状适配隐藏为原始 query bytes 一致。
+
+以上仅确认原观测与适配设计；本节追加时修复 RED/GREEN 尚未执行，最终结果另见实施报告。

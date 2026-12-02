@@ -9,9 +9,11 @@ from knowledge_hub.modules.documents.errors import (
     DocumentContentNotFound,
     DocumentNotFound,
     DocumentPublishNotAllowed,
+    DocumentWorkflowRejected,
 )
 from knowledge_hub.modules.documents.schemas import LegacyValidationError
 from knowledge_hub.modules.ingestion.errors import UploadError
+from knowledge_hub.modules.reviews.errors import ReviewNotAllowed, ReviewNotFound
 
 
 async def application_error(request: Request, error: Exception) -> LegacyJSONResponse:
@@ -28,8 +30,18 @@ async def application_error(request: Request, error: Exception) -> LegacyJSONRes
         return LegacyJSONResponse(
             {"message": error.messages, "error": "Bad Request", "statusCode": 400}, status_code=400
         )
-    if isinstance(error, (DocumentNotFound, DocumentContentNotFound, DocumentPublishNotAllowed)):
-        code = 404 if isinstance(error, DocumentNotFound) else 400
+    if isinstance(
+        error,
+        (
+            DocumentNotFound,
+            DocumentContentNotFound,
+            DocumentPublishNotAllowed,
+            DocumentWorkflowRejected,
+            ReviewNotFound,
+            ReviewNotAllowed,
+        ),
+    ):
+        code = 404 if isinstance(error, (DocumentNotFound, ReviewNotFound)) else 400
         return LegacyJSONResponse(
             {
                 "message": str(error),

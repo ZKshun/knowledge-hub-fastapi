@@ -320,3 +320,41 @@ PR10通过merge合入main97f4d5807c079c1028277f40914a3c4738c011ca，Issue9 close
 v6以git switch -c v6 main从此已验收main创建，Issue11建立。源95917a30f695cb8df97e1f7f0060aeba033b50ab，两最终树14路径/9新HTTP/审核表与两索引；package/锁/Compose/pipeline/MQ不变。三专题由A/B/C从只读草案转正式映射，根补规格/总表/契约/计划/D043及导航；按既有架构采用modules/reviews。此时所有v6 R/源导出构建/生产/tests均未开始，先独审/文档检查/映射commit push/关联草稿PR，再原证据→RED→移植；无待用户决策事项。
 
 v6 mapping独审已收口：A审C文档流程、B审A审核持久化、C审根聚合、根审B HTTP，未关闭C/I/M均0；计划正式CLI写成无__main__的包入口M1，改为现有knowledge_hub.main后限定复核关闭。共享接口按reviews模块/三个documents元数据端口统一，metadata-only保留journal且PG后读raw正文、新hook不进入恢复；各专题hash原字节核验，根19文档222links/0坏链接/12源hash通过。当前Git仅19份文档，v6原导出仍不存在；准备先行映射commit push，再采证与实现。
+
+
+## 2026-12-02 v6实施验证接续
+
+映射0d7de57提交后，固定原52源/133编译、两HTTP与专题真实PG/Mongo采证完成，三scope按映射实现。C文档291/0skip/89.04%，根独立247/34.61秒；A审核142旧范围根独立142/32.68秒。B完整HTTP暴露PostgreSQL generic plan空partial索引短路CAST，A原80读+7并发删除写补证后窄单SQL修复，154/0skip/96.41%，根新12+旧enum28/6.31秒；B完整251原HTTP+133DTO为137pass/95.71%。C新metadata读经自然generic/空与10000全deleted真实诊断，根独立确认PK索引仍执行CAST，无需扩改。根app/迁移由A45项及18URI独审通过。
+
+原v6完整两模式35步（33HTTP+2显式消息重投）/53msg与Python3E2E/19.76秒通过。默认3112新库，免审3111专用库；001采集器漏documents前缀失败保留，002新库完成，未重置任何旧行。旧75HTTP原v6重采9项行为差异，原before/input保留且旧golden不动，旧185测试通过；其余4publish integration及旧3E2E历史消息回放正按映射衔接。全unit2010pass/1fail仅旧enum少3，改期望后16项通过。uv离线sync项目0.6.0，90锁。全仓mypy186文件4错均在采证脚本（非生产），发现前未有全仓类型通过声明；窄修且真实重新采集，不只改旧hash。旧脚本/证据保留，本轮新证据仍未提交。
+
+正式CLI脚本已准备，仍未运行；学习讲义/新链路映射写入，状态更新实际剩余。未跑完整七开关/全仓覆盖、最终包/许可/CI，v6仍implementing，未提交实现/未合并。用户再次“继续”确认持续推进；旧备份/用户四文件与study不动，沿既定流程验收后继续v7–v21。
+
+
+v6后续门禁：审核类型cast后原004真实81+3重采，154回放/40.16秒通过；根原003追加新ID的35步/53msg重新采集，新Python3项/12.07秒通过；B格式AST不变后原215重新采集，最终138项/95.71%，旧4publish107+2新增hash通过，限定独审关闭。旧v3/v4/v5改为未变化消费者的原40步/39消息回放，当前HTTP由v6新R承接；11v5helpers/1051旧fixtures/41licenses字节保持，历史衔接独审C0I0M0。
+
+正式CLI001 `.local/v6-cli-20261202_013848_412b36` PASS并独审C0I0M0：25HTTP（原19含raw，额外6parsed）、19步骤、18消息、7管理命令、6存储、3Embed+3Chat、保留37bytes对象，143文件三时刻/当前digest3643976844b6b0ec6cb91349188cdaf0f5c244707d5a706d8fd31df28babe210相同。Windows正常shutdown exit3，4PID/3端口停；保留对象独立GET hash70198c4cc5544bb9610fcbba07efaa802c3d063362cfd79074335fec016ecbdc一致。
+
+根静态Ruff465/mypy186/uv90全过；源码包0011749文件、wheel176/130生产PY/41许可/RECORD通过。暂存232文件，141原证据/recipe/许可bytes全同，6非证据文件仅LF规范化；25Markdown268本地链接通过；原main仍4用户文件20+/1-及study。完整v6-full-001七switch正在运行，尚不认定通过/accepted；后续实现提交/CI/最终资料/合并待做。并行v7只读预盘点在.local/v7-source-inventory.md（固定84bc6b1，28路径S/D，原无logout），没有导出/分支/代码，必须v6合并后再正式映射。
+
+
+完整001实际2951passed/1failed/0skip/93.48%/1018.00秒，JUnit2952项、errors0；唯一tests/e2e/test_document_lifecycle.py还以PATCH status1从Draft直接发布，原v6状态规则已禁止，400并非生产偏差。B先补映射再改合法发布驱动，保留原Mongo版本3/空正文/发布时间/双库删除全部断言，生产与旧golden冻结；定向及独审后再全套。原main v6同步前四完整文件/patch另备份，20+/1-与study哈希原样，patch SHA f02a58bd3eeaededd67bbe3acc101706e1420c27bcc7535e5c16b114d8a12c30，尚未stash/FF。
+
+旧lifecycle衔接单项1passed/5.22秒；15旧assert AST全部保留、新增PUT两assert，C限定独审C0/I0/M0。完整002已启动、独立basetemp/coverage、七真实switch与NO_PROXY，根独占数据面。文档三Minor历史状态/发布条件已修且根复核关闭；Ruff465/mypy186通过，uv初次未设cache导致系统目录权限失败，仅正确设置既有UV_CACHE_DIR后offline90包通过，非锁内容错误。无生产改动或新源采证需要。
+
+
+完整002实际2951pass/1fail/0skip/93.48%/1007.59秒，旧lifecycle已通过，新唯一默认链retained chunks比较失败；full日志被pytest截断，不能恢复精确差异。原v6无消息/empty16对chunks相同不能证明_score永恒。独立新ES索引复制实际映射与目标，增99无关记录使_score0.2876821→4.2096553，GET完整源/版本/seq/primary_term及其他hit不变，原比较器确定性失败。私有probe原字节SHA5bbb24fac77f48edfccfc2681515d2a9aa6c590ef13caa7cf5799b79594181e9。初单项诊断pass5.23秒但monkeypatch没有挂到pytest实际module，无观察JSON，不计为full失败精确值捕获。
+
+先补pipeline映射，再有界RED：002有效2fail9pass；001另有fixture漏runtime version导致setup失败，记录保留。仅v6测试保留比较浅拷贝去每hit顶层_score，全部其他_source/ID/时间/embedding/Search版本/Graph及raw不变；生产/旧v5helpers/原fixture不改。12GREEN2.60秒，A独立12/2.75秒+10offline断言C0/I0/M0；真实两配置+新unit15pass14.46秒。失败自有ID386340324353511424的4图节点/1chunk先归档后精确清理，无关ID未动（首脚本PYTHONPATH导入失败未操作，补环境后完成）。新CLI002已开始，以新比较器143文件指纹验证；001保留历史，完整003与CI尚待执行。
+
+CLI002 PASS .local/v6-cli-20261202_022804_e3cf5f，143文件新digest e8a13c092b791fbf38aa04dd54721cf2b02b1d5277a10d6b51bd24325b47d67d，25HTTP/19原步/18msg/七admin/六存储/Graph0/37byte保留对象；服务38125、providers3275/3276，自有78916/70632/11296/77420正常关闭exit3，A独审中。第三轮完整003已启动，七switch+NO_PROXY+独立coverage，新增12观测边界测试，开启详细失败assert/locals以免截断；Ruff466/check通过，当前仍待完整结果。
+
+CLI002独审C0/I0/M0，13artifact/143current/25HTTP(19raw+6parsed)/18msg、双库2软删doc/4processedreview/5completedjournal、S3直接GET原hash、4PID/3port停止全部核实。源码包0021750文件SHA cfaad2515ce3a48b2dd927acb3236e9ec3ce0aeacd2349335016a38eb8351d9e，Windows wheel176/130生产PY/41许可及RECORD通过，wheel与001逐字节相同f7f299...；源包后续资料变更仍需最终重建。
+
+C确认新增v6历史消息driver两处同类_score恒等判断，使用同真实probe抽取现assert离线2RED/0.55秒，证据.local/v6-historical-retention-review.md与red.log。full003期间仅文档映射先补，tests/code冻结；结束后窄复用已独审pure projection、限定旧3入口4case，CLI002143成员不含历史helper且将重核不变，最终CI全覆盖。没有修改原v4/v5helpers或原39消息/40步金样。
+
+完整003实际exit0：2964passed/0failed/0error/0skip/93.49%/984.76秒，.local/v6-full-003-junit.xml与summary已核。随后将已先行映射的历史观测helper同类_score投影交C实施并限定旧3入口4cases；不伪称其修改已包含在003同一次运行。生产/CLI143成员不变；最终exact-head CI必须完整覆盖最后测试状态。
+
+历史观测helper随后仅两处复用已独审stored_index_state，保持旧v5函数与40步/39消息原字节；同一AST离线2RED/5.17秒→2GREEN/3.83秒，真实旧三入口联合4passed/0skip/10.43秒。CLI002全部143路径和digest前后精确一致，审计.local/v6-historical-retention-final-audit.json。此限定执行发生在完整003之后，最终exact-head CI将覆盖最后测试版本。根重核Ruff466格式/check、mypy186与离线90包通过；首次mypy调用漏显式目标仅usage失败，按CI原命令补目标后通过，不涉及代码修正。
+
+最终历史helper限定独审已关闭（A，C0/I0/M0，.local/v6-historical-retention-final-review.md）：将单个导入与四处纯投影调用还原后整文件AST等于修改前，raw/Graph/双库断言不变；4case日志/JUnit与CLI143指纹独立重核一致。代码已冻结，待本地资料打包、实现提交推送及最终Linux门禁。

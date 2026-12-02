@@ -59,7 +59,7 @@ def test_create_retains_null_for_use_case_defaults() -> None:
     assert command.title == command.content == ""
     assert command.status is None and command.is_public is None
     assert command.summary is None
-    assert list(DocumentStatus) == [0, 1, 2]
+    assert list(DocumentStatus) == [0, 1, 2, 3]
 
 
 def test_query_accepts_any_integer_status_as_legacy_does() -> None:

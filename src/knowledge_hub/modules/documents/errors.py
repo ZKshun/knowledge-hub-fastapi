@@ -18,6 +18,10 @@ class InvalidDocumentChange(ApplicationError, ValueError):
     pass
 
 
+class DocumentWorkflowRejected(ApplicationError):
+    pass
+
+
 class DocumentPublishNotAllowed(ApplicationError):
     def __init__(self) -> None:
         super().__init__("当前文档状态不允许发布")

@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "sourceManifest": {
+    "path": "v6-source-build-manifest.json",
+    "sha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da"
+  },
+  "recipeSha256": "5b9e2f0f7b5b2457a4b0c00bbd587c8af03d0c9e606a44bacaf1dd7ef4919dec",
+  "createdResponseHex": "7b226964223a22333836313034363931373438303132303332222c227469746c65223a2276362d687474702d72656772657373696f6e2d6578747261222c22636f6e74656e744964223a22366230656134383365343363393133616666356564363563222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a6e756c6c2c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a34323a31322e3032305a222c22757064617465644174223a22323032362d31322d30315431303a34323a31322e3032305a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+  "observations": [
+    {
+      "name": "null-title",
+      "method": "PATCH",
+      "path": "/documents/386104691748012032",
+      "body": {
+        "title": null
+      },
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "null-content",
+      "method": "PATCH",
+      "path": "/documents/386104691748012032",
+      "body": {
+        "content": null
+      },
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "null-status",
+      "method": "PATCH",
+      "path": "/documents/386104691748012032",
+      "body": {
+        "status": null
+      },
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b226d657373616765223a22e8afb7e4bdbfe794a8207075626c697368202f2061726368697665202f20736176652d6472616674202f20e5aea1e6a0b8e68ea5e58fa3e58f98e69bb4e69687e6a1a3e78ab6e68081222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "null-isPublic",
+      "method": "PATCH",
+      "path": "/documents/386104691748012032",
+      "body": {
+        "isPublic": null
+      },
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "create-whole-float",
+      "method": "POST",
+      "path": "/documents",
+      "body": {
+        "title": "T",
+        "content": "B",
+        "status": 1.0
+      },
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b226d657373616765223a22e5bc80e590afe5aea1e6a0b8e697b6e8afb7e58588e5889be5bbbae88d89e7a8bfefbc8ce5868de68f90e4baa4e58f91e5b8832fe5aea1e6a0b8222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "create-boolean",
+      "method": "POST",
+      "path": "/documents",
+      "body": {
+        "title": "T",
+        "content": "B",
+        "status": true
+      },
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b226d657373616765223a5b22737461747573206d757374206265206f6e65206f662074686520666f6c6c6f77696e672076616c7565733a20302c20312c20322c2033225d2c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "create-enum-label",
+      "method": "POST",
+      "path": "/documents",
+      "body": {
+        "title": "T",
+        "content": "B",
+        "status": "Published"
+      },
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b226d657373616765223a22e5889be5bbbae69687e6a1a3e4bb85e58581e8aeb8e88d89e7a8bfe68896e5b7b2e58f91e5b883e78ab6e68081222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "patch-multi-field",
+      "method": "PATCH",
+      "path": "/documents/101",
+      "body": {
+        "updateBy": 2,
+        "title": 2,
+        "content": 2,
+        "status": 3,
+        "isPublic": 4,
+        "unexpected": 1
+      },
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b226d657373616765223a5b2270726f706572747920756e65787065637465642073686f756c64206e6f74206578697374222c227570646174654279206d757374206265206120737472696e67222c227469746c65206d757374206265206120737472696e67222c22636f6e74656e74206d757374206265206120737472696e67222c2269735075626c6963206d757374206265206120626f6f6c65616e2076616c7565225d2c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "form-status-string",
+      "method": "POST",
+      "path": "/documents",
+      "bodyHex": "7469746c653d5426636f6e74656e743d42267374617475733d31",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "responseHex": "7b226d657373616765223a5b22737461747573206d757374206265206f6e65206f662074686520666f6c6c6f77696e672076616c7565733a20302c20312c20322c2033225d2c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    }
+  ]
+}
