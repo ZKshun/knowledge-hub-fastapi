@@ -18,6 +18,15 @@ from knowledge_hub.modules.reviews.schemas import ReviewDecisionRequest, ReviewT
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures/contracts/v6/http"
 ORIGINAL = json.loads((FIXTURES / "observed.json").read_text(encoding="utf-8"))["observations"]
+V7_REVIEW = FIXTURES.parents[1] / "v7/http/review-regression"
+V7_INPUTS = {
+    item["name"]: item
+    for item in json.loads((V7_REVIEW / "inputs.json").read_text(encoding="utf-8"))["dtos"]
+}
+V7_OUTCOMES = {
+    item["name"]: item
+    for item in json.loads((V7_REVIEW / "observed.json").read_text(encoding="utf-8"))["dtos"]
+}
 
 
 def selected(record: dict[str, Any]) -> bool:
@@ -67,6 +76,15 @@ def test_dto_matches_original_http_stage(record: dict[str, Any]) -> None:
     expected = json.loads(bytes.fromhex(record["response"]["bodyHex"]))
     messages = expected.get("message")
     body, model = input_and_model(record)
+    if model is ReviewDecisionRequest:
+        name = record["case"]["name"]
+        assert V7_INPUTS[name]["originalBodyHex"] == record["case"]["body_hex"]
+        current = V7_OUTCOMES[name]
+        messages = None if current["ok"] else current["error"]["response"]["message"]
+        if isinstance(body, dict) and not {"reviewerId", "reviewerName"}.intersection(body):
+            # The removed identity fields alone may change the old DTO outcome.
+            prior_messages = expected.get("message")
+            assert messages == (prior_messages if isinstance(prior_messages, list) else None)
     if isinstance(messages, list):
         with pytest.raises(LegacyValidationError) as error:
             model.model_validate(body)

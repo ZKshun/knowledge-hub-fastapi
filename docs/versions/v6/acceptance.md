@@ -1,6 +1,6 @@
 # v6 验收记录
 
-- 日期：2026-12-02；状态：**accepted，待最终资料head CI与PR集成，尚未合并**。
+- 日期：2026-12-02；状态：**merged**。最终资料head `78c4ace8a125f12517b6493c5833ec5dbeef0158` 的[CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)/job143183879119成功：2964 passed/0skip/94.05%/365.11秒，15步骤全部通过。PR12已合并main `a9d9a55862e87528975fe3196a04bd644fda6c46`，Issue11已关闭；远端main/v6同树`f99e9d34af6b8ad012d5c1a80fef296119871e47`，版本分支保留。以下保留验收时记录，集成事实以本段为准。
 - Python分支v6，映射先行提交`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`；实现`50a04a80ef899ff56cc006285ce96b229b1bccb2`已提交推送，对应实现Linux CI成功，不能把映射SHA当实现指纹。
 - 固定源`95917a30f695cb8df97e1f7f0060aeba033b50ab`；起点main`97f4d5807c079c1028277f40914a3c4738c011ca`。
 - [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，`Closes #11`；已标记ready，尚未合并。
@@ -62,3 +62,5 @@ Windows完整003通过之后，同类历史helper两处比较按映射窄修，�
 ## 集成与下一步
 
 v6实现50a04a80已提交推送且验收通过，PR12尚未合并；main保持已验收v5。现有公开MIT仓库与v1–v5远端版本分支保留。提交本次最终验收资料并确认其精确head CI通过后，以PR12合并并核Issue11关闭，再同步远端/本地main和v6，保留原工作区四用户文件与学习资料。随后从更新main创建v7并继续至v21，无需逐阶段再次确认。
+
+2026-12-02集成核验完成：最终CI和PR结果如首段；原main已FF并将四文件用户改动恢复未暂存，仍20增/1删，两Python AST等于已验收main，study两hash不变，无暂存/冲突。保留stash`8e12aaeeffe0341dcb229281701d1a2e90c6ead7`及全部旧stash/patch/完整备份，审计`.local/v6-user-restore-audit.json`。已从更新main创建v7/Issue13，持续执行；不在main直接加入未验收业务。

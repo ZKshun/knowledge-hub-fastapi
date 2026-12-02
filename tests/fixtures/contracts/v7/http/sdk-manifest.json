@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "kind": "original-v7-ValidationPipe-and-Passport-direct-not-HTTP",
+  "capturedAt": "2026-12-02T03:39:26.538250+00:00",
+  "sourceManifestSha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984",
+  "recipes": {
+    "scripts/legacy_v7/http_sdk_capture.py": "2531fb6a90e32f8120625a87d3aa4abf1047f055c0d007967aa6f8640052a5c6",
+    "scripts/legacy_v7/http_sdk.cjs": "3fac2fba88b6c3fb76b259ab94d51082200af4802474eeadd9562893143ac138",
+    "scripts/legacy_v7/http_cases.py": "b0620d23e6ee65fce4aacb80f833f40c56a906afe502b32c189177391067560d",
+    "scripts/legacy_v7/launch.py": "31f773872fc5898793a133de7b1d315f12b6f80018d92f6806b83184f51324b1"
+  },
+  "outputs": {
+    "inputs.json": "5d606fa2ba1ec55d54fc6dabd1c895027b797dc7db11ebedde7d3038784a4096",
+    "observed.json": "59a1cea2eee6f7b630a80920f829075f0be3ab9ea310298bc9024f78b0465e22"
+  }
+}

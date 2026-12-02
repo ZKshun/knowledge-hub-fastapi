@@ -3,6 +3,7 @@
 import asyncio
 import importlib
 import json
+from dataclasses import fields, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,14 @@ EVIDENCE = json.loads(
     )
 )
 STAMP = datetime(2024, 1, 2, 3, 4, 5, 678000, tzinfo=UTC)
+V7_ACTOR = json.loads(
+    (Path(__file__).parents[2] / "fixtures/contracts/v7/actor/observed.json").read_bytes()
+)
+V7_NULL_NAME = next(
+    case["after"]["reviews"][0]["reviewer_name"]
+    for case in V7_ACTOR["observations"]
+    if case["recipe"]["name"] == "approve-null-name"
+)
 
 
 def original(name: str) -> dict[str, Any]:
@@ -111,9 +120,12 @@ class Boundary:
         )
         return self.review
 
-    async def save_review(self, current: Any, target: Any) -> Any:
+    async def save_review(
+        self, current: Any, target: Any, *, provided_fields: frozenset[str] | None = None
+    ) -> Any:
         self.events.append("save-review")
-        self.review = target
+        names = provided_fields if provided_fields is not None else {f.name for f in fields(target)}
+        self.review = replace(self.review, **{name: getattr(target, name) for name in names})
         return target
 
     async def after_publish(self, document: Document, content: object = None) -> None:
@@ -231,11 +243,18 @@ async def test_approval_defaults_two_clock_calls_and_post_commit_content(name: s
     service, boundary, record, _ = setup(name)
     result = await invoke(service, record["recipe"])
     expected = record["after"]["reviews"][0]
+    # v6 phase/clock/content expectations remain immutable. v7 removed only the
+    # old reviewer-name fallback; explicit null is proven by the new source R.
+    expected_name = (
+        expected["reviewer_name"]
+        if record["recipe"].get("decision", {}).get("reviewerName") is not None
+        else V7_NULL_NAME
+    )
     assert (
         boundary.review.review_result,
         boundary.review.reviewer_name,
         boundary.review.review_comment,
-    ) == (expected["review_result"], expected["reviewer_name"], expected["review_comment"])
+    ) == (expected["review_result"], expected_name, expected["review_comment"])
     assert result.status == 1
     assert boundary.review.reviewed_at.microsecond == 678000
     assert result.publish_time > boundary.review.reviewed_at

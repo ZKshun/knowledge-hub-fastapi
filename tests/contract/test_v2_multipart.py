@@ -9,6 +9,7 @@ import pytest
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
+from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
 
 FIXTURE = Path(__file__).parents[1] / "fixtures/contracts/v2/multipart-supplement/original.json"
 CASES = json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
@@ -61,11 +62,19 @@ def test_invalid_append_paths_remain_literal_properties(field):
 
 
 async def test_first_duplicate_boundary_is_used_by_actual_http_route():
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=ContractIdentityStore(),
+    )
     body = b'--good\r\nContent-Disposition: form-data; name="file"; filename="a.txt"\r\n\r\nabc\r\n--good--\r\n'
     async with (
         app.router.lifespan_context(app),
-        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
+        httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://test",
+            headers=authenticated_headers(app),
+        ) as client,
     ):
         response = await client.post(
             "/documents/upload/parse",
@@ -79,7 +88,11 @@ async def test_first_duplicate_boundary_is_used_by_actual_http_route():
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["name"])
 @pytest.mark.parametrize("chunk_size", [None, 1, 19])
 async def test_multipart_headers_match_original_http(case, chunk_size):
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=ContractIdentityStore(),
+    )
     body = base64.b64decode(case["request"]["body_base64"])
     assert hashlib.sha256(body).hexdigest() == case["request"]["sha256"]
 
@@ -92,6 +105,7 @@ async def test_multipart_headers_match_original_http(case, chunk_size):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
             base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client:
             response = await client.post(
                 "/documents/upload/parse",

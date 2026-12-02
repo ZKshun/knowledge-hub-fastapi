@@ -1,0 +1,101 @@
+{
+  "legacyInputSha256": "6a925652f163889d57fe2b38bd9893f1a581edacf168534d724bfadaf9c39253",
+  "request": {
+    "method": "DELETE",
+    "path": "/documents/{minimal}",
+    "body": null
+  },
+  "before": {
+    "postgres": [
+      {
+        "id": "373750868119416832",
+        "title": "Contract Alpha revised",
+        "content_id": "6ae1b31e6d92a84ddc10bcd0",
+        "summary": "explicit summary",
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 0,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 5,
+        "publish_time": "2026-10-28T08:32:31.313000",
+        "is_public": false,
+        "created_at": "2026-10-28T08:32:30.954948",
+        "updated_at": "2026-10-28T08:32:31.430932",
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      }
+    ],
+    "mongo": [
+      {
+        "_id": "6ae1b31e6d92a84ddc10bcd0",
+        "documentId": "373750868119416832",
+        "content": "\u65b0\u6b63\u6587 updated content",
+        "contentLength": 19,
+        "contentSummary": "\u65b0\u6b63\u6587 updated content",
+        "version": 3,
+        "deleted": false,
+        "createdAt": "2026-10-28T08:32:30.919000",
+        "updatedAt": "2026-10-28T08:32:31.273000"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "body": {
+      "id": "373750868119416832",
+      "deleted": true
+    },
+    "bodyHex": "7b226964223a22333733373530383638313139343136383332222c2264656c65746564223a747275657d"
+  },
+  "state": {
+    "postgres": [
+      {
+        "id": "373750868119416832",
+        "title": "Contract Alpha revised",
+        "content_id": "6ae1b31e6d92a84ddc10bcd0",
+        "summary": "explicit summary",
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 0,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 5,
+        "publish_time": "2026-10-28T08:32:31.313000",
+        "is_public": false,
+        "created_at": "2026-10-28T08:32:30.954948",
+        "updated_at": "2026-12-02T04:26:11.542141",
+        "create_by": null,
+        "update_by": null,
+        "deleted": true
+      }
+    ],
+    "mongo": [
+      {
+        "_id": "6ae1b31e6d92a84ddc10bcd0",
+        "documentId": "373750868119416832",
+        "content": "\u65b0\u6b63\u6587 updated content",
+        "contentLength": 19,
+        "contentSummary": "\u65b0\u6b63\u6587 updated content",
+        "version": 3,
+        "deleted": true,
+        "createdAt": "2026-10-28T08:32:30.919000",
+        "updatedAt": "2026-12-02T04:26:11.551000"
+      }
+    ]
+  }
+}

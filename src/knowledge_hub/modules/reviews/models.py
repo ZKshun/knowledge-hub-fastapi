@@ -44,7 +44,13 @@ class ReviewStore(Protocol):
         self, review_id: str, document_id: DocumentId, before_status: int
     ) -> ReviewRecord: ...
 
-    async def save_review(self, current: ReviewRecord, target: ReviewRecord) -> ReviewRecord: ...
+    async def save_review(
+        self,
+        current: ReviewRecord,
+        target: ReviewRecord,
+        *,
+        provided_fields: frozenset[str] | None = None,
+    ) -> ReviewRecord: ...
 
     async def page_tasks(self, query: ReviewTaskQuery) -> ReviewPage: ...
 

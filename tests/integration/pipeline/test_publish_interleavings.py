@@ -2,7 +2,6 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 
-import httpx
 import pytest
 from bson import ObjectId, json_util
 from sqlalchemy import update
@@ -12,6 +11,7 @@ from tests.integration.pipeline.test_publish_http import RecordingPublisher, pub
 from tests.support.storage import Databases
 from tests.support.v3_publish_evidence import checked_artifact
 from tests.support.v3_publish_replay import EVIDENCE, check_result, seed, snapshot
+from tests.support.v7_storage_identity import authenticated_storage_client
 
 ARCHIVE = EVIDENCE.with_name("interleavings")
 MANIFEST = json.loads((ARCHIVE / "manifest.json").read_bytes())
@@ -55,9 +55,7 @@ async def test_publication_preserves_original_save_interleaving(
         return await save(*args)
 
     monkeypatch.setattr(store, "_save_publication", interleave)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         started = datetime.now(UTC)
         response = await client.put(f"/documents/{record['document_id']}/publish")
         ended = datetime.now(UTC)

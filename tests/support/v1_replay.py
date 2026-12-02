@@ -14,6 +14,7 @@ from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v1_compare import compare_evidence
 from tests.support.v1_state import seed_state, snapshot
+from tests.support.v7_contract_identity import authenticated_headers
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts/v1"
 CASES = {
@@ -99,6 +100,7 @@ async def replay_case(storage, name, case, previous):
             async with httpx.AsyncClient(
                 transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
                 base_url="http://test",
+                headers=authenticated_headers(app),
             ) as client:
                 response = await client.request(
                     request["method"], request["path"].format_map(DOCUMENTS), json=request["body"]

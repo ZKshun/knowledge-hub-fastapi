@@ -26,6 +26,9 @@ def run_migrations(connection: Connection) -> None:
             "kh_document",
             "kh_document_operation",
             "kh_document_review",
+            "kh_user",
+            "kh_role",
+            "kh_user_role",
         )
     ):
         raise RuntimeError(

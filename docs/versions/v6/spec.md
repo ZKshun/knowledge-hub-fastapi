@@ -1,6 +1,6 @@
 # v6 文档状态与发布审核规格
 
-2026-12-02，阶段 **accepted / 实现Linux完整CI通过，待最终资料head CI与PR集成**。**这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目。**
+2026-12-02，阶段 **merged / 最终资料CI通过并通过PR12合并；具体提交与结果见验收记录**。**这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目。**
 
 来源为 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，对比固定 v5 `bb867d5e75d1c62d0d25243dd2f636492663b0fa` 的最终树。Python v6 严格从已验收 main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建；前版 [PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10) 已合并，[最终 Linux CI46619240043](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043) 2401 passed / 0 skipped / 93.71%。本版 [Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)，[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)已在映射提交后创建并关联 `Closes #11`，现已标记ready，尚未合并。
 

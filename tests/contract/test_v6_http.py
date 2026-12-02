@@ -12,10 +12,13 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.storage import Databases
+from tests.support.v7_contract_identity import authenticated_headers
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests/fixtures/contracts/v6/http"
 ORIGINAL = json.loads((FIXTURES / "observed.json").read_text(encoding="utf-8"))
+CURRENT = ROOT / "tests/fixtures/contracts/v7/http/historical"
+CURRENT_ORIGINAL = json.loads((CURRENT / "default/observed.json").read_text(encoding="utf-8"))
 _DATES = frozenset({"createdAt", "updatedAt", "publishTime", "reviewedAt"})
 
 
@@ -95,11 +98,11 @@ async def replay(
     else:
         assert normalize(response.json(), bindings) == normalize(
             json.loads(raw),
-            ORIGINAL["bindings"] if original_bindings is None else original_bindings,
+            CURRENT_ORIGINAL["bindings"] if original_bindings is None else original_bindings,
         ), case["name"]
 
 
-async def test_real_http_matches_original_v6(storage: Databases) -> None:
+async def test_historical_http_matches_current_v7(storage: Databases) -> None:
     settings = Settings(
         _env_file=None,
         rabbitmq_enabled=False,
@@ -117,9 +120,10 @@ async def test_real_http_matches_original_v6(storage: Databases) -> None:
         httpx.AsyncClient(
             transport=httpx.ASGITransport(app, raise_app_exceptions=False),
             base_url="http://testserver",
+            headers=authenticated_headers(app),
         ) as client,
     ):
-        for record in ORIGINAL["observations"]:
+        for record in CURRENT_ORIGINAL["observations"]:
             await replay(client, record, bindings)
 
 
@@ -134,6 +138,7 @@ async def test_new_route_uri_matching_and_error_order(storage: Databases) -> Non
         hashlib.sha256((ROOT / "scripts/legacy_v6/http_uri_capture.py").read_bytes()).hexdigest()
         == manifest["recipeSha256"]
     )
+    record = json.loads((CURRENT / "uri/observed.json").read_text(encoding="utf-8"))
     settings = Settings(
         _env_file=None,
         rabbitmq_enabled=False,
@@ -152,6 +157,7 @@ async def test_new_route_uri_matching_and_error_order(storage: Databases) -> Non
         httpx.AsyncClient(
             transport=httpx.ASGITransport(app, raise_app_exceptions=False),
             base_url="http://testserver",
+            headers=authenticated_headers(app),
         ) as client,
     ):
         for case in record["observations"]:
@@ -194,6 +200,7 @@ async def test_no_review_mode_matches_original_http(storage: Databases) -> None:
         == manifest["recipeSha256"]
     )
     assert len(record["observations"]) == manifest["count"] == 18
+    record = json.loads((CURRENT / "no-review/observed.json").read_text(encoding="utf-8"))
     settings = Settings(
         _env_file=None,
         rabbitmq_enabled=False,
@@ -212,6 +219,7 @@ async def test_no_review_mode_matches_original_http(storage: Databases) -> None:
         httpx.AsyncClient(
             transport=httpx.ASGITransport(app, raise_app_exceptions=False),
             base_url="http://testserver",
+            headers=authenticated_headers(app),
         ) as client,
     ):
         for case in record["observations"]:

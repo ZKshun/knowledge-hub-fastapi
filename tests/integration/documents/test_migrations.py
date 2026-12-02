@@ -21,7 +21,7 @@ async def test_upgrade_downgrade_upgrade_preserves_legacy_schema(databases: Data
         assert actual["created_at"] == ("TIMESTAMP", False)
         defaults = {c["name"]: c["default"] for c in columns}
         assert defaults == {c["name"]: c["default"] for c in legacy}
-        assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0002"
+        assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
     await databases.migrate("base")
     async with databases.postgres.engine.connect() as connection:
         assert (

@@ -4,6 +4,8 @@ from dataclasses import replace
 from knowledge_hub.core.clock import Clock
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.core.ids import IdGenerator
+from knowledge_hub.core.json_values import UNDEFINED
+from knowledge_hub.core.security import js_truthy
 from knowledge_hub.modules.documents.errors import (
     DocumentNotFound,
     DocumentPublishNotAllowed,
@@ -36,6 +38,7 @@ from knowledge_hub.modules.documents.workflow import (
     safe_unpublish,
     sync_after_update,
 )
+from knowledge_hub.modules.identity.models import AuthUser
 
 logger = logging.getLogger(__name__)
 
@@ -48,9 +51,11 @@ async def create_document(
     clock: Clock,
     publisher: DocumentPipelinePublisher,
     require_approval: bool,
+    actor: AuthUser | None = None,
 ) -> DocumentDetail:
     status = command.status if command.status is not None else DocumentStatus.DRAFT
     check_creation(status, require_approval)
+    actor_id = _actor_id(actor)
     now = clock.now()
     document = Document(
         id=ids.next_id(),
@@ -58,7 +63,7 @@ async def create_document(
         summary=command.summary,
         category_id=command.category_id,
         team_id=command.team_id,
-        author_id=command.author_id,
+        author_id=command.author_id if command.author_id is not None else actor_id,
         cover_image=command.cover_image,
         tags=command.tags,
         status=int(status),
@@ -68,8 +73,8 @@ async def create_document(
         publish_time=now.replace(microsecond=now.microsecond // 1000 * 1000)
         if status == DocumentStatus.PUBLISHED
         else None,
-        create_by=command.create_by,
-        update_by=command.create_by,
+        create_by=command.create_by if command.create_by is not None else actor_id,
+        update_by=command.create_by if command.create_by is not None else actor_id,
         created_at=now,
         updated_at=now,
     )
@@ -87,7 +92,11 @@ async def update_document(
     clock: Clock,
     publisher: DocumentPipelinePublisher,
     require_approval: bool,
+    actor: AuthUser | None = None,
 ) -> PublishedDocumentDetail:
+    actor_id = _actor_id(actor)
+    use_actor = "update_by" not in command.changes and js_truthy(actor_id)
+    provided_fields = frozenset(command.changes) | ({"update_by"} if use_actor else set())
     old_status = 0
 
     def metadata_check(current: Document) -> None:
@@ -105,20 +114,22 @@ async def update_document(
         if not isinstance(content, str):
             raise InvalidDocumentChange("Document content must be a string")
         document = _metadata(current.document, command)
+        if use_actor:
+            document = replace(document, update_by=actor_id)
         if "content" in changes:
             document = replace(document, word_count=count_words(content))
         if document != current.document:
             document = replace(document, updated_at=clock.now())
         return DocumentMutation(
             target=DocumentDetail(document=document, content=content),
-            provided_fields=frozenset(command.changes),
+            provided_fields=provided_fields,
         )
 
     detail = await store.mutate(
         document_id,
         transform,
         metadata_check=metadata_check,
-        provided_fields=frozenset(command.changes),
+        provided_fields=provided_fields,
     )
     content: JsonValue = command.changes.get("content")
     if content is None:
@@ -133,6 +144,11 @@ async def update_document(
         require_approval=require_approval,
     )
     return PublishedDocumentDetail(document=detail.document, content=content)
+
+
+def _actor_id(actor: AuthUser | None) -> str | None:
+    value = actor.user_id if actor is not None else None
+    return None if value is UNDEFINED else value
 
 
 def _text(value: DocumentFieldValue) -> str | None:

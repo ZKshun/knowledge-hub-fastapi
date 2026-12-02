@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import replace
+from dataclasses import fields, replace
 from datetime import datetime
 from typing import cast
 
 from knowledge_hub.core.clock import Clock
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.core.ids import IdGenerator
+from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.core.text import JS_WHITESPACE
 from knowledge_hub.modules.documents.errors import DocumentNotFound
 from knowledge_hub.modules.documents.models import (
@@ -86,21 +87,27 @@ class ReviewService:
     async def approve(
         self,
         review_id: str,
-        reviewer_id: str | None = None,
-        reviewer_name: str | None = None,
+        reviewer_id: object = UNDEFINED,
+        reviewer_name: object = UNDEFINED,
         review_comment: str | None = None,
     ) -> Document:
         review = await self._pending(review_id)
-        await self.store.save_review(
+        await self._save_decision(
             review,
             replace(
                 review,
                 review_result=1,
-                reviewer_id=reviewer_id,
-                reviewer_name=reviewer_name if reviewer_name is not None else "审核员",
+                reviewer_id=review.reviewer_id
+                if reviewer_id is UNDEFINED
+                else cast(str | None, reviewer_id),
+                reviewer_name=review.reviewer_name
+                if reviewer_name is UNDEFINED
+                else cast(str | None, reviewer_name),
                 review_comment=review_comment,
                 reviewed_at=self._now(),
             ),
+            reviewer_id,
+            reviewer_name,
         )
         document = await self._document(review.document_id)
         saved = await self.documents.save_metadata(
@@ -119,22 +126,28 @@ class ReviewService:
         self,
         review_id: str,
         review_comment: str,
-        reviewer_id: str | None = None,
-        reviewer_name: str | None = None,
+        reviewer_id: object = UNDEFINED,
+        reviewer_name: object = UNDEFINED,
     ) -> Document:
         if review_comment is None or not review_comment.strip(JS_WHITESPACE):
             raise ReviewNotAllowed("驳回意见不能为空")
         review = await self._pending(review_id)
-        await self.store.save_review(
+        await self._save_decision(
             review,
             replace(
                 review,
                 review_result=2,
-                reviewer_id=reviewer_id,
-                reviewer_name=reviewer_name if reviewer_name is not None else "审核员",
+                reviewer_id=review.reviewer_id
+                if reviewer_id is UNDEFINED
+                else cast(str | None, reviewer_id),
+                reviewer_name=review.reviewer_name
+                if reviewer_name is UNDEFINED
+                else cast(str | None, reviewer_name),
                 review_comment=review_comment.strip(JS_WHITESPACE),
                 reviewed_at=self._now(),
             ),
+            reviewer_id,
+            reviewer_name,
         )
         document = await self._document(review.document_id)
         saved = await self.documents.save_metadata(
@@ -142,6 +155,27 @@ class ReviewService:
         )
         logger.info("审核驳回：reviewId=%s, documentId=%s", review_id, document.id)
         return saved
+
+    async def _save_decision(
+        self,
+        current: ReviewRecord,
+        target: ReviewRecord,
+        reviewer_id: object,
+        reviewer_name: object,
+    ) -> None:
+        omitted = {
+            name
+            for name, value in (("reviewer_id", reviewer_id), ("reviewer_name", reviewer_name))
+            if value is UNDEFINED
+        }
+        if omitted:
+            await self.store.save_review(
+                current,
+                target,
+                provided_fields=frozenset(field.name for field in fields(target)) - omitted,
+            )
+        else:
+            await self.store.save_review(current, target)
 
     async def _unpublish(self, document_id: DocumentId) -> None:
         try:

@@ -63,6 +63,8 @@ def _normalize_v6_path(scope: Scope) -> bool:
 def normalize_document_path(scope: Scope) -> None:
     if _normalize_v6_path(scope):
         return
+    if _normalize_v7_id_path(scope):
+        return
     path = scope["path"]
     if path.split("/")[1:2] and path.split("/")[1].lower() == "documents":
         scope["legacy_original_path"] = path
@@ -76,6 +78,31 @@ def normalize_document_path(scope: Scope) -> None:
             if normalized.lower() == "/documents/upload/parse"
             else normalized
         )
+
+
+def _generic_id_route(parts: list[str]) -> bool:
+    return (
+        len(parts) in (3, 4)
+        and parts[1].lower() == "documents"
+        and bool(parts[2])
+        and (len(parts) == 3 or parts[3].lower() == "publish")
+    )
+
+
+def _normalize_v7_id_path(scope: Scope) -> bool:
+    raw = scope.get("raw_path", scope["path"].encode()).decode("ascii", errors="surrogateescape")
+    parts = raw.removesuffix("/").split("/")
+    decoded = scope["path"].removesuffix("/").split("/")
+    if not _generic_id_route(parts):
+        if not _generic_id_route(decoded):
+            return False
+        scope["legacy_original_path"] = raw
+        scope["path"] = raw
+        return True
+    scope["legacy_original_path"] = raw
+    scope["legacy_v6_raw_parameter"] = ("document_id", parts[2])
+    scope["path"] = "/documents/" + parts[2] + ("/publish" if len(parts) == 4 else "")
+    return True
 
 
 def validate_document_path(scope: Scope) -> None:

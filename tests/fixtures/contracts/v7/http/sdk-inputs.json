@@ -1,0 +1,1194 @@
+{
+  "dtos": [
+    {
+      "name": "dto-login-username-missing",
+      "dto": "LoginDto",
+      "value": {
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-0",
+      "dto": "LoginDto",
+      "value": {
+        "username": null,
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-1",
+      "dto": "LoginDto",
+      "value": {
+        "username": 0,
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-2",
+      "dto": "LoginDto",
+      "value": {
+        "username": false,
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-3",
+      "dto": "LoginDto",
+      "value": {
+        "username": [],
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-4",
+      "dto": "LoginDto",
+      "value": {
+        "username": {},
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-5",
+      "dto": "LoginDto",
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-6",
+      "dto": "LoginDto",
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-7",
+      "dto": "LoginDto",
+      "value": {
+        "username": "valid",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-password-missing",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe"
+      }
+    },
+    {
+      "name": "dto-login-password-0",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": null
+      }
+    },
+    {
+      "name": "dto-login-password-1",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": 0
+      }
+    },
+    {
+      "name": "dto-login-password-2",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": false
+      }
+    },
+    {
+      "name": "dto-login-password-3",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": []
+      }
+    },
+    {
+      "name": "dto-login-password-4",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": {}
+      }
+    },
+    {
+      "name": "dto-login-password-5",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": ""
+      }
+    },
+    {
+      "name": "dto-login-password-6",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": " "
+      }
+    },
+    {
+      "name": "dto-login-password-7",
+      "dto": "LoginDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "valid"
+      }
+    },
+    {
+      "name": "dto-login-order-0",
+      "dto": "LoginDto",
+      "value": {}
+    },
+    {
+      "name": "dto-login-order-1",
+      "dto": "LoginDto",
+      "value": {
+        "z": 0,
+        "2": 0,
+        "1": 0
+      }
+    },
+    {
+      "name": "dto-login-order-2",
+      "dto": "LoginDto",
+      "value": {
+        "password": 1,
+        "username": 1,
+        "email": 1
+      }
+    },
+    {
+      "name": "dto-login-order-3",
+      "dto": "LoginDto",
+      "value": {
+        "__proto__": {
+          "x": 1
+        },
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "name": "dto-login-order-4",
+      "dto": "LoginDto",
+      "value": {
+        "unknown": null
+      }
+    },
+    {
+      "name": "dto-login-root-2",
+      "dto": "LoginDto",
+      "value": null
+    },
+    {
+      "name": "dto-login-root-3",
+      "dto": "LoginDto",
+      "value": []
+    },
+    {
+      "name": "dto-login-root-4",
+      "dto": "LoginDto",
+      "value": [
+        {}
+      ]
+    },
+    {
+      "name": "dto-login-root-5",
+      "dto": "LoginDto",
+      "value": 1
+    },
+    {
+      "name": "dto-login-root-6",
+      "dto": "LoginDto",
+      "value": true
+    },
+    {
+      "name": "dto-login-root-7",
+      "dto": "LoginDto",
+      "value": "x"
+    },
+    {
+      "name": "dto-register-username-missing",
+      "dto": "RegisterDto",
+      "value": {
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-0",
+      "dto": "RegisterDto",
+      "value": {
+        "username": null,
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-1",
+      "dto": "RegisterDto",
+      "value": {
+        "username": 0,
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-2",
+      "dto": "RegisterDto",
+      "value": {
+        "username": false,
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-3",
+      "dto": "RegisterDto",
+      "value": {
+        "username": [],
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-4",
+      "dto": "RegisterDto",
+      "value": {
+        "username": {},
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-5",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-6",
+      "dto": "RegisterDto",
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-7",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "valid",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-password-missing",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe"
+      }
+    },
+    {
+      "name": "dto-register-password-0",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": null
+      }
+    },
+    {
+      "name": "dto-register-password-1",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": 0
+      }
+    },
+    {
+      "name": "dto-register-password-2",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": false
+      }
+    },
+    {
+      "name": "dto-register-password-3",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": []
+      }
+    },
+    {
+      "name": "dto-register-password-4",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": {}
+      }
+    },
+    {
+      "name": "dto-register-password-5",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": ""
+      }
+    },
+    {
+      "name": "dto-register-password-6",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": " "
+      }
+    },
+    {
+      "name": "dto-register-password-7",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "valid"
+      }
+    },
+    {
+      "name": "dto-register-email-missing",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-email-0",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": null
+      }
+    },
+    {
+      "name": "dto-register-email-1",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": 0
+      }
+    },
+    {
+      "name": "dto-register-email-2",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": false
+      }
+    },
+    {
+      "name": "dto-register-email-3",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": []
+      }
+    },
+    {
+      "name": "dto-register-email-4",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": {}
+      }
+    },
+    {
+      "name": "dto-register-email-5",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": ""
+      }
+    },
+    {
+      "name": "dto-register-email-6",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": " "
+      }
+    },
+    {
+      "name": "dto-register-email-7",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": "valid"
+      }
+    },
+    {
+      "name": "dto-register-realName-missing",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-realName-0",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": null
+      }
+    },
+    {
+      "name": "dto-register-realName-1",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": 0
+      }
+    },
+    {
+      "name": "dto-register-realName-2",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": false
+      }
+    },
+    {
+      "name": "dto-register-realName-3",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": []
+      }
+    },
+    {
+      "name": "dto-register-realName-4",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": {}
+      }
+    },
+    {
+      "name": "dto-register-realName-5",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": ""
+      }
+    },
+    {
+      "name": "dto-register-realName-6",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": " "
+      }
+    },
+    {
+      "name": "dto-register-realName-7",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": "valid"
+      }
+    },
+    {
+      "name": "dto-register-order-0",
+      "dto": "RegisterDto",
+      "value": {}
+    },
+    {
+      "name": "dto-register-order-1",
+      "dto": "RegisterDto",
+      "value": {
+        "z": 0,
+        "2": 0,
+        "1": 0
+      }
+    },
+    {
+      "name": "dto-register-order-2",
+      "dto": "RegisterDto",
+      "value": {
+        "password": 1,
+        "username": 1,
+        "email": 1
+      }
+    },
+    {
+      "name": "dto-register-order-3",
+      "dto": "RegisterDto",
+      "value": {
+        "__proto__": {
+          "x": 1
+        },
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "name": "dto-register-order-4",
+      "dto": "RegisterDto",
+      "value": {
+        "unknown": null
+      }
+    },
+    {
+      "name": "dto-register-root-2",
+      "dto": "RegisterDto",
+      "value": null
+    },
+    {
+      "name": "dto-register-root-3",
+      "dto": "RegisterDto",
+      "value": []
+    },
+    {
+      "name": "dto-register-root-4",
+      "dto": "RegisterDto",
+      "value": [
+        {}
+      ]
+    },
+    {
+      "name": "dto-register-root-5",
+      "dto": "RegisterDto",
+      "value": 1
+    },
+    {
+      "name": "dto-register-root-6",
+      "dto": "RegisterDto",
+      "value": true
+    },
+    {
+      "name": "dto-register-root-7",
+      "dto": "RegisterDto",
+      "value": "x"
+    },
+    {
+      "name": "dto-refresh-refreshToken-missing",
+      "dto": "RefreshTokenDto",
+      "value": {}
+    },
+    {
+      "name": "dto-refresh-refreshToken-0",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": null
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-1",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": 0
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-2",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": false
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-3",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": []
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-4",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": {}
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-5",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": ""
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-6",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": " "
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-7",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "refreshToken": "valid"
+      }
+    },
+    {
+      "name": "dto-refresh-order-0",
+      "dto": "RefreshTokenDto",
+      "value": {}
+    },
+    {
+      "name": "dto-refresh-order-1",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "z": 0,
+        "2": 0,
+        "1": 0
+      }
+    },
+    {
+      "name": "dto-refresh-order-2",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "password": 1,
+        "username": 1,
+        "email": 1
+      }
+    },
+    {
+      "name": "dto-refresh-order-3",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "__proto__": {
+          "x": 1
+        },
+        "constructor": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-order-4",
+      "dto": "RefreshTokenDto",
+      "value": {
+        "unknown": null
+      }
+    },
+    {
+      "name": "dto-refresh-root-2",
+      "dto": "RefreshTokenDto",
+      "value": null
+    },
+    {
+      "name": "dto-refresh-root-3",
+      "dto": "RefreshTokenDto",
+      "value": []
+    },
+    {
+      "name": "dto-refresh-root-4",
+      "dto": "RefreshTokenDto",
+      "value": [
+        {}
+      ]
+    },
+    {
+      "name": "dto-refresh-root-5",
+      "dto": "RefreshTokenDto",
+      "value": 1
+    },
+    {
+      "name": "dto-refresh-root-6",
+      "dto": "RefreshTokenDto",
+      "value": true
+    },
+    {
+      "name": "dto-refresh-root-7",
+      "dto": "RefreshTokenDto",
+      "value": "x"
+    },
+    {
+      "name": "password-unicode-0",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-0",
+        "password": "12345"
+      }
+    },
+    {
+      "name": "password-unicode-1",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-1",
+        "password": "123456"
+      }
+    },
+    {
+      "name": "password-unicode-2",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-2",
+        "password": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      }
+    },
+    {
+      "name": "password-unicode-3",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-3",
+        "password": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+      }
+    },
+    {
+      "name": "password-unicode-4",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-4",
+        "password": "a\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0f"
+      }
+    },
+    {
+      "name": "password-unicode-5",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-5",
+        "password": "a\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0fa\ufe0f"
+      }
+    },
+    {
+      "name": "password-unicode-6",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-6",
+        "password": "a\u0301a\u0301a\u0301"
+      }
+    },
+    {
+      "name": "password-unicode-7",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-7",
+        "password": "a\u0301a\u0301"
+      }
+    },
+    {
+      "name": "password-unicode-8",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-8",
+        "password": "\ud800\ud800\ud800\ud800\ud800\ud800"
+      }
+    },
+    {
+      "name": "password-unicode-9",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-9",
+        "password": "\udc00\udc00\udc00\udc00\udc00\udc00"
+      }
+    },
+    {
+      "name": "password-unicode-10",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-10",
+        "password": "\ufe0f\ufe0f\ufe0f\ufe0f\ufe0f\ufe0f"
+      }
+    },
+    {
+      "name": "password-unicode-11",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-11",
+        "password": "\u0000\u0000\u0000\u0000\u0000\u0000"
+      }
+    },
+    {
+      "name": "password-unicode-12",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-password-12",
+        "password": "      "
+      }
+    },
+    {
+      "name": "email-0",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-0",
+        "password": "synthetic-pass-7",
+        "email": null
+      }
+    },
+    {
+      "name": "email-1",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-1",
+        "password": "synthetic-pass-7",
+        "email": ""
+      }
+    },
+    {
+      "name": "email-2",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-2",
+        "password": "synthetic-pass-7",
+        "email": 1
+      }
+    },
+    {
+      "name": "email-3",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-3",
+        "password": "synthetic-pass-7",
+        "email": "a@example.com"
+      }
+    },
+    {
+      "name": "email-4",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-4",
+        "password": "synthetic-pass-7",
+        "email": "a@localhost"
+      }
+    },
+    {
+      "name": "email-5",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-5",
+        "password": "synthetic-pass-7",
+        "email": "a@localhost.local"
+      }
+    },
+    {
+      "name": "email-6",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-6",
+        "password": "synthetic-pass-7",
+        "email": "a@-x.com"
+      }
+    },
+    {
+      "name": "email-7",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-7",
+        "password": "synthetic-pass-7",
+        "email": "a@x_.com"
+      }
+    },
+    {
+      "name": "email-8",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-8",
+        "password": "synthetic-pass-7",
+        "email": "a+b@example.com"
+      }
+    },
+    {
+      "name": "email-9",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-9",
+        "password": "synthetic-pass-7",
+        "email": "a..b@example.com"
+      }
+    },
+    {
+      "name": "email-10",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-10",
+        "password": "synthetic-pass-7",
+        "email": "\"a b\"@example.com"
+      }
+    },
+    {
+      "name": "email-11",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-11",
+        "password": "synthetic-pass-7",
+        "email": "Name <a@example.com>"
+      }
+    },
+    {
+      "name": "email-12",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-12",
+        "password": "synthetic-pass-7",
+        "email": "\u7528\u6237@\u4f8b\u5b50.\u516c\u53f8"
+      }
+    },
+    {
+      "name": "email-13",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-13",
+        "password": "synthetic-pass-7",
+        "email": "\u00fc@example.com"
+      }
+    },
+    {
+      "name": "email-14",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-14",
+        "password": "synthetic-pass-7",
+        "email": "a@[127.0.0.1]"
+      }
+    },
+    {
+      "name": "email-15",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-15",
+        "password": "synthetic-pass-7",
+        "email": "a@x.c"
+      }
+    },
+    {
+      "name": "email-16",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-16",
+        "password": "synthetic-pass-7",
+        "email": "a@x.123"
+      }
+    },
+    {
+      "name": "email-17",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-17",
+        "password": "synthetic-pass-7",
+        "email": " a@example.com"
+      }
+    },
+    {
+      "name": "email-18",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-18",
+        "password": "synthetic-pass-7",
+        "email": "a@example.com "
+      }
+    },
+    {
+      "name": "email-19",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-19",
+        "password": "synthetic-pass-7",
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+      }
+    },
+    {
+      "name": "email-20",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-20",
+        "password": "synthetic-pass-7",
+        "email": "a@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com"
+      }
+    },
+    {
+      "name": "email-21",
+      "dto": "RegisterDto",
+      "value": {
+        "username": "v7-email-21",
+        "password": "synthetic-pass-7",
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.com"
+      }
+    },
+    {
+      "name": "decision-approve-0",
+      "dto": "ReviewDecisionDto",
+      "value": {}
+    },
+    {
+      "name": "decision-approve-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": null
+      }
+    },
+    {
+      "name": "decision-approve-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": ""
+      }
+    },
+    {
+      "name": "decision-approve-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": " "
+      }
+    },
+    {
+      "name": "decision-approve-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": 1
+      }
+    },
+    {
+      "name": "decision-approve-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerId": null
+      }
+    },
+    {
+      "name": "decision-approve-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerName": null
+      }
+    },
+    {
+      "name": "decision-approve-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerName": 1,
+        "reviewerId": 1,
+        "reviewComment": 1
+      }
+    },
+    {
+      "name": "decision-reject-0",
+      "dto": "ReviewDecisionDto",
+      "value": {}
+    },
+    {
+      "name": "decision-reject-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": null
+      }
+    },
+    {
+      "name": "decision-reject-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": ""
+      }
+    },
+    {
+      "name": "decision-reject-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": " "
+      }
+    },
+    {
+      "name": "decision-reject-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": 1
+      }
+    },
+    {
+      "name": "decision-reject-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerId": null
+      }
+    },
+    {
+      "name": "decision-reject-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerName": null
+      }
+    },
+    {
+      "name": "decision-reject-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerName": 1,
+        "reviewerId": 1,
+        "reviewComment": 1
+      }
+    },
+    {
+      "name": "LoginDto-undefined",
+      "dto": "LoginDto",
+      "undefined": true
+    },
+    {
+      "name": "RegisterDto-undefined",
+      "dto": "RegisterDto",
+      "undefined": true
+    },
+    {
+      "name": "RefreshTokenDto-undefined",
+      "dto": "RefreshTokenDto",
+      "undefined": true
+    },
+    {
+      "name": "ReviewDecisionDto-undefined",
+      "dto": "ReviewDecisionDto",
+      "undefined": true
+    }
+  ],
+  "headers": [
+    null,
+    "",
+    0,
+    false,
+    [],
+    {},
+    [
+      "Bearer one"
+    ],
+    "Bearer",
+    "Bearer ",
+    "Bearer one",
+    "bearer one",
+    "BEARER one",
+    "Basic one",
+    "Bearer  one",
+    "Bearer\tone",
+    " Bearer one",
+    "Bearer one two",
+    "junk Bearer one",
+    "Bearer one,two",
+    "Bearer\none",
+    "Bearer\r\none",
+    "Bearer\u00a0one",
+    "Bearer\ufeffone",
+    "Bearer\u200bone",
+    "Bearer\u0085one"
+  ]
+}

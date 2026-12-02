@@ -1,6 +1,6 @@
 # v6 学习讲义：一篇文档如何经过审核再进入知识索引
 
-固定 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，Python 起点为已合并的 v5 main `97f4d58`。**这是移植不是重写，不顺便优化；先映射再写代码；不确定先查原版。** v6已验收（accepted），实现Linux完整CI、正式CLI与独审通过；最终资料head CI和PR集成仍待完成。阅读[总映射](source-mapping.md)了解源文件对应关系，[计划](../../superpowers/plans/2026-12-01-v6.md)列出剩余集成步骤。
+固定 NestJS v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`，Python 起点为已合并的 v5 main `97f4d58`。**这是移植不是重写，不顺便优化；先映射再写代码；不确定先查原版。** v6已通过最终资料Linux CI并由PR12合并；正式CLI与独审通过，具体提交和历史验证边界见[验收记录](acceptance.md)。阅读[总映射](source-mapping.md)了解源文件对应关系，[计划](../../superpowers/plans/2026-12-01-v6.md)列出剩余集成步骤。
 
 ## 一、主要需求闭环
 

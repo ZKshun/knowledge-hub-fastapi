@@ -3,8 +3,10 @@
 import json
 import logging
 from collections import deque
+from copy import deepcopy
 from dataclasses import asdict
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -38,6 +40,27 @@ ID_FIELDS = {
     "create_by",
     "update_by",
 }
+V7_ACTOR = json.loads(Path("tests/fixtures/contracts/v7/actor/observed.json").read_bytes())
+V7_NULL_NAME = next(
+    case["after"]["reviews"][0]["reviewer_name"]
+    for case in V7_ACTOR["observations"]
+    if case["recipe"]["name"] == "approve-null-name"
+)
+
+
+def expected_storage_for_version(record: dict[str, Any]) -> dict[str, Any]:
+    expected = deepcopy({key: record["after"][key] for key in ("documents", "reviews")})
+    recipe = record["recipe"]
+    if (
+        recipe["op"] in ("approve", "reject")
+        and recipe.get("decision", {}).get("reviewerName") is None
+    ):
+        for review in expected["reviews"]:
+            if review["review_result"] is not None:
+                # Fixed v7 original removed the old name fallback. Keep the
+                # immutable v6 record and all other phase/storage expectations.
+                review["reviewer_name"] = V7_NULL_NAME
+    return expected
 
 
 def ejson(value: Any) -> Any:
@@ -283,7 +306,7 @@ async def test_original_service_outcomes_real_storage_and_save_order(
                 }
                 for row in rows
             ]
-    expected_storage = {key: record["after"][key] for key in actual}
+    expected_storage = expected_storage_for_version(record)
     normalize_database_clock(actual, expected_storage, record["before"], (start, end))
     assert actual == expected_storage
     assert ejson(await databases.collection.find({}).to_list()) == record["after"]["content"]

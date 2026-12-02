@@ -203,5 +203,95 @@
     "source": ".venv/Lib/site-packages/pytz-2026.6.dist-info/LICENSE.txt",
     "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8",
     "extraction": "full original license or notice file"
+  },
+  "bcryptjs-3.0.3.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/LICENSE",
+    "sha256": "095017ef78d2c818465eea7d71ebed918eb415aee9d38d36ce0b1240ae5781ee",
+    "extraction": "full original license file"
+  },
+  "jsonwebtoken-9.0.3.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/LICENSE",
+    "sha256": "2144eb6894cb440fde6b2b3aaae3b617c8f1dc9bb19813079dcf62ec6c517042",
+    "extraction": "full original license file"
+  },
+  "jws-4.0.1.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/jws@4.0.1/node_modules/jws/LICENSE",
+    "sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf",
+    "extraction": "full original license file"
+  },
+  "jwa-2.0.1.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/jwa@2.0.1/node_modules/jwa/LICENSE",
+    "sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf",
+    "extraction": "full original license file"
+  },
+  "ms-2.1.3.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/ms@2.1.3/node_modules/ms/license.md",
+    "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
+    "extraction": "full original license file"
+  },
+  "validator-13.15.35.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/validator@13.15.35/node_modules/validator/LICENSE",
+    "sha256": "683b3c34623e01daad41cb2a3d0a93578c590f8d0206cbd8b0b579fb7def2603",
+    "extraction": "full original license file"
+  },
+  "passport-jwt-4.0.1.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/LICENSE",
+    "sha256": "a83aa1f3310af336006d637cec6225c52bf8721cf47906cce8353f33b5bfc14e",
+    "extraction": "full original license file"
+  },
+  "passport-0.7.0.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/passport@0.7.0/node_modules/passport/LICENSE",
+    "sha256": "5941d1b8618a33a6db8dc4d97118508185bbb1fe0b26b275c4c4df5fdbd9cc10",
+    "extraction": "full original license file"
+  },
+  "nestjs-jwt-11.0.2.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/LICENSE",
+    "sha256": "dd8a513f3b03069ae3213f1466aae1ea90b7da03de96d71a522bc78123dcf07a",
+    "extraction": "full original license file"
+  },
+  "nestjs-passport-11.0.5.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/@nestjs+passport@11.0.5_@ne_ded52ca4ed96ef3b7e23d73cad93b77c/node_modules/@nestjs/passport/LICENSE",
+    "sha256": "6f7fc4292c4dc8c0066d9b3943ee352112e537143af81db3e8b356e00301417c",
+    "extraction": "full original license file"
+  },
+  "bcrypt-python-5.0.0-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/bcrypt-5.0.0.dist-info/LICENSE",
+    "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+    "extraction": "full original license or authors file"
+  },
+  "pyjwt-python-2.15.1-AUTHORS.rst.txt": {
+    "source": ".venv/Lib/site-packages/pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+    "sha256": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07",
+    "extraction": "full original license or authors file"
+  },
+  "pyjwt-python-2.15.1-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/pyjwt-2.15.1.dist-info/licenses/LICENSE",
+    "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5",
+    "extraction": "full original license or authors file"
+  },
+  "cryptography-python-50.0.2-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE",
+    "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+    "extraction": "full original license or authors file"
+  },
+  "cryptography-python-50.0.2-LICENSE.APACHE.txt": {
+    "source": ".venv/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+    "extraction": "full original license or authors file"
+  },
+  "cryptography-python-50.0.2-LICENSE.BSD.txt": {
+    "source": ".venv/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD",
+    "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+    "extraction": "full original license or authors file"
+  },
+  "asn1crypto-python-1.5.1-LICENSE.txt": {
+    "source": ".venv/Lib/site-packages/asn1crypto-1.5.1.dist-info/LICENSE",
+    "sha256": "29c3425e5da53ab842273e5f2f2f068ce2e35df4260f7fa156aa1ac6bed02433",
+    "extraction": "full original license file"
+  },
+  "ecdsa-sig-formatter-1.0.11.txt": {
+    "source": ".local/legacy-v7/node_modules/.pnpm/ecdsa-sig-formatter@1.0.11/node_modules/ecdsa-sig-formatter/LICENSE",
+    "sha256": "50a6b24f8defc31a078aa9799a91d776f83948071574854f12473362aee74d0d",
+    "extraction": "full original license file"
   }
 }

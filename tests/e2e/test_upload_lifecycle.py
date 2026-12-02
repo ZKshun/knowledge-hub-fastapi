@@ -9,7 +9,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import boto3
-import httpx
 import pytest
 from botocore.config import Config
 
@@ -19,6 +18,7 @@ from knowledge_hub.core.text import content_length, utf16_prefix
 from knowledge_hub.integrations.object_storage.client import RustfsStorage
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v1_state import snapshot
+from tests.support.v7_storage_identity import REVIEWER_ID, authenticated_storage_client
 
 ROOT = Path(__file__).parents[1] / "fixtures/contracts/v2"
 CASES = [
@@ -87,9 +87,8 @@ async def test_upload_matches_original_http_postgres_mongo_and_rustfs(storage, o
     assert hashlib.sha256(data).hexdigest() == case["request"]["file_sha256"]
     async with (
         app.router.lifespan_context(app),
-        httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-            base_url="http://test",
+        authenticated_storage_client(
+            app, storage, base_url="http://test", raise_app_exceptions=False
         ) as client,
     ):
         response = await client.post(
@@ -132,8 +131,12 @@ async def test_upload_matches_original_http_postgres_mongo_and_rustfs(storage, o
         assert actual == expected
         assert detail["content"] == content
         dynamic = {"id", "contentId", "createdAt", "updatedAt", "content"}
+        expected_detail = deepcopy(case["detail_response"]["json"])
+        for name in ("authorId", "createBy", "updateBy"):
+            if expected_detail[name] is None:
+                expected_detail[name] = REVIEWER_ID
         assert {k: v for k, v in detail.items() if k not in dynamic} == {
-            k: v for k, v in case["detail_response"]["json"].items() if k not in dynamic
+            k: v for k, v in expected_detail.items() if k not in dynamic
         }
         pg, mongo = state["postgres"][0], state["mongo"][0]
         assert pg["id"] == mongo["documentId"] == identifier
@@ -168,9 +171,8 @@ async def test_office_http_upload_keeps_original_bytes_and_parsed_content(
     )
     async with (
         app.router.lifespan_context(app),
-        httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-            base_url="http://test",
+        authenticated_storage_client(
+            app, storage, base_url="http://test", raise_app_exceptions=False
         ) as client,
     ):
         response = await client.post(
@@ -205,9 +207,8 @@ async def test_d039_shared_cross_page_pdf_completes_http_and_keeps_each_image(st
     )
     async with (
         app.router.lifespan_context(app),
-        httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-            base_url="http://test",
+        authenticated_storage_client(
+            app, storage, base_url="http://test", raise_app_exceptions=False
         ) as client,
     ):
         response = await asyncio.wait_for(
@@ -259,9 +260,8 @@ async def test_original_file_upload_failure_preserves_error_and_creates_no_docum
     try:
         async with (
             app.router.lifespan_context(app),
-            httpx.AsyncClient(
-                transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-                base_url="http://test",
+            authenticated_storage_client(
+                app, storage, base_url="http://test", raise_app_exceptions=False
             ) as client,
         ):
             response = await client.post(

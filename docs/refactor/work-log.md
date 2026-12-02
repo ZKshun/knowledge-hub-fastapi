@@ -362,3 +362,35 @@ C确认新增v6历史消息driver两处同类_score恒等判断，使用同真�
 v6实现已提交并推送50a04a80ef899ff56cc006285ce96b229b1bccb2，工作树干净。234提交文件/141原证据recipe逐字节审计通过，7非绑定文件仅CRLF→LF；文档25份/289本地链接有效。最终包0031750源码文件SHA3da07cecb5c9024b68e85da60134e2a5522e697e0c0f3f2bc915cba2fbda8be9，Windows wheel176文件/130生产PY/41许可和RECORD通过，wheel f7f29905539659b86cf8b194be2cb7716e9bd3826a7cfea46ba37e04d4780db8与前两次相同。首次普通build仅网络沙箱拒绝PyPI，随后沿既有缓存offline构建成功，生产/锁不变，日志分别保留。
 
 实现Linux CI https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652 job143179211125已success，针对上述精确PR head（checkout临时merge50a04a80到97f4d58）。完整2964passed/0skip/94.05%/226.33秒，覆盖历史helper最终修改；Ruff466/mypy186/uv90、源包/Linux wheel、六存储启动与关闭15步骤全部success。摘要.local/v6-implementation-ci-summary.json，原始日志可从job复取。v6进入accepted；最后验收资料提交和其exact-head CI、PR12合并、Issue11关闭及用户改动保护同步仍待完成，之后从更新main进入v7。
+
+2026-12-02 v6集成完成：最终资料head78c4ace8a125f12517b6493c5833ec5dbeef0158的CI46800055653/job143183879119 success，2964passed/0skip/94.05%/365.11秒，Ruff466/mypy186/uv90、源码/Linuxwheel及服务关闭15步骤全成功。PR12已合并main a9d9a55862e87528975fe3196a04bd644fda6c46，Issue11 closed/completed；远端main/v6同树f99e9d34af6b8ad012d5c1a80fef296119871e47，v6保留。GitHub issue/PR说明已同步最终结果。
+
+原main四用户文件先逐byte再核备份和study，首次stash命令因精准仓库ownership拒绝未操作；显式safe.directory后保留stash8e12aaeeffe0341dcb229281701d1a2e90c6ead7并FF。使用已预检的默认dry-run恢复器，验证stash父/四hash/patch/清洁HEAD/index/唯一锚点后恢复原用户增量，未套旧全文件：仍20+/1−，两Python AST与新main同，study两hash原样，无暂存/冲突。未删除任何stash/patch/学习资料。
+
+从更新main创建v7并建立Issue13，固定源84bc6b1054354b3b5bdff9a24e11f82fdbf07160。现仅将已独审只读草稿转正式规格/四专题/共享接口/总表/契约/计划，角色/actor/raw sub/密码JWT均保留S/D/R分层和待证问题；D044据源纠正旧logout规划。没有导出/安装/运行v7或生产改动；正式mapping交叉审查与hash/导航门禁后先提交push/关联PR，再自主实施。
+
+正式v7映射三路交叉独审完成C0/I0/M0；唯一M1为遗漏明确上传HTTP独立文件ingestion/router.py写权，已在plan/source/interface归B并限定复核关闭。原35HTTP依赖/S hash、actor6hash、identity17源+10Pythonhash保持，根另重核全部28固定Git blob/当前树61TS及16新增；22文档/280本地链接、Git docs-only及无v7导出门禁通过。未运行v7或任何业务测试；接下来先提交推送mapping/建关联PR，再原锁构建和运行采证。
+
+v7先行映射48c65e96cc4fa5eb9b26eaab790d853156e57cf5已commit/push，PR14（draft）关联Closes#13，22份Markdown，生产/测试/采集器尚未写入该提交。随后按原机制隔离导出68源，Node22.23.2/pnpm12.5.1 frozen install19秒、Nest build0，181编译产物及Git/export/archivehash归档.local/v7-source-build-manifest.json；原参考/旧库/旧服务均未改。三方开始各自R recipes准备，统一全静态gate后才实际采集；root security_capture仅固定SDK、固定clock/salt和合成密钥，不连接服务。尚未v7业务R或Python生产实现。
+
+2026-12-02 v7四组原R及最小实现推进：原identity140+6seed，HTTP405+19/DTO151/Bearer25，actor00269+8，security00245/41/12/90均归档；首轮Windows保留端口与actor错误合成端口失败保留，不修改系统/原golden。原HTTP使用已实bind43113/14。root原语189（188RED/1binding→189GREEN6.19秒）由C独审；0003新6真实迁移RED→GREEN2.84秒，原schema/seed和旧3表数据/回滚通过。rootapp新4与旧config15通过，但B匿名53中40项需测试lifespan/JSON语义比较修正，尚未claim HTTP通过。A14service GREEN、仓储推进；B177 DTO/Bearer GREEN；C先crypto独审再actor有效RED。依赖bcrypt5.0.0/PyJWT2.15.1/保留原cryptography50.0.2，uv92；57许可原bytes完整归档。main用户资料仍未触及，v7实现尚未提交/推送/整版验收。
+
+### 2026-12-02 v7 接续：限定独审与原完整链路
+
+继续执行既定目标，无新权限/业务决策。身份162项、crypto216项、app迁移/历史unit限定独审已关闭；actor数字PATCH独审I1仍按固定原补证修复。原默认20steps/18msg、免审16steps/35msg均实际完成并归档，原chat 9次全raw保留；Python完整回放启动。root历史5unit补显式认证上下文后原3文件13项通过并独立复核；旧golden不改。最近静态Ruff537/mypy216通过，uv editable重建网络失败与并发格式中间态均留日志。当前实现未提交、v7未验收；状态首节已更新所有资源与下一步，不以原版通过代替Python验收。
+
+### 2026-12-02 v7 完整unit与正式CLI
+
+完整unit2499passed/56.10秒；Python完整两模式+历史v6消费者6passed/27.43秒，独立6/31.32秒。HTTP独审374/69.17秒C0I0M0，actor独审125/57.18秒C0I0M0，初始失配均留日志。0.7.0版本与uv93离线锁定同步完成，最新locked静态Ruff546/mypy217通过。正式CLI首次PASS（.local/v7-cli-20261202_042829_74be09，04:28:29–04:29:18 UTC），32记录HTTP/20docsteps/18msg/7管理调用，双库/对象/索引/图/队列逐项核验；168文件startup/ready/ending同d70425f96b9b1ae081e6f741f5580e273db7bef1112d1b2e8d1d7900871b0bb2。自有进程/端口全部关闭，WindowsCTRL_BREAK server3但正常shutdown日志，未force；证据库/vhost/bucket保留。CLI预审漏5依赖指纹已在执行前修复并独立关闭；运行证据独审继续。v7仍未整版验收/实现提交，B/C旧回归衔接与完整suite/包/CI待完成。
+
+### 2026-12-02 v7 旧回归与统一门禁启动
+
+C旧5HTTP/E2E实际111passed/99.29秒，A限定3passed/6秒C0I0M0；B历史contract分次186passed/94.85秒、8passed/13.04秒（251原HTTP步）、214passed/83.80秒，75+251同before/input新原R保留旧golden；A105冻结文件/326原记录和7个离线变异独审C0I0M0。CLI真实证据复核C0I0M0，59许可证/源/SDK/public材料审查无问题，文档2M经窄修关闭。全locked静态553/mypy219/uv93后启动完整七开关pytest，.local/v7-complete-001.log/xml，独立coverage与basetemp；尚在运行，不能用分范围数相加算通过。利用等待窗口只读预盘点固定v8 7c36ac86，31变化源；A/B/C仅.local笔记，无分支/正式docs/实现/服务，正式v8仍必须等v7验收merge与main同步。
+
+### 2026-12-02 v7 完整首轮结果与实现提交准备
+
+Windows完整首轮3714pass/12fail/0skip、93.64%、2239.01秒；未作为完整通过。11项旧发布测试缺认证按已映射的真实seed登录helper窄修，12正式测试通过7.93秒，原13条assert AST及生产/golden不变，B独审C0/I0/M0。D039单case总989.628秒但上传请求1.169秒且2次ObjectStorageError；原body/fixture分阶段未记录，存储根因未知，未改PDF或超时。原例独立重现1pass5.35秒且上传201/0.50秒，保留诊断响应；不能以重试通过掩盖完整失败。Windows源码/平台wheel成功，146生产文件、59许可证、RECORD/敏感路径检查通过。最终Ruff553/check、mypy219、uv93锁通过；1165旧fixtures原bytes与CLI168指纹无变化。当前准备提交实现并以精确head Linux完整CI继续门禁，尚未验收或合并。
+
+### 2026-12-02 v7 实现验收
+
+实现5a9c147已push，精确head [Linux CI46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)/job143239450791完整3726passed、0skip、94.14%、378.22秒，全部静态/锁/平台构建/隔离服务步骤成功。Windows首轮12失败如实保留；11项漏认证已窄修和独审，D039未经生产调整在单项及Linux完整中通过，原存储错误具体根因未确诊。包独审C0/I0/M0，146生产/59许可/RECORD及wheel导入验证通过；1165旧golden、CLI168指纹不变。现实现accepted，最终验收文档head CI与PR14merge仍待完成。新四用户文件备份/patch/guarded恢复预案已准备，未修改原main。

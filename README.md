@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v6 文档状态与审核已验收（accepted），待最终资料CI与PR集成；main仍为已合并的v5。** v6实现 `50a04a80ef899ff56cc006285ce96b229b1bccb2` 已提交推送，对应[实现 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)成功：**2964 passed、0 skipped、覆盖94.05%、226.33秒**；Ruff466、strict mypy186、uv90包锁、源码/Linux wheel构建及隔离服务关闭全部通过。原版差分、两配置真实链路、正式CLI002和独审均通过，未关闭问题为0。关联Issue11的[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)尚未合并，最后资料提交仍须其对应CI验证。
+2026-12-02：**v7认证、角色与操作者移植已通过实现验收，最终资料CI与[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并待完成。** 实现`5a9c147`的[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)：3726 passed、0 skipped、覆盖94.14%；固定原版差分、正式CLI、独审及双平台构建通过。逐项需求、失败记录和边界见[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)。 v6最终提交`78c4ace`的[Linux CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)全部通过：2964 passed、0 skipped、覆盖94.05%；原版差分、正式CLI、独审、静态/依赖锁及双平台构建通过。[v6验收](docs/versions/v6/acceptance.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[CLI](docs/versions/v6/cli-verification.md)保存范围与历史失败记录。
 
-Windows完整003为2964项通过/0失败/0跳过/93.49%；其后历史helper两处比较调整另有真实4项通过，CLI143文件指纹仍一致。上述本地结果的时间边界保留，最新实现Linux完整运行已覆盖修改后的helper；完整001/002失败记录仍保留。源码包003及Windows wheel的文件、130份生产Python与41份许可审计见[v6验收](docs/versions/v6/acceptance.md)，最终资料CI将重新构建更新后的文档。v6从v5合并main `97f4d58`创建，先行映射 `0d7de57` 早于实现；[v5验收](docs/versions/v5/acceptance.md)与[v6当前状态](docs/refactor/status.md)保留接续依据。下文旧版数值为历史记录。
+main=`a9d9a55`与保留的v6同树；原工作区四份用户改动和学习资料已完整恢复。v7严格从该main创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v7.md)。v7映射48c65e96先提交，原身份/HTTP/actor/密码JWT证据已归档，实现及完整Linux验收已通过；PR合并后保留main/v7，再从更新main开始v8。下一步见[状态](docs/refactor/status.md)。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -82,7 +82,8 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
-| v6 文档状态与发布审核（实施验证） | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
+| v6 文档状态与发布审核 | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
+| v7 认证、角色与操作者（实现已验收） | [规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[契约](docs/contracts/v7.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[验收进度](docs/versions/v7/acceptance.md)、[CLI](docs/versions/v7/cli-verification.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
@@ -97,14 +98,17 @@ Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get instal
 uv sync --locked --all-groups --link-mode=copy
 docker compose -p kh-fastapi-v2-test --profile object-storage -f deploy/compose.test.yml up -d --wait --wait-timeout 120
 $runTag = (Get-Date -Format 'yyyyMMddHHmmss') + [guid]::NewGuid().ToString('N').Substring(0, 6)
-$cliDb = "knowledge_hub_fastapi_v2_cli_$runTag"
-$cliBucket = "kh-v2-cli-$runTag"
-$cliEnv = ".local/v2-cli-$runTag.env"
+$cliDb = "knowledge_hub_fastapi_v7_cli_$runTag"
+$cliBucket = "kh-v7-cli-$runTag"
+$cliEnv = ".local/v7-cli-$runTag.env"
 New-Item -ItemType Directory -Force .local | Out-Null
 $env:KH_CLI_DATABASE = $cliDb
 uv run --locked python -c "import os, psycopg; from psycopg import sql; c = psycopg.connect(host='127.0.0.1', port=55432, user='kh_test', password='local-contract-only', dbname='postgres', autocommit=True); c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(os.environ['KH_CLI_DATABASE']))); c.close()"
 @"
 PORT=38122
+JWT_SECRET=synthetic-local-cli-secret
+JWT_ACCESS_EXPIRES=2h
+JWT_REFRESH_EXPIRES=7d
 POSTGRES_HOST=127.0.0.1
 POSTGRES_PORT=55432
 POSTGRES_USER=kh_test
@@ -133,26 +137,28 @@ uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 
 `CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
 
-当前v6共有16项业务操作。上传/CRUD六项与`PUT /documents/{id}/publish`保留；新增归档、存草稿、提审、当前/历史审核、待办分页、待审计数和批准/驳回。默认开启审核，Draft/Published调用publish会进入PendingReview，批准后才投递RAG/Search/KG索引；只有环境值`DOCUMENT_REQUIRE_APPROVAL=false`精确匹配时免审。Archived仍可直接publish，这是保留的原行为。
+v7保留16项文档操作，新增注册、登录、刷新、当前身份和审核人名单五项操作。文档请求需要Bearer；审核人名单、待办、待审计数、批准/驳回要求ADMIN或REVIEWER。默认开启审核，Draft/Published调用publish会进入PendingReview，批准后才投递RAG/Search/KG索引；只有环境值`DOCUMENT_REQUIRE_APPROVAL=false`精确匹配时免审。Archived仍可直接publish，这是保留的原行为。
 
 三路索引触发随v6改变：免审Published创建/正文修改会INDEX，已发布转待审、归档或草稿会DELETE；Published删除先投递再执行软删，其他状态删除无消息。上传仍只创建Draft。Search读消息快照，RAG/KG按消费时的库内容处理；HTTP成功不承诺三索引都成功。细节见[v6契约](docs/contracts/v6.md)和[学习讲义](docs/versions/v6/implementation-flow-report.md)。上面的演示关闭MQ，因此不生成索引；完整六存储与默认审核的正式启动实测见[v6 CLI记录](docs/versions/v6/cli-verification.md)。`GET /docs`和`GET /openapi.json`可检查接口定义。
 
-在服务启动后，可以执行一次默认审核流程（以下路径和请求已通过真实TCP验证）：
+在服务启动后，可以用迁移初始化的合成审核账号执行默认审核流程。v7命令的正式TCP验证状态见[CLI记录](docs/versions/v7/cli-verification.md)：
 
 ```powershell
 $api = 'http://127.0.0.1:38122'
-$document = Invoke-RestMethod -Method Post -Uri "$api/documents" -ContentType 'application/json' -Body '{"title":"Review example","content":"Synthetic knowledge"}'
-$pending = Invoke-RestMethod -Method Put -Uri "$api/documents/$($document.id)/publish"
-$review = Invoke-RestMethod -Uri "$api/documents/$($document.id)/reviews/current"
-$published = Invoke-RestMethod -Method Post -Uri "$api/documents/reviews/tasks/$($review.id)/approve" -ContentType 'application/json' -Body '{"reviewerName":"Demo reviewer"}'
-Invoke-RestMethod -Method Delete -Uri "$api/documents/$($document.id)"
+$login = Invoke-RestMethod -Method Post -Uri "$api/auth/login" -ContentType 'application/json' -Body '{"username":"reviewer","password":"123456"}'
+$auth = @{ Authorization = "Bearer $($login.accessToken)" }
+$document = Invoke-RestMethod -Method Post -Uri "$api/documents" -Headers $auth -ContentType 'application/json' -Body '{"title":"Review example","content":"Synthetic knowledge"}'
+$pending = Invoke-RestMethod -Method Put -Uri "$api/documents/$($document.id)/publish" -Headers $auth
+$review = Invoke-RestMethod -Uri "$api/documents/$($document.id)/reviews/current" -Headers $auth
+$published = Invoke-RestMethod -Method Post -Uri "$api/documents/reviews/tasks/$($review.id)/approve" -Headers $auth -ContentType 'application/json' -Body '{"reviewComment":"Reviewed"}'
+Invoke-RestMethod -Method Delete -Uri "$api/documents/$($document.id)" -Headers $auth
 ```
 
-另开终端可上传仓库内的合成 TXT：
+同一终端可上传仓库内的合成TXT；另开终端时先执行上面的登录以取得`$login`：
 
 ```powershell
-curl.exe -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse
-curl.exe http://127.0.0.1:38122/documents
+curl.exe -H "Authorization: Bearer $($login.accessToken)" -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse
+curl.exe -H "Authorization: Bearer $($login.accessToken)" http://127.0.0.1:38122/documents
 ```
 
 支持扩展名 `pdf/docx/xlsx/pptx/txt/md`，单文件字段为`file`，必须小于50 MiB；七个可选元数据字段见OpenAPI。上传依次解析、可选上传原文件、创建草稿，返回字符串documentId及UTF-16长度/前200单元预览。PDF图片上传至`pdf-images/`；原文件在`documents/`；DOCX图片仍为内联data URI。`fileUrl`只在上传响应返回，不写入数据库。删除文档为双库软删除，已有对象保留。

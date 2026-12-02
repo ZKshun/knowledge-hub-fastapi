@@ -5,6 +5,7 @@ from fastapi import APIRouter, Request
 
 from knowledge_hub.modules.documents.router import Services
 from knowledge_hub.modules.documents.schemas import ErrorResponse
+from knowledge_hub.modules.identity.guards import IdentityRoute, current_user
 from knowledge_hub.modules.ingestion.dispatcher import FileParser
 from knowledge_hub.modules.ingestion.errors import UploadError
 from knowledge_hub.modules.ingestion.models import ObjectStorage
@@ -21,6 +22,7 @@ class IngestionServices:
 
 router = APIRouter(
     prefix="/documents",
+    route_class=IdentityRoute,
     tags=["documents"],
     responses={
         400: {"model": ErrorResponse},
@@ -74,4 +76,5 @@ async def upload(request: Request, documents: Services) -> UploadResult:
         parser=ingestion.parser,
         storage=ingestion.storage,
         documents=documents,
+        actor=current_user(request),
     )

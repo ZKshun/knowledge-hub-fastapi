@@ -1,6 +1,37 @@
 # 当前重构状态
 
-## 2026-12-02 v6 已验收、待最终资料CI与集成（当前，优先于下方历史）
+## 2026-12-02 v7 原实现与完整链路验证（当前，优先于下方历史）
+
+**v6 merged；v7实现已accepted，最终资料CI与PR14集成待完成。** 活动隔离工作树`../knowledge-hub-fastapi-port`，v7严格从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46`派生；HEAD/origin/v7为实现`5a9c147653c401b81dee3f3eccdbf76740a79e2f`；先行映射48c65e96早于代码。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[草稿PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)，Closes #13。以Git核对，不能把映射CI当实现验收。
+
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 已授权持续完成v1–v21，每版Issue/PR/验收合并推送、MIT；仅D039允许PDF共享图片挂起修复。不在小阶段询问继续。不增加业务outbox/重试/补偿；保留已接受v1 CRUD恢复，身份注册无事务/补偿。
+- 固定Nest v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，28变化路径、16新TS；隔离原68source/181compiled，原锁安装与构建成功，manifest SHA`af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984`。参考Nest/frontend只读；[规格](../versions/v7/spec.md)、[总映射](../versions/v7/source-mapping.md)、[接口](../versions/v7/interface-mapping.md)、[契约](../contracts/v7.md)、[计划](../superpowers/plans/2026-12-02-v7.md)为入口。
+- v6已通过[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)合并、Issue11 closed；最终v6`78c4ace8a125f12517b6493c5833ec5dbeef0158`与main同树`f99e9d34af6b8ad012d5c1a80fef296119871e47`。精确head [CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)2964pass/0skip/94.05%/365.11秒，15步骤成功，分支保留。
+- 原Python main四用户文件仍未暂存3+/1−、6+、5+、6+，共20+/1−；两Python AST等于main，study两hash不变。v6保护stash`8e12aaeeffe0341dcb229281701d1a2e90c6ead7`及旧备份保留；patch SHA`f02a58bd3eeaededd67bbe3acc101706e1420c27bcc7535e5c16b114d8a12c30`。下一次同步须新备份，不复用旧备份覆盖用户当前文件。
+- 先行全部映射独审C0/I0/M0，唯一上传router writer归属已修；48c65e96提交后才原采证及实现。所有权A identity模型/store/service；B身份HTTP/guard与文档/上传/审核router；C文档/上传/review actor、reviews.models/store及documents.storage_models窄数值绑定；root crypto/app/迁移/整体E2E-CLI。单文件唯一writer。
+- 原R归档：identity140服务+6seed；HTTP405默认+19免审、151DTO+25Bearer；actor69真实PG/Mongo+8controller；security45密码/41expiry/12sign/90verify。Windows保留端口3113–3212导致原启动失败，真实bind后改测试端口43113/43114/43115，不改系统；旧失败和原recipe保留。actor001中7upload因synthetic parser端口setup失败，002有效69；旧文件不覆盖。
+- A身份scope最终162pass/0skip/97.44%/51.78秒，B独审C0/I0/M0，真实并发2项另独立复核；[身份实现](../versions/v7/identity-implementation.md)。B原424步真实HTTP回放通过2pytestcases/49.96秒；追加14原HTTP覆盖actor/TXT/50MiB边界已加入最终438步，最终限定和独审结果见下。空updateBy使原Mongo残留、Python已接受v1恢复，须显式检查compensated及before恢复，不能改生产或旧golden。
+- root crypto189原测试通过；独审补26原key/EC边界，20RED后修正PSS参数与EC错误类型，新旧216pass/6.73秒，A独立216pass/6.82秒C0/I0/M0。成熟bcrypt5.0.0/PyJWT2.15.1/cryptography50.0.2/asn1crypto1.5.1，uv93；只读PEM ASN.1，不自研密码。59第三方许可（原41原bytes+18）归档，manifest原CRLF保留；完整打包核验待做。
+- root0003身份迁移6真实PG RED→GREEN/2.84秒，20列/7索引/2FK/10seed、旧文档审核journal保留、down/up/无版本拒绝/冲突回滚；A独审app+迁移C0/I0/M0、10pass/10.39秒。旧migration两head断言已按新0003窄适应7pass；不修改原SQLseed或注册事务边界。
+- B匿名53+DTO/Bearer177共230pass/19.24秒；早期40失败为缺lifespan/错误要求JSON UTF8原字节，修正测试为真实lifespan+语义JSON，保持原golden及accepted serializer。旧64review DTO同输入固定v7重采，36新增unknown字段差异先RED后133pass，8controller+binding9另通过。
+- C actor初始51unit/69真实库通过，完整scope发现create数字0响应应rawnumber/PG应str；窄PGbinding修复已1GREEN。A独审另证PATCH actor1应成功rawnumber，Python旧_text拒绝；C按原证映射后新Number正式2场补证、2RED→2GREEN，A独立复核I1已关闭。undefined reviewer跳过实际最新DB列，null清空，保留并发与missing-row INSERT行为。旧review存储28项name默认变化按原R适应，scope已冻结，239限定/125独立结果见下。
+- 首次完整unit诊断2448pass/41fail/66.19秒；其中36旧review DTO已如上适应，余5生命周期/日志/审核接线仅增加显式unit identity store+真实JWT。三原文件13pass/8.36秒，A独立13pass/6.12秒C0/I0/M0；[历史测试映射](../versions/v7/historical-test-mapping.md)。不使用autouse或guard bypass。整版再次运行尚待所有scope稳定。
+- [完整链路映射](../versions/v7/pipeline-verification-mapping.md)先于新recipe。原auth失败raw保存/三身份表快照I1/M1经独审关闭，3RED→GREEN；完整Ruff532/check/mypy215后启动原43116/43117，worker47/48、新PG/Mongo/vhost。默认20steps/18msg、免审16steps/35msg均exit0，原完整bytes及3+6合成chat归档v7/pipeline；Python真实链路与历史v6回放6项已通过，独立6项也通过，详见下方实际记录。
+- 原资源：HTTP43113 Node75752/launcher49504、43114 Node56296/launcher32896；全链路43116 Node74440/launcher65616（外wrapper73796），43117 Node76268/launcher83028（外20108）。专用PG55432/Mongo57017/RustFS59000/Rabbit55672-admin55673/原ES59200-Python59201/Neo4j57687-57688保留；loopback模型58103/58104，图/ES写root串行独占。旧3102–3112及数据卷不触。测试NO_PROXY=127.0.0.1,localhost。
+- 最近全静态003 Ruff537/check、mypy216通过；前001 uv自动editable重建尝试PyPI被沙箱网络拒，002 B编辑中间format失败，日志均保留，003改用同一锁环境.venv工具运行。最终uv locked/sync/包构建仍必须实际完成。当时包版本0.6.0，随后已更新0.7.0并重新锁定同步，最新结果见下。
+- 最新收口：C239pass/95.12秒及A125独立57.18秒C0/I0/M0；B374pass/96.92%/140.14秒、438实际HTTP步，A独立374/69.17秒C0/I0/M0。旧5集成/E2E首次109pass/2fail仅测试对400早拒PATCH过宽actor预期，正窄适应；B旧contract固定v7同输入重采推进，不动旧golden。
+- root完整unit最新2499passed/0skip/56.10秒；v7两模式与v6历史consumer实际6pass/27.43秒，A独立6pass/31.32秒C0/I0/M0。前三轮pipeline比较器动态作者/同秒token假定失败已修，生产未改；失败自有5 IDs核对后清理，图0。
+- 0.7.0 bump/uv locked offline sync93成功；最近全locked静态Ruff546/check/mypy217/锁通过。正式CLI `.local/v7-cli-20261202_042829_74be09` exit0/PASS、32记录HTTP/20docsteps/18msg/7管理命令、正常CTRL_BREAK关闭且server3（日志graceful、无force），168生产/比较器/input指纹startup-ready-ending同`d70425f96b9b1ae081e6f741f5580e273db7bef1112d1b2e8d1d7900871b0bb2`；A运行证据只读独审C0/I0/M0；13产物、168当前指纹、真实双库/对象/队列/ES/图与自有关闭均复核。[验收草稿](../versions/v7/acceptance.md)、[讲义](../versions/v7/implementation-flow-report.md)、[CLI实际](../versions/v7/cli-verification.md)已建。
+- 最后旧回归已冻结：C5文件111pass/99.29秒，A限定3pass/6秒C0/I0/M0；B v1四文件186pass/94.85秒、v6两文件8pass/13.04秒（251步）、v2/编码/流五文件214pass/83.80秒，75+251固定原同输入重采，A105文件/326原记录与7变异独审C0/I0/M0。历史contract按测试边界实际签JWT并走真实guard/PG，不冒称每例login；C E2E实际seed登录。
+- 发布材料独审C0/I0/M0：59原许可/旧41不变、68原Git源/181编译、163 SDK hashes、99完整链rawwire核验，300候选不含真实env/study/privatePEM/Node运行依赖；B旧HTTP105候选由A另核。交付文档两M（旧“未执行”状态、漏reviewer-ids教学链）已修并窄复核关闭。原Python main四用户文件最新仍20+/1−、未暂存。
+- 完整Windows运行`.local/v7-complete-001.log/.xml`已启动（session64853），七真实服务开关/NO_PROXY/独立coverage与basetemp；之前locked全Ruff553/check、mypy219、uv93通过。尚未完成，不提前声称整版或覆盖率通过。三个agent只读预盘点固定v8`7c36ac86e3860f240c0dc9740177c6d505aaff52`，只写.local笔记，未创建v8分支/正式docs/代码；必须等v7验收合并main后才进入v8。
+- 完整001当前已出现11F：`tests/integration/pipeline/test_publish_bson_boundaries.py`9参数、`test_publish_interleavings.py`patch/delete2；collect-only3726项与进度索引对应已核。两旧调用方直接建httpx client，漏接C新publish_app的认证上下文，guard先401；C正在独立PG/Mongo限定诊断，暂不改实际文件，待完整001结束收全失败后按原映射窄修。其余完整测试仍在运行，未验收；不改生产/旧golden/失败断言。
+- **完整001已结束：3714pass/12fail/0skip，93.64%，2239.01秒。** 11项漏认证已按actor映射§8.1窄修，两旧文件正式12pass/7.93秒，原13条assert AST不变。另D039上传400伴2次ObjectStorageError，989.628秒total而上传请求仅1.169秒；无fixture分段及原400正文，不能确诊存储根因。单项原断言重现1pass/5.35秒，保存201正文/阶段耗时；未改生产、PDF、超时或golden。原失败和RustFS空日志保留，详见v7验收记录。
+- Windows0.7.0源码包/平台wheel构建成功，146生产Python文件/59许可/RECORD及本地资料排除核验通过；`.local/dist-v7-001/audit.json`。B只读复核v1–v6全部1165原fixture Git blob原bytes不变，CLI168绑定文件仍与正式ending一致。
+- **实现完整Linux CI通过**：[46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)/job143239450791，3726pass/0skip/94.14%/378.22秒，Ruff553/mypy219/uv93及源码/Linux平台wheel、服务启动关闭均通过，覆盖11项窄修与D039。两文件独审及Windows包独审C0/I0/M0，183原stage字节核验通过，只有两份.gitattributes增加-whitespace属性。没有修改尚未确诊的存储行为。
+- **下一步：提交最终验收资料并等其精确head CI，PR14合并、保护用户改动同步main，再正式v8映射开发。** 新备份`.local/v7-user-before-sync-*`/patch SHA25426d41a3fa9d560627b79e06c0b8dba1516330774a8316925b1b7c3c368ba9已核，四文件20+/1−及study保持，守卫恢复器内存预检通过；尚未stash/写原main。
+
+## 2026-12-02 v6 验收现场（历史，最终集成见上节）
 
 **当前：v5 merged；v6 accepted，实现已提交推送且Linux完整CI通过，未关闭独审问题为0；待最终资料head CI、PR12合并与main/v6同步。** 活动隔离工作树 `../knowledge-hub-fastapi-port`、分支v6，严格从最新已验收main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建。[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，关联Closes #11；先行映射head=`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`，实现head=`50a04a80ef899ff56cc006285ce96b229b1bccb2`，不能将映射SHA当实现指纹。
 

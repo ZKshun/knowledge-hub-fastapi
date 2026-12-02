@@ -2,6 +2,7 @@ from knowledge_hub.core.text import content_length, utf16_prefix
 from knowledge_hub.modules.documents.models import CreateDocumentCommand, DocumentStatus
 from knowledge_hub.modules.documents.router import DocumentServices
 from knowledge_hub.modules.documents.service import create_document
+from knowledge_hub.modules.identity.models import AuthUser
 from knowledge_hub.modules.ingestion.dispatcher import (
     SUPPORTED_EXTENSIONS,
     SUPPORTED_LIST,
@@ -24,6 +25,7 @@ async def upload_and_create_document(
     parser: FileParser,
     storage: ObjectStorage,
     documents: DocumentServices,
+    actor: AuthUser | None = None,
 ) -> UploadResult:
     if not file.data:
         raise UploadError("文件不能为空")
@@ -67,6 +69,7 @@ async def upload_and_create_document(
         clock=documents.clock,
         publisher=documents.publisher,
         require_approval=documents.require_approval,
+        actor=actor,
     )
     return UploadResult(
         document_id=created.document.id,

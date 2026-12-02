@@ -147,3 +147,5 @@ SafeExceptionMiddleware包在请求日志和协议适配外层，消费HTTP未�
 实现默认选择 Python 3.12、uv、FastAPI/Pydantic、SQLAlchemy Async + asyncpg、Alembic、PyMongo Async；其余存储采用官方客户端或薄适配器。保留旧环境变量名称与单位，在配置层集中转换，禁止业务代码散读环境变量。
 
 依赖必须锁定并通过安装及测试。库和框架建议依据官方文档：[FastAPI](https://fastapi.tiangolo.com/tutorial/bigger-applications/)、[SQLAlchemy](https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html)、[PyMongo Async](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/reference/migration/)、[Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html)。文档链接用于设计依据，实际版本以将来提交的 `uv.lock` 为准。
+
+v7按固定源`84bc6b10`在`modules/identity`承载AuthUser、注册/登录/角色用例、PG仓储与HTTP守卫；密码/JWT技术适配属于`core/security`，复用同一PG/ID/Clock。角色guard不替代用例，也不新增文档ownership过滤；actor只按原入口传到create/upload/PATCH及审核身份。注册两save及login touch/sign顺序不套v1 journal/补偿；三表与原种子仅显式迁移，启动不建表/补seed。共享接口和唯一写权见[v7接口映射](../versions/v7/interface-mapping.md)，当前为先行映射而非已运行结论。

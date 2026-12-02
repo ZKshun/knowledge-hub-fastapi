@@ -6,6 +6,7 @@ from fastapi import APIRouter, Body, Depends, Request, Response
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.modules.documents.schemas import DocumentMetadataResponse, ErrorResponse
 from knowledge_hub.modules.documents.transport import document_path_parameter
+from knowledge_hub.modules.identity.guards import IdentityRoute, current_user, roles
 from knowledge_hub.modules.reviews.schemas import (
     ReviewDecisionRequest,
     ReviewPageResponse,
@@ -50,6 +51,7 @@ DocumentParameter = Annotated[str, Depends(parse_document_id)]
 ReviewParameter = Annotated[str, Depends(parse_review_id)]
 router = APIRouter(
     prefix="/documents",
+    route_class=IdentityRoute,
     tags=["reviews"],
     responses={
         400: {"model": ErrorResponse},
@@ -61,12 +63,14 @@ router = APIRouter(
 
 @router.get("/reviews/tasks", openapi_extra={"parameters": review_query_parameters()})
 @router.head("/reviews/tasks", include_in_schema=False)
+@roles("ROLE_REVIEWER", "ROLE_ADMIN")
 async def list_tasks(query: QueryInput, services: Services) -> ReviewPageResponse:
     return review_page_response(await services.service.list_tasks(review_query(query)))
 
 
 @router.get("/reviews/tasks/pending-count", response_class=Response)
 @router.head("/reviews/tasks/pending-count", include_in_schema=False)
+@roles("ROLE_REVIEWER", "ROLE_ADMIN")
 async def pending_count(services: Services) -> Response:
     count = await services.service.count_pending()
     return Response(str(count), media_type="text/html")
@@ -104,29 +108,38 @@ async def history(document_id: DocumentParameter, services: Services) -> list[Re
 
 
 @router.post("/reviews/tasks/{review_id}/approve", status_code=201)
+@roles("ROLE_REVIEWER", "ROLE_ADMIN")
 async def approve(
     review_id: ReviewParameter,
     services: Services,
+    request: Request,
     payload: Annotated[ReviewDecisionRequest | None, Body()] = None,
 ) -> DocumentMetadataResponse:
     decision = payload if payload is not None else ReviewDecisionRequest.model_validate({})
+    actor = current_user(request)
     document = await services.service.approve(
-        review_id, decision.reviewer_id, decision.reviewer_name, decision.review_comment
+        review_id,
+        actor.user_id,
+        actor.real_name if actor.real_name is not None else actor.username,
+        decision.review_comment,
     )
     return DocumentMetadataResponse.model_validate(asdict(document))
 
 
 @router.post("/reviews/tasks/{review_id}/reject", status_code=201)
+@roles("ROLE_REVIEWER", "ROLE_ADMIN")
 async def reject(
     review_id: ReviewParameter,
     services: Services,
+    request: Request,
     payload: Annotated[ReviewDecisionRequest | None, Body()] = None,
 ) -> DocumentMetadataResponse:
     decision = payload if payload is not None else ReviewDecisionRequest.model_validate({})
+    actor = current_user(request)
     document = await services.service.reject(
         review_id,
         decision.review_comment if decision.review_comment is not None else "",
-        decision.reviewer_id,
-        decision.reviewer_name,
+        actor.user_id,
+        actor.real_name if actor.real_name is not None else actor.username,
     )
     return DocumentMetadataResponse.model_validate(asdict(document))

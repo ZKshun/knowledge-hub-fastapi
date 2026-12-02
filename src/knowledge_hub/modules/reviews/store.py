@@ -89,12 +89,22 @@ class PostgresReviewStore:
             created_at=node_date(created_at),
         )
 
-    async def save_review(self, current: ReviewRecord, target: ReviewRecord) -> ReviewRecord:
+    async def save_review(
+        self,
+        current: ReviewRecord,
+        target: ReviewRecord,
+        *,
+        provided_fields: frozenset[str] | None = None,
+    ) -> ReviewRecord:
         async with self.postgres.sessions() as session:
             result = (await session.execute(_identified_rows(ReviewRow.id, current.id))).first()
             loaded = result[0] if result is not None else None
             previous = to_record(loaded) if loaded is not None else None
         values = asdict(target)
+        if provided_fields is not None:
+            # TypeORM ignores source undefined properties against its fresh
+            # save reload, including when that reload finds no row to update.
+            values = {field: value for field, value in values.items() if field in provided_fields}
         if previous is None:
             async with self.postgres.sessions() as session:
                 try:

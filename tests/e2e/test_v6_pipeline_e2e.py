@@ -6,16 +6,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import aio_pika
-import httpx
 import pytest
-from neo4j import AsyncGraphDatabase
 
-from knowledge_hub.app.factory import create_app
-from knowledge_hub.core.config import Settings
-from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
-from tests.e2e.test_v5_pipeline_e2e import ES, await_graph, await_state, check_messages
-from tests.support.v3_pipeline import embedding_http, isolated_vhost
-from tests.support.v5_pipeline import chat_http
+from tests.e2e.test_v5_pipeline_e2e import await_graph, await_state, check_messages
 from tests.support.v6_pipeline import Correspondence
 
 FIXTURES = Path("tests/fixtures/contracts/v6/pipeline")
@@ -100,82 +93,26 @@ async def replay_steps(source, client, external, probe, exchange, storage, graph
 
 
 @pytest.mark.parametrize("mode", ["default", "no-review"])
-async def test_original_v6_two_review_modes_and_three_pipelines(storage, mode):
+async def test_historical_v6_review_modes_through_real_consumers(storage, mode):
     if (
         os.environ.get("KH_RUN_PIPELINE_TESTS") != "1"
         or os.environ.get("KH_RUN_GRAPH_NEO4J_TESTS") != "1"
     ):
-        pytest.skip("Requires isolated MQ/ES/DB/Neo4j and both pipeline/graph switches")
+        pytest.skip("Requires isolated services and the historical pipeline switches")
+    from tests.support.v6_historical_pipeline import replay_history
+
     source = json.loads((FIXTURES / f"{mode}.json").read_text("utf-8"))
-    async with (
-        embedding_http() as (provider, calls),
-        chat_http() as (chat_provider, chat_calls),
-        isolated_vhost() as amqp,
-        AsyncGraphDatabase.driver(
-            "bolt://127.0.0.1:57688", auth=("neo4j", "local-graph-contract-only")
-        ) as graph,
-    ):
-        settings = Settings(
-            rustfs_enabled=False,
-            document_require_approval="false" if mode == "no-review" else "true",
-            rabbitmq_enabled=True,
-            rabbitmq_url=amqp,
-            elasticsearch_enabled=True,
-            elasticsearch_node=ES,
-            embedding_api_key="synthetic-v6-local-only",
-            embedding_base_url=provider,
-            embedding_model="synthetic-v6",
-            embedding_dimension=4,
-            openai_api_key="synthetic-v6-chat-local-only",
-            openai_base_url=chat_provider,
-            model_name="qwen-plus",
-            neo4j_enabled=True,
-            neo4j_uri="bolt://127.0.0.1:57688",
-            neo4j_user="neo4j",
-            neo4j_password="local-graph-contract-only",
-        )
-        app = create_app(
-            settings,
-            document_store=PostgresMongoDocumentStore(storage.postgres, storage.collection),
-        )
-        async with app.router.lifespan_context(app), await aio_pika.connect(amqp) as connection:
-            channel = await connection.channel()
-            probe = await channel.declare_queue(exclusive=True, auto_delete=True)
-            for name, key in (
-                ("rag.reindex.exchange", "rag.reindex.*"),
-                ("search.index.exchange", "search.index.*"),
-                ("kg.graph.exchange", "kg.graph.#"),
-            ):
-                await probe.bind(name, key)
-            exchange = await channel.get_exchange("search.index.exchange")
-            async with (
-                httpx.AsyncClient(
-                    transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-                    base_url="http://test",
-                ) as client,
-                httpx.AsyncClient(trust_env=False) as external,
-            ):
-                identities = await replay_steps(
-                    source, client, external, probe, exchange, storage, graph
-                )
-                for identity in identities:
-                    await external.delete(
-                        ES + "/kh_document/_doc/" + identity, params={"refresh": "true"}
-                    )
-                    result = await external.post(
-                        ES + "/kh_chunk/_delete_by_query",
-                        params={"refresh": "true"},
-                        json={"query": {"term": {"document_id": identity}}},
-                    )
-                    result.raise_for_status()
-            expected_chat = [
-                json.loads(line)["body"]
-                for line in (FIXTURES / f"{mode}-chat-requests.jsonl")
-                .read_text("utf-8")
-                .splitlines()
-            ]
-            assert chat_calls == expected_chat
-            assert len(calls) == (3 if mode == "default" else 6)
+    expected_chat = [
+        json.loads(line)["body"]
+        for line in (FIXTURES / f"{mode}-chat-requests.jsonl").read_text("utf-8").splitlines()
+    ]
+    await replay_history(
+        storage,
+        6,
+        source=source,
+        expected_chat=expected_chat,
+        expected_calls=3 if mode == "default" else 6,
+    )
 
 
 def test_original_v6_pipeline_provenance_and_raw_messages():
