@@ -89,3 +89,11 @@
 - 审核表只有普通索引/部分非唯一索引，没有外键、pending唯一约束、整体事务/锁、补偿或恢复任务。提审save review后save document；批准/驳回save结果后再查改文档，原部分失败及竞态保持。新审核不能复用含CRUD锁/正文读取/pending的详情方法。
 - v6明确改变旧入口触发：免审Published创建/正文PATCH可INDEX，已发布提审/归档/草稿可DELETE，仅Published软删在写库前DELETE。v1已接受journal/CAS/恢复保留，必要前置检查/本次hook不能进入恢复扫描；metadata-only PATCH保留PG提交后读取正文的顺序，不能以旧预读遮住原后置读取失败。
 - 以上是固定源澄清与实施映射，不是新用户业务决定或v6已运行声明。独立审核模块遵循既有architecture的`modules/reviews`边界；详见[v6映射](../versions/v6/source-mapping.md)。D039仍是唯一新授权原缺陷修复。
+
+### D044 · 2026-12-02 · 固定 v7 的认证与身份范围
+
+这是按D038执行的源码澄清，不是新用户业务决定。固定`84bc6b1054354b3b5bdff9a24e11f82fdbf07160`只有register/login/refresh/me/reviewer-ids五auth操作，没有logout、撤销/黑名单或一次性refresh；纠正旧路线中的“退出”，不能补功能。
+
+原16文档操作均JWT，只有reviewer-ids、tasks、pending-count、approve、reject五路需ROLE_ADMIN或ROLE_REVIEWER；不增加作者/团队/公开性/ownership过滤。身份和角色实时查库，reviewer-ids只查REVIEWER且不筛role.status；create/upload/PATCH的显式审计值按原优先，reviewer取当前用户。原弱secret默认、原seed文本和独立保存的局部失败保持，不借迁移优化。
+
+既有Python工程OpenAPI入口保持；原HelloWorld沿已接受v1文档API范围排除，原先没有专门决定号，不虚构历史授权。原初始化与显式Alembic迁移事务边界需分别采证，启动不修复seed；现仅S/D映射，R仍未运行。见[v7总表](../versions/v7/source-mapping.md)和[契约](../contracts/v7.md)。D039继续是唯一获准原缺陷修复。

@@ -362,3 +362,11 @@ C确认新增v6历史消息driver两处同类_score恒等判断，使用同真�
 v6实现已提交并推送50a04a80ef899ff56cc006285ce96b229b1bccb2，工作树干净。234提交文件/141原证据recipe逐字节审计通过，7非绑定文件仅CRLF→LF；文档25份/289本地链接有效。最终包0031750源码文件SHA3da07cecb5c9024b68e85da60134e2a5522e697e0c0f3f2bc915cba2fbda8be9，Windows wheel176文件/130生产PY/41许可和RECORD通过，wheel f7f29905539659b86cf8b194be2cb7716e9bd3826a7cfea46ba37e04d4780db8与前两次相同。首次普通build仅网络沙箱拒绝PyPI，随后沿既有缓存offline构建成功，生产/锁不变，日志分别保留。
 
 实现Linux CI https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652 job143179211125已success，针对上述精确PR head（checkout临时merge50a04a80到97f4d58）。完整2964passed/0skip/94.05%/226.33秒，覆盖历史helper最终修改；Ruff466/mypy186/uv90、源包/Linux wheel、六存储启动与关闭15步骤全部success。摘要.local/v6-implementation-ci-summary.json，原始日志可从job复取。v6进入accepted；最后验收资料提交和其exact-head CI、PR12合并、Issue11关闭及用户改动保护同步仍待完成，之后从更新main进入v7。
+
+2026-12-02 v6集成完成：最终资料head78c4ace8a125f12517b6493c5833ec5dbeef0158的CI46800055653/job143183879119 success，2964passed/0skip/94.05%/365.11秒，Ruff466/mypy186/uv90、源码/Linuxwheel及服务关闭15步骤全成功。PR12已合并main a9d9a55862e87528975fe3196a04bd644fda6c46，Issue11 closed/completed；远端main/v6同树f99e9d34af6b8ad012d5c1a80fef296119871e47，v6保留。GitHub issue/PR说明已同步最终结果。
+
+原main四用户文件先逐byte再核备份和study，首次stash命令因精准仓库ownership拒绝未操作；显式safe.directory后保留stash8e12aaeeffe0341dcb229281701d1a2e90c6ead7并FF。使用已预检的默认dry-run恢复器，验证stash父/四hash/patch/清洁HEAD/index/唯一锚点后恢复原用户增量，未套旧全文件：仍20+/1−，两Python AST与新main同，study两hash原样，无暂存/冲突。未删除任何stash/patch/学习资料。
+
+从更新main创建v7并建立Issue13，固定源84bc6b1054354b3b5bdff9a24e11f82fdbf07160。现仅将已独审只读草稿转正式规格/四专题/共享接口/总表/契约/计划，角色/actor/raw sub/密码JWT均保留S/D/R分层和待证问题；D044据源纠正旧logout规划。没有导出/安装/运行v7或生产改动；正式mapping交叉审查与hash/导航门禁后先提交push/关联PR，再自主实施。
+
+正式v7映射三路交叉独审完成C0/I0/M0；唯一M1为遗漏明确上传HTTP独立文件ingestion/router.py写权，已在plan/source/interface归B并限定复核关闭。原35HTTP依赖/S hash、actor6hash、identity17源+10Pythonhash保持，根另重核全部28固定Git blob/当前树61TS及16新增；22文档/280本地链接、Git docs-only及无v7导出门禁通过。未运行v7或任何业务测试；接下来先提交推送mapping/建关联PR，再原锁构建和运行采证。

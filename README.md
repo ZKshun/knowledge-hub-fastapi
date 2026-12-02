@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v6 文档状态与审核已验收（accepted），待最终资料CI与PR集成；main仍为已合并的v5。** v6实现 `50a04a80ef899ff56cc006285ce96b229b1bccb2` 已提交推送，对应[实现 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)成功：**2964 passed、0 skipped、覆盖94.05%、226.33秒**；Ruff466、strict mypy186、uv90包锁、源码/Linux wheel构建及隔离服务关闭全部通过。原版差分、两配置真实链路、正式CLI002和独审均通过，未关闭问题为0。关联Issue11的[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)尚未合并，最后资料提交仍须其对应CI验证。
+2026-12-02：**v6已验收并通过[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)合并main，v7认证与角色移植正在先行映射。** v6最终提交`78c4ace`的[Linux CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)全部通过：2964 passed、0 skipped、覆盖94.05%；原版差分、正式CLI、独审、静态/依赖锁及双平台构建通过。[v6验收](docs/versions/v6/acceptance.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[CLI](docs/versions/v6/cli-verification.md)保存范围与历史失败记录。
 
-Windows完整003为2964项通过/0失败/0跳过/93.49%；其后历史helper两处比较调整另有真实4项通过，CLI143文件指纹仍一致。上述本地结果的时间边界保留，最新实现Linux完整运行已覆盖修改后的helper；完整001/002失败记录仍保留。源码包003及Windows wheel的文件、130份生产Python与41份许可审计见[v6验收](docs/versions/v6/acceptance.md)，最终资料CI将重新构建更新后的文档。v6从v5合并main `97f4d58`创建，先行映射 `0d7de57` 早于实现；[v5验收](docs/versions/v5/acceptance.md)与[v6当前状态](docs/refactor/status.md)保留接续依据。下文旧版数值为历史记录。
+main=`a9d9a55`与保留的v6同树；原工作区四份用户改动和学习资料已完整恢复。v7严格从该main创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v7.md)。当前仅正式S/D映射，v7原运行和实现尚未开始，不能把v6验证数值当v7结果。下一步见[状态](docs/refactor/status.md)。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -82,7 +82,8 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
-| v6 文档状态与发布审核（实施验证） | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
+| v6 文档状态与发布审核 | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
+| v7 认证、角色与操作者（先行映射） | [规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[契约](docs/contracts/v7.md)、[共享接口](docs/versions/v7/interface-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v7.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证

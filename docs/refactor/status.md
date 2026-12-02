@@ -1,6 +1,20 @@
 # 当前重构状态
 
-## 2026-12-02 v6 已验收、待最终资料CI与集成（当前，优先于下方历史）
+## 2026-12-02 v7 先行映射（当前，优先于下方历史）
+
+**当前：v6 merged；v7 planned，分支/Issue13及正式映射已建立，待独审后先提交push，再原采证/实现。** 活动工作树`../knowledge-hub-fastapi-port`，v7严格从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46`派生。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)，PR尚未创建、映射尚未提交；先以Git核对。全部v7 R/实现/测试未运行。
+
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 已授权持续完成v1–v21与逐版Issue/PR/验收合并推送，不在小任务结束询问继续。MIT已授权，D039只允许既有PDF共享图片挂起修复。
+- 固定源v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`；[规格](../versions/v7/spec.md)、[总映射](../versions/v7/source-mapping.md)、[身份存储](../versions/v7/identity-storage-mapping.md)、[HTTP](../versions/v7/http-mapping.md)、[actor](../versions/v7/actor-mapping.md)、[原语](../versions/v7/security-mapping.md)、[共享接口](../versions/v7/interface-mapping.md)、[契约](../contracts/v7.md)、[计划](../superpowers/plans/2026-12-02-v7.md)。28路径/16新增TS；未来隔离源68文件，编译数未运行确认；无logout/ownership/身份补偿，原16文档JWT与精确5角色入口，D044纠正旧路线。
+- v6最终head/v6=`78c4ace8a125f12517b6493c5833ec5dbeef0158`；[CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)/job143183879119 success：**2964 passed/0skip/94.05%/365.11秒**，15步骤全成功；[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)已merge、Issue11 closed/completed。main merge=`a9d9a55862e87528975fe3196a04bd644fda6c46`，远端main/v6同树`f99e9d34af6b8ad012d5c1a80fef296119871e47`，保留版本分支。实现CI46798694652/226.33秒与Windows完整003/984.76秒为不同运行，不混称。
+- 原Python main已FF；四用户文件恢复未暂存3+/1−、6+、5+、6+共20+/1−，两Python AST等于新main，study两hash不变，无暂存/冲突。新stash`8e12aaeeffe0341dcb229281701d1a2e90c6ead7`与全部旧stash/备份保留；patch SHA`f02a58bd3eeaededd67bbe3acc101706e1420c27bcc7535e5c16b114d8a12c30`。`.local/v6-user-restore-audit.json`及默认dry-run恢复器留存；首次Git命令仅dubious ownership拒绝，无写入，后用精确safe.directory完成，不改全局信任。
+- v7所有权：A identity模型/store/UserService/AuthService/errors；B HTTP/schema/guard及documents/ingestion/reviews路由；C文档/上传actor与reviewer用例；root密码JWT/config/app/迁移/锁许可/总体E2E-CLI。共享签名依正式interface mapping，单文件唯一writer，未知参数宽度先原R。
+- 正式文档交叉审查C0/I0/M0；HTTP/actor、identity/interface、root总表/原语/计划均通过，唯一M1补明ingestion.router归B并独立关闭。根22份文档/280本地链接/28原blob指纹和docs-only门禁通过，所有待R仍保留。没有v7导出/安装/服务/生产代码，先行mapping必须先commit/push再进入Task1原运行。
+- 专用PG55432/Mongo57017/RustFS59000/Rabbit55672-admin55673/原ES59200-Python59201/Neo4j57687-57688与旧原HTTP3102–3112按前版记录保留。模型仅loopback embedding58103/chat58104；v6两正式CLI自有PID/端口均已停。图/ES写须独占，禁止碰其他项目/旧volumes。测试NO_PROXY回环仅测试环境。
+- v7候选新原HTTP3113–3117及独立库/vhost，启动前核空闲/不存在；`.local/v7-bootstrap-preflight.md`保存原锁导出机制，Node22.23.2/pnpm12.5.1仅已读版本，v7没有构建。先全Ruff/mypy后采证；recipe变化真实重采，不能只换hash。
+- **下一步：关闭正式映射独审、核28源hash/所有链接/Git docs-only，提交push v7映射并建立Closes #13的草稿PR；随后隔离原锁构建与R→RED→最小实现。** 不重复v6业务全套，不提前实现v8，也不阶段性停下征询。
+
+## 2026-12-02 v6 验收现场（历史，最终集成见上节）
 
 **当前：v5 merged；v6 accepted，实现已提交推送且Linux完整CI通过，未关闭独审问题为0；待最终资料head CI、PR12合并与main/v6同步。** 活动隔离工作树 `../knowledge-hub-fastapi-port`、分支v6，严格从最新已验收main `97f4d5807c079c1028277f40914a3c4738c011ca` 创建。[Issue11](https://github.com/ZKshun/knowledge-hub-fastapi/issues/11)、[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)，关联Closes #11；先行映射head=`0d7de5731011666a83a9fb8db8ff0a1a6455cf40`，实现head=`50a04a80ef899ff56cc006285ce96b229b1bccb2`，不能将映射SHA当实现指纹。
 
