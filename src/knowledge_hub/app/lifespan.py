@@ -8,6 +8,7 @@ from pymongo.asynchronous.collection import AsyncCollection
 from sqlalchemy import text
 
 from knowledge_hub.app.pipeline import PipelineRuntime, UnconfiguredDocumentReader
+from knowledge_hub.app.reviews import build_review_service
 from knowledge_hub.core.clock import SystemClock
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.ids import SnowflakeIdGenerator
@@ -24,6 +25,8 @@ from knowledge_hub.modules.ingestion.dispatcher import FileParser
 from knowledge_hub.modules.ingestion.models import ObjectStorage
 from knowledge_hub.modules.ingestion.router import IngestionServices
 from knowledge_hub.modules.pipeline.models import DocumentReader
+from knowledge_hub.modules.reviews.models import ReviewStore
+from knowledge_hub.modules.reviews.router import ReviewServices
 
 
 @asynccontextmanager
@@ -34,6 +37,7 @@ async def application_lifespan(
     object_storage: ObjectStorage | None = None,
     document_publisher: DocumentPipelinePublisher | None = None,
     document_reader: DocumentReader | None = None,
+    review_store: ReviewStore | None = None,
 ) -> AsyncIterator[None]:
     config = settings if settings is not None else Settings()
     configure_logging()
@@ -64,13 +68,20 @@ async def application_lifespan(
             )
         pipeline.bind_reader(document_reader)
         await pipeline.rabbit.initialize()
+        publisher = document_publisher if document_publisher is not None else pipeline.publisher
+        ids = SnowflakeIdGenerator(
+            worker_id=config.snowflake_worker_id, offset_ms=config.snowflake_offset, clock=clock
+        )
+        review_service = build_review_service(
+            documents=document_store, store=review_store, publisher=publisher, ids=ids, clock=clock
+        )
         document_services = DocumentServices(
             store=document_store,
-            publisher=document_publisher if document_publisher is not None else pipeline.publisher,
-            ids=SnowflakeIdGenerator(
-                worker_id=config.snowflake_worker_id, offset_ms=config.snowflake_offset, clock=clock
-            ),
+            publisher=publisher,
+            ids=ids,
             clock=clock,
+            review=review_service,
+            require_approval=config.document_require_approval,
         )
         if object_storage is None:
             storage = RustfsStorage(config)
@@ -83,12 +94,14 @@ async def application_lifespan(
         )
         await pipeline.initialize_indexes()
         app.state.document_services = document_services
+        app.state.review_services = ReviewServices(review_service)
         app.state.ingestion_services = ingestion_services
         app.state.pipeline = pipeline
         try:
             yield
         finally:
             del app.state.document_services
+            del app.state.review_services
             del app.state.ingestion_services
             del app.state.pipeline
 

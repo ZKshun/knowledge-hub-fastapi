@@ -7,6 +7,7 @@ from knowledge_hub.core.ids import IdGenerator
 from knowledge_hub.modules.documents.errors import (
     DocumentNotFound,
     DocumentPublishNotAllowed,
+    DocumentWorkflowRejected,
     InvalidDocumentChange,
 )
 from knowledge_hub.modules.documents.models import (
@@ -15,23 +16,42 @@ from knowledge_hub.modules.documents.models import (
     Document,
     DocumentDetail,
     DocumentFieldValue,
+    DocumentMetadataStore,
     DocumentMutation,
     DocumentPage,
     DocumentPipelinePublisher,
     DocumentQuery,
     DocumentStatus,
     DocumentStore,
+    JsonValue,
     PublishedDocumentDetail,
+    ReviewSubmitter,
     UpdateDocumentCommand,
     count_words,
 )
+from knowledge_hub.modules.documents.workflow import (
+    check_creation,
+    check_update,
+    safe_publish,
+    safe_unpublish,
+    sync_after_update,
+)
+
+logger = logging.getLogger(__name__)
 
 
 async def create_document(
-    command: CreateDocumentCommand, *, store: DocumentStore, ids: IdGenerator, clock: Clock
+    command: CreateDocumentCommand,
+    *,
+    store: DocumentStore,
+    ids: IdGenerator,
+    clock: Clock,
+    publisher: DocumentPipelinePublisher,
+    require_approval: bool,
 ) -> DocumentDetail:
-    now = clock.now()
     status = command.status if command.status is not None else DocumentStatus.DRAFT
+    check_creation(status, require_approval)
+    now = clock.now()
     document = Document(
         id=ids.next_id(),
         title=command.title,
@@ -41,7 +61,7 @@ async def create_document(
         author_id=command.author_id,
         cover_image=command.cover_image,
         tags=command.tags,
-        status=status,
+        status=int(status),
         remark=command.remark,
         is_public=command.is_public if command.is_public is not None else False,
         word_count=count_words(command.content),
@@ -53,7 +73,10 @@ async def create_document(
         created_at=now,
         updated_at=now,
     )
-    return await store.create(DocumentDetail(document=document, content=command.content))
+    detail = await store.create(DocumentDetail(document=document, content=command.content))
+    if status == DocumentStatus.PUBLISHED:
+        await safe_publish(publisher, detail.document, command.content)
+    return detail
 
 
 async def update_document(
@@ -62,7 +85,16 @@ async def update_document(
     *,
     store: DocumentStore,
     clock: Clock,
-) -> DocumentDetail:
+    publisher: DocumentPipelinePublisher,
+    require_approval: bool,
+) -> PublishedDocumentDetail:
+    old_status = 0
+
+    def metadata_check(current: Document) -> None:
+        nonlocal old_status
+        check_update(current, command.changes)
+        old_status = current.status
+
     def transform(current: DocumentDetail) -> DocumentMutation:
         changes = command.changes
         for field in ("title", "content", "status", "is_public"):
@@ -75,14 +107,6 @@ async def update_document(
         document = _metadata(current.document, command)
         if "content" in changes:
             document = replace(document, word_count=count_words(content))
-        if (
-            document.status == DocumentStatus.PUBLISHED
-            and current.document.status != document.status
-        ):
-            now = clock.now()
-            document = replace(
-                document, publish_time=now.replace(microsecond=now.microsecond // 1000 * 1000)
-            )
         if document != current.document:
             document = replace(document, updated_at=clock.now())
         return DocumentMutation(
@@ -90,7 +114,25 @@ async def update_document(
             provided_fields=frozenset(command.changes),
         )
 
-    return await store.mutate(document_id, transform)
+    detail = await store.mutate(
+        document_id,
+        transform,
+        metadata_check=metadata_check,
+        provided_fields=frozenset(command.changes),
+    )
+    content: JsonValue = command.changes.get("content")
+    if content is None:
+        assert detail.document.content_id is not None
+        content = await store.load_publication_content(detail.document.content_id)
+    await sync_after_update(
+        publisher,
+        detail.document,
+        old_status,
+        content,
+        content_changed="content" in command.changes,
+        require_approval=require_approval,
+    )
+    return PublishedDocumentDetail(document=detail.document, content=content)
 
 
 def _text(value: DocumentFieldValue) -> str | None:
@@ -125,11 +167,11 @@ def _metadata(document: Document, command: UpdateDocumentCommand) -> Document:
 async def delete_document(
     document_id: DocumentId, *, store: DocumentStore, publisher: DocumentPipelinePublisher
 ) -> DeleteDocumentResult:
-    await store.soft_delete(document_id)
-    try:
-        await publisher.after_unpublish(document_id)
-    except Exception as error:
-        logging.getLogger(__name__).warning("Deletion delivery failed: %s", type(error).__name__)
+    async def before_delete(document: Document) -> None:
+        if document.status == DocumentStatus.PUBLISHED:
+            await safe_unpublish(publisher, document_id)
+
+    await store.soft_delete(document_id, before_delete=before_delete)
     return DeleteDocumentResult(document_id=document_id, deleted=True)
 
 
@@ -147,23 +189,66 @@ async def list_documents(query: DocumentQuery, *, store: DocumentStore) -> Docum
 async def publish_document(
     document_id: DocumentId,
     *,
-    store: DocumentStore,
+    store: DocumentMetadataStore,
     publisher: DocumentPipelinePublisher,
     clock: Clock,
+    review: ReviewSubmitter,
+    require_approval: bool,
 ) -> PublishedDocumentDetail:
-    def transform(current: Document) -> Document:
-        if current.status not in (DocumentStatus.DRAFT, DocumentStatus.PUBLISHED):
-            raise DocumentPublishNotAllowed()
-        now = clock.now()
-        return replace(
-            current,
-            status=DocumentStatus.PUBLISHED,
-            publish_time=now.replace(microsecond=now.microsecond // 1000 * 1000),
-        )
+    logger.info("发布文档：documentId=%s", document_id)
+    current = await _metadata_or_throw(store, document_id)
+    if current.status not in (0, 1, 2, 3):
+        raise DocumentPublishNotAllowed()
+    if current.status == 3:
+        raise DocumentWorkflowRejected("文档审核中，请等待审核结果")
+    if require_approval and current.status in (0, 1):
+        saved = await review.submit_for_review(document_id)
+        assert saved.content_id is not None
+        content = await store.load_publication_content(saved.content_id)
+        return PublishedDocumentDetail(document=saved, content=content)
+    current = await _metadata_or_throw(store, document_id)
+    if current.status not in (0, 1, 2, 3):
+        raise DocumentPublishNotAllowed()
+    now = clock.now()
+    target = replace(
+        current,
+        status=DocumentStatus.PUBLISHED,
+        publish_time=now.replace(microsecond=now.microsecond // 1000 * 1000),
+    )
+    saved = await store.save_metadata(current, target)
+    assert saved.content_id is not None
+    content = await store.load_publication_content(saved.content_id)
+    await safe_publish(publisher, saved, content)
+    logger.info("文档发布成功：documentId=%s", document_id)
+    return PublishedDocumentDetail(document=saved, content=content)
 
-    detail = await store.publish(document_id, transform)
-    try:
-        await publisher.after_publish(detail.document, detail.content)
-    except Exception as error:
-        logging.getLogger(__name__).warning("Publication delivery failed: %s", type(error).__name__)
-    return detail
+
+async def _metadata_or_throw(store: DocumentMetadataStore, identity: DocumentId) -> Document:
+    document = await store.get_metadata(identity)
+    if document is None:
+        raise DocumentNotFound(identity)
+    return document
+
+
+async def archive_document(
+    document_id: DocumentId, *, store: DocumentMetadataStore, publisher: DocumentPipelinePublisher
+) -> Document:
+    current = await _metadata_or_throw(store, document_id)
+    if current.status != DocumentStatus.PUBLISHED:
+        raise DocumentWorkflowRejected("只有已发布文档可以归档")
+    saved = await store.save_metadata(current, replace(current, status=DocumentStatus.ARCHIVED))
+    await safe_unpublish(publisher, document_id)
+    logger.info("文档已归档：documentId=%s", document_id)
+    return saved
+
+
+async def save_document_as_draft(
+    document_id: DocumentId, *, store: DocumentMetadataStore, publisher: DocumentPipelinePublisher
+) -> Document:
+    current = await _metadata_or_throw(store, document_id)
+    if current.status != DocumentStatus.PUBLISHED:
+        raise DocumentWorkflowRejected("只有已发布文档可以保存为草稿")
+    saved = await store.save_metadata(current, replace(current, status=DocumentStatus.DRAFT))
+    await safe_unpublish(publisher, document_id)
+    logger.info("文档已保存为草稿：documentId=%s", document_id)
+    return saved

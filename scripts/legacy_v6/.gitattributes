@@ -1,0 +1,2 @@
+*.cjs -text -whitespace
+*.py -text -whitespace

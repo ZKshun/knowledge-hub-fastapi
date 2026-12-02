@@ -1,0 +1,1941 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "node": "v22.23.2",
+  "reads": [
+    {
+      "operation": "current",
+      "input": "101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "201",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "201"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "000101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "000101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "+101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "+101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "  +000101\t",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "  +000101\t"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "0x65",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "0x65"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "0o145",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "0o145"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "0b1100101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "0b1100101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "1_01",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "1_01"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "-1",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "9223372036854775807",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "9223372036854775807"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "-9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "-9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "a/b",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"a/b\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "a/b"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"9223372036854775808\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "-9223372036854775809",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"-9223372036854775809\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "-9223372036854775809"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": " 101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \" 101\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            " 101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "１０１",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"１０１\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "１０１"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "101\u0000",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid byte sequence for encoding \"UTF8\": 0x00",
+        "code": "22021",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "101\u0000"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "current",
+      "input": "\ud800",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"�\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC LIMIT 1",
+          "parameters": [
+            "\ud800"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "201",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": []
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "201"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "000101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "000101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "+101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "+101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "  +000101\t",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "  +000101\t"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "0x65",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "0x65"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "0o145",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "0o145"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "0b1100101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "0b1100101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "1_01",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": [
+          {
+            "id": "202",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 2,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:06.678Z"
+          },
+          {
+            "id": "201",
+            "documentId": "101",
+            "reviewerId": null,
+            "reviewerName": null,
+            "reviewResult": 1,
+            "reviewComment": null,
+            "beforeStatus": 0,
+            "reviewedAt": null,
+            "createdAt": "2024-01-02T03:04:05.678Z"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "1_01"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "-1",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": []
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "9223372036854775807",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": []
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "9223372036854775807"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "-9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": []
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "-9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "a/b",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"a/b\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "a/b"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"9223372036854775808\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "-9223372036854775809",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"-9223372036854775809\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "-9223372036854775809"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": " 101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \" 101\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            " 101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "１０１",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"１０１\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "１０１"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "101\u0000",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid byte sequence for encoding \"UTF8\": 0x00",
+        "code": "22021",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "101\u0000"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "history",
+      "input": "\ud800",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"�\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1)) ORDER BY \"DocumentReviewEntity\".\"created_at\" DESC",
+          "parameters": [
+            "\ud800"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "201",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": {
+          "id": "201",
+          "documentId": "101",
+          "reviewerId": null,
+          "reviewerName": null,
+          "reviewResult": 1,
+          "reviewComment": null,
+          "beforeStatus": 0,
+          "reviewedAt": null,
+          "createdAt": "2024-01-02T03:04:05.678Z"
+        }
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "201"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "000101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "000101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "+101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "+101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "  +000101\t",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "  +000101\t"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "0x65",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "0x65"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "0o145",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "0o145"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "0b1100101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "0b1100101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "1_01",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "1_01"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "-1",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "9223372036854775807",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "9223372036854775807"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "-9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "-9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "a/b",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"a/b\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "a/b"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"9223372036854775808\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "-9223372036854775809",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"-9223372036854775809\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "-9223372036854775809"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": " 101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \" 101\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            " 101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "１０１",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"１０１\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "１０１"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "101\u0000",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid byte sequence for encoding \"UTF8\": 0x00",
+        "code": "22021",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "101\u0000"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "find_review",
+      "input": "\ud800",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"�\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1)) LIMIT 1",
+          "parameters": [
+            "\ud800"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "201",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "201"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "000101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "000101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "+101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "+101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "  +000101\t",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "  +000101\t"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "0x65",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "0x65"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "0o145",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "0o145"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "0b1100101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "0b1100101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "1_01",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "1_01"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "-1",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "9223372036854775807",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "9223372036854775807"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "-9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "success",
+        "value": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "-9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "a/b",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"a/b\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "a/b"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "9223372036854775808",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"9223372036854775808\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "9223372036854775808"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "-9223372036854775809",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"-9223372036854775809\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "-9223372036854775809"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": " 101",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \" 101\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            " 101"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "１０１",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"１０１\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "１０１"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "101\u0000",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid byte sequence for encoding \"UTF8\": 0x00",
+        "code": "22021",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "101\u0000"
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "pending_any",
+      "input": "\ud800",
+      "warmupCount": 7,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"�\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"document_id\" = $1) AND (\"DocumentReviewEntity\".\"review_result\" IS NULL)) LIMIT 1",
+          "parameters": [
+            "\ud800"
+          ]
+        }
+      ]
+    }
+  ],
+  "count": {
+    "kind": "success",
+    "value": 0
+  },
+  "countTrace": [
+    {
+      "query": "SELECT COUNT(1) AS \"cnt\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"review_result\" IS NULL))",
+      "parameters": []
+    }
+  ],
+  "writes": [
+    {
+      "input": "42",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "success",
+        "value": {
+          "id": "201",
+          "documentId": "101",
+          "reviewerId": "42",
+          "reviewerName": null,
+          "reviewResult": 1,
+          "reviewComment": null,
+          "beforeStatus": 0,
+          "reviewedAt": null,
+          "createdAt": "2024-01-02T03:04:05.678Z"
+        }
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "42",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "input": "  +00042\t",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "success",
+        "value": {
+          "id": "201",
+          "documentId": "101",
+          "reviewerId": "  +00042\t",
+          "reviewerName": null,
+          "reviewResult": 1,
+          "reviewComment": null,
+          "beforeStatus": 0,
+          "reviewedAt": null,
+          "createdAt": "2024-01-02T03:04:05.678Z"
+        }
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "  +00042\t",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "input": "0x2a",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "success",
+        "value": {
+          "id": "201",
+          "documentId": "101",
+          "reviewerId": "0x2a",
+          "reviewerName": null,
+          "reviewResult": 1,
+          "reviewComment": null,
+          "beforeStatus": 0,
+          "reviewedAt": null,
+          "createdAt": "2024-01-02T03:04:05.678Z"
+        }
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "0x2a",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "input": "bad",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"bad\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "bad",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "ROLLBACK",
+          "parameters": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "input": "",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "ROLLBACK",
+          "parameters": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "input": "9223372036854775808",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "value \"9223372036854775808\" is out of range for type bigint",
+        "code": "22003",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "9223372036854775808",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "ROLLBACK",
+          "parameters": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "input": "\ud800",
+      "deletedBeforeUpdate": true,
+      "outcome": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"�\"",
+        "code": "22P02",
+        "status": null
+      },
+      "trace": [
+        {
+          "query": "SELECT \"DocumentReviewEntity\".\"id\" AS \"DocumentReviewEntity_id\", \"DocumentReviewEntity\".\"document_id\" AS \"DocumentReviewEntity_document_id\", \"DocumentReviewEntity\".\"reviewer_id\" AS \"DocumentReviewEntity_reviewer_id\", \"DocumentReviewEntity\".\"reviewer_name\" AS \"DocumentReviewEntity_reviewer_name\", \"DocumentReviewEntity\".\"review_result\" AS \"DocumentReviewEntity_review_result\", \"DocumentReviewEntity\".\"review_comment\" AS \"DocumentReviewEntity_review_comment\", \"DocumentReviewEntity\".\"before_status\" AS \"DocumentReviewEntity_before_status\", \"DocumentReviewEntity\".\"reviewed_at\" AS \"DocumentReviewEntity_reviewed_at\", \"DocumentReviewEntity\".\"created_at\" AS \"DocumentReviewEntity_created_at\" FROM \"kh_document_review\" \"DocumentReviewEntity\" WHERE ((\"DocumentReviewEntity\".\"id\" = $1))",
+          "parameters": [
+            "201"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": []
+        },
+        {
+          "query": "UPDATE \"kh_document_review\" SET \"reviewer_id\" = $1, \"review_result\" = $2 WHERE ((\"id\" = $3))",
+          "parameters": [
+            "\ud800",
+            1,
+            "201"
+          ]
+        },
+        {
+          "query": "ROLLBACK",
+          "parameters": []
+        }
+      ],
+      "after": []
+    }
+  ]
+}

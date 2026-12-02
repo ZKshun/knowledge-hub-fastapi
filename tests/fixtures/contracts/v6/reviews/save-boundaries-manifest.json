@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "node": "v22.23.2",
+  "buildManifestSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "recipe": {
+    "path": "scripts/legacy_v6/review_save_capture.cjs",
+    "sha256": "dedd0e012ae128ddb0a3000b88cfc4a3efd97201f12c9fde089940fd6e8310f7"
+  },
+  "output": {
+    "path": "save-boundaries.json",
+    "sha256": "532fb93297cbe9fe8544dc96beb7a2a070eb7006f9e34546e0d9b7687fb7a833"
+  }
+}

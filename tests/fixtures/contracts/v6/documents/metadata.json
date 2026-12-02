@@ -1,0 +1,206 @@
+{
+  "database": "knowledge_hub_legacy_v6_document_1796120604865",
+  "observations": [
+    {
+      "id": "metadata-raw9",
+      "value": {
+        "id": "9007199254741003",
+        "title": "Synthetic metadata",
+        "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+        "summary": null,
+        "categoryId": null,
+        "teamId": null,
+        "authorId": null,
+        "coverImage": null,
+        "tags": null,
+        "status": 9,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 0,
+        "publishTime": null,
+        "isPublic": false,
+        "createdAt": {
+          "$date": "2025-01-02T03:04:05.678Z"
+        },
+        "updatedAt": {
+          "$date": "2025-01-02T03:04:05.678Z"
+        },
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false
+      },
+      "sql": [
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1) AND (\"DocumentEntity\".\"deleted\" = $2)) LIMIT 1",
+          "parameters": [
+            "0009007199254741003",
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metadata-missing",
+      "value": null,
+      "sql": [
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1) AND (\"DocumentEntity\".\"deleted\" = $2)) LIMIT 1",
+          "parameters": [
+            "9007199254741999",
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-code",
+      "ejson": "{\"$code\":\"raw code\"}"
+    },
+    {
+      "id": "save-metadata",
+      "current": {
+        "id": "9007199254741003",
+        "title": "Synthetic metadata",
+        "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+        "summary": null,
+        "categoryId": null,
+        "teamId": null,
+        "authorId": null,
+        "coverImage": null,
+        "tags": null,
+        "status": 9,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 0,
+        "publishTime": null,
+        "isPublic": false,
+        "createdAt": {
+          "$date": "2025-01-02T03:04:05.678Z"
+        },
+        "updatedAt": {
+          "$date": "2025-01-02T03:04:05.678Z"
+        },
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false
+      },
+      "target": {
+        "id": "9007199254741003",
+        "title": "Changed metadata",
+        "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+        "summary": null,
+        "categoryId": null,
+        "teamId": null,
+        "authorId": null,
+        "coverImage": null,
+        "tags": null,
+        "status": 2,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 0,
+        "publishTime": null,
+        "isPublic": false,
+        "createdAt": {
+          "$date": "2025-01-02T03:04:05.678Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T10:23:28.256Z"
+        },
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false
+      },
+      "value": {
+        "id": "9007199254741003",
+        "title": "Changed metadata",
+        "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+        "summary": null,
+        "categoryId": null,
+        "teamId": null,
+        "authorId": null,
+        "coverImage": null,
+        "tags": null,
+        "status": 2,
+        "remark": null,
+        "viewCount": 0,
+        "likeCount": 0,
+        "commentCount": 0,
+        "favouriteCount": 0,
+        "wordCount": 0,
+        "publishTime": null,
+        "isPublic": false,
+        "createdAt": {
+          "$date": "2025-01-02T03:04:05.678Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T10:23:28.256Z"
+        },
+        "createBy": null,
+        "updateBy": null,
+        "deleted": false
+      },
+      "sql": [
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1))",
+          "parameters": [
+            "9007199254741003"
+          ]
+        },
+        {
+          "query": "START TRANSACTION"
+        },
+        {
+          "query": "UPDATE \"kh_document\" SET \"title\" = $1, \"status\" = $2, \"updated_at\" = CURRENT_TIMESTAMP WHERE ((\"id\" = $3)) RETURNING \"updated_at\"",
+          "parameters": [
+            "Changed metadata",
+            2,
+            "9007199254741003"
+          ]
+        },
+        {
+          "query": "COMMIT"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "id": "9007199254741003",
+      "title": "Changed metadata",
+      "content_id": "6b0e8a52ae01e5cdcb0dc19d",
+      "summary": null,
+      "category_id": null,
+      "team_id": null,
+      "author_id": null,
+      "cover_image": null,
+      "tags": null,
+      "status": 2,
+      "remark": null,
+      "view_count": 0,
+      "like_count": 0,
+      "comment_count": 0,
+      "favourite_count": 0,
+      "word_count": 0,
+      "publish_time": null,
+      "is_public": false,
+      "created_at": {
+        "$date": "2025-01-02T03:04:05.678Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-01T10:23:28.256Z"
+      },
+      "create_by": null,
+      "update_by": null,
+      "deleted": false
+    }
+  ]
+}

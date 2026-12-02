@@ -12,12 +12,13 @@
 | 后端 v3（2026-12-01固定） | 同上 origin/v3 | `96707be645ed649dbf306b2c8585016dbb4f7ebc` |
 | 后端 v4（2026-12-01固定） | 同上 origin/v4 | `3199525bd11e7ea78de1c20217bb0b2ebab44420` |
 | 后端 v5（2026-12-01固定） | 同上 origin/v5 | `bb867d5e75d1c62d0d25243dd2f636492663b0fa` |
+| 后端 v6（2026-12-01固定） | 同上 origin/v6 | `95917a30f695cb8df97e1f7f0060aeba033b50ab` |
 | 后端 v21 | 同上 origin/v21 | `3dac13836d358390a42f54b8959aec3ebe279177` |
 | 前端后期参考 | `../knowledge-hub-frontend`；https://gitcode.com/guang-agent/knowledge-hub-frontend.git | origin/v18 `c9f7bd84dfac993a0478fc60f77a12520a64e8dd` |
 
 本地后端 main 已由用户 pull，已核对为最新本地远端跟踪基线。旧结论“本地 main 停在 v6”已失效。v21 仍需作为独立参考分支读取。
 
-v1–v5 分支历史存在分叉，迁移以每个固定版本的最终文件树和对比结果为准，不仅依靠 `git log previous..next`。每版启动时记录 `git rev-parse origin/vN`，后续不悄悄漂移基线。
+版本分支历史存在分叉，迁移以每个固定版本的最终文件树和对比结果为准，不仅依靠 `git log previous..next`。每版启动时记录 `git rev-parse origin/vN`，后续不悄悄漂移基线；v6最终树相对v5为14路径（含不复制的DS_Store），package/锁/Compose及pipeline/MQ树不变，详见[v6映射](../versions/v6/source-mapping.md)。
 
 ## 核心证据位置（均为旧仓库相对路径）
 

@@ -1,4 +1,5 @@
 import json
+from contextlib import AsyncExitStack
 from copy import deepcopy
 from dataclasses import replace
 from datetime import UTC, datetime
@@ -9,6 +10,7 @@ import httpx
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v1_compare import compare_evidence
 from tests.support.v1_state import seed_state, snapshot
@@ -43,11 +45,28 @@ async def replay_case(storage, name, case, previous):
             if row["id"] in {DOCUMENTS["full"], DOCUMENTS["archived"]}:
                 row["created_at"] = "2099-01-01T00:00:00.000000"
     await seed_state(storage, before)
-    expected = {"response": deepcopy(case["response"]), "state": deepcopy(case["state"])}
+    expected = {
+        "response": {
+            key: deepcopy(case["response"][key]) for key in ("status", "contentType", "body")
+        },
+        "state": deepcopy(case["state"]),
+    }
     _reliability_expectation(name, expected["state"], before)
-    store = PostgresMongoDocumentStore(storage.postgres, storage.collection)
+    if storage.mongo.database.name != "knowledge_hub_fastapi_test":
+        raise ValueError("Replay must use the isolated synthetic test database")
+    application_name = "kh-v6-replay-" + storage.schema
+    mongo = MongoDatabase(
+        Settings(
+            _env_file=None,
+            mongo_uri=f"mongodb://127.0.0.1:57017/knowledge_hub_fastapi_test?appName={application_name}",
+        )
+    )
+    collection = mongo.database.get_collection(storage.collection.name)
+    store = PostgresMongoDocumentStore(storage.postgres, collection)
     app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
-    async with app.router.lifespan_context(app):
+    async with AsyncExitStack() as resources:
+        resources.push_async_callback(mongo.close)
+        await resources.enter_async_context(app.router.lifespan_context(app))
         app.state.document_services = replace(
             app.state.document_services, ids=ReplayIds(_identifier(case, before, name))
         )
@@ -56,11 +75,23 @@ async def replay_case(storage, name, case, previous):
                 name[:3]
             )
             if command:
+                state = (
+                    await storage.mongo.client.admin.command(
+                        {"getParameter": 1, "failpoint.failCommand": 1}
+                    )
+                )["failpoint.failCommand"]
+                if state["mode"] != 0:
+                    raise ValueError("Another failCommand is active; refusing to overwrite it")
                 await storage.mongo.client.admin.command(
                     {
                         "configureFailPoint": "failCommand",
                         "mode": {"times": 1},
-                        "data": {"failCommands": [command], "errorCode": 2, "errorLabels": []},
+                        "data": {
+                            "failCommands": [command],
+                            "errorCode": 2,
+                            "errorLabels": [],
+                            "appName": application_name,
+                        },
                     }
                 )
             request = case["request"]
@@ -102,9 +133,15 @@ async def replay_case(storage, name, case, previous):
             else:
                 assert await store.journal.list_pending() == []
         finally:
-            await storage.mongo.client.admin.command(
-                {"configureFailPoint": "failCommand", "mode": "off"}
-            )
+            state = (
+                await storage.mongo.client.admin.command(
+                    {"getParameter": 1, "failpoint.failCommand": 1}
+                )
+            )["failpoint.failCommand"]
+            if state.get("data", {}).get("appName") == application_name:
+                await storage.mongo.client.admin.command(
+                    {"configureFailPoint": "failCommand", "mode": "off"}
+                )
 
 
 def _identifier(case, before, name):

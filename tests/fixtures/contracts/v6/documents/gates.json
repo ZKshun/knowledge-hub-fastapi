@@ -1,0 +1,285 @@
+{
+  "observations": [
+    {
+      "operation": "remove",
+      "beforeRelease": {
+        "trace": [
+          "pg.get"
+        ],
+        "metadata": {
+          "id": "9007199254741003",
+          "title": "Synthetic document",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 1,
+          "publishTime": null,
+          "deleted": false
+        },
+        "wireCount": 3,
+        "result": null
+      },
+      "afterRelease": {
+        "trace": [
+          "pg.get",
+          "pg.save",
+          "mongo.update"
+        ],
+        "metadata": {
+          "id": "9007199254741003",
+          "title": "Synthetic document",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 1,
+          "publishTime": null,
+          "deleted": true
+        },
+        "wireCount": 3,
+        "result": {
+          "kind": "success",
+          "value": {
+            "id": "9007199254741003",
+            "deleted": true
+          }
+        }
+      }
+    },
+    {
+      "operation": "archive",
+      "beforeRelease": {
+        "trace": [
+          "pg.get",
+          "pg.save"
+        ],
+        "metadata": {
+          "id": "9007199254741003",
+          "title": "Synthetic document",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 2,
+          "publishTime": null,
+          "deleted": false
+        },
+        "wireCount": 3,
+        "result": null
+      },
+      "afterRelease": {
+        "trace": [
+          "pg.get",
+          "pg.save"
+        ],
+        "metadata": {
+          "id": "9007199254741003",
+          "title": "Synthetic document",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 2,
+          "publishTime": null,
+          "deleted": false
+        },
+        "wireCount": 3,
+        "result": {
+          "kind": "success",
+          "value": {
+            "id": "9007199254741003",
+            "title": "Synthetic document",
+            "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+            "status": 2,
+            "publishTime": null,
+            "deleted": false
+          }
+        }
+      }
+    },
+    {
+      "operation": "publish",
+      "beforeRelease": {
+        "trace": [
+          "pg.get",
+          "pg.get",
+          "pg.save",
+          "mongo.get"
+        ],
+        "metadata": {
+          "id": "9007199254741003",
+          "title": "Synthetic document",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 1,
+          "publishTime": {
+            "$date": "2026-12-01T10:37:58.825Z"
+          },
+          "deleted": false
+        },
+        "wireCount": 3,
+        "result": null
+      },
+      "afterRelease": {
+        "trace": [
+          "pg.get",
+          "pg.get",
+          "pg.save",
+          "mongo.get"
+        ],
+        "metadata": {
+          "id": "9007199254741003",
+          "title": "Synthetic document",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 1,
+          "publishTime": {
+            "$date": "2026-12-01T10:37:58.825Z"
+          },
+          "deleted": false
+        },
+        "wireCount": 3,
+        "result": {
+          "kind": "success",
+          "value": {
+            "id": "9007199254741003",
+            "title": "Synthetic document",
+            "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+            "status": 1,
+            "publishTime": {
+              "$date": "2026-12-01T10:37:58.825Z"
+            },
+            "deleted": false,
+            "content": "Stored body"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create",
+      "beforeRelease": {
+        "trace": [
+          "mongo.create",
+          "pg.save"
+        ],
+        "metadata": {
+          "id": "386103629897031680",
+          "title": "Synthetic created",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 1,
+          "publishTime": {
+            "$date": "2026-12-01T10:37:58.827Z"
+          },
+          "deleted": false,
+          "summary": {
+            "$js": "undefined"
+          },
+          "categoryId": {
+            "$js": "undefined"
+          },
+          "teamId": {
+            "$js": "undefined"
+          },
+          "authorId": {
+            "$js": "undefined"
+          },
+          "coverImage": {
+            "$js": "undefined"
+          },
+          "tags": {
+            "$js": "undefined"
+          },
+          "remark": {
+            "$js": "undefined"
+          },
+          "isPublic": false,
+          "wordCount": 2,
+          "createBy": {
+            "$js": "undefined"
+          },
+          "updateBy": {
+            "$js": "undefined"
+          }
+        },
+        "wireCount": 3,
+        "result": null
+      },
+      "afterRelease": {
+        "trace": [
+          "mongo.create",
+          "pg.save"
+        ],
+        "metadata": {
+          "id": "386103629897031680",
+          "title": "Synthetic created",
+          "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+          "status": 1,
+          "publishTime": {
+            "$date": "2026-12-01T10:37:58.827Z"
+          },
+          "deleted": false,
+          "summary": {
+            "$js": "undefined"
+          },
+          "categoryId": {
+            "$js": "undefined"
+          },
+          "teamId": {
+            "$js": "undefined"
+          },
+          "authorId": {
+            "$js": "undefined"
+          },
+          "coverImage": {
+            "$js": "undefined"
+          },
+          "tags": {
+            "$js": "undefined"
+          },
+          "remark": {
+            "$js": "undefined"
+          },
+          "isPublic": false,
+          "wordCount": 2,
+          "createBy": {
+            "$js": "undefined"
+          },
+          "updateBy": {
+            "$js": "undefined"
+          }
+        },
+        "wireCount": 3,
+        "result": {
+          "kind": "success",
+          "value": {
+            "id": "386103629897031680",
+            "title": "Synthetic created",
+            "contentId": "6b0e8a52ae01e5cdcb0dc19d",
+            "status": 1,
+            "publishTime": {
+              "$date": "2026-12-01T10:37:58.827Z"
+            },
+            "deleted": false,
+            "summary": {
+              "$js": "undefined"
+            },
+            "categoryId": {
+              "$js": "undefined"
+            },
+            "teamId": {
+              "$js": "undefined"
+            },
+            "authorId": {
+              "$js": "undefined"
+            },
+            "coverImage": {
+              "$js": "undefined"
+            },
+            "tags": {
+              "$js": "undefined"
+            },
+            "remark": {
+              "$js": "undefined"
+            },
+            "isPublic": false,
+            "wordCount": 2,
+            "createBy": {
+              "$js": "undefined"
+            },
+            "updateBy": {
+              "$js": "undefined"
+            },
+            "content": "Created body"
+          }
+        }
+      }
+    }
+  ]
+}

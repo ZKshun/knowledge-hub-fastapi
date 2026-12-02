@@ -116,6 +116,8 @@ v3按固定原版`96707be6`移植：PG发布提交后读Mongo并尝试MQ；消�
 
 既有v1可靠性表和内部状态字段继续保留；后续版本不据此推定可任意添加可靠性表。新增schema必须来自对应固定源码或明确授权。现有数据导入、已有库Alembic baseline使用明确操作流程，不在启动时自动stamp或覆盖表。
 
+v6 按固定源 `95917a30` 增加 `modules/reviews` 审核用例、DTO/路由、PG表与仓储。它组合 documents 的公开PG-only元数据读取/保存和后置正文读取接口，不操作 documents 私有表或使用含CRUD恢复的详情读取。原review save与document save独立提交，没有复合事务/唯一pending/审核补偿；既有CRUD恢复继续保留，正常请求新增的状态/消息hook不进入恢复扫描。仅为当前先行映射，实施和R证据见[v6总表](../versions/v6/source-mapping.md)。
+
 原 v1 已实现 prepare 独立提交、pending 门禁、单文档 pending 唯一、metadata/completed 同事务、行锁屏障及条件补偿。get 对未决详情继续显式拒绝，恢复入口单独调用；写入、存储记录、恢复和 CLI 按职责组织。历史测试证据见 v1 验收记录，本次整理结果以当前状态为准。
 
 修改与删除的Mongo CAS同时匹配version和operationId，每次实际正文/摘要/删除写入设置新operationId。补偿恢复公开版本与字段，但设置固定rollback:<operation_id>新标记，绝不恢复旧标记；原状态、本次应用状态和相同补偿状态均原子匹配，其他版本/标记明确拒绝。这样既可重复恢复，也能阻止公开版本回退后的旧在途写入再次命中（D023）。普通元数据PATCH不改变Mongo版本/标记。

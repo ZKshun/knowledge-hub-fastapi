@@ -5,18 +5,11 @@ import os
 from pathlib import Path
 from uuid import UUID
 
-import aio_pika
-import httpx
 import pytest
 from sqlalchemy import select
 
-from knowledge_hub.app.factory import create_app
-from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.storage_models import DocumentRow
-from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v3_pipeline import (
-    embedding_http,
-    isolated_vhost,
     search_chunks,
     wait_for_chunks,
     wait_for_event,
@@ -135,56 +128,9 @@ async def replay_steps(client, probe, storage, caplog):
     return list(identities.values())
 
 
-async def test_original_real_publish_pipeline_and_unchanged_legacy_entry_points(storage, caplog):
+async def test_historical_v3_messages_through_real_consumers(storage):
     if os.environ.get("KH_RUN_PIPELINE_TESTS") != "1":
-        pytest.skip("Requires isolated MQ/ES/DB and KH_RUN_PIPELINE_TESTS=1")
-    async with embedding_http() as (provider, calls), isolated_vhost() as amqp:
-        settings = Settings(
-            rustfs_enabled=False,
-            rabbitmq_enabled=True,
-            rabbitmq_url=amqp,
-            elasticsearch_enabled=True,
-            elasticsearch_node="http://127.0.0.1:59201",
-            embedding_api_key="synthetic-v3-local-only",
-            embedding_base_url=provider,
-            embedding_model="synthetic-v3",
-            embedding_dimension=4,
-        )
-        app = create_app(
-            settings,
-            document_store=PostgresMongoDocumentStore(storage.postgres, storage.collection),
-        )
-        async with app.router.lifespan_context(app):
-            connection = await aio_pika.connect(amqp)
-            try:
-                channel = await connection.channel()
-                probe = await channel.declare_queue(exclusive=True, auto_delete=True)
-                await probe.bind("rag.reindex.exchange", "rag.reindex.by_ids")
-                async with httpx.AsyncClient(
-                    transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-                    base_url="http://test",
-                ) as client:
-                    # ES calls need a real transport rather than ASGITransport.
-                    async with httpx.AsyncClient() as external:
+        pytest.skip("Requires isolated services and the historical pipeline switches")
+    from tests.support.v6_historical_pipeline import replay_history
 
-                        class Client:
-                            async def request(self, *args, **kwargs):
-                                return await client.request(*args, **kwargs)
-
-                            async def post(self, *args, **kwargs):
-                                return await external.post(*args, **kwargs)
-
-                        ids = await replay_steps(Client(), probe, storage, caplog)
-                        for identity in ids:
-                            await external.delete(
-                                "http://127.0.0.1:59201/kh_document/_doc/" + identity,
-                                params={"refresh": "true"},
-                            )
-                            response = await external.post(
-                                "http://127.0.0.1:59201/kh_chunk/_delete_by_query?refresh=true",
-                                json={"query": {"term": {"document_id": identity}}},
-                            )
-                            response.raise_for_status()
-                assert len(calls) == 4
-            finally:
-                await connection.close()
+    await replay_history(storage, 3)

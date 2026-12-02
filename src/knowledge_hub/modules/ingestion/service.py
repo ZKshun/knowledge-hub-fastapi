@@ -65,6 +65,8 @@ async def upload_and_create_document(
         store=documents.store,
         ids=documents.ids,
         clock=documents.clock,
+        publisher=documents.publisher,
+        require_approval=documents.require_approval,
     )
     return UploadResult(
         document_id=created.document.id,

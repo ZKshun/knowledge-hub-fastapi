@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "node": "v22.23.2",
+  "buildManifestSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "gitSourceSha256": {
+    "src/document/document.service.ts": "94b65b0a19509e39fe532e4ebb2b335ba9fc79429e0cac7c305424e4cc5bb07c",
+    "src/document/document-status.ts": "70bf20dd6dbcf966ae84c0f21fbcb4a20157e3e4ffde6924806416c5fa0f7aac",
+    "src/document/document-review.service.ts": "a5be36d0b939a7cc1d1f44a5ba1210910662d0671a533f68291c39fe9c58496c"
+  },
+  "boundary": "Real original TypeORM/PostgreSQL and Mongoose/Mongo in a new retained database. Explicit adapter calls and original ReviewService.loadContent; no workflow/HTTP/AMQP/Bolt proof.",
+  "evidenceSha256": "063571d09db6e533db2175545da40fee60673f11e87179f35498a730077bda33",
+  "scripts": [
+    {
+      "file": "document_metadata_capture.cjs",
+      "sha256": "e9b7c9ec6d45b1c67ce8da89199d2bfbe212242faf4df86136d493dd8c7fa35a"
+    },
+    {
+      "file": "document_source.cjs",
+      "sha256": "43fcbad9b2a206822c03218c04787f7aa011f62e63c413e7880bbf23882263a3"
+    }
+  ],
+  "inputs": []
+}

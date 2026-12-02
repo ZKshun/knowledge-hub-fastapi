@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from typing import cast
@@ -58,12 +58,24 @@ class PostgresMongoDocumentStore:
         return await self.writer.create(draft)
 
     async def mutate(
-        self, document_id: DocumentId, transform: Callable[[DocumentDetail], DocumentMutation]
+        self,
+        document_id: DocumentId,
+        transform: Callable[[DocumentDetail], DocumentMutation],
+        *,
+        metadata_check: Callable[[Document], None] | None = None,
+        provided_fields: frozenset[str] | None = None,
     ) -> DocumentDetail:
-        return await self.writer.mutate(document_id, transform)
+        return await self.writer.mutate(
+            document_id, transform, metadata_check=metadata_check, provided_fields=provided_fields
+        )
 
-    async def soft_delete(self, document_id: DocumentId) -> None:
-        await self.writer.soft_delete(document_id)
+    async def soft_delete(
+        self,
+        document_id: DocumentId,
+        *,
+        before_delete: Callable[[Document], Awaitable[None]] | None = None,
+    ) -> None:
+        await self.writer.soft_delete(document_id, before_delete=before_delete)
 
     async def recover_pending(self, *, limit: int = 100) -> RecoveryReport:
         return await self.recovery.recover_pending(limit=limit)
@@ -82,6 +94,41 @@ class PostgresMongoDocumentStore:
     async def page(self, query: DocumentQuery) -> DocumentPage:
         async with self.postgres.sessions() as session:
             return await self.metadata.page(session, query)
+
+    async def get_metadata(self, document_id: DocumentId) -> Document | None:
+        async with self.postgres.sessions() as session:
+            row = await session.scalar(
+                select(DocumentRow)
+                .where(
+                    DocumentRow.id == bigint_parameter(document_id),
+                    DocumentRow.deleted.is_(False),
+                )
+                .limit(1)
+            )
+        if row is None:
+            return None
+        current = to_document(row, raw_status=True)
+        return replace(
+            current,
+            created_at=_node_timestamp(current.created_at),
+            updated_at=_node_timestamp(current.updated_at),
+            publish_time=_node_timestamp(current.publish_time)
+            if current.publish_time is not None
+            else None,
+        )
+
+    async def save_metadata(self, current: Document, target: Document) -> Document:
+        return await self._save_publication(current, target)
+
+    async def load_publication_content(self, content_id: str) -> JsonValue:
+        collection = self.contents.collection.with_options(
+            codec_options=self.contents.collection.codec_options.with_options(
+                datetime_conversion=DatetimeConversion.DATETIME_AUTO
+            )
+        )
+        content = await collection.find_one({"_id": ObjectId(content_id), "deleted": False})
+        body = content.get("content") if content is not None else None
+        return cast(JsonValue, body) if body is not None else ""
 
     async def publish(
         self, document_id: DocumentId, transform: Callable[[Document], Document]

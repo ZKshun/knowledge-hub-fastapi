@@ -32,6 +32,16 @@ class Settings(BaseSettings):
     )
     snowflake_offset: int = Field(default=1704067200000, ge=0, validation_alias="SNOWFLAKE_OFFSET")
 
+    document_require_approval: bool = Field(
+        default=True, validation_alias="DOCUMENT_REQUIRE_APPROVAL"
+    )
+
+    @field_validator("document_require_approval", mode="before")
+    @classmethod
+    def legacy_document_approval(cls, value: object) -> bool:
+        # The original compares strictly to the string, including direct DI values.
+        return value != "false"
+
     rustfs_enabled: bool = Field(default=True, validation_alias="RUSTFS_ENABLED")
     rustfs_endpoint: str = Field(
         default="http://localhost:9000", validation_alias="RUSTFS_ENDPOINT"

@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "sourceBuildSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "observedSha256": "e5124b26c1e19c74d68165e0f1faf666b3b37b8c59a472e1915e98d73ea0922c",
+  "recipes": {
+    "http_capture.py": "697573d4cbe75fb981e32495ab96ac15a8a4959c4659d6c1646b14462fa851b5",
+    "http_cases.py": "b85632574727b488960233307346c24bea865020d0592bea8d52a343ec934331"
+  },
+  "count": 215
+}

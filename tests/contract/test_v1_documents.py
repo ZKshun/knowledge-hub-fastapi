@@ -9,8 +9,15 @@ from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts/v1"
+CURRENT = FIXTURES.parent / "v6/http"
+SUPPLEMENT = {
+    case["name"]: case
+    for case in json.loads((CURRENT / "regression-extra.json").read_text(encoding="utf-8"))[
+        "observations"
+    ]
+}
 VALIDATION = [
-    json.loads(path.read_text(encoding="utf-8"))
+    {"legacy_name": path.name, **json.loads(path.read_text(encoding="utf-8"))}
     for path in sorted(FIXTURES.glob("[0-9]*.json"))
     if json.loads(path.read_text(encoding="utf-8"))["response"]["status"] == 400
     and not path.name.startswith("029")
@@ -35,12 +42,14 @@ async def test_validation_matches_original_messages_order_types_and_content_type
     client, case
 ) -> None:
     request = case["request"]
+    current = json.loads((CURRENT / "regression" / case["legacy_name"]).read_text(encoding="utf-8"))
+    assert current["request"] == request
     response = await client.request(
         request["method"], request["path"].replace("{full}", "101"), json=request["body"]
     )
-    assert response.status_code == case["response"]["status"]
-    assert response.headers["content-type"] == case["response"]["contentType"]
-    assert response.json() == case["response"]["body"]
+    assert response.status_code == current["response"]["status"]
+    assert response.headers["content-type"] == current["response"]["contentType"]
+    assert response.json() == current["response"]["body"]
 
 
 async def test_five_routes_preserve_wire_fields_defaults_and_string_ids(client) -> None:
@@ -80,13 +89,14 @@ async def test_five_routes_preserve_wire_fields_defaults_and_string_ids(client) 
 
 
 @pytest.mark.parametrize("field", ["title", "content", "status", "isPublic"])
-async def test_patch_null_required_column_keeps_legacy_500(client, field: str) -> None:
+async def test_patch_null_keeps_sql_errors_but_uses_v6_status_rule(client, field: str) -> None:
     identifier = (await client.post("/documents", json={"title": "T", "content": "body"})).json()[
         "id"
     ]
     response = await client.patch(f"/documents/{identifier}", json={field: None})
-    assert response.status_code == 500
-    assert response.json() == {"statusCode": 500, "message": "Internal server error"}
+    expected = SUPPLEMENT["null-" + field]
+    assert response.status_code == expected["status"]
+    assert response.json() == json.loads(bytes.fromhex(expected["responseHex"]))
 
 
 @pytest.mark.parametrize(
@@ -133,14 +143,8 @@ async def test_multi_field_patch_errors_put_own_update_by_before_inherited_field
         json={"updateBy": 2, "title": 2, "content": 2, "status": 3, "isPublic": 4, "unexpected": 1},
     )
     assert response.status_code == 400
-    assert response.json()["message"] == [
-        "property unexpected should not exist",
-        "updateBy must be a string",
-        "title must be a string",
-        "content must be a string",
-        "status must be one of the following values: 0, 1, 2",
-        "isPublic must be a boolean value",
-    ]
+    expected = SUPPLEMENT["patch-multi-field"]
+    assert response.json() == json.loads(bytes.fromhex(expected["responseHex"]))
 
 
 async def test_repeated_query_values_remain_arrays_and_fail_original_constraints(client):
@@ -153,12 +157,16 @@ async def test_repeated_query_values_remain_arrays_and_fail_original_constraints
     ]
 
 
-@pytest.mark.parametrize("status,code", [(1.0, 201), (True, 400), ("Published", 500)])
-async def test_numeric_enum_and_boolean_follow_javascript_validation(client, status, code):
+@pytest.mark.parametrize(
+    "status,name", [(1.0, "whole-float"), (True, "boolean"), ("Published", "enum-label")]
+)
+async def test_numeric_enum_and_boolean_follow_v6_validation_and_policy(client, status, name):
     response = await client.post(
         "/documents", json={"title": "T", "content": "B", "status": status}
     )
-    assert response.status_code == code
+    expected = SUPPLEMENT["create-" + name]
+    assert response.status_code == expected["status"]
+    assert response.json() == json.loads(bytes.fromhex(expected["responseHex"]))
 
 
 async def test_openapi_exposes_query_contract_and_actual_validation_status(client):

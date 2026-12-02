@@ -1,0 +1,88 @@
+{
+  "legacyInputSha256": "587255972aab7e45fe25071e82a6773251ef82db39d49a32e8f94c152e491551",
+  "request": {
+    "method": "POST",
+    "path": "/documents",
+    "body": {
+      "title": "Contract Alpha",
+      "content": "# \u77e5\u8bc6\u5e93\nhello world \ud83e\udde0"
+    }
+  },
+  "before": {
+    "postgres": [],
+    "mongo": []
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json; charset=utf-8",
+    "body": {
+      "id": "386103902006706176",
+      "title": "Contract Alpha",
+      "contentId": "6b0ea3c7e43c913aff5ed64e",
+      "summary": null,
+      "categoryId": null,
+      "teamId": null,
+      "authorId": null,
+      "coverImage": null,
+      "tags": null,
+      "status": 0,
+      "remark": null,
+      "viewCount": 0,
+      "likeCount": 0,
+      "commentCount": 0,
+      "favouriteCount": 0,
+      "wordCount": 7,
+      "publishTime": null,
+      "isPublic": false,
+      "createdAt": "2026-12-01T10:39:03.742Z",
+      "updatedAt": "2026-12-01T10:39:03.742Z",
+      "createBy": null,
+      "updateBy": null,
+      "deleted": false,
+      "content": "# \u77e5\u8bc6\u5e93\nhello world \ud83e\udde0"
+    },
+    "bodyHex": "7b226964223a22333836313033393032303036373036313736222c227469746c65223a22436f6e747261637420416c706861222c22636f6e74656e744964223a22366230656133633765343363393133616666356564363465222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a6e756c6c2c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a372c227075626c69736854696d65223a6e756c6c2c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30315431303a33393a30332e3734325a222c22757064617465644174223a22323032362d31322d30315431303a33393a30332e3734325a222c226372656174654279223a6e756c6c2c227570646174654279223a6e756c6c2c2264656c65746564223a66616c73652c22636f6e74656e74223a222320e79fa5e8af86e5ba935c6e68656c6c6f20776f726c6420f09fa7a0227d"
+  },
+  "state": {
+    "postgres": [
+      {
+        "id": "386103902006706176",
+        "title": "Contract Alpha",
+        "content_id": "6b0ea3c7e43c913aff5ed64e",
+        "summary": null,
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 0,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 7,
+        "publish_time": null,
+        "is_public": false,
+        "created_at": "2026-12-01T10:39:03.742257",
+        "updated_at": "2026-12-01T10:39:03.742257",
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      }
+    ],
+    "mongo": [
+      {
+        "_id": "6b0ea3c7e43c913aff5ed64e",
+        "documentId": "386103902006706176",
+        "content": "# \u77e5\u8bc6\u5e93\nhello world \ud83e\udde0",
+        "contentLength": 20,
+        "contentSummary": "# \u77e5\u8bc6\u5e93 hello world \ud83e\udde0",
+        "version": 1,
+        "deleted": false,
+        "createdAt": "2026-12-01T10:39:03.710000",
+        "updatedAt": "2026-12-01T10:39:03.710000"
+      }
+    ]
+  }
+}

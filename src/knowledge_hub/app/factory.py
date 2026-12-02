@@ -12,6 +12,8 @@ from knowledge_hub.modules.documents.router import router as documents_router
 from knowledge_hub.modules.ingestion.models import ObjectStorage
 from knowledge_hub.modules.ingestion.router import router as ingestion_router
 from knowledge_hub.modules.pipeline.models import DocumentReader
+from knowledge_hub.modules.reviews.models import ReviewStore
+from knowledge_hub.modules.reviews.router import router as reviews_router
 
 
 def create_app(
@@ -21,17 +23,25 @@ def create_app(
     object_storage: ObjectStorage | None = None,
     document_publisher: DocumentPipelinePublisher | None = None,
     document_reader: DocumentReader | None = None,
+    review_store: ReviewStore | None = None,
 ) -> FastAPI:
     app = FastAPI(
         title="Knowledge Hub",
-        version="0.5.0",
+        version="0.6.0",
         default_response_class=LegacyJSONResponse,
         redirect_slashes=False,
         lifespan=lambda app: application_lifespan(
-            app, settings, document_store, object_storage, document_publisher, document_reader
+            app,
+            settings,
+            document_store,
+            object_storage,
+            document_publisher,
+            document_reader,
+            review_store,
         ),
     )
     register_error_handlers(app)
+    app.include_router(reviews_router)
     app.include_router(documents_router)
     app.include_router(ingestion_router)
     configure_openapi(app)

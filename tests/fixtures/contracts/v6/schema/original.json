@@ -1,0 +1,104 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "sourceManifestSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "recipeSha256": "58458a57d00d957c4c1d17451bf6fb894797460833cc5f91db3850ce84109312",
+  "observation": {
+    "columns": [
+      {
+        "ordinal_position": 1,
+        "column_name": "id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 2,
+        "column_name": "document_id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 3,
+        "column_name": "reviewer_id",
+        "data_type": "bigint",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 4,
+        "column_name": "reviewer_name",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 5,
+        "column_name": "review_result",
+        "data_type": "smallint",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 6,
+        "column_name": "review_comment",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 7,
+        "column_name": "before_status",
+        "data_type": "smallint",
+        "is_nullable": "NO",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 8,
+        "column_name": "reviewed_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "YES",
+        "column_default": null
+      },
+      {
+        "ordinal_position": 9,
+        "column_name": "created_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "idx_kh_document_review_document_id",
+        "unique": false,
+        "predicate": null,
+        "columns": [
+          "document_id"
+        ]
+      },
+      {
+        "name": "idx_kh_document_review_pending",
+        "unique": false,
+        "predicate": "(review_result IS NULL)",
+        "columns": [
+          "review_result"
+        ]
+      },
+      {
+        "name": "kh_document_review_pkey",
+        "unique": true,
+        "predicate": null,
+        "columns": [
+          "id"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ]
+  }
+}

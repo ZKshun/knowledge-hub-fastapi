@@ -10,7 +10,10 @@ from tests.support.storage import Databases
 
 async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases) -> None:
     store = PostgresMongoDocumentStore(storage.postgres, storage.collection)
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False, document_require_approval="false"),
+        document_store=store,
+    )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
@@ -35,12 +38,16 @@ async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases
                 ({"content": "知识库 hello world"}, 2),
                 ({"summary": "preview"}, 2),
                 ({}, 2),
-                ({"content": "", "status": 1}, 3),
+                ({"content": ""}, 3),
             ]:
                 response = await client.patch(f"/documents/{identifier}", json=payload)
                 assert response.status_code == 200
                 raw = await storage.collection.find_one({"documentId": identifier})
                 assert raw is not None and raw["version"] == version
+            assert response.json()["content"] == "" and response.json()["wordCount"] == 0
+            # v6 publishes via PUT; PATCH may not move a draft to Published.
+            response = await client.put(f"/documents/{identifier}/publish")
+            assert response.status_code == 200
             assert response.json()["content"] == "" and response.json()["wordCount"] == 0
             assert response.json()["publishTime"].endswith("Z")
             assert (await client.delete(f"/documents/{identifier}")).json() == {

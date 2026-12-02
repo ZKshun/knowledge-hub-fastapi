@@ -1,5 +1,7 @@
 # v5 验收记录
 
+2026-12-01 集成补记：**merged**。[PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)已合并，Issue9关闭/completed；最终分支head `18495eda7ff7075602504dbdd729f9201bf8b675` 的 [Linux CI46619240043](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46619240043) **2401 passed、0 skipped、93.71%、306.85秒**，15步骤全部成功。main merge=`97f4d5807c079c1028277f40914a3c4738c011ca`，main/v5同树`92bc74e655a92bdeeed1a7a463ffaa7c7e5b2af3`，两远端分支保留并核对。本地main已FF，用户4文件20+/1-及study完整恢复为未暂存；备份不删。下一版v6已从该main进入先行映射。以下是最终head内的验收现场记录，待合并措辞已由本段完成。
+
 2026-12-01，状态 **accepted，实现已验收，最终资料CI与PR合并待完成**。活动Python分支v5，先行映射提交
 `905be97f45cdc2552dd7c2e55e8b645baf717471`，本次实现的实际提交以Git/PR head为准；该先行映射SHA不是运行源码指纹。
 原版固定 `bb867d5e75d1c62d0d25243dd2f636492663b0fa`；起点main

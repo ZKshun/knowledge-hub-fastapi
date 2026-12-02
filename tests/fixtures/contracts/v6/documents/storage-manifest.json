@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "node": "v22.23.2",
+  "buildManifestSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "gitSourceSha256": {
+    "src/document/document.service.ts": "94b65b0a19509e39fe532e4ebb2b335ba9fc79429e0cac7c305424e4cc5bb07c",
+    "src/document/document-status.ts": "70bf20dd6dbcf966ae84c0f21fbcb4a20157e3e4ffde6924806416c5fa0f7aac",
+    "src/document/document-review.service.ts": "a5be36d0b939a7cc1d1f44a5ba1210910662d0671a533f68291c39fe9c58496c"
+  },
+  "boundary": "Actual fixed v6 DocumentService/TypeORM/Mongoose and real isolated PG/Mongo; original Publisher/Rabbit/ChannelWrapper with controlled confirm. Explicit proxy-injected pg-save/mongo-get/mongo-update faults; no HTTP, broker or graph proof.",
+  "evidenceSha256": "daebbedd42e29dd5b55e165ee662c90e97eb55a24d48ef90523f4e069389a6a0",
+  "scripts": [
+    {
+      "file": "document_storage_capture.cjs",
+      "sha256": "2f55688657f7f3ba8ee47ad07ccc4775706d92a2dd992b97837613d08b192a7e"
+    },
+    {
+      "file": "document_source.cjs",
+      "sha256": "43fcbad9b2a206822c03218c04787f7aa011f62e63c413e7880bbf23882263a3"
+    }
+  ],
+  "inputs": []
+}

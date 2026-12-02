@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "95917a30f695cb8df97e1f7f0060aeba033b50ab",
+  "observedSha256": "cfd318e625fe039a53866a14f0822107511de750e9e09ca3afa8306b5f909f53",
+  "sourceBuildSha256": "a97a8b35efac4861e60e84a2eb02bdf86e5daa461de5b03ee1289b68b54e28da",
+  "recipes": {
+    "http_publish_regression.py": "711e86c697e39de6ebaf3f09fd127372871aba82949ce604ae06344cd758fdb1",
+    "http_publish_host.cjs": "d1f9fec2c8c019e60b9d08de2639c9fed499610ae158fc5e02523353dc39bdf7"
+  },
+  "counts": {
+    "v3": 32,
+    "v4": 55
+  }
+}

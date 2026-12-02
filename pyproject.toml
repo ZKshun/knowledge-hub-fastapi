@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "knowledge-hub-fastapi"
-version = "0.5.0"
+version = "0.6.0"
 description = "Versioned FastAPI migration of the Knowledge Hub backend"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/third-party/*.txt"]
 requires-python = ">=3.12,<3.13"

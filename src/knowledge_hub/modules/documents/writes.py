@@ -15,6 +15,7 @@ from knowledge_hub.modules.documents.errors import (
     DocumentOperationPending,
 )
 from knowledge_hub.modules.documents.models import (
+    Document,
     DocumentDetail,
     DocumentMutation,
     build_content_summary,
@@ -99,7 +100,14 @@ class MutationWriter:
         self.recovery = RecoveryService(postgres, collection)
 
     async def run(
-        self, document_id: DocumentId, build: BuildMutation, *, commit: Commit
+        self,
+        document_id: DocumentId,
+        build: BuildMutation,
+        *,
+        commit: Commit,
+        metadata_check: Callable[[Document], None] | None = None,
+        provided_fields: frozenset[str] | None = None,
+        before_delete: Callable[[Document], Awaitable[None]] | None = None,
     ) -> DocumentDetail:
         plan, prepared = None, False
         try:
@@ -107,12 +115,23 @@ class MutationWriter:
                 if await self.journal.has_pending(document_id):
                     raise DocumentOperationPending(document_id)
                 async with self.postgres.sessions() as session:
-                    document = await self.metadata.get(session, document_id)
+                    document = await self.metadata.get(
+                        session,
+                        document_id,
+                        raw_status=metadata_check is not None or before_delete is not None,
+                    )
                 if document is None:
                     raise DocumentNotFound(document_id)
+                if metadata_check is not None:
+                    metadata_check(document)
+                if before_delete is not None:
+                    await before_delete(document)
+                needs_content = provided_fields is None or bool(
+                    provided_fields & {"content", "summary"}
+                )
                 body = (
                     await self.contents.get(document.content_id, include_deleted=True)
-                    if document.content_id
+                    if document.content_id and needs_content
                     else None
                 )
                 current = DocumentDetail(
@@ -160,16 +179,30 @@ class WriteCoordinator:
         self.mutations = MutationWriter(postgres, collection)
 
     async def mutate(
-        self, document_id: DocumentId, transform: Callable[[DocumentDetail], DocumentMutation]
+        self,
+        document_id: DocumentId,
+        transform: Callable[[DocumentDetail], DocumentMutation],
+        *,
+        metadata_check: Callable[[Document], None] | None = None,
+        provided_fields: frozenset[str] | None = None,
     ) -> DocumentDetail:
         return await self.mutations.run(
             document_id,
             lambda current, body: plan_update(current, transform(current), body),
             commit=commit_business,
+            metadata_check=metadata_check,
+            provided_fields=provided_fields,
         )
 
-    async def soft_delete(self, document_id: DocumentId) -> None:
-        await self.mutations.run(document_id, plan_delete, commit=commit_business)
+    async def soft_delete(
+        self,
+        document_id: DocumentId,
+        *,
+        before_delete: Callable[[Document], Awaitable[None]] | None = None,
+    ) -> None:
+        await self.mutations.run(
+            document_id, plan_delete, commit=commit_business, before_delete=before_delete
+        )
 
     async def create(self, draft: DocumentDetail) -> DocumentDetail:
         plan = plan_creation(draft)

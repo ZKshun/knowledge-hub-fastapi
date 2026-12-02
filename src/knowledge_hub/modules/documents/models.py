@@ -1,5 +1,5 @@
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from enum import IntEnum
@@ -16,6 +16,7 @@ class DocumentStatus(IntEnum):
     DRAFT = 0
     PUBLISHED = 1
     ARCHIVED = 2
+    PENDING_REVIEW = 3
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -31,7 +32,7 @@ class Document:
     author_id: str | None = None
     cover_image: str | None = None
     tags: str | None = None
-    status: DocumentStatus = DocumentStatus.DRAFT
+    status: int = DocumentStatus.DRAFT
     remark: str | None = None
     view_count: int = 0
     like_count: int = 0
@@ -61,6 +62,20 @@ class DocumentPipelinePublisher(Protocol):
     async def after_publish(self, document: Document, content: object = None) -> None: ...
 
     async def after_unpublish(self, document_id: DocumentId) -> None: ...
+
+
+class DocumentMetadataStore(Protocol):
+    """Separate original metadata saves from subsequent publication content reads."""
+
+    async def get_metadata(self, document_id: DocumentId) -> Document | None: ...
+
+    async def save_metadata(self, current: Document, target: Document) -> Document: ...
+
+    async def load_publication_content(self, content_id: str) -> JsonValue: ...
+
+
+class ReviewSubmitter(Protocol):
+    async def submit_for_review(self, document_id: DocumentId) -> Document: ...
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -107,7 +122,7 @@ class CreateDocumentCommand:
     author_id: str | None = None
     cover_image: str | None = None
     tags: str | None = None
-    status: DocumentStatus | None = None
+    status: int | str | None = None
     remark: str | None = None
     is_public: bool | None = None
     create_by: str | None = None
@@ -178,7 +193,7 @@ def build_content_summary(content: str, max_length: int = 200) -> str:
     return encoded[: max_length * 2].decode("utf-16-le", errors="surrogatepass") + "..."
 
 
-class DocumentStore(Protocol):
+class DocumentStore(DocumentMetadataStore, Protocol):
     """Storage boundary; mutate must read and transform under the same document lock."""
 
     async def get(self, document_id: DocumentId) -> DocumentDetail | None: ...
@@ -188,10 +203,20 @@ class DocumentStore(Protocol):
     async def create(self, draft: DocumentDetail) -> DocumentDetail: ...
 
     async def mutate(
-        self, document_id: DocumentId, transform: Callable[[DocumentDetail], DocumentMutation]
+        self,
+        document_id: DocumentId,
+        transform: Callable[[DocumentDetail], DocumentMutation],
+        *,
+        metadata_check: Callable[[Document], None] | None = None,
+        provided_fields: frozenset[str] | None = None,
     ) -> DocumentDetail: ...
 
-    async def soft_delete(self, document_id: DocumentId) -> None: ...
+    async def soft_delete(
+        self,
+        document_id: DocumentId,
+        *,
+        before_delete: Callable[[Document], Awaitable[None]] | None = None,
+    ) -> None: ...
 
     async def publish(
         self, document_id: DocumentId, transform: Callable[[Document], Document]

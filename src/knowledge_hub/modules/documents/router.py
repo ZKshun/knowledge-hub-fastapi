@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Annotated, cast
 
 from fastapi import APIRouter, Body, Depends, Request
@@ -6,10 +6,15 @@ from fastapi import APIRouter, Body, Depends, Request
 from knowledge_hub.core.clock import Clock
 from knowledge_hub.core.identifiers import DocumentId
 from knowledge_hub.core.ids import IdGenerator
-from knowledge_hub.modules.documents.models import DocumentPipelinePublisher, DocumentStore
+from knowledge_hub.modules.documents.models import (
+    DocumentPipelinePublisher,
+    DocumentStore,
+    ReviewSubmitter,
+)
 from knowledge_hub.modules.documents.schemas import (
     CreateDocumentRequest,
     DeleteDocumentResponse,
+    DocumentMetadataResponse,
     DocumentPageResponse,
     DocumentQueryRequest,
     DocumentResponse,
@@ -25,13 +30,16 @@ from knowledge_hub.modules.documents.schemas import (
     update_command,
 )
 from knowledge_hub.modules.documents.service import (
+    archive_document,
     create_document,
     delete_document,
     get_document,
     list_documents,
     publish_document,
+    save_document_as_draft,
     update_document,
 )
+from knowledge_hub.modules.documents.transport import document_path_parameter
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,6 +48,8 @@ class DocumentServices:
     ids: IdGenerator
     clock: Clock
     publisher: DocumentPipelinePublisher
+    review: ReviewSubmitter
+    require_approval: bool
 
 
 def get_services(request: Request) -> DocumentServices:
@@ -80,6 +90,8 @@ async def create(
         store=services.store,
         ids=services.ids,
         clock=services.clock,
+        publisher=services.publisher,
+        require_approval=services.require_approval,
     )
     return document_response(detail)
 
@@ -101,15 +113,17 @@ async def patch(
     document_id: str,
     services: Services,
     payload: Annotated[UpdateDocumentRequest | None, Body()] = None,
-) -> DocumentResponse:
+) -> PublishedDocumentResponse:
     request = payload if payload is not None else UpdateDocumentRequest.model_validate({})
     detail = await update_document(
         DocumentId(document_id),
         update_command(request),
         store=services.store,
         clock=services.clock,
+        publisher=services.publisher,
+        require_approval=services.require_approval,
     )
-    return document_response(detail)
+    return published_document_response(detail)
 
 
 @router.delete("/{document_id}")
@@ -127,5 +141,29 @@ async def publish(document_id: str, services: Services) -> PublishedDocumentResp
         store=services.store,
         publisher=services.publisher,
         clock=services.clock,
+        review=services.review,
+        require_approval=services.require_approval,
     )
     return published_document_response(detail)
+
+
+@router.put("/{document_id}/archive", status_code=200)
+async def archive(
+    document_id: str, request: Request, services: Services
+) -> DocumentMetadataResponse:
+    identity = document_path_parameter(request.scope, "document_id", document_id)
+    document = await archive_document(
+        DocumentId(identity), store=services.store, publisher=services.publisher
+    )
+    return DocumentMetadataResponse.model_validate(asdict(document))
+
+
+@router.put("/{document_id}/save-draft", status_code=200)
+async def save_as_draft(
+    document_id: str, request: Request, services: Services
+) -> DocumentMetadataResponse:
+    identity = document_path_parameter(request.scope, "document_id", document_id)
+    document = await save_document_as_draft(
+        DocumentId(identity), store=services.store, publisher=services.publisher
+    )
+    return DocumentMetadataResponse.model_validate(asdict(document))

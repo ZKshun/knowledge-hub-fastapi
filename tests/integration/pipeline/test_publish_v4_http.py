@@ -14,12 +14,12 @@ from bson.codec_options import DatetimeConversion
 from knowledge_hub.core.json_values import encode_json
 from knowledge_hub.modules.documents.storage_models import DocumentRow
 from knowledge_hub.workers.document_pipeline.publisher import DocumentPipelinePublisher
-from tests.integration.pipeline.test_publish_http import publish_app
+from tests.integration.pipeline.test_publish_http import CURRENT, publish_app
 from tests.support.storage import Databases
 from tests.support.v4_publish_evidence import ARCHIVE, ROOT
-from tests.support.v5_publish import assert_kg_and_prior_messages
 
 SOURCE = json.loads((ARCHIVE / "http.json").read_bytes())
+CURRENT_CASES = CURRENT["observations"]["v4"]
 JSON_OPTIONS = json_util.JSONOptions(
     tz_aware=True, datetime_conversion=DatetimeConversion.DATETIME_AUTO
 )
@@ -92,12 +92,20 @@ async def check_stores(storage, case, started, finished, fixed):
         assert actual_body[key] == value
 
 
-@pytest.mark.parametrize("case", SOURCE["observations"], ids=lambda case: case["name"])
+@pytest.mark.parametrize("case", CURRENT_CASES, ids=lambda case: case["name"])
 async def test_original_v4_http_storage_and_message_snapshot(case, storage: Databases, monkeypatch):
     await seed_record(storage, case)
     expected_response = json.loads(bytes.fromhex(case["response"]["bodyHex"]))
-    task_ids = [json.loads(bytes.fromhex(item["bodyHex"]))["taskId"] for item in case["messages"]]
-    task_ids.extend(["00000000-0000-4000-8000-000000000000"] * 2)
+    # Source starts RAG, Search, KG in order. Search creates its UUID before
+    # preview conversion can throw; that unused UUID must not consume KG's ID.
+    observed_ids = {
+        item["exchange"]: json.loads(bytes.fromhex(item["bodyHex"]))["taskId"]
+        for item in case["messages"]
+    }
+    task_ids = [
+        observed_ids.get(exchange, "00000000-0000-4000-8000-000000000000")
+        for exchange in ("rag.reindex.exchange", "search.index.exchange", "kg.graph.exchange")
+    ]
     uuids = iter(task_ids)
     monkeypatch.setattr(
         "knowledge_hub.workers.document_pipeline.publisher.uuid4", lambda: UUID(next(uuids))
@@ -130,7 +138,6 @@ async def test_original_v4_http_storage_and_message_snapshot(case, storage: Data
     if "updatedAt" in expected_response:
         expected_response["updatedAt"] = actual_response["updatedAt"]
     assert actual_response == expected_response
-    calls = assert_kg_and_prior_messages(calls)
     assert len(calls) == len(case["messages"])
     for actual, expected in zip(calls, case["messages"], strict=True):
         assert actual[:2] == (expected["exchange"], expected["routingKey"])

@@ -8,7 +8,9 @@
 
 ## 当前状态
 
-2026-12-01：**v4 已合并 main，v5 实体关系抽取、KG消息与Neo4j已通过实现验收**。[PR10](https://github.com/ZKshun/knowledge-hub-fastapi/pull/10)关联Issue9，先行映射提交905be97后才实施；本地2401项/93.08%、实现Linux2401项/93.71%均0跳过，原版差分、CLI及独审通过；最终资料CI与PR合并待完成，见[v5验收](docs/versions/v5/acceptance.md)。本版尚未合并。学习入口为[v5讲义](docs/versions/v5/implementation-flow-report.md)、[规格](docs/versions/v5/spec.md)和[CLI记录](docs/versions/v5/cli-verification.md)。前版[v4最终Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46604702113)为1897项/0跳过/93.23%，不作为v5验收结果；下文旧版数值保留为历史记录。
+2026-12-02：**v6 文档状态与审核已验收（accepted），待最终资料CI与PR集成；main仍为已合并的v5。** v6实现 `50a04a80ef899ff56cc006285ce96b229b1bccb2` 已提交推送，对应[实现 Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46798694652)成功：**2964 passed、0 skipped、覆盖94.05%、226.33秒**；Ruff466、strict mypy186、uv90包锁、源码/Linux wheel构建及隔离服务关闭全部通过。原版差分、两配置真实链路、正式CLI002和独审均通过，未关闭问题为0。关联Issue11的[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)尚未合并，最后资料提交仍须其对应CI验证。
+
+Windows完整003为2964项通过/0失败/0跳过/93.49%；其后历史helper两处比较调整另有真实4项通过，CLI143文件指纹仍一致。上述本地结果的时间边界保留，最新实现Linux完整运行已覆盖修改后的helper；完整001/002失败记录仍保留。源码包003及Windows wheel的文件、130份生产Python与41份许可审计见[v6验收](docs/versions/v6/acceptance.md)，最终资料CI将重新构建更新后的文档。v6从v5合并main `97f4d58`创建，先行映射 `0d7de57` 早于实现；[v5验收](docs/versions/v5/acceptance.md)与[v6当前状态](docs/refactor/status.md)保留接续依据。下文旧版数值为历史记录。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -80,6 +82,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v3 发布与向量索引 | [规格](docs/versions/v3/spec.md)、[学习讲义](docs/versions/v3/implementation-flow-report.md)、[验收进度](docs/versions/v3/acceptance.md) |
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
+| v6 文档状态与发布审核（实施验证） | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
@@ -130,7 +133,22 @@ uv run --locked python -m knowledge_hub.main --env-file $cliEnv
 
 `CREATE DATABASE`只创建这次新命名的数据库；重启同一次实例时保留其环境文件并跳过建库。服务绑定127.0.0.1，示例端口38122，默认PORT为8000；`knowledge_hub.main:app`也可作为ASGI入口。每个活动进程的 Snowflake worker ID 须唯一，示例939若已占用需另选0–1023。启动检查双库连接并尝试初始化 bucket，不自动迁移、建 Mongo 索引或执行恢复；RustFS 初始化失败不阻断服务启动，实际上传仍会重试并返回原错误。
 
-上传/CRUD六项为：`POST /documents/upload/parse`，`POST/GET /documents`，`GET/PATCH/DELETE /documents/{id}`。v3另新增`PUT /documents/{id}/publish`，v5仍共七项；上面关闭MQ的演示不会生成索引。v5在RAG与Search之外增加KG第三路：PUT发布分别投递三条消息，DELETE正常完成后投递三路清理；create、upload、PATCH（含归档）不触发索引。KG按消费时的库内容分块、调用结构化模型、写Neo4j；Search使用发布时快照。HTTP成功不承诺三索引都成功，失败/乱序边界见[v5契约](docs/contracts/v5.md)。`GET /docs`和`GET /openapi.json`可检查真实 multipart 定义。另开终端可上传仓库内的合成 TXT：
+当前v6共有16项业务操作。上传/CRUD六项与`PUT /documents/{id}/publish`保留；新增归档、存草稿、提审、当前/历史审核、待办分页、待审计数和批准/驳回。默认开启审核，Draft/Published调用publish会进入PendingReview，批准后才投递RAG/Search/KG索引；只有环境值`DOCUMENT_REQUIRE_APPROVAL=false`精确匹配时免审。Archived仍可直接publish，这是保留的原行为。
+
+三路索引触发随v6改变：免审Published创建/正文修改会INDEX，已发布转待审、归档或草稿会DELETE；Published删除先投递再执行软删，其他状态删除无消息。上传仍只创建Draft。Search读消息快照，RAG/KG按消费时的库内容处理；HTTP成功不承诺三索引都成功。细节见[v6契约](docs/contracts/v6.md)和[学习讲义](docs/versions/v6/implementation-flow-report.md)。上面的演示关闭MQ，因此不生成索引；完整六存储与默认审核的正式启动实测见[v6 CLI记录](docs/versions/v6/cli-verification.md)。`GET /docs`和`GET /openapi.json`可检查接口定义。
+
+在服务启动后，可以执行一次默认审核流程（以下路径和请求已通过真实TCP验证）：
+
+```powershell
+$api = 'http://127.0.0.1:38122'
+$document = Invoke-RestMethod -Method Post -Uri "$api/documents" -ContentType 'application/json' -Body '{"title":"Review example","content":"Synthetic knowledge"}'
+$pending = Invoke-RestMethod -Method Put -Uri "$api/documents/$($document.id)/publish"
+$review = Invoke-RestMethod -Uri "$api/documents/$($document.id)/reviews/current"
+$published = Invoke-RestMethod -Method Post -Uri "$api/documents/reviews/tasks/$($review.id)/approve" -ContentType 'application/json' -Body '{"reviewerName":"Demo reviewer"}'
+Invoke-RestMethod -Method Delete -Uri "$api/documents/$($document.id)"
+```
+
+另开终端可上传仓库内的合成 TXT：
 
 ```powershell
 curl.exe -F "file=@tests/fixtures/contracts/v2/parser/fixtures/text-basic.txt;type=text/plain" -F "isPublic=true" http://127.0.0.1:38122/documents/upload/parse
