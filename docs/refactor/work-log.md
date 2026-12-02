@@ -390,3 +390,7 @@ C旧5HTTP/E2E实际111passed/99.29秒，A限定3passed/6秒C0I0M0；B历史contr
 ### 2026-12-02 v7 完整首轮结果与实现提交准备
 
 Windows完整首轮3714pass/12fail/0skip、93.64%、2239.01秒；未作为完整通过。11项旧发布测试缺认证按已映射的真实seed登录helper窄修，12正式测试通过7.93秒，原13条assert AST及生产/golden不变，B独审C0/I0/M0。D039单case总989.628秒但上传请求1.169秒且2次ObjectStorageError；原body/fixture分阶段未记录，存储根因未知，未改PDF或超时。原例独立重现1pass5.35秒且上传201/0.50秒，保留诊断响应；不能以重试通过掩盖完整失败。Windows源码/平台wheel成功，146生产文件、59许可证、RECORD/敏感路径检查通过。最终Ruff553/check、mypy219、uv93锁通过；1165旧fixtures原bytes与CLI168指纹无变化。当前准备提交实现并以精确head Linux完整CI继续门禁，尚未验收或合并。
+
+### 2026-12-02 v7 实现验收
+
+实现5a9c147已push，精确head [Linux CI46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)/job143239450791完整3726passed、0skip、94.14%、378.22秒，全部静态/锁/平台构建/隔离服务步骤成功。Windows首轮12失败如实保留；11项漏认证已窄修和独审，D039未经生产调整在单项及Linux完整中通过，原存储错误具体根因未确诊。包独审C0/I0/M0，146生产/59许可/RECORD及wheel导入验证通过；1165旧golden、CLI168指纹不变。现实现accepted，最终验收文档head CI与PR14merge仍待完成。新四用户文件备份/patch/guarded恢复预案已准备，未修改原main。

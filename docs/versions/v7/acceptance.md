@@ -1,6 +1,6 @@
 # v7 验收记录
 
-2026-12-02，状态 **verifying**，尚未整版验收、实现提交或PR合并。v7起点main `a9d9a55862e87528975fe3196a04bd644fda6c46`；先行映射commit `48c65e96cc4fa5eb9b26eaab790d853156e57cf5`先提交，以下实现仍未提交。固定Nest源`84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)以Closes #13关联。
+2026-12-02，状态 **accepted（实现已验收；最终资料CI与PR集成待完成）**。v7起点main `a9d9a55862e87528975fe3196a04bd644fda6c46`；先行映射commit `48c65e96cc4fa5eb9b26eaab790d853156e57cf5`先提交，实现`5a9c147653c401b81dee3f3eccdbf76740a79e2f`已提交推送，精确head完整Linux CI通过。固定Nest源`84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)以Closes #13关联。
 
 这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。对照[规格](spec.md)、[计划](../../superpowers/plans/2026-12-02-v7.md)、[契约](../../contracts/v7.md)。
 
@@ -14,7 +14,7 @@
 | R7.4 密码/JWT | BcryptPasswordCodec/JsonWebTokenCodec，成熟bcrypt/PyJWT/cryptography与只读ASN.1；源UTF16、72byte、ms期限/claims/error/key类型保持 | 原45/41/12/90 SDK矩阵与26补充key/EC原观测，216回归 | scope通过，独审C0/I0/M0 |
 | R7.5 操作者 | create/upload nullish fallback、PATCH键存在优先；review请求从current user传ID/name；undefined列跳过/null清空；数据库绑定与首次响应raw类型区分 | 原69双库+8controller、2数字PG补证、并发与missing INSERT；[actor报告](actor-implementation.md) | scope通过，独审C0/I0/M0 |
 | R7.6 审核人名单 | reviewer-ids→独立ROLE_REVIEWER关系查询，保留角色状态过滤与getRoleCodes不同 | identity与HTTP矩阵的seed/撤角色/禁用/删除/排序观察 | scope通过 |
-| R7.7 完整运维与前版回归 | 注册→登录→审核→Rabbit三路→ES/Neo4j，历史原消息独立消费者回放；正式CLI+S3+锁/包/CI | 两配置原36steps/53msg，Python与v6历史6项及正式CLI通过；整版/包/CI待运行 | 未验收 |
+| R7.7 完整运维与前版回归 | 注册→登录→审核→Rabbit三路→ES/Neo4j，历史原消息独立消费者回放；正式CLI+S3+锁/包/CI | 两配置原36steps/53msg，Python与v6历史6项及正式CLI通过；整版3726项/包/CI通过 | 实现验收通过 |
 
 ## 实际限定验证
 
@@ -37,7 +37,7 @@
 | 0.7.0依赖同步 | `uv lock --offline`、`uv sync --locked --all-groups --link-mode=copy --offline` exit0，93包 | `.local/v7-package-sync-001.log` |
 | 完整测试启动前全仓静态 | locked offline Ruff553/check、mypy219、uv93锁全部exit0 | `.local/v7-complete-{format,lint,mypy}-001.log` |
 
-完整unit诊断首次2448通过/41失败；36项旧review DTO按原v7同输入64场补证修正，余5项新增显式真实JWT unit上下文。再次完整unit2499项通过；包含集成/契约/E2E的整版门槛仍在推进，不能用unit代替完整suite。
+完整unit诊断首次2448通过/41失败；36项旧review DTO按原v7同输入64场补证修正，余5项新增显式真实JWT unit上下文。再次完整unit2499项通过；随后实现head完整Linux3726项通过，不能用unit代替完整suite。
 
 ## 兼容差异、审查与限制
 
@@ -46,11 +46,11 @@
 - D011已接受的v1 CRUD恢复继续存在：原PG失败可留下Mongo摘要，而Python恢复完整before。追加HTTP原证据保留，通过明确单记录投影及compensated journal证实，不扩展为新的业务修复。唯一获准原缺陷修复仍为v2的D039。
 - 原SDK补证修正了PSS约束与短EC签名错误类型；actor补证修正数字ID的首次raw响应与PG绑定差异。均由固定原R→失败测试→最小修正→独立复核关闭。
 - 原Python完整链前三轮失败均在测试比较器：不应要求消息含createBy/updateBy、索引/图author对应遗漏，以及原同秒token与本次跨秒重新签发的对应关系。原bytes不改，逐token独立验签/claims/期限/时间窗口后映射最新签发值；第四轮通过。失败生成的5个文档仅按日志ID/标题核对后清理，图计数0，审计`.local/v7-pipeline-failed-own-cleanup.json`。
-- 真实服务测试不能证明任意外部模型、全部网络故障或任意自定义key/对象。模型均loopback，不调用付费API。正式CLI已验证；完整覆盖率、双平台产物审计、exact-head CI、最终集成尚未运行，不报告完成。
+- 真实服务测试不能证明任意外部模型、全部网络故障或任意自定义key/对象。模型均loopback，不调用付费API。正式CLI及Windows包审计、Linux完整覆盖率与平台构建已通过；最终资料CI和PR集成仍待完成。
 
 ## 集成状态
 
-公开MIT仓库已存在；main/v1–v6已按版本保留。v7先行映射已push，PR14仍草稿，实现未提交。验收后按既定授权push、检查精确head CI、PR merge、核Issue关闭与main/v7同树，保护原main四份用户改动和study后同步；下一版必须从该更新main创建v8。
+公开MIT仓库已存在；main/v1–v6已按版本保留。v7实现5a9c147已push，PR14仍草稿，实现完整CI通过。最终资料提交与其精确head CI通过后，按既定授权PR merge、核Issue关闭与main/v7同树，保护原main四份用户改动和study后同步；下一版必须从该更新main创建v8。
 
 ## 完整Windows首轮及后续处理
 
@@ -60,4 +60,10 @@
 
 另1项为D039 PDF上传：该case总耗时989.628秒，日志中的登录请求0.165秒、上传请求1.169秒；上传两张图片均发生ObjectStorageError，随后返回400，未触发10秒请求超时。等待不发生在已计时的PDF上传请求中；现有日志缺少fixture分阶段时间及400正文，不能断言具体存储根因。该时段RustFS容器日志为空。相同生产代码和测试单独重现时，通过原全部HTTP、三对象、双库断言，1 passed/5.35秒（setup1.18、call0.87、teardown0.05秒，上传201/0.50秒），只在 `.local` 诊断插件保存了响应，不修改PDF、S3超时、原断言或生产代码。原日志和诊断响应均保留，不把这次通过冒称原完整运行通过。
 
-Windows源码包与平台wheel构建成功；`.local/dist-v7-001/audit.json`核对146生产Python文件、59原许可、wheel全部RECORD hash/大小、sdist文档和禁止混入的本地资料。后续精确提交的Linux完整CI仍须通过后才验收。
+Windows源码包与平台wheel构建成功；`.local/dist-v7-001/audit.json`核对146生产Python文件、59原许可、wheel全部RECORD hash/大小、sdist文档和禁止混入的本地资料。该包早于最新status/work-log/acceptance与两份.gitattributes补充；不是最新资料包。A独审C0/I0/M0，wheel隔离导入及纯本地bcrypt/JWT烟测通过。Linux CI从实现提交重新构建源码及Linux wheel并完成完整测试。
+
+## 实现提交完整Linux门禁
+
+实现head `5a9c147653c401b81dee3f3eccdbf76740a79e2f` 的 [CI46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735) / [job143239450791](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735/job/143239450791) 成功：**3726 passed、0 skipped、94.14%、378.22秒**。PR测试merge commit为`12d6f46319eeedad65f005b17e6540a94ad1f668`，对应固定head和base a9d9a55。Ruff553、strict mypy219、93包锁、源码/Linux平台wheel、七隔离服务启动和关闭均成功。完整测试覆盖11项认证窄修及D039原HTTP/对象/双库断言；未修改生产存储行为，也未把Windows首轮失败改写成通过。原始结果摘要`.local/v7-implementation-ci-summary.json`。
+
+最终资料head CI待本次文档提交后执行；本节不预写其结果或PR已合并。

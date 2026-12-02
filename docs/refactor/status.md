@@ -2,7 +2,7 @@
 
 ## 2026-12-02 v7 原实现与完整链路验证（当前，优先于下方历史）
 
-**v6 merged；v7 implementing/verifying，尚未整版验收或提交实现。** 活动隔离工作树`../knowledge-hub-fastapi-port`，v7严格从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46`派生；HEAD/origin/v7为先行映射`48c65e96cc4fa5eb9b26eaab790d853156e57cf5`。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[草稿PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)，Closes #13。以Git核对，不能把映射CI当实现验收。
+**v6 merged；v7实现已accepted，最终资料CI与PR14集成待完成。** 活动隔离工作树`../knowledge-hub-fastapi-port`，v7严格从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46`派生；HEAD/origin/v7为实现`5a9c147653c401b81dee3f3eccdbf76740a79e2f`；先行映射48c65e96早于代码。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[草稿PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)，Closes #13。以Git核对，不能把映射CI当实现验收。
 
 - **这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。** 已授权持续完成v1–v21，每版Issue/PR/验收合并推送、MIT；仅D039允许PDF共享图片挂起修复。不在小阶段询问继续。不增加业务outbox/重试/补偿；保留已接受v1 CRUD恢复，身份注册无事务/补偿。
 - 固定Nest v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，28变化路径、16新TS；隔离原68source/181compiled，原锁安装与构建成功，manifest SHA`af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984`。参考Nest/frontend只读；[规格](../versions/v7/spec.md)、[总映射](../versions/v7/source-mapping.md)、[接口](../versions/v7/interface-mapping.md)、[契约](../contracts/v7.md)、[计划](../superpowers/plans/2026-12-02-v7.md)为入口。
@@ -28,7 +28,8 @@
 - 完整001当前已出现11F：`tests/integration/pipeline/test_publish_bson_boundaries.py`9参数、`test_publish_interleavings.py`patch/delete2；collect-only3726项与进度索引对应已核。两旧调用方直接建httpx client，漏接C新publish_app的认证上下文，guard先401；C正在独立PG/Mongo限定诊断，暂不改实际文件，待完整001结束收全失败后按原映射窄修。其余完整测试仍在运行，未验收；不改生产/旧golden/失败断言。
 - **完整001已结束：3714pass/12fail/0skip，93.64%，2239.01秒。** 11项漏认证已按actor映射§8.1窄修，两旧文件正式12pass/7.93秒，原13条assert AST不变。另D039上传400伴2次ObjectStorageError，989.628秒total而上传请求仅1.169秒；无fixture分段及原400正文，不能确诊存储根因。单项原断言重现1pass/5.35秒，保存201正文/阶段耗时；未改生产、PDF、超时或golden。原失败和RustFS空日志保留，详见v7验收记录。
 - Windows0.7.0源码包/平台wheel构建成功，146生产Python文件/59许可/RECORD及本地资料排除核验通过；`.local/dist-v7-001/audit.json`。B只读复核v1–v6全部1165原fixture Git blob原bytes不变，CLI168绑定文件仍与正式ending一致。
-- **下一步：最终静态与两文件独审，提交实现/push及精确head Linux完整CI，最终文档CI后PR14合并、保护用户改动同步main，再正式v8映射开发。** v7尚未完整验收，不把scope结果相加冒称全suite；没有修改尚未确诊的存储行为。
+- **实现完整Linux CI通过**：[46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)/job143239450791，3726pass/0skip/94.14%/378.22秒，Ruff553/mypy219/uv93及源码/Linux平台wheel、服务启动关闭均通过，覆盖11项窄修与D039。两文件独审及Windows包独审C0/I0/M0，183原stage字节核验通过，只有两份.gitattributes增加-whitespace属性。没有修改尚未确诊的存储行为。
+- **下一步：提交最终验收资料并等其精确head CI，PR14合并、保护用户改动同步main，再正式v8映射开发。** 新备份`.local/v7-user-before-sync-*`/patch SHA25426d41a3fa9d560627b79e06c0b8dba1516330774a8316925b1b7c3c368ba9已核，四文件20+/1−及study保持，守卫恢复器内存预检通过；尚未stash/写原main。
 
 ## 2026-12-02 v6 验收现场（历史，最终集成见上节）
 

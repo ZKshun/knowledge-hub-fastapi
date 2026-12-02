@@ -1,6 +1,6 @@
 # v7 正式CLI验证
 
-映射先于配方与执行。2026-12-02正式CLI首次执行exit0，下面记录实际结果；独立运行证据复核C0/I0/M0，整版尚未验收。固定原v7与完整链路证据见[映射](pipeline-verification-mapping.md)。这是移植不是重写，不顺便优化。
+映射先于配方与执行。2026-12-02正式CLI首次执行exit0，下面记录实际结果；独立运行证据复核C0/I0/M0，实现完整Linux验收已通过，最终资料CI与PR集成待完成。固定原v7与完整链路证据见[映射](pipeline-verification-mapping.md)。这是移植不是重写，不顺便优化。
 
 沿已接受v6正式TCP配方在`.local/v7-cli-run.py`建立独立v7采集：新PG/Mongo数据库、Rabbit vhost、RustFS bucket和bind验证端口，所有模型回环；只清本轮生成文档ID的ES记录，不清其他项目/卷。迁移up/down/up、Mongo索引两次及空恢复两次共7管理调用，正式`python -m knowledge_hub.main --env-file`启动/关闭保持。
 

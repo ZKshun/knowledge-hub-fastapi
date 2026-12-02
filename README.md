@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v6已验收并通过[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)合并main，v7认证与角色已完成先行映射和四组原版采证，正在实现与差分验证。** v6最终提交`78c4ace`的[Linux CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)全部通过：2964 passed、0 skipped、覆盖94.05%；原版差分、正式CLI、独审、静态/依赖锁及双平台构建通过。[v6验收](docs/versions/v6/acceptance.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[CLI](docs/versions/v6/cli-verification.md)保存范围与历史失败记录。
+2026-12-02：**v7认证、角色与操作者移植已通过实现验收，最终资料CI与[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并待完成。** 实现`5a9c147`的[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)：3726 passed、0 skipped、覆盖94.14%；固定原版差分、正式CLI、独审及双平台构建通过。逐项需求、失败记录和边界见[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)。 v6最终提交`78c4ace`的[Linux CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)全部通过：2964 passed、0 skipped、覆盖94.05%；原版差分、正式CLI、独审、静态/依赖锁及双平台构建通过。[v6验收](docs/versions/v6/acceptance.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[CLI](docs/versions/v6/cli-verification.md)保存范围与历史失败记录。
 
-main=`a9d9a55`与保留的v6同树；原工作区四份用户改动和学习资料已完整恢复。v7严格从该main创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v7.md)。v7映射48c65e96先提交，原身份/HTTP/actor/密码JWT证据已归档，限定实现和验证推进中；尚未v7完整验收，不能把v6数值当v7结果。下一步见[状态](docs/refactor/status.md)。
+main=`a9d9a55`与保留的v6同树；原工作区四份用户改动和学习资料已完整恢复。v7严格从该main创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v7.md)。v7映射48c65e96先提交，原身份/HTTP/actor/密码JWT证据已归档，实现及完整Linux验收已通过；PR合并后保留main/v7，再从更新main开始v8。下一步见[状态](docs/refactor/status.md)。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -83,7 +83,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 | v4 发布/删除双管线与全文索引 | [规格](docs/versions/v4/spec.md)、[总映射](docs/versions/v4/source-mapping.md)、[契约](docs/contracts/v4.md)、[学习讲义](docs/versions/v4/implementation-flow-report.md)、[验收](docs/versions/v4/acceptance.md)、[CLI验证](docs/versions/v4/cli-verification.md) |
 | v5 KG消息、抽取与Neo4j | [规格](docs/versions/v5/spec.md)、[总映射](docs/versions/v5/source-mapping.md)、[契约](docs/contracts/v5.md)、[讲义](docs/versions/v5/implementation-flow-report.md)、[验收](docs/versions/v5/acceptance.md)、[CLI](docs/versions/v5/cli-verification.md) |
 | v6 文档状态与发布审核 | [规格](docs/versions/v6/spec.md)、[总映射](docs/versions/v6/source-mapping.md)、[契约](docs/contracts/v6.md)、[实施计划](docs/superpowers/plans/2026-12-01-v6.md)、[讲义](docs/versions/v6/implementation-flow-report.md)、[验收进度](docs/versions/v6/acceptance.md)、[CLI](docs/versions/v6/cli-verification.md) |
-| v7 认证、角色与操作者（验证中） | [规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[契约](docs/contracts/v7.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[验收进度](docs/versions/v7/acceptance.md)、[CLI](docs/versions/v7/cli-verification.md) |
+| v7 认证、角色与操作者（实现已验收） | [规格](docs/versions/v7/spec.md)、[总映射](docs/versions/v7/source-mapping.md)、[契约](docs/contracts/v7.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[验收进度](docs/versions/v7/acceptance.md)、[CLI](docs/versions/v7/cli-verification.md) |
 | 历次工作与证据 | [工作日志](docs/refactor/work-log.md) |
 
 ## 本地运行与验证
