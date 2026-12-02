@@ -8,6 +8,7 @@ import pytest
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
+from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts"
 SUPPLEMENT = json.loads((FIXTURES / "v1-http-boundaries.json").read_text(encoding="utf-8"))
@@ -27,7 +28,11 @@ V6_FORM = next(
 )
 async def test_real_legacy_transport_behavior_is_preserved(case):
     store = MemoryStore()
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=store)
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=store,
+        identity_store=ContractIdentityStore(),
+    )
     body = case["rawBody"]
     if "rawBodyHex" in case:
         body = bytes.fromhex(case["rawBodyHex"])
@@ -41,6 +46,7 @@ async def test_real_legacy_transport_behavior_is_preserved(case):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
             base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client:
             headers = {}
             if case.get("requestContentType") is not None:

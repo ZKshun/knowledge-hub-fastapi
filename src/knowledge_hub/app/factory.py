@@ -9,6 +9,8 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.core.logging import RequestLoggingMiddleware
 from knowledge_hub.modules.documents.models import DocumentPipelinePublisher, DocumentStore
 from knowledge_hub.modules.documents.router import router as documents_router
+from knowledge_hub.modules.identity.models import IdentityStore
+from knowledge_hub.modules.identity.router import router as identity_router
 from knowledge_hub.modules.ingestion.models import ObjectStorage
 from knowledge_hub.modules.ingestion.router import router as ingestion_router
 from knowledge_hub.modules.pipeline.models import DocumentReader
@@ -24,10 +26,11 @@ def create_app(
     document_publisher: DocumentPipelinePublisher | None = None,
     document_reader: DocumentReader | None = None,
     review_store: ReviewStore | None = None,
+    identity_store: IdentityStore | None = None,
 ) -> FastAPI:
     app = FastAPI(
         title="Knowledge Hub",
-        version="0.6.0",
+        version="0.7.0",
         default_response_class=LegacyJSONResponse,
         redirect_slashes=False,
         lifespan=lambda app: application_lifespan(
@@ -38,9 +41,11 @@ def create_app(
             document_publisher,
             document_reader,
             review_store,
+            identity_store,
         ),
     )
     register_error_handlers(app)
+    app.include_router(identity_router)
     app.include_router(reviews_router)
     app.include_router(documents_router)
     app.include_router(ingestion_router)

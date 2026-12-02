@@ -3,7 +3,7 @@
 2026-12-02；固定源 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。Python v7从已验收并合并v6的main `a9d9a55862e87528975fe3196a04bd644fda6c46`创建，关联[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。这是移植不是重写，不顺便优化；先正式映射再代码；不确定查原版。
 依据[身份存储](identity-storage-mapping.md)、[密码/JWT](security-mapping.md)、[actor](actor-mapping.md)、[HTTP](http-mapping.md)四专题；B/C已确认候选无冲突。总范围见[总映射](source-mapping.md)与[规格](spec.md)。
 **S**=固定应用事实；**P**=本稿目标接口建议；**R待证**=原运行未执行。下列 Python 注解只表示正常输入，不新增运行时校验。
-本映射先明确文件唯一写权与接口候选，具体类型/SDK边界需原R收敛；当前分支v7已建立，但尚未导出、安装、运行v7或写生产代码。映射审核和提交推送必须先于实施。
+本映射先明确文件唯一写权与接口候选。映射已先行提交48c65e9；2026-12-02固定原构建及身份140/seed6、密码JWT原采证已运行，下列标明已R的接口据此冻结，其余待证项仍保留。该更新不代表Python实现或整版验收通过。
 
 ## 1. 唯一模型与错误边界（P，A先交付接口，其他人只导入）
 
@@ -25,11 +25,11 @@ AuthUser来自实时数据库查询；源optional属性的省略/null输出、di
 | `PasswordCodec.async hash(password:str, rounds:int)->str` | UserService显式传10；ID先分配再await hash。UTF16/72bytes/坏输入与取消边界待固定bcryptjs3.0.3 R |
 | `PasswordCodec.async compare(password:str, encoded:str)->bool` | 禁用检查之后调用；false与原异常分别保留，不预定线程、重试或库默认行为 |
 | `JwtCodec.sign(payload:dict[str,object], *, expires_in:object)->str` | 同步边界，对应原sign；payload插入序sub/username/type，传原配置值；先access再refresh，不以响应expiresIn替代SDK expiry |
-| `JwtCodec.verify(token:object, *, context:Literal['passport_access','service_refresh'])->object` | 同步、宽返回；context只区分两处原调用来源，不预断言选项相同或不同；是否需此参数/拆两个适配入口由固定SDK D/R决定 |
+| `JwtCodec.verify(token:object)->object` | 同步、宽返回；root原83个verify场景的JwtService/Passport结果逐项相同，删除候选context参数；caller按源读取type/sub，不把返回预定为dict |
 
 端口候选可放已预留`core/security.py`；签名实现的secret/Clock由root构造注入，服务不读环境、不在JWT工具查询用户表。
-JWT算法/secret空值/iat-exp-nbf/非对象payload/sub宽度/Bearer抽取均未获v7 R；不先定PyJWT/bcrypt默认或强制str(sub)。
-API响应expiresIn独立执行源`^(\d+)([smhd])$`规则，不匹配7200；签名解析是另一合同，不能合并。
+JWT算法/secret空值/iat-exp-nbf/非对象payload由root原security001的45password/37expiry/12signing/83verify收敛；sub的PG宽度由身份140观测收敛，Bearer抽取另属B HTTP R。不得强制str(sub)。
+root公开`core.security.access_expires_seconds(value:object)->int|float`，独立执行原响应expiry规则，不匹配7200；签名解析是另一合同，不能合并。
 
 ## 3. IdentityStore 与服务（P，A唯一写models/storage_models/store/service）
 
@@ -39,7 +39,7 @@ API响应expiresIn独立执行源`^(\d+)([smhd])$`规则，不匹配7200；签�
 | --- | --- |
 | `find_user_by_username(username:str)` | `UserRecord\|None`；仅username+deleted=false，不trim/lower |
 | `find_user_by_id(raw_id:object)` | `UserRecord\|None`；仅ID+deleted=false，missing/null/宽sub的TypeORM谓词及BIGINT参数待R |
-| `role_codes(user_id:str)` | `list[str]`；r.status=1，无sort/distinct，不再次查用户 |
+| `role_codes(user_id:object)` | `list[str]`；已R：保留buildAuthUser原raw ID，missing/null在where.id被忽略后角色JOIN仍传NULL并返回空；不得换成前次读出的canonical user.id。r.status=1，无sort/distinct |
 | `save_new_user(values:NewUserValues)` | `None`业务返回；输入仅源create明确字段，数据库默认列留ORM处理，不省掉源save内部查询/reload |
 | `find_role_by_code(code:str)` | `RoleRecord\|None`；不筛role.status |
 | `find_user_role(user_id:str,role_id:str)` | `UserRoleRecord\|None`；已有关系不分配新ID |
@@ -80,4 +80,14 @@ refresh仅verify阶段捕获并转换401，type检查/用户查库/后续签名�
 6. root/A先约定0003 schema+原seed交付；每次save/显式迁移事务与原独立init.sql不同的工程边界需正式映射和R，不能声称原seed已执行。
 7. 各scope源证据→RED→实现→冻结后再装配；改共享签名前先更新唯一mapping并通知消费者，单文件只一名writer。
 
-本版待证门禁：原SDK版本/错误与宽值R、HTTP中间件顺序R、actor/reviewer direct宽度R、TypeORM save/seed/泛型计划R；本接口映射不替代四专题或提前通过这些门禁。
+已R身份公开模型正常六字段与nullable列不变；register的ID/hash/user save/role/link save、login的touch/access/refresh顺序和两save独立事务均已有原SQL依据。证据见[身份归档](../../../tests/fixtures/contracts/v7/identity/README.md)。本版余HTTP中间件顺序、actor/reviewer direct宽度、Python泛型计划/迁移/整版门禁由各scope继续验证；不以本轮原采证提前通过。
+
+
+## 6. C reviewer 原R后的保存mask收敛
+
+actor原69服务/双库+8Controller观察见[actor补证](actor-mapping.md#7-固定原运行补证与-reviewer-保存列边界先于-python-red实现)及[原证据](../../../tests/fixtures/contracts/v7/actor/README.md)。
+reviewer省参/undefined跳过列，null清空、空name保留；pending读取后有并发reviewer改写时，原TypeORM保持该新值，不能复制旧字段模拟undefined。
+C在本版窄拥有reviews/service.py及reviews/models.py、reviews/store.py仅本项必要改动（A的identity模型/仓储所有权不变），B仍独写reviews路由/DTO。
+ReviewService.approve(review_id,reviewer_id:object=UNDEFINED,reviewer_name:object=UNDEFINED,review_comment=None)；reject(review_id,review_comment,reviewer_id:object=UNDEFINED,reviewer_name:object=UNDEFINED)。正常HTTP身份仍Actor派生字符串，object/默认sentinel为已证JS直接调用宽度，不添加HTTP输入或新业务默认。
+ReviewStore.save_review(current,target,*,provided_fields:frozenset[str]|None=None)：None保留v6完整save；集合只排除source undefined的reviewer字段，UPDATE与缺行INSERT均不写未提供列，无额外读取/事务/补偿。
+ReviewRecord nullable读字段保持；mask不从body前置猜测，controller仍拒reviewerId/name未知键。共享接口变更先于RED/生产，所有旧golden保持。

@@ -7,12 +7,14 @@ from fastapi import FastAPI
 from pymongo.asynchronous.collection import AsyncCollection
 from sqlalchemy import text
 
+from knowledge_hub.app.identity import build_identity_services
 from knowledge_hub.app.pipeline import PipelineRuntime, UnconfiguredDocumentReader
 from knowledge_hub.app.reviews import build_review_service
 from knowledge_hub.core.clock import SystemClock
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.ids import SnowflakeIdGenerator
 from knowledge_hub.core.logging import configure_logging
+from knowledge_hub.core.security import validate_strategy_secret
 from knowledge_hub.integrations.mongodb.client import MongoDatabase
 from knowledge_hub.integrations.object_storage.client import RustfsStorage
 from knowledge_hub.integrations.postgres.database import PostgresDatabase
@@ -21,6 +23,7 @@ from knowledge_hub.modules.documents.pipeline_reader import PostgresMongoDocumen
 from knowledge_hub.modules.documents.router import DocumentServices
 from knowledge_hub.modules.documents.storage_models import DocumentContentRecord
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
+from knowledge_hub.modules.identity.models import IdentityStore
 from knowledge_hub.modules.ingestion.dispatcher import FileParser
 from knowledge_hub.modules.ingestion.models import ObjectStorage
 from knowledge_hub.modules.ingestion.router import IngestionServices
@@ -38,8 +41,10 @@ async def application_lifespan(
     document_publisher: DocumentPipelinePublisher | None = None,
     document_reader: DocumentReader | None = None,
     review_store: ReviewStore | None = None,
+    identity_store: IdentityStore | None = None,
 ) -> AsyncIterator[None]:
     config = settings if settings is not None else Settings()
+    validate_strategy_secret(config.jwt_secret.get_secret_value())
     configure_logging()
     clock = SystemClock()
     pipeline = PipelineRuntime(config, clock)
@@ -75,6 +80,9 @@ async def application_lifespan(
         review_service = build_review_service(
             documents=document_store, store=review_store, publisher=publisher, ids=ids, clock=clock
         )
+        identity_services = build_identity_services(
+            documents=document_store, store=identity_store, config=config, ids=ids, clock=clock
+        )
         document_services = DocumentServices(
             store=document_store,
             publisher=publisher,
@@ -95,6 +103,7 @@ async def application_lifespan(
         await pipeline.initialize_indexes()
         app.state.document_services = document_services
         app.state.review_services = ReviewServices(review_service)
+        app.state.identity_services = identity_services
         app.state.ingestion_services = ingestion_services
         app.state.pipeline = pipeline
         try:
@@ -102,6 +111,7 @@ async def application_lifespan(
         finally:
             del app.state.document_services
             del app.state.review_services
+            del app.state.identity_services
             del app.state.ingestion_services
             del app.state.pipeline
 

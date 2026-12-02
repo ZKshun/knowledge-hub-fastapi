@@ -2,11 +2,11 @@
 
 import hashlib
 import json
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from uuid import UUID
 
-import httpx
 import pytest
 from bson import ObjectId, json_util
 from bson.codec_options import DatetimeConversion
@@ -17,6 +17,7 @@ from knowledge_hub.workers.document_pipeline.publisher import DocumentPipelinePu
 from tests.integration.pipeline.test_publish_http import CURRENT, publish_app
 from tests.support.storage import Databases
 from tests.support.v4_publish_evidence import ARCHIVE, ROOT
+from tests.support.v7_storage_identity import REVIEWER_ID, authenticated_storage_client
 
 SOURCE = json.loads((ARCHIVE / "http.json").read_bytes())
 CURRENT_CASES = CURRENT["observations"]["v4"]
@@ -44,7 +45,9 @@ async def seed_record(storage, case):
 async def check_stores(storage, case, started, finished, fixed):
     # The accepted v1 recovery protocol retains the row on this pre-Mongo error;
     # source Nest already committed deletion. v4 must preserve that existing boundary.
-    expected = case["before"] if case["name"] == "delete-mongo-error" else case["after"]
+    expected = deepcopy(case["before"] if case["name"] == "delete-mongo-error" else case["after"])
+    if case["request"]["method"] == "PATCH" and case["response"]["status"] == 200:
+        expected["postgres"]["update_by"] = int(REVIEWER_ID)
     async with storage.postgres.sessions() as session:
         row = await session.get(DocumentRow, int(case["documentId"]))
         assert row is not None
@@ -96,6 +99,8 @@ async def check_stores(storage, case, started, finished, fixed):
 async def test_original_v4_http_storage_and_message_snapshot(case, storage: Databases, monkeypatch):
     await seed_record(storage, case)
     expected_response = json.loads(bytes.fromhex(case["response"]["bodyHex"]))
+    if case["request"]["method"] == "PATCH" and "updateBy" in expected_response:
+        expected_response["updateBy"] = REVIEWER_ID
     # Source starts RAG, Search, KG in order. Search creates its UUID before
     # preview conversion can throw; that unused UUID must not consume KG's ID.
     observed_ids = {
@@ -123,9 +128,7 @@ async def test_original_v4_http_storage_and_message_snapshot(case, storage: Data
         fixed = case["after"]["postgres"]["publish_time"] or fixed
     app.state.document_services.clock = SimpleNamespace(now=lambda: parsed_time(fixed))
     request = case["request"]
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         started = datetime.now(UTC)
         response = (
             await client.request(request["method"], request["path"], json=request["body"])

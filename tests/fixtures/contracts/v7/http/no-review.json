@@ -1,0 +1,5438 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "kind": "original-v7-real-http-pg-mongo-disabled-index-services",
+  "mode": "no-review",
+  "database": "knowledge_hub_legacy_v7_no_review",
+  "sourceManifest": {
+    "path": "v7-source-build-manifest.json",
+    "sha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984"
+  },
+  "recipes": {
+    "scripts/legacy_v7/http_capture.py": "11038bb5cacf17f1ea4915a1807cbc49998f3430c3af0025e5a240e3cdee6b37",
+    "scripts/legacy_v7/http_cases.py": "b0620d23e6ee65fce4aacb80f833f40c56a906afe502b32c189177391067560d",
+    "scripts/legacy_v7/http_sdk_capture.py": "2531fb6a90e32f8120625a87d3aa4abf1047f055c0d007967aa6f8640052a5c6",
+    "scripts/legacy_v7/http_support.py": "f6f132b77acfe42931912aee7ade81d3815fb214f224c5a1443310cc9e23b568",
+    "scripts/legacy_v7/launch.py": "31f773872fc5898793a133de7b1d315f12b6f80018d92f6806b83184f51324b1"
+  },
+  "bindings": {
+    "user_id": "386360964632657920",
+    "expired": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxLCJleHAiOjF9.WXnJMauX5T4iYiXY7CY3FoOJIbcnKOrXXy2mWYI15Rc",
+    "no_type": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAifQ.BbzvoM1GQQtoEwl1pm_8qG55se_pvacg8TCRFYBGKqc",
+    "null_sub": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOm51bGwsInR5cGUiOiJhY2Nlc3MifQ.XZvpTBOaXNMrJivOc9KyRlxcqFiquNfjAEJf90K6Q8o",
+    "missing_sub": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiYWNjZXNzIn0.zmiCQ1EP1JNsfQV03iC20uWBG9RxpfXTrvBPF4AvN4c",
+    "number_sub": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDAwMDAwMDAwMDAwMDAwMDMsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjF9.dnXsOrYc9ToCe-Ynla9faI5R1cDKSzYhfIjzQZ5TOnc",
+    "object_sub": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOnt9LCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxfQ.lxvLturBz_QrgNSzBcMVG1JYVrLmjHsvNxKR32NttiY",
+    "array_sub": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOltdLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxfQ.5l4nh0OBKv0uSCwO8988oVW0vfpXS_KXv2Q80amKYQ4",
+    "false_sub": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOmZhbHNlLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxfQ.Cm9X48OHdd2JrSyp9wFl6_9eg0oRAFs9Mey8Bv9vG-k",
+    "missing_user": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MDAwMDAwMDAwMDAwMDAxMDEiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxfQ.NUPhHywGim9lb7VuxGSXeCK0EiU74GgkSfE3KQjWVQQ",
+    "string_payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.InN5bnRoZXRpYyI.4OogjgmFYnRCv5jJArd1vRyE_7YOa0dSqMelKzIp8Mg",
+    "wrong_claimed_roles": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxLCJ1c2VybmFtZSI6ImZha2UiLCJyb2xlcyI6WyJST0xFX0FETUlOIl19.7i1fwa9urGBKJsiMGLvrj9BVoq8pnO8ND5agAxH59x0",
+    "wrong_signature": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxfQ.-AoeR4RAVYmuVegX8gSrG4fjBzkOTpF9ISQ0im1wl9U",
+    "user_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ1c2VybmFtZSI6InY3LWh0dHAtdXNlciIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYxODI4MzIsImV4cCI6MTc5NjE5MDAzMn0.NxlmRh0pVlS7D-_npKfw2-HW2sj6wC86Hm8qnm_43gU",
+    "user_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ1c2VybmFtZSI6InY3LWh0dHAtdXNlciIsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzk2MTgyODMyLCJleHAiOjE3OTY3ODc2MzJ9.boWEQGMSjVH7Q1421rtmG4CCQhV1oIktwSm_8mxRs1Y",
+    "reviewer_id": "386360966268436480",
+    "reviewer_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjYyNjg0MzY0ODAiLCJ1c2VybmFtZSI6InY3LWh0dHAtcmV2aWV3ZXIiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMyLCJleHAiOjE3OTYxOTAwMzJ9.cjEFM0Yyy1K2p2nFAAuT9G4d2-IJZtkjokfc41mVBtk",
+    "reviewer_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjYyNjg0MzY0ODAiLCJ1c2VybmFtZSI6InY3LWh0dHAtcmV2aWV3ZXIiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjE4MjgzMiwiZXhwIjoxNzk2Nzg3NjMyfQ.-NYL_LnAwPaIGwE6rBQTg2gJbiVY-OmjVm8DLvkiE6M",
+    "admin_id": "386360967669334016",
+    "admin_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5Njc2NjkzMzQwMTYiLCJ1c2VybmFtZSI6InY3LWh0dHAtYWRtaW4iLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.UdeswVMIJ6F2nc6V6RmtpchNiR6A_uRwoI3HSaaHeBs",
+    "admin_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5Njc2NjkzMzQwMTYiLCJ1c2VybmFtZSI6InY3LWh0dHAtYWRtaW4iLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjE4MjgzMywiZXhwIjoxNzk2Nzg3NjMzfQ.9HhmpCS1oJr15zynl2nGRSYc1OF8vHc16SlmNPMVd5g",
+    "empty_id": "386360969133146112",
+    "empty_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA",
+    "empty_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjE4MjgzMywiZXhwIjoxNzk2Nzg3NjMzfQ.6QEGRT6xYG1ab-2CmF7JJR0sMTfN3kZchH814gI1A5I",
+    "live_id": "386360970542432256",
+    "live_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NzA1NDI0MzIyNTYiLCJ1c2VybmFtZSI6InY3LWh0dHAtbGl2ZSIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYxODI4MzMsImV4cCI6MTc5NjE5MDAzM30.yiv8uHEMXi19Rq9bUiNDPqk51Z8Nz8o8npxMAvXXvB4",
+    "live_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NzA1NDI0MzIyNTYiLCJ1c2VybmFtZSI6InY3LWh0dHAtbGl2ZSIsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTY3ODc2MzN9.h4q60uioOm07hn8G_cbLS3wfvKHw7YOrKer9IqGMcE8",
+    "workflow_doc": "386360971800723456",
+    "workflow_content": "6b0f9331ae1229c2198d947b"
+  },
+  "syntheticTokenInputs": {
+    "expired": {
+      "sub": "386360964632657920",
+      "type": "access",
+      "iat": 1,
+      "exp": 1
+    },
+    "no_type": {
+      "sub": "386360964632657920"
+    },
+    "null_sub": {
+      "sub": null,
+      "type": "access"
+    },
+    "missing_sub": {
+      "type": "access"
+    },
+    "number_sub": {
+      "sub": 1000000000000000003,
+      "type": "access",
+      "iat": 1
+    },
+    "object_sub": {
+      "sub": {},
+      "type": "access",
+      "iat": 1
+    },
+    "array_sub": {
+      "sub": [],
+      "type": "access",
+      "iat": 1
+    },
+    "false_sub": {
+      "sub": false,
+      "type": "access",
+      "iat": 1
+    },
+    "missing_user": {
+      "sub": "900000000000000101",
+      "type": "access",
+      "iat": 1
+    },
+    "string_payload": "synthetic",
+    "wrong_claimed_roles": {
+      "sub": "386360964632657920",
+      "type": "access",
+      "iat": 1,
+      "username": "fake",
+      "roles": [
+        "ROLE_ADMIN"
+      ]
+    }
+  },
+  "snapshots": {
+    "8fd22aa3e00d2667a6df1fb8a0b318d6029e4d4f629ef350241d8a36c91c661b": {
+      "users": [
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "562c3c7444d0cf0368cd141912f07805ab5d31e581afcd6cf12ddf8d20d1638b": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.343446",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 386360965312135168,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.374578"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "526a452a25c4d7c82b9464ec1e1a837a318c1150799d57ce0f19ff182a9336d1": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.343446",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "4131a4282601af64506f55dbddde2a8757b9224023bda9ea2a50ae6402110c59": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "a01cfb2c99ff9481549fe462270f5381aa59b9808006f4e6e4cc1a7bc4bce858": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.714608",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 386360966817890304,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.73251"
+        },
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "260973c7192ea36d445482cfcb118ebdddb8cf8c9080e43a349b9362866ad174": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.714608",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "6a41084f0aa1ce0655f6d995c314232c69a4e0c7fd1584bde1e3f3883db6cbcd": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "2d36947ba6fdee2b145fe8481e8bd174b08145162a9e550afb75d84dd123eeed": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.052779",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 386360968227176448,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:33.067797"
+        },
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "e8bb4fb92c7ba7f734d83a8dd91b175a849cebfc3b1493df00344a3dfa09fd68": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.052779",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "8310e76ea5cd7cd8d310f0827f7c1901de29e1b3cf7af560f2c79f586790e1b8": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "8264cdaf432a87941109ad706833f82268a158cae48fe8b288e7c73758d53036": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.387282",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 386360969632268288,
+          "user_id": 386360969133146112,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:33.402189"
+        },
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "c011620a6fe1f6440ca24140afdf1ef3e7e0463f8189f77548f9de2672b2c3b2": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.387282",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "230fdaf4ef3d494c8f16fb24ea52d3444a1492f16e876a61cd6df166bc7020a8": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "cf27799b813751045783f60ad9f5117ca5fc8c47752dbfa4eaf76ddcf3c0b0bb": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.717837",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 386360971016388608,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:33.733423"
+        },
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "163134bb5c62f55d94e9734a869e8b8bf4053a72036a1220d0fac101ed895b14": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.717837",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "305850b7640567242886667d55da4456973bcab77e80fb548e4c8c3e143aef61": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [],
+      "reviews": [],
+      "mongo": []
+    },
+    "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": null,
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": null,
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:33.936813",
+          "create_by": 386360964632657920,
+          "update_by": 386360964632657920,
+          "deleted": false
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": false,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          }
+        }
+      ]
+    },
+    "e54dce4cfaf7b253251eafb12c123f9530ce8620db81663933ecad21e2b10988": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": "other user",
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": null,
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:34.050071",
+          "create_by": 386360964632657920,
+          "update_by": 386360969133146112,
+          "deleted": false
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": false,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          }
+        }
+      ]
+    },
+    "7dfa423a636871d03b2a2f53b622a117561d35d6172589792282ab09fe5d34b3": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 1,
+          "remark": "other user",
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": "2026-12-02T03:40:34.106",
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:34.110012",
+          "create_by": 386360964632657920,
+          "update_by": 386360969133146112,
+          "deleted": false
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": false,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          }
+        }
+      ]
+    },
+    "1fa4d44332ef3c7ba101fb288348d308ce8057f0ee70ad1efdd0c975d2154d02": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 2,
+          "remark": "other user",
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": "2026-12-02T03:40:34.106",
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:34.171412",
+          "create_by": 386360964632657920,
+          "update_by": 386360969133146112,
+          "deleted": false
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": false,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          }
+        }
+      ]
+    },
+    "08b56d010a48a67444badb576b29579d32b2c95d7b1b005839de2e5b4226992e": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 1,
+          "remark": "other user",
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": "2026-12-02T03:40:34.23",
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:34.231721",
+          "create_by": 386360964632657920,
+          "update_by": 386360969133146112,
+          "deleted": false
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": false,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          }
+        }
+      ]
+    },
+    "f86d8b9f999895682eb2a5df4909121552f4b48ee4ea5972f792fe31f2514822": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": "other user",
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": "2026-12-02T03:40:34.23",
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:34.279352",
+          "create_by": 386360964632657920,
+          "update_by": 386360969133146112,
+          "deleted": false
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": false,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          }
+        }
+      ]
+    },
+    "97830475baf8cd488b3391852f9b4c15b1198f2a304bc9586315057c56d15b05": {
+      "users": [
+        {
+          "id": 386360964632657920,
+          "username": "v7-http-user",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.54",
+          "created_at": "2026-12-02T03:40:32.343446",
+          "updated_at": "2026-12-02T03:40:32.544931",
+          "deleted": false
+        },
+        {
+          "id": 386360966268436480,
+          "username": "v7-http-reviewer",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:32.897",
+          "created_at": "2026-12-02T03:40:32.714608",
+          "updated_at": "2026-12-02T03:40:32.89755",
+          "deleted": false
+        },
+        {
+          "id": 386360967669334016,
+          "username": "v7-http-admin",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.232",
+          "created_at": "2026-12-02T03:40:33.052779",
+          "updated_at": "2026-12-02T03:40:33.23357",
+          "deleted": false
+        },
+        {
+          "id": 386360969133146112,
+          "username": "v7-http-empty",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.567",
+          "created_at": "2026-12-02T03:40:33.387282",
+          "updated_at": "2026-12-02T03:40:33.568414",
+          "deleted": false
+        },
+        {
+          "id": 386360970542432256,
+          "username": "v7-http-live",
+          "email": null,
+          "real_name": null,
+          "avatar": null,
+          "status": 1,
+          "last_login_at": "2026-12-02T03:40:33.877",
+          "created_at": "2026-12-02T03:40:33.717837",
+          "updated_at": "2026-12-02T03:40:33.878754",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000001,
+          "username": "admin",
+          "email": "admin@company.com",
+          "real_name": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000002,
+          "username": "reviewer",
+          "email": "reviewer@company.com",
+          "real_name": "\u5ba1\u6838\u5458\u5f20\u4e09",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        },
+        {
+          "id": 1000000000000000003,
+          "username": "user",
+          "email": "user@company.com",
+          "real_name": "\u666e\u901a\u7528\u6237\u674e\u56db",
+          "avatar": null,
+          "status": 1,
+          "last_login_at": null,
+          "created_at": "2026-12-02T03:37:25.150498",
+          "updated_at": "2026-12-02T03:37:25.150498",
+          "deleted": false
+        }
+      ],
+      "roles": [
+        {
+          "id": 2000000000000000001,
+          "role_name": "\u7ba1\u7406\u5458",
+          "role_code": "ROLE_ADMIN",
+          "description": "\u7cfb\u7edf\u7ba1\u7406",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000002,
+          "role_name": "\u5ba1\u6838\u5458",
+          "role_code": "ROLE_REVIEWER",
+          "description": "\u6587\u6863\u5ba1\u6838",
+          "status": 1
+        },
+        {
+          "id": 2000000000000000003,
+          "role_name": "\u666e\u901a\u7528\u6237",
+          "role_code": "ROLE_USER",
+          "description": "\u9ed8\u8ba4\u89d2\u8272",
+          "status": 1
+        }
+      ],
+      "userRoles": [
+        {
+          "id": 900000000000000201,
+          "user_id": 386360964632657920,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:40:32.412195"
+        },
+        {
+          "id": 900000000000000202,
+          "user_id": 386360966268436480,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:32.763793"
+        },
+        {
+          "id": 900000000000000203,
+          "user_id": 386360967669334016,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:40:33.10236"
+        },
+        {
+          "id": 900000000000000205,
+          "user_id": 386360970542432256,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:40:33.76104"
+        },
+        {
+          "id": 3000000000000000001,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000001,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000002,
+          "user_id": 1000000000000000001,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000003,
+          "user_id": 1000000000000000002,
+          "role_id": 2000000000000000002,
+          "created_at": "2026-12-02T03:37:25.150498"
+        },
+        {
+          "id": 3000000000000000004,
+          "user_id": 1000000000000000003,
+          "role_id": 2000000000000000003,
+          "created_at": "2026-12-02T03:37:25.150498"
+        }
+      ],
+      "documents": [
+        {
+          "id": 386360971800723456,
+          "title": "v7-http-flow",
+          "content_id": "6b0f9331ae1229c2198d947b",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": 386360964632657920,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": "other user",
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 1,
+          "publish_time": "2026-12-02T03:40:34.23",
+          "is_public": false,
+          "created_at": "2026-12-02T03:40:33.936813",
+          "updated_at": "2026-12-02T03:40:34.32257",
+          "create_by": 386360964632657920,
+          "update_by": 386360969133146112,
+          "deleted": true
+        }
+      ],
+      "reviews": [],
+      "mongo": [
+        {
+          "_id": {
+            "$oid": "6b0f9331ae1229c2198d947b"
+          },
+          "documentId": "386360971800723456",
+          "content": "synthetic",
+          "contentLength": 9,
+          "contentSummary": "synthetic",
+          "version": 1,
+          "deleted": true,
+          "createdAt": {
+            "$date": "2026-12-02T03:40:33.927Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-02T03:40:34.330Z"
+          }
+        }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "case": {
+        "name": "setup-register-user",
+        "method": "POST",
+        "path": "/auth/register",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d75736572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "user_id",
+            "userId"
+          ]
+        ],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/register",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "60"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d75736572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:32.151271+00:00",
+      "finished": "2026-12-02T03:40:32.385093+00:00",
+      "setup": [],
+      "priorState": "8fd22aa3e00d2667a6df1fb8a0b318d6029e4d4f629ef350241d8a36c91c661b",
+      "beforeState": "8fd22aa3e00d2667a6df1fb8a0b318d6029e4d4f629ef350241d8a36c91c661b",
+      "afterState": "562c3c7444d0cf0368cd141912f07805ab5d31e581afcd6cf12ddf8d20d1638b",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "68"
+          ],
+          [
+            "ETag",
+            "W/\"44-GzmAVsZXe02miNey/GrZHdXevRs\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:32 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22757365724964223a22333836333630393634363332363537393230222c226d657373616765223a22e6b3a8e5868ce68890e58a9fefbc8ce8afb7e799bbe5bd95227d",
+        "sha256": "6f02c341b98bd68bd5b7a14a5a49410c772a672ed3f3b02646577eb240ad908a"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-login-user",
+        "method": "POST",
+        "path": "/auth/login",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d75736572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "user_access",
+            "accessToken"
+          ],
+          [
+            "user_refresh",
+            "refreshToken"
+          ]
+        ],
+        "before_sql": [
+          {
+            "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+            "parameters": [
+              "{user_id}"
+            ]
+          },
+          {
+            "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+            "parameters": [
+              "900000000000000201",
+              "{user_id}",
+              "2000000000000000003"
+            ]
+          }
+        ],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "60"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d75736572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:32.426762+00:00",
+      "finished": "2026-12-02T03:40:32.556350+00:00",
+      "setup": [
+        {
+          "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+          "parameters": [
+            "386360964632657920"
+          ],
+          "rowcount": 1
+        },
+        {
+          "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+          "parameters": [
+            "900000000000000201",
+            "386360964632657920",
+            "2000000000000000003"
+          ],
+          "rowcount": 1
+        }
+      ],
+      "priorState": "562c3c7444d0cf0368cd141912f07805ab5d31e581afcd6cf12ddf8d20d1638b",
+      "beforeState": "526a452a25c4d7c82b9464ec1e1a837a318c1150799d57ce0f19ff182a9336d1",
+      "afterState": "4131a4282601af64506f55dbddde2a8757b9224023bda9ea2a50ae6402110c59",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "649"
+          ],
+          [
+            "ETag",
+            "W/\"289-qVA8qWoVOyVvboy3Gq086AmvFEA\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:32 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22616363657373546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a51324d7a49324e5463354d6a41694c434a3163325679626d46745a534936496e59334c5768306448417464584e6c63694973496e5235634755694f694a6859324e6c63334d694c434a70595851694f6a45334f5459784f4449344d7a4973496d5634634349364d5463354e6a45354d44417a4d6e302e4e786c6d52683070566c5337442d5f6e704b6677322d485732736a3677433836486d38716e6d5f34336755222c2272656672657368546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a51324d7a49324e5463354d6a41694c434a3163325679626d46745a534936496e59334c5768306448417464584e6c63694973496e5235634755694f694a795a575a795a584e6f4969776961574630496a6f784e7a6b324d5467794f444d794c434a6c654841694f6a45334f5459334f4463324d7a4a392e626f574551474d536a564837513134323172746d47344343516856316f496b7477536d5f386d7852733159222c22746f6b656e54797065223a22426561726572222c2265787069726573496e223a373230302c2275736572496e666f223a7b22757365724964223a22333836333630393634363332363537393230222c22757365726e616d65223a2276372d687474702d75736572222c227265616c4e616d65223a6e756c6c2c22656d61696c223a6e756c6c2c22617661746172223a6e756c6c2c22726f6c6573223a5b22524f4c455f55534552225d7d7d",
+        "sha256": "1c8e8b6aa2f7c3ab0dd257fe2ba0c08e7a6e58996e1e9d7714b3b6337d9fd1d0"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-register-reviewer",
+        "method": "POST",
+        "path": "/auth/register",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d7265766965776572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "reviewer_id",
+            "userId"
+          ]
+        ],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/register",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "64"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d7265766965776572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:32.590022+00:00",
+      "finished": "2026-12-02T03:40:32.741923+00:00",
+      "setup": [],
+      "priorState": "4131a4282601af64506f55dbddde2a8757b9224023bda9ea2a50ae6402110c59",
+      "beforeState": "4131a4282601af64506f55dbddde2a8757b9224023bda9ea2a50ae6402110c59",
+      "afterState": "a01cfb2c99ff9481549fe462270f5381aa59b9808006f4e6e4cc1a7bc4bce858",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "68"
+          ],
+          [
+            "ETag",
+            "W/\"44-AjFHBejiAtLQthXhl6XJAi8d0po\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:32 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22757365724964223a22333836333630393636323638343336343830222c226d657373616765223a22e6b3a8e5868ce68890e58a9fefbc8ce8afb7e799bbe5bd95227d",
+        "sha256": "2a1749c4ad64808b4568d0e77cb1aeffeef74a39f52c7d82b54a5884341972d6"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-login-reviewer",
+        "method": "POST",
+        "path": "/auth/login",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d7265766965776572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "reviewer_access",
+            "accessToken"
+          ],
+          [
+            "reviewer_refresh",
+            "refreshToken"
+          ]
+        ],
+        "before_sql": [
+          {
+            "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+            "parameters": [
+              "{reviewer_id}"
+            ]
+          },
+          {
+            "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+            "parameters": [
+              "900000000000000202",
+              "{reviewer_id}",
+              "2000000000000000002"
+            ]
+          }
+        ],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "64"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d7265766965776572222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:32.775212+00:00",
+      "finished": "2026-12-02T03:40:32.901631+00:00",
+      "setup": [
+        {
+          "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+          "parameters": [
+            "386360966268436480"
+          ],
+          "rowcount": 1
+        },
+        {
+          "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+          "parameters": [
+            "900000000000000202",
+            "386360966268436480",
+            "2000000000000000002"
+          ],
+          "rowcount": 1
+        }
+      ],
+      "priorState": "a01cfb2c99ff9481549fe462270f5381aa59b9808006f4e6e4cc1a7bc4bce858",
+      "beforeState": "260973c7192ea36d445482cfcb118ebdddb8cf8c9080e43a349b9362866ad174",
+      "afterState": "6a41084f0aa1ce0655f6d995c314232c69a4e0c7fd1584bde1e3f3883db6cbcd",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "668"
+          ],
+          [
+            "ETag",
+            "W/\"29c-N5enD0SxQCnjAF3Wv80NmEa6z+4\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:32 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22616363657373546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a59794e6a67304d7a59304f4441694c434a3163325679626d46745a534936496e59334c57683064484174636d5632615756335a5849694c434a306558426c496a6f6959574e6a5a584e7a4969776961574630496a6f784e7a6b324d5467794f444d794c434a6c654841694f6a45334f5459784f5441774d7a4a392e636a45464d30597979314b3270326e464141755439473464322d494a5a746b6a6f6b666334316d5642746b222c2272656672657368546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a59794e6a67304d7a59304f4441694c434a3163325679626d46745a534936496e59334c57683064484174636d5632615756335a5849694c434a306558426c496a6f69636d566d636d567a61434973496d6c68644349364d5463354e6a45344d6a677a4d6977695a586877496a6f784e7a6b324e7a67334e6a4d7966512e2d4e594c5f4c6e417750614947774536724251546732674a626956592d4f6d6a566d38444c766b6945364d222c22746f6b656e54797065223a22426561726572222c2265787069726573496e223a373230302c2275736572496e666f223a7b22757365724964223a22333836333630393636323638343336343830222c22757365726e616d65223a2276372d687474702d7265766965776572222c227265616c4e616d65223a6e756c6c2c22656d61696c223a6e756c6c2c22617661746172223a6e756c6c2c22726f6c6573223a5b22524f4c455f5245564945574552225d7d7d",
+        "sha256": "528a2e94de63754b1493ee7e4be93d5f999a165162ffd492fdf54f869f0e3576"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-register-admin",
+        "method": "POST",
+        "path": "/auth/register",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d61646d696e222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "admin_id",
+            "userId"
+          ]
+        ],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/register",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "61"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d61646d696e222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:32.928181+00:00",
+      "finished": "2026-12-02T03:40:33.076706+00:00",
+      "setup": [],
+      "priorState": "6a41084f0aa1ce0655f6d995c314232c69a4e0c7fd1584bde1e3f3883db6cbcd",
+      "beforeState": "6a41084f0aa1ce0655f6d995c314232c69a4e0c7fd1584bde1e3f3883db6cbcd",
+      "afterState": "2d36947ba6fdee2b145fe8481e8bd174b08145162a9e550afb75d84dd123eeed",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "68"
+          ],
+          [
+            "ETag",
+            "W/\"44-UIeSdx06j73aSQ1kzVu4Rc1aDr4\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22757365724964223a22333836333630393637363639333334303136222c226d657373616765223a22e6b3a8e5868ce68890e58a9fefbc8ce8afb7e799bbe5bd95227d",
+        "sha256": "c50763a6fc2769f6df12c66a7c05ed65126212e4bafafe4ddc616cc6da264181"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-login-admin",
+        "method": "POST",
+        "path": "/auth/login",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d61646d696e222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "admin_access",
+            "accessToken"
+          ],
+          [
+            "admin_refresh",
+            "refreshToken"
+          ]
+        ],
+        "before_sql": [
+          {
+            "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+            "parameters": [
+              "{admin_id}"
+            ]
+          },
+          {
+            "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+            "parameters": [
+              "900000000000000203",
+              "{admin_id}",
+              "2000000000000000001"
+            ]
+          }
+        ],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "61"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d61646d696e222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:33.116359+00:00",
+      "finished": "2026-12-02T03:40:33.239014+00:00",
+      "setup": [
+        {
+          "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+          "parameters": [
+            "386360967669334016"
+          ],
+          "rowcount": 1
+        },
+        {
+          "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+          "parameters": [
+            "900000000000000203",
+            "386360967669334016",
+            "2000000000000000001"
+          ],
+          "rowcount": 1
+        }
+      ],
+      "priorState": "2d36947ba6fdee2b145fe8481e8bd174b08145162a9e550afb75d84dd123eeed",
+      "beforeState": "e8bb4fb92c7ba7f734d83a8dd91b175a849cebfc3b1493df00344a3dfa09fd68",
+      "afterState": "8310e76ea5cd7cd8d310f0827f7c1901de29e1b3cf7af560f2c79f586790e1b8",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "654"
+          ],
+          [
+            "ETag",
+            "W/\"28e-G3S6aEc863I4Eia+iuJJnU2HsXs\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22616363657373546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a63324e6a6b7a4d7a51774d5459694c434a3163325679626d46745a534936496e59334c5768306448417459575274615734694c434a306558426c496a6f6959574e6a5a584e7a4969776961574630496a6f784e7a6b324d5467794f444d7a4c434a6c654841694f6a45334f5459784f5441774d7a4e392e5564657377564d494a3646326e63365636526d747063684e695236415f7552776f49334853616148654273222c2272656672657368546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a63324e6a6b7a4d7a51774d5459694c434a3163325679626d46745a534936496e59334c5768306448417459575274615734694c434a306558426c496a6f69636d566d636d567a61434973496d6c68644349364d5463354e6a45344d6a677a4d7977695a586877496a6f784e7a6b324e7a67334e6a4d7a66512e3948686d704353316f4a7231357a796e6c326e4752535963314f46387648633136536c6d4e504d56643567222c22746f6b656e54797065223a22426561726572222c2265787069726573496e223a373230302c2275736572496e666f223a7b22757365724964223a22333836333630393637363639333334303136222c22757365726e616d65223a2276372d687474702d61646d696e222c227265616c4e616d65223a6e756c6c2c22656d61696c223a6e756c6c2c22617661746172223a6e756c6c2c22726f6c6573223a5b22524f4c455f41444d494e225d7d7d",
+        "sha256": "a6663ac4b9a791c07cf8bfd6d37774d339fa38b230b15b9e5e9e668fc47c598a"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-register-empty",
+        "method": "POST",
+        "path": "/auth/register",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d656d707479222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "empty_id",
+            "userId"
+          ]
+        ],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/register",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "61"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d656d707479222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:33.275379+00:00",
+      "finished": "2026-12-02T03:40:33.411123+00:00",
+      "setup": [],
+      "priorState": "8310e76ea5cd7cd8d310f0827f7c1901de29e1b3cf7af560f2c79f586790e1b8",
+      "beforeState": "8310e76ea5cd7cd8d310f0827f7c1901de29e1b3cf7af560f2c79f586790e1b8",
+      "afterState": "8264cdaf432a87941109ad706833f82268a158cae48fe8b288e7c73758d53036",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "68"
+          ],
+          [
+            "ETag",
+            "W/\"44-XZpDxMuCVns3Bbo/rW6wePqehWc\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22757365724964223a22333836333630393639313333313436313132222c226d657373616765223a22e6b3a8e5868ce68890e58a9fefbc8ce8afb7e799bbe5bd95227d",
+        "sha256": "dfffcae345738af8846d6d8341ddccc91be8bf79e9bda2ccd357549755e503e8"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-login-empty",
+        "method": "POST",
+        "path": "/auth/login",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d656d707479222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "empty_access",
+            "accessToken"
+          ],
+          [
+            "empty_refresh",
+            "refreshToken"
+          ]
+        ],
+        "before_sql": [
+          {
+            "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+            "parameters": [
+              "{empty_id}"
+            ]
+          }
+        ],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "61"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d656d707479222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:33.442719+00:00",
+      "finished": "2026-12-02T03:40:33.574217+00:00",
+      "setup": [
+        {
+          "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+          "parameters": [
+            "386360969133146112"
+          ],
+          "rowcount": 1
+        }
+      ],
+      "priorState": "8264cdaf432a87941109ad706833f82268a158cae48fe8b288e7c73758d53036",
+      "beforeState": "c011620a6fe1f6440ca24140afdf1ef3e7e0463f8189f77548f9de2672b2c3b2",
+      "afterState": "230fdaf4ef3d494c8f16fb24ea52d3444a1492f16e876a61cd6df166bc7020a8",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "642"
+          ],
+          [
+            "ETag",
+            "W/\"282-blDu5t5V56klX/H+ZnI5sy8dP9k\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22616363657373546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a6b784d7a4d784e4459784d5449694c434a3163325679626d46745a534936496e59334c576830644841745a57317764486b694c434a306558426c496a6f6959574e6a5a584e7a4969776961574630496a6f784e7a6b324d5467794f444d7a4c434a6c654841694f6a45334f5459784f5441774d7a4e392e755271695432544b414a374f63333861754679665f596c663945716648354a566e65656c62496851787741222c2272656672657368546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e6a6b784d7a4d784e4459784d5449694c434a3163325679626d46745a534936496e59334c576830644841745a57317764486b694c434a306558426c496a6f69636d566d636d567a61434973496d6c68644349364d5463354e6a45344d6a677a4d7977695a586877496a6f784e7a6b324e7a67334e6a4d7a66512e365145475254367859473161622d32436d46374a4a5230734d54664e336b5a636848383134674931413549222c22746f6b656e54797065223a22426561726572222c2265787069726573496e223a373230302c2275736572496e666f223a7b22757365724964223a22333836333630393639313333313436313132222c22757365726e616d65223a2276372d687474702d656d707479222c227265616c4e616d65223a6e756c6c2c22656d61696c223a6e756c6c2c22617661746172223a6e756c6c2c22726f6c6573223a5b5d7d7d",
+        "sha256": "72ac42a9794bb5b55e18dacd124d0cfa5809d56958ad3efc28af56c7a3e8f63d"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-register-live",
+        "method": "POST",
+        "path": "/auth/register",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d6c697665222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "live_id",
+            "userId"
+          ]
+        ],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/register",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "60"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d6c697665222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:33.610866+00:00",
+      "finished": "2026-12-02T03:40:33.740860+00:00",
+      "setup": [],
+      "priorState": "230fdaf4ef3d494c8f16fb24ea52d3444a1492f16e876a61cd6df166bc7020a8",
+      "beforeState": "230fdaf4ef3d494c8f16fb24ea52d3444a1492f16e876a61cd6df166bc7020a8",
+      "afterState": "cf27799b813751045783f60ad9f5117ca5fc8c47752dbfa4eaf76ddcf3c0b0bb",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "68"
+          ],
+          [
+            "ETag",
+            "W/\"44-RsWDACvG8Q551fGdywNldyQ8UPg\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22757365724964223a22333836333630393730353432343332323536222c226d657373616765223a22e6b3a8e5868ce68890e58a9fefbc8ce8afb7e799bbe5bd95227d",
+        "sha256": "aae8a734c68ad8b49522b211dededfb32eba746d113f25124d3b7cb0e34ae9e5"
+      }
+    },
+    {
+      "case": {
+        "name": "setup-login-live",
+        "method": "POST",
+        "path": "/auth/login",
+        "body_hex": "7b22757365726e616d65223a202276372d687474702d6c697665222c202270617373776f7264223a202273796e7468657469632d706173732d37227d",
+        "content_type": "application/json",
+        "authorization": null,
+        "bind": [
+          [
+            "live_access",
+            "accessToken"
+          ],
+          [
+            "live_refresh",
+            "refreshToken"
+          ]
+        ],
+        "before_sql": [
+          {
+            "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+            "parameters": [
+              "{live_id}"
+            ]
+          },
+          {
+            "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+            "parameters": [
+              "900000000000000205",
+              "{live_id}",
+              "2000000000000000002"
+            ]
+          }
+        ],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Content-Length",
+            "60"
+          ]
+        ],
+        "bodyHex": "7b22757365726e616d65223a202276372d687474702d6c697665222c202270617373776f7264223a202273796e7468657469632d706173732d37227d"
+      },
+      "started": "2026-12-02T03:40:33.772909+00:00",
+      "finished": "2026-12-02T03:40:33.883704+00:00",
+      "setup": [
+        {
+          "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+          "parameters": [
+            "386360970542432256"
+          ],
+          "rowcount": 1
+        },
+        {
+          "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+          "parameters": [
+            "900000000000000205",
+            "386360970542432256",
+            "2000000000000000002"
+          ],
+          "rowcount": 1
+        }
+      ],
+      "priorState": "cf27799b813751045783f60ad9f5117ca5fc8c47752dbfa4eaf76ddcf3c0b0bb",
+      "beforeState": "163134bb5c62f55d94e9734a869e8b8bf4053a72036a1220d0fac101ed895b14",
+      "afterState": "305850b7640567242886667d55da4456973bcab77e80fb548e4c8c3e143aef61",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "653"
+          ],
+          [
+            "ETag",
+            "W/\"28d-SphSLYKwXpqiSiHalqIezZp/IDA\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b22616363657373546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e7a41314e4449304d7a49794e5459694c434a3163325679626d46745a534936496e59334c5768306448417462476c325a534973496e5235634755694f694a6859324e6c63334d694c434a70595851694f6a45334f5459784f4449344d7a4d73496d5634634349364d5463354e6a45354d44417a4d33302e796976387548454d586931395271396255694e4450716b35315a384e7a386f386e70784d41765858764234222c2272656672657368546f6b656e223a2265794a68624763694f694a49557a49314e694973496e523563434936496b705856434a392e65794a7a645749694f69497a4f44597a4e6a41354e7a41314e4449304d7a49794e5459694c434a3163325679626d46745a534936496e59334c5768306448417462476c325a534973496e5235634755694f694a795a575a795a584e6f4969776961574630496a6f784e7a6b324d5467794f444d7a4c434a6c654841694f6a45334f5459334f4463324d7a4e392e683471363075696f4f6d3037686e38475f63624c53337766764b487737594f724b6572394971474d634538222c22746f6b656e54797065223a22426561726572222c2265787069726573496e223a373230302c2275736572496e666f223a7b22757365724964223a22333836333630393730353432343332323536222c22757365726e616d65223a2276372d687474702d6c697665222c227265616c4e616d65223a6e756c6c2c22656d61696c223a6e756c6c2c22617661746172223a6e756c6c2c22726f6c6573223a5b22524f4c455f5245564945574552225d7d7d",
+        "sha256": "e0915982a5d4b051fe62ebc280d77a3c362ae5cabd9fd0599b1bc278c5af8601"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-create",
+        "method": "POST",
+        "path": "/documents",
+        "body_hex": "7b227469746c65223a202276372d687474702d666c6f77222c2022636f6e74656e74223a202273796e746865746963227d",
+        "content_type": "application/json",
+        "authorization": "Bearer {user_access}",
+        "bind": [
+          [
+            "workflow_doc",
+            "id"
+          ],
+          [
+            "workflow_content",
+            "contentId"
+          ]
+        ],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "POST",
+        "path": "/documents",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ1c2VybmFtZSI6InY3LWh0dHAtdXNlciIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYxODI4MzIsImV4cCI6MTc5NjE5MDAzMn0.NxlmRh0pVlS7D-_npKfw2-HW2sj6wC86Hm8qnm_43gU"
+          ],
+          [
+            "Content-Length",
+            "49"
+          ]
+        ],
+        "bodyHex": "7b227469746c65223a202276372d687474702d666c6f77222c2022636f6e74656e74223a202273796e746865746963227d"
+      },
+      "started": "2026-12-02T03:40:33.906003+00:00",
+      "finished": "2026-12-02T03:40:33.947901+00:00",
+      "setup": [],
+      "priorState": "305850b7640567242886667d55da4456973bcab77e80fb548e4c8c3e143aef61",
+      "beforeState": "305850b7640567242886667d55da4456973bcab77e80fb548e4c8c3e143aef61",
+      "afterState": "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb",
+      "response": {
+        "status": 201,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "517"
+          ],
+          [
+            "ETag",
+            "W/\"205-g6tXt/XhLifMocibWLdH8L5W8Oc\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:33 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a6e756c6c2c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393634363332363537393230222c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "a061b71e9b0dd676636ee52d943bab864308bbb6be6879fb33b04456221493c2"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-other-user-read",
+        "method": "GET",
+        "path": "/documents/{workflow_doc}",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {empty_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "GET",
+        "path": "/documents/386360971800723456",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:33.984694+00:00",
+      "finished": "2026-12-02T03:40:34.010602+00:00",
+      "setup": [],
+      "priorState": "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb",
+      "beforeState": "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb",
+      "afterState": "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "517"
+          ],
+          [
+            "ETag",
+            "W/\"205-g6tXt/XhLifMocibWLdH8L5W8Oc\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a6e756c6c2c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a6e756c6c2c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393634363332363537393230222c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "a061b71e9b0dd676636ee52d943bab864308bbb6be6879fb33b04456221493c2"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-patch-other-user",
+        "method": "PATCH",
+        "path": "/documents/{workflow_doc}",
+        "body_hex": "7b2272656d61726b223a20226f746865722075736572227d",
+        "content_type": "application/json",
+        "authorization": "Bearer {empty_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "PATCH",
+        "path": "/documents/386360971800723456",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Type",
+            "application/json"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA"
+          ],
+          [
+            "Content-Length",
+            "24"
+          ]
+        ],
+        "bodyHex": "7b2272656d61726b223a20226f746865722075736572227d"
+      },
+      "started": "2026-12-02T03:40:34.036826+00:00",
+      "finished": "2026-12-02T03:40:34.064134+00:00",
+      "setup": [],
+      "priorState": "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb",
+      "beforeState": "e982055abda39fedd203dc65dbb1506e1733b4b1efc0d81551cd941ddbd06ddb",
+      "afterState": "e54dce4cfaf7b253251eafb12c123f9530ce8620db81663933ecad21e2b10988",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "525"
+          ],
+          [
+            "ETag",
+            "W/\"20d-4Nqwf5XXS0K2bg6+Ye4BneKDnvk\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a226f746865722075736572222c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a6e756c6c2c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33342e3035305a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393639313333313436313132222c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "7a6e6bd3e2be301d7e6d63cceb7161cb298e4d8252c710329fcfb1339508e886"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-publish",
+        "method": "PUT",
+        "path": "/documents/{workflow_doc}/publish",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {user_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386360971800723456/publish",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ1c2VybmFtZSI6InY3LWh0dHAtdXNlciIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYxODI4MzIsImV4cCI6MTc5NjE5MDAzMn0.NxlmRh0pVlS7D-_npKfw2-HW2sj6wC86Hm8qnm_43gU"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:34.095298+00:00",
+      "finished": "2026-12-02T03:40:34.119070+00:00",
+      "setup": [],
+      "priorState": "e54dce4cfaf7b253251eafb12c123f9530ce8620db81663933ecad21e2b10988",
+      "beforeState": "e54dce4cfaf7b253251eafb12c123f9530ce8620db81663933ecad21e2b10988",
+      "afterState": "7dfa423a636871d03b2a2f53b622a117561d35d6172589792282ab09fe5d34b3",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "547"
+          ],
+          [
+            "ETag",
+            "W/\"223-C/w80pErHmsk6u0YYzHeuneebrY\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a226f746865722075736572222c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30325430333a34303a33342e3130365a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33342e3131305a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393639313333313436313132222c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "a1af57d68689e6e7e24876710eb9c0cb4adabfa40ae8a49c635d5b6110cc6c17"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-archive",
+        "method": "PUT",
+        "path": "/documents/{workflow_doc}/archive",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {empty_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386360971800723456/archive",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:34.137722+00:00",
+      "finished": "2026-12-02T03:40:34.179123+00:00",
+      "setup": [],
+      "priorState": "7dfa423a636871d03b2a2f53b622a117561d35d6172589792282ab09fe5d34b3",
+      "beforeState": "7dfa423a636871d03b2a2f53b622a117561d35d6172589792282ab09fe5d34b3",
+      "afterState": "1fa4d44332ef3c7ba101fb288348d308ce8057f0ee70ad1efdd0c975d2154d02",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "525"
+          ],
+          [
+            "ETag",
+            "W/\"20d-rxFf/XjWSCDpAnrkjS0L25RT/nQ\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a322c2272656d61726b223a226f746865722075736572222c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30325430333a34303a33342e3130365a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33342e3137315a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393639313333313436313132222c2264656c65746564223a66616c73657d",
+        "sha256": "0531446993d08e95e3c31c185abe685fb229abea5b710320b25fb83ea04a64c9"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-publish-archived",
+        "method": "PUT",
+        "path": "/documents/{workflow_doc}/publish",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {empty_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386360971800723456/publish",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:34.200679+00:00",
+      "finished": "2026-12-02T03:40:34.243108+00:00",
+      "setup": [],
+      "priorState": "1fa4d44332ef3c7ba101fb288348d308ce8057f0ee70ad1efdd0c975d2154d02",
+      "beforeState": "1fa4d44332ef3c7ba101fb288348d308ce8057f0ee70ad1efdd0c975d2154d02",
+      "afterState": "08b56d010a48a67444badb576b29579d32b2c95d7b1b005839de2e5b4226992e",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "547"
+          ],
+          [
+            "ETag",
+            "W/\"223-NHcXX9FsVN8rzt2WYrUfCflXuek\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a312c2272656d61726b223a226f746865722075736572222c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30325430333a34303a33342e3233305a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33342e3233315a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393639313333313436313132222c2264656c65746564223a66616c73652c22636f6e74656e74223a2273796e746865746963227d",
+        "sha256": "c9463db977d4f09fbe3a545356b82a937552b54f16d70c08064468eed896836c"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-save-draft",
+        "method": "PUT",
+        "path": "/documents/{workflow_doc}/save-draft",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {empty_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/documents/386360971800723456/save-draft",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:34.264626+00:00",
+      "finished": "2026-12-02T03:40:34.286057+00:00",
+      "setup": [],
+      "priorState": "08b56d010a48a67444badb576b29579d32b2c95d7b1b005839de2e5b4226992e",
+      "beforeState": "08b56d010a48a67444badb576b29579d32b2c95d7b1b005839de2e5b4226992e",
+      "afterState": "f86d8b9f999895682eb2a5df4909121552f4b48ee4ea5972f792fe31f2514822",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "525"
+          ],
+          [
+            "ETag",
+            "W/\"20d-oJ/z1KXVFdiIrWYop6MkUHtljxM\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c227469746c65223a2276372d687474702d666c6f77222c22636f6e74656e744964223a22366230663933333161653132323963323139386439343762222c2273756d6d617279223a6e756c6c2c2263617465676f72794964223a6e756c6c2c227465616d4964223a6e756c6c2c22617574686f724964223a22333836333630393634363332363537393230222c22636f766572496d616765223a6e756c6c2c2274616773223a6e756c6c2c22737461747573223a302c2272656d61726b223a226f746865722075736572222c2276696577436f756e74223a302c226c696b65436f756e74223a302c22636f6d6d656e74436f756e74223a302c226661766f7572697465436f756e74223a302c22776f7264436f756e74223a312c227075626c69736854696d65223a22323032362d31322d30325430333a34303a33342e3233305a222c2269735075626c6963223a66616c73652c22637265617465644174223a22323032362d31322d30325430333a34303a33332e3933365a222c22757064617465644174223a22323032362d31322d30325430333a34303a33342e3237395a222c226372656174654279223a22333836333630393634363332363537393230222c227570646174654279223a22333836333630393639313333313436313132222c2264656c65746564223a66616c73657d",
+        "sha256": "b05b1a430e163263c6b927983173705cb24932ae2c91d7ea9cc29f2d07c9777f"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-delete-other-user",
+        "method": "DELETE",
+        "path": "/documents/{workflow_doc}",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {empty_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "DELETE",
+        "path": "/documents/386360971800723456",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjkxMzMxNDYxMTIiLCJ1c2VybmFtZSI6InY3LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTgyODMzLCJleHAiOjE3OTYxOTAwMzN9.uRqiT2TKAJ7Oc38auFyf_Ylf9EqfH5JVneelbIhQxwA"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:34.313223+00:00",
+      "finished": "2026-12-02T03:40:34.341451+00:00",
+      "setup": [],
+      "priorState": "f86d8b9f999895682eb2a5df4909121552f4b48ee4ea5972f792fe31f2514822",
+      "beforeState": "f86d8b9f999895682eb2a5df4909121552f4b48ee4ea5972f792fe31f2514822",
+      "afterState": "97830475baf8cd488b3391852f9b4c15b1198f2a304bc9586315057c56d15b05",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "42"
+          ],
+          [
+            "ETag",
+            "W/\"2a-ECPDNacwxJjChrs0nG4DAFCu2Jg\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226964223a22333836333630393731383030373233343536222c2264656c65746564223a747275657d",
+        "sha256": "705a72070332e5bd264b1bd76fd16563b6f8235d6d8c9c7e45733f005a790f7b"
+      }
+    },
+    {
+      "case": {
+        "name": "workflow-deleted",
+        "method": "GET",
+        "path": "/documents/{workflow_doc}",
+        "body_hex": "",
+        "content_type": null,
+        "authorization": "Bearer {user_access}",
+        "bind": [],
+        "before_sql": [],
+        "headers": []
+      },
+      "request": {
+        "method": "GET",
+        "path": "/documents/386360971800723456",
+        "headers": [
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Authorization",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODYzNjA5NjQ2MzI2NTc5MjAiLCJ1c2VybmFtZSI6InY3LWh0dHAtdXNlciIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYxODI4MzIsImV4cCI6MTc5NjE5MDAzMn0.NxlmRh0pVlS7D-_npKfw2-HW2sj6wC86Hm8qnm_43gU"
+          ],
+          [
+            "Content-Length",
+            "0"
+          ]
+        ],
+        "bodyHex": ""
+      },
+      "started": "2026-12-02T03:40:34.378241+00:00",
+      "finished": "2026-12-02T03:40:34.391785+00:00",
+      "setup": [],
+      "priorState": "97830475baf8cd488b3391852f9b4c15b1198f2a304bc9586315057c56d15b05",
+      "beforeState": "97830475baf8cd488b3391852f9b4c15b1198f2a304bc9586315057c56d15b05",
+      "afterState": "97830475baf8cd488b3391852f9b4c15b1198f2a304bc9586315057c56d15b05",
+      "response": {
+        "status": 404,
+        "headers": [
+          [
+            "X-Powered-By",
+            "Express"
+          ],
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Content-Length",
+            "88"
+          ],
+          [
+            "ETag",
+            "W/\"58-qrYdb7iIlF1tyBY9gaw1wSLEpY0\""
+          ],
+          [
+            "Date",
+            "Wed, 02 Dec 2026 03:40:34 GMT"
+          ],
+          [
+            "Connection",
+            "close"
+          ]
+        ],
+        "bodyHex": "7b226d657373616765223a22446f63756d656e7420333836333630393731383030373233343536206e6f7420666f756e64222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d",
+        "sha256": "a23c9216137a3cd317e575823483d660229584d3d1494686c78a24acd5f6d8f2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "node": "v22.23.2",
+  "nodePid": 81312,
+  "launcherPid": 84004,
+  "port": 43115,
+  "database": "knowledge_hub_legacy_v7_regression",
+  "approval": "false",
+  "recipeSha256": "29c94692d1c93bcf4e6f634f080e71054f56d2f65923da244f9d956720e329b7",
+  "baseRecipeSha256": "31f773872fc5898793a133de7b1d315f12b6f80018d92f6806b83184f51324b1",
+  "sourceManifestSha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984"
+}

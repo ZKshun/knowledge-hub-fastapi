@@ -2,9 +2,9 @@
 
 2026-12-02。固定 NestJS v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，对比 v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`。本映射承接[总映射](source-mapping.md)，覆盖 UserService/AuthService、三实体/DDL/seed 与已验收 Python v6 的持久化边界。
 
-Python v7 从已合并 v6 的 main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建，关联[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。前版[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)已合并，[最终CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)已通过；本版当前仅正式映射，尚未实施。专题交界见[共享接口](interface-mapping.md)、[密码/JWT](security-mapping.md)、[HTTP](http-mapping.md)、[actor](actor-mapping.md)及[规格](spec.md)。
+Python v7 从已合并 v6 的 main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建，关联[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。前版[PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12)已合并，[最终CI46800055653](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46800055653)已通过；本版先行映射后已进入原采证，当前结果见第9节。专题交界见[共享接口](interface-mapping.md)、[密码/JWT](security-mapping.md)、[HTTP](http-mapping.md)、[actor](actor-mapping.md)及[规格](spec.md)。
 
-**这是移植不是重写，不顺便优化；先正式映射再代码；不确定查固定原版。** 本次仅 `git show` 固定blob和读取现有Python文件，Git指定原仓库精确safe.directory；没有checkout、导出、安装、构建、运行v7、探测数据库或修改数据。全部运行矩阵未执行，JWT/bcrypt未获得v7 D/R。当前只写正式映射；本版映射必须经审核、提交推送后，才进入原采证→RED→最小实现。
+**这是移植不是重写，不顺便优化；先正式映射再代码；不确定查固定原版。** 初稿只以 `git show` 固定blob和读取现有Python建立S/D映射，未运行v7；该历史门槛已按48c65e9先行提交满足。第9节新增原R收敛，仍按原采证→RED→最小实现推进，不把原成功等同Python通过。
 
 证据分层：S=固定应用/DDL/lock直接事实；D-Python=现有已实现工程边界的静态读取；D-SDK=固定依赖实现待查；R=运行待采。以下SQL均是S对应的查询形状，不是假装捕获的SQL/事务trace。
 
@@ -183,7 +183,7 @@ JwtAuthGuard41–44是`throw err ?? UnauthorizedException(...)`，不符合其�
 | IS10 | 原固定bcrypt与JWT SDK依赖源码+有界loopback HTTP | 类型/expiry/编码/盐/算法/错误优先级，真实原seed密码结果 | 再选Python替代版本；与SQL故障区分，不把SDK未知写成已兼容 |
 | IS11 | 正式app资源/新旧schema与actor衔接 | no runtimeDDL/seed；共享PG/IDs/clock；无配置显式失败；auth失败不落文档副作用 | 既有v1CRUD恢复/内部MQ/管理CLI不被新HTTPguard误改 |
 
-这些是本版正式映射的有界待证项，不是已执行测试数量。不存在本次v7 RED/GREEN、服务版本、login成功或迁移成功声明。
+此表保留映射阶段的有界采证计划，不是测试数量。后续已运行的原R在第9节列出；仍没有以原运行替代Python RED/GREEN、HTTP或迁移验收。
 
 ## 8. 读取指纹
 
@@ -222,4 +222,25 @@ JwtAuthGuard41–44是`throw err ?? UnauthorizedException(...)`，不符合其�
 | `migrations/env.py` | `fee0f06e6319534b09b51f242f4d8080294d0684fa6839c3dc7ce5a749976fb3` |
 | `migrations/versions/0002_document_reviews.py` | `6ccc83d3fb9aec73d5801266b4cb3ca440ec77fc84ea75e3630df11501f488f6` |
 
-本阶段仅交付正式映射；全部v7 R仍未运行。映射审核和提交推送先于本版原导出/构建/采证、依赖与生产实施；任何证据改变接口或保存边界时，先更新相应映射并通知接口消费者。
+以上指纹/候选是映射阶段历史基线。先行映射48c65e9提交推送后才导出/构建/采证；任何证据改变接口或保存边界时，仍先更新映射并通知接口消费者。
+
+## 9. 2026-12-02 原身份R收敛（先于Python实现）
+
+[原档案](../../../tests/fixtures/contracts/v7/identity/README.md)保存140服务观测、6seed场景及原12 SQL初始化；manifest SHA256 `490a4502d6e6c2ba909521ac8a000d058469abfaae09a95feeabb5723208dda5`。Node22.23.2 / pnpm12.5.1、TypeORM0.3.27、pg8.22.0；独占新库knowledge_hub_legacy_v7_identity/worker17。数据库表20列、7索引、2FK实际核对，原seed密码123456三项真实compare为true。原SQL、随机ID/哈希/日期/JWT、SQLSTATE和部分提交均保留原bytes，尚无Python通过声明。
+
+| 已证范围 | 原R与目标约束 |
+| --- | --- |
+| IS01/02 schema/seed | 源12语句逐条await，不外加事务；同ID保留原行。username碰撞时roles3已提交；pair碰撞时roles3/users3已提交、原link1保留、整条新link批回滚；分别23505。显式删用户后的原link语句23503。未来Alembic事务是单独工程边界，不能声称和原逐批相同 |
+| IS03/09 raw ID | buildAuthUser missing/null忽略where.id，取首非删用户；角色SQL继续用原NULL，故roles=[]。number101及字符串进制/空白可匹配；bool/list/object走pg原prepareValue并22P02，越界22003。role_codes公开参数收敛为object，不能canonicalize/str() |
+| IS04/05 register | 查重先于ID/hash；user save先独立commit再查role/pair及link save。缺ROLE_USER或link失败保留用户；用户名部分唯一、长度/NUL失败均原样。输出三nullable用户字段来自PG，不给其增加业务默认 |
+| IS06 save与竞态 | user/link ID碰撞不是纯INSERT：原save先按ID读，随后更新旧行。两注册/赋同pair屏障并发各一成功、另一23505，不重试/转换409；不得换成ON CONFLICT或整注册事务 |
+| IS07 login | status先于bcrypt；roles后touch，touch后access sign，再refresh sign。任一签名失败lastLoginAt/updatedAt已提交；验证后用户被删除时UPDATE affected0仍可返回此前快照和两token，不新增重读或拒绝 |
+| IS08 refresh/me | verify仅自身catch转401，后续PG错误/404/签名异常在catch外。refresh不touch；missing/null sub可签回canonical userId但本次userInfo.roles仍为空。me第二次canonical读可返回真实roles，中间禁用/软删分别401/404，不能缓存或并读 |
+| touch direct宽值 | missing/null/空array/空object在TypeORM update入口抛Empty criteria；false实测产生无ID谓词UPDATE。此处是原direct边界，不能为安全便利新增清洗；HTTP正常userId仍来自已查实体 |
+| IS10分工 | root security001已运行45password/37expiry/12signing/83verify；JwtService与Passport verifier逐项一致，JwtCodec.verify去context，保留object宽返回。API expiresIn公共helper由root提供，签名parser独立 |
+
+本轮没有运行HTTP、Mongo、Graph/ES或收费模型。受控fault/barrier是配方明确边界，并非声称原线上随机发生；首次初始化/逐项NDJSON及源68/编译181/SDK/采集器hash一并保留。IS11装配、Python真实泛型计划及数据库迁移仍须各自RED/GREEN；未采的任意坏类型/并发窗口不泛化宣称已覆盖。
+
+### 0003 与历史迁移测试衔接
+
+root显式0003已按原schema/seed实施，并由A限定独审10项通过；8条迁移SQL与原初始化第5–12条逐token一致，仅保留已约定去IF NOT EXISTS及显式Alembic事务的工程差别。旧`tests/integration/documents/test_migrations.py`与`test_v6_migration.py`调用的`databases.migrate()`一直表示当前head；v7 head因此由0002变成0003。只更新两处version_num期待，不删除/放宽原document、review、journal、schema、回退或无版本拒绝接管断言；不把旧测试改成固定停在0002来回避新迁移。

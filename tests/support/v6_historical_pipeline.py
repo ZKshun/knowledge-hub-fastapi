@@ -248,11 +248,11 @@ async def replay_steps(storage, source, version, completed, channel, probe, exte
         await assert_reader_storage_unchanged(storage, step)
 
 
-async def replay_history(storage, version):
+async def replay_history(storage, version, *, source=None, expected_chat=None, expected_calls=None):
     # Import shared historical comparators at call time: v6 imports these too.
     from tests.e2e.test_v5_pipeline_e2e import index_state
 
-    source = SOURCES[version]
+    source = SOURCES[version] if source is None else source
     identities = {str(step["postgres"]["id"]) for step in source["steps"]}
     owned = False
     async with AsyncExitStack() as resources:
@@ -273,7 +273,7 @@ async def replay_history(storage, version):
             openai_api_key="synthetic-v5-chat-local-only",
             openai_base_url=chat_provider,
             model_name="qwen-plus",
-            neo4j_enabled=version == 5,
+            neo4j_enabled=version >= 5,
             neo4j_uri="bolt://127.0.0.1:57688",
             neo4j_user="neo4j",
             neo4j_password="local-graph-contract-only",
@@ -296,7 +296,7 @@ async def replay_history(storage, version):
             await probe.bind(exchange, key)
         external = await resources.enter_async_context(httpx.AsyncClient(trust_env=False))
         graph = None
-        if version == 5:
+        if version >= 5:
             graph = await resources.enter_async_context(
                 AsyncGraphDatabase.driver(
                     config.neo4j_uri, auth=(config.neo4j_user, "local-graph-contract-only")
@@ -317,8 +317,12 @@ async def replay_history(storage, version):
         owned = True
         try:
             await replay_steps(storage, source, version, completed, channel, probe, external, graph)
-            assert len(calls) == (4 if version == 3 else 3)
-            if version == 5:
+            assert len(calls) == (
+                expected_calls if expected_calls is not None else 4 if version == 3 else 3
+            )
+            if expected_chat is not None:
+                assert chat_calls == expected_chat
+            elif version == 5:
                 assert len(chat_calls) == 5 and chat_calls == ORIGINAL_CHAT
             else:
                 assert chat_calls == []

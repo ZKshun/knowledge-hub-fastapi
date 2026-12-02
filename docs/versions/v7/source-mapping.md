@@ -1,11 +1,11 @@
 # v7 原版到 Python 总映射
 
-2026-12-02，**planned / 先行映射**。源 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，比较固定v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`；Python分支v7从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。
-**这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。** 当前未运行v7、未开始实现。
+2026-12-02，先行映射已于48c65e96提交；当前**verifying**。源 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，比较固定v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`；Python分支v7从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建，[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。
+**这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。** 先映射后完成固定原R与对应实现；当前实际结果见[验收记录](acceptance.md)。
 
 ## 入口与证据层
 
-[规格](spec.md)、[契约](../../contracts/v7.md)、[计划](../../superpowers/plans/2026-12-02-v7.md)。S=固定应用/DDL/锁，D=明确版本SDK或既有工程源码，R=固定原运行和Python差分；所有v7 R仍待执行。四专题和共享接口是实现的唯一对应依据：
+[规格](spec.md)、[契约](../../contracts/v7.md)、[计划](../../superpowers/plans/2026-12-02-v7.md)。S=固定应用/DDL/锁，D=明确版本SDK或既有工程源码，R=固定原运行和Python差分；先行阶段R待执行，现已按下表取证并限定验证，完整门槛尚在推进。四专题和共享接口是实现的唯一对应依据：
 
 | 专题 | 责任人 | 公开映射 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@
 
 ## 版本增量与对应实现
 
-固定树diff为28路径、1215新增/82删除。新增16个TS，共61个src TS；按既定隔离导出规则加7配置/DDL为68源文件，编译数量须实际构建确认。Compose、MQ/pipeline/解析器及技术存储客户端无源变化，不借认证扩大这些模块。
+固定树diff为28路径、1215新增/82删除。新增16个TS，共61个src TS；按既定隔离导出规则加7配置/DDL为68源文件，实际隔离构建为181个编译文件。Compose、MQ/pipeline/解析器及技术存储客户端无源变化，不借认证扩大这些模块。
 
 | 原路径/责任 | Python落点 | 需求与必须保留的顺序 |
 | --- | --- | --- |

@@ -1,0 +1,104 @@
+{
+  "legacyInputSha256": "d0dc6e2c77583a6e058e782fef09cbdbfe367678880e9ffd9e704a01d2bf0cf8",
+  "request": {
+    "method": "PATCH",
+    "path": "/documents/{minimal}",
+    "body": {
+      "status": 0
+    }
+  },
+  "before": {
+    "postgres": [
+      {
+        "id": "373750868119416832",
+        "title": "Contract Alpha revised",
+        "content_id": "6ae1b31e6d92a84ddc10bcd0",
+        "summary": "explicit summary",
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 2,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 5,
+        "publish_time": "2026-10-28T08:32:31.313000",
+        "is_public": false,
+        "created_at": "2026-10-28T08:32:30.954948",
+        "updated_at": "2026-10-28T08:32:31.392738",
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      }
+    ],
+    "mongo": [
+      {
+        "_id": "6ae1b31e6d92a84ddc10bcd0",
+        "documentId": "373750868119416832",
+        "content": "\u65b0\u6b63\u6587 updated content",
+        "contentLength": 19,
+        "contentSummary": "\u65b0\u6b63\u6587 updated content",
+        "version": 3,
+        "deleted": false,
+        "createdAt": "2026-10-28T08:32:30.919000",
+        "updatedAt": "2026-10-28T08:32:31.273000"
+      }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json; charset=utf-8",
+    "body": {
+      "message": "\u8bf7\u4f7f\u7528 publish / archive / save-draft / \u5ba1\u6838\u63a5\u53e3\u53d8\u66f4\u6587\u6863\u72b6\u6001",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "bodyHex": "7b226d657373616765223a22e8afb7e4bdbfe794a8207075626c697368202f2061726368697665202f20736176652d6472616674202f20e5aea1e6a0b8e68ea5e58fa3e58f98e69bb4e69687e6a1a3e78ab6e68081222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+  },
+  "state": {
+    "postgres": [
+      {
+        "id": "373750868119416832",
+        "title": "Contract Alpha revised",
+        "content_id": "6ae1b31e6d92a84ddc10bcd0",
+        "summary": "explicit summary",
+        "category_id": null,
+        "team_id": null,
+        "author_id": null,
+        "cover_image": null,
+        "tags": null,
+        "status": 2,
+        "remark": null,
+        "view_count": 0,
+        "like_count": 0,
+        "comment_count": 0,
+        "favourite_count": 0,
+        "word_count": 5,
+        "publish_time": "2026-10-28T08:32:31.313000",
+        "is_public": false,
+        "created_at": "2026-10-28T08:32:30.954948",
+        "updated_at": "2026-10-28T08:32:31.392738",
+        "create_by": null,
+        "update_by": null,
+        "deleted": false
+      }
+    ],
+    "mongo": [
+      {
+        "_id": "6ae1b31e6d92a84ddc10bcd0",
+        "documentId": "373750868119416832",
+        "content": "\u65b0\u6b63\u6587 updated content",
+        "contentLength": 19,
+        "contentSummary": "\u65b0\u6b63\u6587 updated content",
+        "version": 3,
+        "deleted": false,
+        "createdAt": "2026-10-28T08:32:30.919000",
+        "updatedAt": "2026-10-28T08:32:31.273000"
+      }
+    ]
+  }
+}

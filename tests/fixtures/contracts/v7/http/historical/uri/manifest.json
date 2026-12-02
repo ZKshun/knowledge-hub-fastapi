@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "sourceManifestSha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984",
+  "priorInput": {
+    "tests/fixtures/contracts/v6/http/uri.json": "2dd4ec19aeb5c7bfb0f1e9fac0396a31e7216b09d42ec780afc410f4edbc457c"
+  },
+  "recipes": {
+    "scripts/legacy_v7/http_historical_sequence_capture.py": "718cfef354c8c46d38c620b0d69207be6ef74465021080fdd554731c92dc6fed",
+    "scripts/legacy_v7/http_regression_capture.py": "ff21438a392da76c1e71eec2ae9285336b5e5351f08f80319bb8978c89a47489",
+    "scripts/legacy_v7/http_support.py": "f6f132b77acfe42931912aee7ade81d3815fb214f224c5a1443310cc9e23b568",
+    "scripts/legacy_v7/launch.py": "31f773872fc5898793a133de7b1d315f12b6f80018d92f6806b83184f51324b1"
+  },
+  "outputs": {
+    "observed.json": "31b38a57c9e7c287f3ed23b44e2bf38a5a12897db75530bc1cbf31a120d9dd08",
+    "raw.jsonl": "d602d2e46ba10e7da1cecc0e1f0393a3ba981b88e85f647f49547c9132a5002d"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "sourceManifestSha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984",
+  "priorSha256": "d0ebd25b574b8c3f55867e463163fe22c2f8580d3a1aa954d9a9fad085ddb46d",
+  "recipes": {
+    "scripts/legacy_v7/http_additional_capture.py": "a7ff13207635dc9b9732721e0a6d55467f7164fcf21395621211692405ea45b3",
+    "scripts/legacy_v7/http_cases.py": "b0620d23e6ee65fce4aacb80f833f40c56a906afe502b32c189177391067560d",
+    "scripts/legacy_v7/http_support.py": "f6f132b77acfe42931912aee7ade81d3815fb214f224c5a1443310cc9e23b568",
+    "scripts/legacy_v7/launch.py": "31f773872fc5898793a133de7b1d315f12b6f80018d92f6806b83184f51324b1"
+  },
+  "outputs": {
+    "observed.json": "7bce63669285c630823a28e1904ba0eab99fd08707663b7c8ca779bf536d4239",
+    "raw.jsonl": "bb0bb612a9795a7835ae0c4025250964ea404a60fc90165a8db6d136bcf4add4"
+  }
+}

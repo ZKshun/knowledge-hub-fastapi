@@ -1,0 +1,331 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "kind": "original-v7-historical-v6-identical-request-bytes",
+  "group": "uri",
+  "requireApproval": "default",
+  "actor": {
+    "userId": "1000000000000000001",
+    "username": "admin",
+    "realName": "\u7cfb\u7edf\u7ba1\u7406\u5458",
+    "email": "admin@company.com",
+    "avatar": null,
+    "roles": [
+      "ROLE_ADMIN",
+      "ROLE_REVIEWER"
+    ]
+  },
+  "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MX0.2RS3P95qNAcgz2O2I-QjT7V87iZ_0EwGRx5ha5fft2g",
+  "bindings": {},
+  "observations": [
+    {
+      "name": "uri-0",
+      "method": "GET",
+      "path": "/documents/%72eviews/tasks",
+      "bodyHex": "",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "88",
+        "etag": "W/\"58-E1mQ4msp21rmFiKsI2ZZbAIfAYU\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2243616e6e6f7420474554202f646f63756d656e74732f2537326576696577732f7461736b73222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    },
+    {
+      "name": "uri-1",
+      "method": "GET",
+      "path": "/documents/reviews/%74asks",
+      "bodyHex": "",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "88",
+        "etag": "W/\"58-t59gF/ogOCmEP6bEp0fNfYgJ0PI\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2243616e6e6f7420474554202f646f63756d656e74732f726576696577732f25373461736b73222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    },
+    {
+      "name": "uri-2",
+      "method": "GET",
+      "path": "/docu%6dents/reviews/tasks",
+      "bodyHex": "",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "88",
+        "etag": "W/\"58-0NbXMWOS3987kRhuy8SMQEhmsg8\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2243616e6e6f7420474554202f646f6375253664656e74732f726576696577732f7461736b73222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    },
+    {
+      "name": "uri-3",
+      "method": "GET",
+      "path": "/documents/1/%72eviews/current",
+      "bodyHex": "",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "92",
+        "etag": "W/\"5c-bGDAU8YyQCEE1UsjAwjBoS/ABDs\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2243616e6e6f7420474554202f646f63756d656e74732f312f2537326576696577732f63757272656e74222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    },
+    {
+      "name": "uri-4",
+      "method": "GET",
+      "path": "/documents/1/reviews/%63urrent",
+      "bodyHex": "",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "92",
+        "etag": "W/\"5c-6mof0LF9RaFix3K4ohI6cD98cXQ\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2243616e6e6f7420474554202f646f63756d656e74732f312f726576696577732f253633757272656e74222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    },
+    {
+      "name": "uri-5",
+      "method": "GET",
+      "path": "/documents/a%2Fb/reviews/current",
+      "bodyHex": "",
+      "status": 500,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "52",
+        "etag": "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "uri-6",
+      "method": "GET",
+      "path": "/documents/%25/reviews/current",
+      "bodyHex": "",
+      "status": 500,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "52",
+        "etag": "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "uri-7",
+      "method": "GET",
+      "path": "/documents/%ZZ/reviews/current",
+      "bodyHex": "",
+      "status": 400,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "81",
+        "etag": "W/\"51-8/BBzEQTyYxFSvbmzwmP4qH3DaM\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a224661696c656420746f206465636f646520706172616d2027255a5a27222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "uri-8",
+      "method": "GET",
+      "path": "/documents/%C3%28/reviews/current",
+      "bodyHex": "",
+      "status": 400,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "84",
+        "etag": "W/\"54-cyWubttfQNEQ6hG9kgMSxxn5b8s\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a224661696c656420746f206465636f646520706172616d202725433325323827222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "uri-9",
+      "method": "GET",
+      "path": "/documents/%2531/reviews/current",
+      "bodyHex": "",
+      "status": 500,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "52",
+        "etag": "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "uri-10",
+      "method": "POST",
+      "path": "/documents/reviews/tasks/%31/approve",
+      "bodyHex": "7b7d",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "69",
+        "etag": "W/\"45-00+7tuxc3EkhY001pjB8WwMFHtk\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a225265766965772031206e6f7420666f756e64222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    },
+    {
+      "name": "uri-11",
+      "method": "POST",
+      "path": "/documents/reviews/tasks/a%2Fb/approve",
+      "bodyHex": "7b7d",
+      "status": 500,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "52",
+        "etag": "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "uri-12",
+      "method": "POST",
+      "path": "/documents/reviews/tasks/%ZZ/approve",
+      "bodyHex": "7b22726576696577436f6d6d656e74223a317d",
+      "status": 400,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "81",
+        "etag": "W/\"51-8/BBzEQTyYxFSvbmzwmP4qH3DaM\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a224661696c656420746f206465636f646520706172616d2027255a5a27222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "uri-13",
+      "method": "POST",
+      "path": "/documents/reviews/tasks/%ZZ/approve",
+      "bodyHex": "7b",
+      "status": 400,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "122",
+        "etag": "W/\"7a-/N2fvWWrahpz7QZkVEFOEuR+u4k\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2245787065637465642070726f7065727479206e616d65206f7220277d2720696e204a534f4e20617420706f736974696f6e203120286c696e65203120636f6c756d6e203229222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "uri-14",
+      "method": "PUT",
+      "path": "/documents/reviews/tasks/%ZZ/approve",
+      "bodyHex": "7b7d",
+      "status": 400,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "81",
+        "etag": "W/\"51-8/BBzEQTyYxFSvbmzwmP4qH3DaM\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a224661696c656420746f206465636f646520706172616d2027255a5a27222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "uri-15",
+      "method": "PUT",
+      "path": "/documents/a%2Fb/archive",
+      "bodyHex": "7b7d",
+      "status": 500,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "52",
+        "etag": "W/\"34-rlKccw1E+/fV8niQk4oFitDfPro\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b22737461747573436f6465223a3530302c226d657373616765223a22496e7465726e616c20736572766572206572726f72227d"
+    },
+    {
+      "name": "uri-16",
+      "method": "PUT",
+      "path": "/documents/%ZZ/save-draft",
+      "bodyHex": "7b7d",
+      "status": 400,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "81",
+        "etag": "W/\"51-8/BBzEQTyYxFSvbmzwmP4qH3DaM\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a224661696c656420746f206465636f646520706172616d2027255a5a27222c226572726f72223a224261642052657175657374222c22737461747573436f6465223a3430307d"
+    },
+    {
+      "name": "uri-17",
+      "method": "PUT",
+      "path": "/documents/1/%61rchive",
+      "bodyHex": "7b7d",
+      "status": 404,
+      "headers": {
+        "x-powered-by": "Express",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "84",
+        "etag": "W/\"54-wIhAb2iT0KLC+0QWFkK77Hd8lds\"",
+        "date": "Wed, 02 Dec 2026 04:30:01 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "responseHex": "7b226d657373616765223a2243616e6e6f7420505554202f646f63756d656e74732f312f253631726368697665222c226572726f72223a224e6f7420466f756e64222c22737461747573436f6465223a3430347d"
+    }
+  ],
+  "state": {
+    "postgres": [],
+    "mongo": []
+  }
+}

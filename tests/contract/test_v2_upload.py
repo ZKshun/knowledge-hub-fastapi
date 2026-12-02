@@ -8,6 +8,7 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v1_state import snapshot
 from tests.support.v2_evidence import build_request_body, content_facts, load_http_cases
+from tests.support.v7_contract_identity import authenticated_headers, creation_actor_fields
 
 CASES = load_http_cases()
 _DYNAMIC_DETAIL = {"id", "contentId", "createdAt", "updatedAt"}
@@ -24,6 +25,7 @@ async def test_upload_matches_original_http_and_both_stores(storage, case) -> No
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
             base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client:
             request = case["request"]
             response = await client.request(
@@ -52,7 +54,7 @@ async def test_upload_matches_original_http_and_both_stores(storage, case) -> No
             assert content_facts(detail.pop("content")) == case["detail_response"]["content_facts"]
             assert {key: value for key, value in detail.items() if key not in _DYNAMIC_DETAIL} == {
                 key: value
-                for key, value in case["detail_response"]["json"].items()
+                for key, value in creation_actor_fields(case["detail_response"]["json"]).items()
                 if key not in _DYNAMIC_DETAIL
             }
             postgres, mongo = state["postgres"][0], state["mongo"][0]
@@ -62,7 +64,7 @@ async def test_upload_matches_original_http_and_both_stores(storage, case) -> No
                 key: value for key, value in postgres.items() if key not in _DYNAMIC_POSTGRES
             } == {
                 key: str(value) if key in _BIGINT and value is not None else value
-                for key, value in case["postgres_row"].items()
+                for key, value in creation_actor_fields(case["postgres_row"]).items()
                 if key not in _DYNAMIC_POSTGRES
             }
             assert content_facts(mongo.pop("content")) == case["mongo_content_facts"]

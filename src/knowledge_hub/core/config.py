@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     )
     snowflake_offset: int = Field(default=1704067200000, ge=0, validation_alias="SNOWFLAKE_OFFSET")
 
+    jwt_secret: SecretStr = Field(
+        default=SecretStr("dev-secret-change-me"), validation_alias="JWT_SECRET"
+    )
+    jwt_access_expires: object = Field(default="2h", validation_alias="JWT_ACCESS_EXPIRES")
+    jwt_refresh_expires: object = Field(default="7d", validation_alias="JWT_REFRESH_EXPIRES")
+
     document_require_approval: bool = Field(
         default=True, validation_alias="DOCUMENT_REQUIRE_APPROVAL"
     )

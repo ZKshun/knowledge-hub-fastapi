@@ -10,6 +10,7 @@ from knowledge_hub.app import lifespan
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
+from tests.support.unit_identity import UnitIdentityStore, authorization
 
 
 def test_main_import_does_not_read_environment_or_construct_clients(monkeypatch):
@@ -74,7 +75,11 @@ async def test_request_logging_correlates_errors_without_private_body(caplog):
         async def get(self, document_id):
             raise RuntimeError("PRIVATE_BODY_SENTINEL")
 
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=FailingStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=FailingStore(),
+        identity_store=UnitIdentityStore(),
+    )
     caplog.set_level(logging.INFO, logger="knowledge_hub")
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
@@ -82,7 +87,8 @@ async def test_request_logging_correlates_errors_without_private_body(caplog):
             base_url="http://test",
         ) as client:
             response = await client.get(
-                "/documents/101", headers={"x-request-id": "contract-request-1"}
+                "/documents/101",
+                headers={**authorization(app), "x-request-id": "contract-request-1"},
             )
     assert response.status_code == 500
     assert response.headers["x-request-id"] == "contract-request-1"

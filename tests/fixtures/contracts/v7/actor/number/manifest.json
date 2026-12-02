@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "node": "v22.23.2",
+  "sourceBuildSha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984",
+  "sourceFiles": 68,
+  "compiledFiles": 181,
+  "gitSourceSha256": {
+    "src/document/document.service.ts": "bb760061678e5a29da73c193a6aef26d0c4778a95874b7e20eeed4e5577a8d3e",
+    "src/document/document-review.service.ts": "2e7bd566589636b1b638284f31fe99d01db9e01bdaf4d1f136be97511f1c3e07",
+    "src/document/document.controller.ts": "eff9f09f3876e83c695852c35f6e23a8a8e4aa66cad2f0cbf7a1294a794f0093",
+    "src/document/dto/review.dto.ts": "f855d11bb00fec12100867ae69aa95799d2925abc50d95fb26230a19b02b9b64",
+    "pnpm-lock.yaml": "21eac75a9fe6f063df7938e70ae2416c67a495f50095fc3781a24eabf66cdfb5"
+  },
+  "dependencies": {
+    "typeorm": {
+      "version": "0.3.27",
+      "packageSha256": "578c8b3ee0fff6f76e3f33b0414f1f5dbf56edb6e7bdc51aedba2265c83d4308",
+      "entrySha256": "1a7373bbb66d3d2f454ff0acd50f5d810198a88d1cc1679d726cf51f00e41d1c",
+      "persistence/EntityPersistExecutor.js": "89a75bb9a1dcaca1e0c15e808b3de234a10ce16da869c789fdc88a7160cab83b",
+      "persistence/SubjectExecutor.js": "936b23491f7150f97d3a6cad57fc285762e132ad789edea7109147ff5e21d41f",
+      "persistence/SubjectChangedColumnsComputer.js": "7638da9d1678af1a76785527369c26fcf586b33209002fbe2ed0eb74ff67d15f"
+    },
+    "pg": {
+      "version": "8.22.0",
+      "packageSha256": "bab5faf4410151a463078fffa326d10979150bfc330f0a29bd08948378ed3421",
+      "entrySha256": "3fad6e6d3d976edbabe0cbc9e1d39f4340bcb719bbbb186a0d3a24f3dbd4a94c",
+      "lib/utils.js": "97fb5d56e301d00412e85ce91d796a61c79493dc03ae5adc05995ed8a0ed7936"
+    },
+    "mongoose": {
+      "version": "9.7.4",
+      "packageSha256": "b370164cf4d4842981e84b27f237b2187a96487db4b60edac3dc0c6aa22b7f6f",
+      "entrySha256": "59e21822580047abc5468d740b720d1383fa3569aa2da3ac70325265fbb0e25b"
+    },
+    "@nestjs/common": {
+      "version": "11.1.28",
+      "packageSha256": "53928a3dd2cc78973d397fae61584cba32de156b11327d126a5cc6e54a2cb2f9",
+      "entrySha256": "515f28d88083adba509bda17c1d51f270752a8ecdae66711c68c3fd585a8fc05"
+    }
+  },
+  "observedSha256": "a4bbfb0fbca5342771cea314c9f9436fb9c2f8161da2be9eb6a219afb5ed48f4",
+  "captureLinesSha256": "7c777aef7e3990c376a48f1ae517fa56f6e707e0920ee2cb10f02eb9e37c9baa",
+  "recipes": {
+    "actor_number_capture.cjs": "d5961c8ce8dfab15b079f28084b83165c96d03588516fc7506ba6006ec22b9eb",
+    "actor_source.cjs": "aef9651049d8e34b840e1f373491b031435ad04575bf4ea12492fbc86a5d42cf"
+  },
+  "counts": {
+    "controller": 0,
+    "storage": 2
+  },
+  "boundary": "Fixed original v7 DocumentService and TypeORM/pg on a new isolated real PostgreSQL schema. Mongo content and publisher are controlled; no HTTP/guards/DTO, actual Mongo/broker/ES/graph evidence. Direct Number actor diagnostics only."
+}

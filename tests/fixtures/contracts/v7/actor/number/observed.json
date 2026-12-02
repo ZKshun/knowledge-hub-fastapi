@@ -1,0 +1,271 @@
+{
+  "schema": "kh_v7_actor_number_d74cfead36a842d994084f7501c122ce",
+  "boundary": "Fixed original v7 DocumentService and TypeORM/pg on a new isolated real PostgreSQL schema. Mongo content and publisher are controlled; no HTTP/guards/DTO, actual Mongo/broker/ES/graph evidence. Direct Number actor diagnostics only.",
+  "controller": [],
+  "observations": [
+    {
+      "recipe": {
+        "name": "patch-number-1",
+        "operation": "update",
+        "actor": {
+          "userId": 1
+        }
+      },
+      "before": [
+        {
+          "id": "1001",
+          "title": "Synthetic numeric actor",
+          "content_id": "6b0f93a25b30433c7dcd7a92",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": null,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": null,
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 0,
+          "publish_time": null,
+          "is_public": false,
+          "created_at": {
+            "$date": "2026-12-01T20:16:41.808Z"
+          },
+          "updated_at": {
+            "$date": "2026-12-01T20:16:41.808Z"
+          },
+          "create_by": null,
+          "update_by": "9",
+          "deleted": false
+        }
+      ],
+      "result": {
+        "kind": "success",
+        "value": {
+          "id": "1001",
+          "title": "Synthetic numeric actor",
+          "contentId": "6b0f93a25b30433c7dcd7a92",
+          "summary": null,
+          "categoryId": null,
+          "teamId": null,
+          "authorId": null,
+          "coverImage": null,
+          "tags": null,
+          "status": 0,
+          "remark": null,
+          "viewCount": 0,
+          "likeCount": 0,
+          "commentCount": 0,
+          "favouriteCount": 0,
+          "wordCount": 0,
+          "publishTime": null,
+          "isPublic": false,
+          "createdAt": {
+            "$date": "2026-12-01T20:16:41.808Z"
+          },
+          "updatedAt": {
+            "$date": "2026-12-01T20:16:41.837Z"
+          },
+          "createBy": null,
+          "updateBy": 1,
+          "deleted": false,
+          "content": "Synthetic body"
+        }
+      },
+      "after": [
+        {
+          "id": "1001",
+          "title": "Synthetic numeric actor",
+          "content_id": "6b0f93a25b30433c7dcd7a92",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": null,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": null,
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 0,
+          "publish_time": null,
+          "is_public": false,
+          "created_at": {
+            "$date": "2026-12-01T20:16:41.808Z"
+          },
+          "updated_at": {
+            "$date": "2026-12-01T20:16:41.837Z"
+          },
+          "create_by": null,
+          "update_by": "1",
+          "deleted": false
+        }
+      ],
+      "sql": [
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_v7_actor_number_d74cfead36a842d994084f7501c122ce\".\"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1) AND (\"DocumentEntity\".\"deleted\" = $2)) LIMIT 1",
+          "parameters": [
+            "1001",
+            false
+          ]
+        },
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_v7_actor_number_d74cfead36a842d994084f7501c122ce\".\"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1))",
+          "parameters": [
+            "1001"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "query": "UPDATE \"kh_v7_actor_number_d74cfead36a842d994084f7501c122ce\".\"kh_document\" SET \"update_by\" = $1, \"updated_at\" = CURRENT_TIMESTAMP WHERE ((\"id\" = $2)) RETURNING \"updated_at\"",
+          "parameters": [
+            1,
+            "1001"
+          ]
+        },
+        {
+          "query": "COMMIT",
+          "parameters": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "trace": [
+        [
+          "controlled.mongo.get",
+          {
+            "_id": "6b0f93a25b30433c7dcd7a92",
+            "deleted": false
+          }
+        ]
+      ],
+      "startedAt": "2026-12-02T04:16:41.815Z",
+      "finishedAt": "2026-12-02T04:16:41.851Z"
+    },
+    {
+      "recipe": {
+        "name": "patch-number-1.5",
+        "operation": "update",
+        "actor": {
+          "userId": 1.5
+        }
+      },
+      "before": [
+        {
+          "id": "1001",
+          "title": "Synthetic numeric actor",
+          "content_id": "6b0f93a25b30433c7dcd7a92",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": null,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": null,
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 0,
+          "publish_time": null,
+          "is_public": false,
+          "created_at": {
+            "$date": "2026-12-01T20:16:41.864Z"
+          },
+          "updated_at": {
+            "$date": "2026-12-01T20:16:41.864Z"
+          },
+          "create_by": null,
+          "update_by": "9",
+          "deleted": false
+        }
+      ],
+      "result": {
+        "kind": "error",
+        "name": "QueryFailedError",
+        "message": "invalid input syntax for type bigint: \"1.5\"",
+        "status": 500,
+        "code": "22P02"
+      },
+      "after": [
+        {
+          "id": "1001",
+          "title": "Synthetic numeric actor",
+          "content_id": "6b0f93a25b30433c7dcd7a92",
+          "summary": null,
+          "category_id": null,
+          "team_id": null,
+          "author_id": null,
+          "cover_image": null,
+          "tags": null,
+          "status": 0,
+          "remark": null,
+          "view_count": 0,
+          "like_count": 0,
+          "comment_count": 0,
+          "favourite_count": 0,
+          "word_count": 0,
+          "publish_time": null,
+          "is_public": false,
+          "created_at": {
+            "$date": "2026-12-01T20:16:41.864Z"
+          },
+          "updated_at": {
+            "$date": "2026-12-01T20:16:41.864Z"
+          },
+          "create_by": null,
+          "update_by": "9",
+          "deleted": false
+        }
+      ],
+      "sql": [
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_v7_actor_number_d74cfead36a842d994084f7501c122ce\".\"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1) AND (\"DocumentEntity\".\"deleted\" = $2)) LIMIT 1",
+          "parameters": [
+            "1001",
+            false
+          ]
+        },
+        {
+          "query": "SELECT \"DocumentEntity\".\"id\" AS \"DocumentEntity_id\", \"DocumentEntity\".\"title\" AS \"DocumentEntity_title\", \"DocumentEntity\".\"content_id\" AS \"DocumentEntity_content_id\", \"DocumentEntity\".\"summary\" AS \"DocumentEntity_summary\", \"DocumentEntity\".\"category_id\" AS \"DocumentEntity_category_id\", \"DocumentEntity\".\"team_id\" AS \"DocumentEntity_team_id\", \"DocumentEntity\".\"author_id\" AS \"DocumentEntity_author_id\", \"DocumentEntity\".\"cover_image\" AS \"DocumentEntity_cover_image\", \"DocumentEntity\".\"tags\" AS \"DocumentEntity_tags\", \"DocumentEntity\".\"status\" AS \"DocumentEntity_status\", \"DocumentEntity\".\"remark\" AS \"DocumentEntity_remark\", \"DocumentEntity\".\"view_count\" AS \"DocumentEntity_view_count\", \"DocumentEntity\".\"like_count\" AS \"DocumentEntity_like_count\", \"DocumentEntity\".\"comment_count\" AS \"DocumentEntity_comment_count\", \"DocumentEntity\".\"favourite_count\" AS \"DocumentEntity_favourite_count\", \"DocumentEntity\".\"word_count\" AS \"DocumentEntity_word_count\", \"DocumentEntity\".\"publish_time\" AS \"DocumentEntity_publish_time\", \"DocumentEntity\".\"is_public\" AS \"DocumentEntity_is_public\", \"DocumentEntity\".\"created_at\" AS \"DocumentEntity_created_at\", \"DocumentEntity\".\"updated_at\" AS \"DocumentEntity_updated_at\", \"DocumentEntity\".\"create_by\" AS \"DocumentEntity_create_by\", \"DocumentEntity\".\"update_by\" AS \"DocumentEntity_update_by\", \"DocumentEntity\".\"deleted\" AS \"DocumentEntity_deleted\" FROM \"kh_v7_actor_number_d74cfead36a842d994084f7501c122ce\".\"kh_document\" \"DocumentEntity\" WHERE ((\"DocumentEntity\".\"id\" = $1))",
+          "parameters": [
+            "1001"
+          ]
+        },
+        {
+          "query": "START TRANSACTION",
+          "parameters": {
+            "$js": "undefined"
+          }
+        },
+        {
+          "query": "UPDATE \"kh_v7_actor_number_d74cfead36a842d994084f7501c122ce\".\"kh_document\" SET \"update_by\" = $1, \"updated_at\" = CURRENT_TIMESTAMP WHERE ((\"id\" = $2)) RETURNING \"updated_at\"",
+          "parameters": [
+            1.5,
+            "1001"
+          ]
+        },
+        {
+          "query": "ROLLBACK",
+          "parameters": {
+            "$js": "undefined"
+          }
+        }
+      ],
+      "trace": [],
+      "startedAt": "2026-12-02T04:16:41.867Z",
+      "finishedAt": "2026-12-02T04:16:41.884Z"
+    }
+  ]
+}

@@ -12,11 +12,29 @@ from knowledge_hub.modules.documents.errors import (
     DocumentWorkflowRejected,
 )
 from knowledge_hub.modules.documents.schemas import LegacyValidationError
+from knowledge_hub.modules.identity.errors import (
+    IdentityConflict,
+    IdentityForbidden,
+    IdentityNotFound,
+    IdentityUnauthorized,
+)
 from knowledge_hub.modules.ingestion.errors import UploadError
 from knowledge_hub.modules.reviews.errors import ReviewNotAllowed, ReviewNotFound
 
+_IDENTITY_ERRORS: dict[type[Exception], tuple[int, str]] = {
+    IdentityNotFound: (404, "Not Found"),
+    IdentityUnauthorized: (401, "Unauthorized"),
+    IdentityForbidden: (403, "Forbidden"),
+    IdentityConflict: (409, "Conflict"),
+}
+
 
 async def application_error(request: Request, error: Exception) -> LegacyJSONResponse:
+    if identity_error := _IDENTITY_ERRORS.get(type(error)):
+        code, label = identity_error
+        return LegacyJSONResponse(
+            {"message": str(error), "error": label, "statusCode": code}, status_code=code
+        )
     if isinstance(error, UploadError):
         return LegacyJSONResponse(
             {

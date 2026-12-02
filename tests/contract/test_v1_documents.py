@@ -7,14 +7,15 @@ import pytest
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
+from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts/v1"
-CURRENT = FIXTURES.parent / "v6/http"
+CURRENT = FIXTURES.parent / "v7/http"
 SUPPLEMENT = {
     case["name"]: case
-    for case in json.loads((CURRENT / "regression-extra.json").read_text(encoding="utf-8"))[
-        "observations"
-    ]
+    for case in json.loads(
+        (FIXTURES.parent / "v6/http/regression-extra.json").read_text(encoding="utf-8")
+    )["observations"]
 }
 VALIDATION = [
     {"legacy_name": path.name, **json.loads(path.read_text(encoding="utf-8"))}
@@ -26,11 +27,16 @@ VALIDATION = [
 
 @pytest.fixture
 async def client():
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=ContractIdentityStore(),
+    )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
             base_url="http://test",
+            headers=authenticated_headers(app),
         ) as http:
             yield http
 

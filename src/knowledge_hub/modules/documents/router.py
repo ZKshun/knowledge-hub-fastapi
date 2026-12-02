@@ -40,6 +40,7 @@ from knowledge_hub.modules.documents.service import (
     update_document,
 )
 from knowledge_hub.modules.documents.transport import document_path_parameter
+from knowledge_hub.modules.identity.guards import IdentityRoute, current_user
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +71,7 @@ QueryInput = Annotated[DocumentQueryRequest, Depends(parse_query)]
 
 router = APIRouter(
     prefix="/documents",
+    route_class=IdentityRoute,
     tags=["documents"],
     responses={
         400: {"model": ErrorResponse},
@@ -82,16 +84,18 @@ router = APIRouter(
 @router.post("", status_code=201)
 async def create(
     services: Services,
+    request: Request,
     payload: Annotated[CreateDocumentRequest | None, Body()] = None,
 ) -> DocumentResponse:
-    request = payload if payload is not None else CreateDocumentRequest.model_validate({})
+    body = payload if payload is not None else CreateDocumentRequest.model_validate({})
     detail = await create_document(
-        create_command(request),
+        create_command(body),
         store=services.store,
         ids=services.ids,
         clock=services.clock,
         publisher=services.publisher,
         require_approval=services.require_approval,
+        actor=current_user(request),
     )
     return document_response(detail)
 
@@ -104,40 +108,48 @@ async def page(query: QueryInput, services: Services) -> DocumentPageResponse:
 
 @router.get("/{document_id}")
 @router.head("/{document_id}", include_in_schema=False)
-async def get(document_id: str, services: Services) -> DocumentResponse:
-    return document_response(await get_document(DocumentId(document_id), store=services.store))
+async def get(document_id: str, services: Services, request: Request) -> DocumentResponse:
+    identifier = document_path_parameter(request.scope, "document_id", document_id)
+    return document_response(await get_document(DocumentId(identifier), store=services.store))
 
 
 @router.patch("/{document_id}")
 async def patch(
     document_id: str,
     services: Services,
+    request: Request,
     payload: Annotated[UpdateDocumentRequest | None, Body()] = None,
 ) -> PublishedDocumentResponse:
-    request = payload if payload is not None else UpdateDocumentRequest.model_validate({})
+    body = payload if payload is not None else UpdateDocumentRequest.model_validate({})
+    identifier = document_path_parameter(request.scope, "document_id", document_id)
     detail = await update_document(
-        DocumentId(document_id),
-        update_command(request),
+        DocumentId(identifier),
+        update_command(body),
         store=services.store,
         clock=services.clock,
         publisher=services.publisher,
         require_approval=services.require_approval,
+        actor=current_user(request),
     )
     return published_document_response(detail)
 
 
 @router.delete("/{document_id}")
-async def delete(document_id: str, services: Services) -> DeleteDocumentResponse:
+async def delete(document_id: str, services: Services, request: Request) -> DeleteDocumentResponse:
+    identifier = document_path_parameter(request.scope, "document_id", document_id)
     result = await delete_document(
-        DocumentId(document_id), store=services.store, publisher=services.publisher
+        DocumentId(identifier), store=services.store, publisher=services.publisher
     )
     return DeleteDocumentResponse(id=result.document_id, deleted=result.deleted)
 
 
 @router.put("/{document_id}/publish", status_code=200)
-async def publish(document_id: str, services: Services) -> PublishedDocumentResponse:
+async def publish(
+    document_id: str, services: Services, request: Request
+) -> PublishedDocumentResponse:
+    identifier = document_path_parameter(request.scope, "document_id", document_id)
     detail = await publish_document(
-        DocumentId(document_id),
+        DocumentId(identifier),
         store=services.store,
         publisher=services.publisher,
         clock=services.clock,

@@ -1,12 +1,12 @@
 # v7 文档 actor 与审核身份传递映射
 
-2026-12-02，正式先行映射阶段；所有行为结论为固定源S/当前Python对照，**没有v7 R或实现验收**。
+2026-12-02，正式先行映射已先提交；第1–6节保留初稿S/候选身份，第7节记录后续有限原R与接口收敛，实施结果见[actor实施](actor-implementation.md)。**不是整版验收**。
 固定原v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，比较原v6 `95917a30f695cb8df97e1f7f0060aeba033b50ab`。
 v6已验收合并，活动v7从main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建，关联Issue #13。
 这是移植不是重写，不顺便优化；先映射再代码；不确定查固定原项目。
 范围见[规格](spec.md)、[总映射](source-mapping.md)与[契约](../../contracts/v7.md)；
 共享模型与签名见[接口映射](interface-mapping.md)，另参[身份存储](identity-storage-mapping.md)、[HTTP](http-mapping.md)、[密码/JWT](security-mapping.md)。
-本阶段未导出、安装、构建、启动v7或写生产/测试代码；下列Python签名仍为候选，待原R后收敛。
+初稿提交时未导出、安装、构建、启动v7或写生产/测试代码；下列初始候选由后续第7节的原R收敛，不把整张预采矩阵泛称已通过。
 
 ## 1. 固定源与最小影响
 
@@ -70,7 +70,7 @@ Guard与JSON/URI/DTO/multipart的真实优先级必须由固定Nest HTTP R确定
 | historical v3/v4/v5 messages及pipeline unit/integration | 非HTTP消费未改，无需token/actor；真实消费者及旧消息bytes回放继续保留。新HTTP producer三路snapshot若出现author_id变化按已保存doc反映，不改消息schema或给actor独立消息字段 |
 | 正式CLI | 未来v7 CLI应真实register/login/token→文档→审核。角色种子/测试用户与token生成由identity fixture负责，不能继续靠客户端reviewerId冒充审核员；仍用回环合成模型与独立数据 |
 
-## 6. 必须先运行的 actor R 矩阵（当前全部未运行）
+## 6. 先行 actor R 矩阵（初稿，有限采证覆盖见第7节）
 
 | R | 有界输入/故障 | 必须捕获与门禁 |
 | --- | --- | --- |
@@ -85,4 +85,64 @@ Guard与JSON/URI/DTO/multipart的真实优先级必须由固定Nest HTTP R确定
 | A09 | 同actor并发、不同actor更新同文档；PATCHcancel/recover、delete重启恢复 | 保留原正常hook及D011 journal/CAS/fence取消规则，不重放新消息/actor，不缓存request actor至全局或recovery |
 | A10 | publish/archive/save-draft/submit/approve/reject后Document.audit字段 | 只有create/upload/PATCH新增actor，其他正常流程不擅自盖updateBy；review行身份与文档audit字段分别对照 |
 
-上述R应先固定v7源码/锁/compiled/recipe manifest，再分direct受控端口、真实专用PG/Mongo、真实HTTP+guard、最终真实三管线/CLI分层；原记录raw/JSON阶段必须区分，不以direct替代授权HTTP。本阶段没有运行以上任一v7探针。此映射未发现不可调和的v1恢复冲突；actor仅改变目标元数据，仍复用既有接受的文档写入/恢复协议。
+上述R应先固定v7源码/锁/compiled/recipe manifest，再分direct受控端口、真实专用PG/Mongo、真实HTTP+guard、最终真实三管线/CLI分层；原记录raw/JSON阶段必须区分，不以direct替代授权HTTP。初稿阶段未运行v7探针，后续实际有限R见第7节与实施记录，不能视为全部边界穷尽。此映射未发现不可调和的v1恢复冲突；actor仅改变目标元数据，仍复用既有接受的文档写入/恢复协议。
+
+
+## 7. 固定原运行补证与 reviewer 保存列边界（先于 Python RED/实现）
+
+先行映射48c65e96cc4fa5eb9b26eaab790d853156e57cf5提交后，固定原68source/181compiled构建完成。
+统一静态门禁后以worker37、新PG/Mongo库knowledge_hub_legacy_v7_actor_002采得69个真实服务/双库观察与8个direct Controller参数转发；见[原actor证据](../../../tests/fixtures/contracts/v7/actor/README.md)。
+原build/锁/关键源与实际TypeORM/pg/Mongoose/recipe hash、逐case原SQL/trace/log/before/after均归档。Publisher/parser/S3显式受控，不是HTTP/guard/DTO、真实MQ/对象或图证明。
+001候选的7个upload因采集器parser端口形状错误无效，原raw/数据库保留.local；修正后全静态再过、用_002全量重采，未覆写期望。
+
+实际确认：create nullish fallback与显式覆盖独立；PATCH updateBy省略/undefined才用actor，null清空、空串进入PG失败；actor数字0在create可保存0、在PATCH不触发fallback，字符串0触发。数字类型是direct-DI边界，正常AuthUser仍来源PG字符串。
+Controller realName缺失/null回username、空name保留；ReviewService reviewer省参/undefined由TypeORM跳过列，null真正清空、空name保留，不再补v6审核员。
+两个真实受控并发样本在service已读pending、TypeORM save自身重读前写入另一个reviewer；undefined最终保留并发新值，证明复制旧review字段不能代替跳过列。
+Review先写身份/结果后，doc404/第二save错误/Mongo错误不会撤销已提交review；publisher失败仍按源safe边界返回成功。原已有v1可靠性差异单独保留。
+
+最小目标接口收敛为ReviewService.approve/reject的reviewer参数默认复用core.json_values.UNDEFINED（object宽入口表示JS省参，不是新业务默认）；正常HTTP仍传Actor派生字符串。
+ReviewStore.save_review(current,target,*,provided_fields:frozenset[str]|None=None)候选只为原undefined跳过列：None保留旧完整save；显式集合排除未定义reviewer列，UPDATE diff与缺行INSERT均不得提交这些列。
+ReviewRecord读模型的nullable列不改；不得仅把undefined换成旧值后全量save，否则覆盖并发值。新增kwargs不增加查询、锁、事务、补偿或其他store行为；后续先针对原R取得有效RED再实现。
+
+### 7.1 数值 actor ID 的绑定阶段（先于限定修复）
+
+原69真实R中create-numeric-zero-user-id成功且三个audit列均为字符串`0`；同值PATCH不触发fallback。原pg8.22 `lib/utils.js::prepareValue`对number最后走`val.toString()`，再由PG BIGINT解析；Python现有bigint helper有意以text参数保留PG错误阶段，直接将int送asyncpg text bind会提前失败。新真实回放001已形成有效RED：该case原成功/Python `expected str, got int`；不修改原fixture。
+最小适配仅create的actor fallback数值先按既有`js_string`转换为原pg文本，覆盖Number规则而非0特判；显式DTO及共享BIGINT helper不变。PATCH仍先用原actor ID作JS truthiness判断，不能把数字0先变成真值字符串0。正常AuthUser的user_id仍是PG字符串；此处只保留已采direct-DI宽值边界，不放宽HTTP DTO。
+
+完整result后续RED进一步澄清：同一create数字0的原首次返回及publisher保持number0，只有真实PG读回是string0；上述服务层初步转换不能保留此类型，已被该RED否定。最终最小落点收敛为`documents/storage_models.py::_bigint`的PG绑定，先使用既有`js_string`处理Number再调用不变的共享`bigint_parameter`；业务Document与返回/publisher保留raw值，既有str/None行为不变。仅此窄helper获授权，不放宽通用文本字段或HTTP DTO；完整result必须逐类型比较，不能把number/string统一后冒充通过。
+
+### 7.2 历史review回归的身份列衔接（先于测试修改）
+
+旧`test_v6_review_service_storage.py`与interleavings联合70项首次为28失败/42通过，28处均仅原已保存review的reviewer_name从v6默认审核员变为v7显式null；其前序结果、SQL调用顺序、post-Mongo、publisher与日志断言已通过。新原69R中approve-null-name/reject-null-name明确实际保存null，省参undefined另由保存mask验证，不修改旧golden。
+旧integration仅对approve/reject、输入reviewerName省略或null、且原after该review_result非null（证明实际经过review保存）的期望深拷贝映射该单列为新R值；拒绝/PG错误/未保存行不改。其他所有列、时间窗口、查询/副作用顺序、无journal与rawBSON断言保留。对应unit旧默认/假store仅接同一已证语义与provided_fields，不删除phase/cancellation断言。
+
+### 7.3 独审 truthy Number actor 的原补证与注入落点
+
+独审先以固定原真实PG证明actor ID=1时PATCH成功、首次result.updateBy为number1而PG读回string1；Python原把actor注入UpdateDocumentCommand后经通用_text拒绝。随后新`actor_number_capture.cjs`复用原冻结guard，在完整Ruff537/check/mypy216通过后正式新001补采两例：1保持上述行为；1.5先到PG后22P02，原元数据保旧值。见[Number补证](../../../tests/fixtures/contracts/v7/actor/number/README.md)，原69字节不改。Mongo和publisher在该补证受控，不冒充真实Mongo/HTTP/消息证明。
+两条正式新测试均有效RED：1先被_text拒绝，1.5先被command的scalar检查拒绝，均早于原PG阶段。最小修复只在transform内先完成原DTO `_metadata`，再在update_by未提供且原actor ID truthy时替换目标update_by为raw值；provided_fields同时加入该audit字段。通用command/_text与其他DTO字段不放宽；PG绑定沿§7.1转换，数字0仍不触发PATCH fallback，首次response/publisher与后续DB read类型分别验证。
+
+## 8. 五个历史HTTP/存储回归的真实身份衔接（先于测试修改）
+
+v7所有document路由新增guard，原未带token的历史请求会先401；旧fixture保留历史v2/v3/v4及已接受v6状态适应事实，不把它们改写为v7原采证。新授权上下文只用于继续验证未改变的发布/隐私/上传/恢复；当前v7完整HTTP由HTTP专题原438矩阵承接。
+
+| C唯一测试所有权 | 最小身份上下文与保留断言 |
+| --- | --- |
+| `tests/integration/test_uvicorn_privacy.py` | 保留无数据库显式store注入边界，使用已有UnitIdentityStore及真实JWT/真实guard；不覆写dependency、authenticate_request或request.actor。仍真实TCP验证500隐私与无重抛日志 |
+| `tests/integration/pipeline/test_publish_http.py` | 真实PG/Mongo原seed后使用现迁移真实kh_user/kh_role/kh_user_role的reviewer，实际HTTP login；真实PostgresIdentityStore/JWT，保护原PUT/删除/PG→Mongo顺序、rawBSON及v1恢复边界 |
+| `tests/integration/pipeline/test_publish_v4_http.py` | 同上，保留受控Rabbit确认的原三路消息bytes/属性/UUID（不改称broker）；4个PATCH中仅两个200且实际保存的隐式updateBy按本版已R actor fallback改response/PG期望，原两个400状态拒绝先于audit、PG审计不变；其他字段、无hook和正文version保持 |
+| `tests/e2e/test_document_lifecycle.py` | 实际seed reviewer登录，原createBy显式值继续覆盖，authorId缺省新增reviewer fallback，PATCH更新身份按R；保留全部CRUD/版本/发布时间/删除/双库断言 |
+| `tests/e2e/test_upload_lifecycle.py` | 同一真实三表身份/login；只对原upload/detail中nullish author/createBy/updateBy按69R的upload fallback投影，显式meta字段不改。原所有文件hash/解析正文/UTF16/对象mime/对象留存、双库计数/journal/失败恢复断言保留 |
+
+唯一新增helper `tests/support/v7_storage_identity.py`：对已有显式迁移的专用schema核seed reviewer与角色/link，构造或复用实际IdentityServices、登录并设置client Bearer。身份查询不得被笼统忽略：旧publication SQL oracle先明确核验身份查用户→查角色两条SELECT及绑定reviewer ID，再仅投影这段已核前缀，旧完整业务SQL序列保持；login在业务trace注册前执行。
+不改B契约helper、旧golden/消息bytes、生产或旧v5通用helper，不关闭guard/伪造current_user，不占图/ES。两个E2E仍分别为实际HTTP+双库与实际HTTP+三存储，不冒称完整三管线端到端。
+
+### 8.1 共享发布app的另外两个历史调用方（先于测试修改）
+
+完整v7 suite001运行中发现另外11个失败参数：`tests/integration/pipeline/test_publish_bson_boundaries.py`的9个BSON/Date参数，以及`test_publish_interleavings.py`的patch/delete两参数。两文件都导入本节已接真实身份的`test_publish_http.publish_app`，却仍自行构造未带Bearer的普通httpx client，因原v7 guard先401而尚未到BSON读取、reader或保存interleave hook；不是已证这些生产分支回归。
+
+在不改实际文件、生产或旧golden的前提下，用.local诊断直接调用原code/patch/delete三个测试函数：普通client三例实际401并触发原期望200断言；仅在诊断进程把client换为既有真实三表seed reviewer HTTP登录/JWT helper后，三个函数的全部原HTTP/BSON内容、reader TypeError/零RAG调用/codec隔离、middle-state/PG/Mongo/publisher断言完成。实际**6 passed / 0skip / 6.13秒**（3基线+3带身份），四个实际测试/helper文件SHA前后相同；不是正式11参数已经修复的结论，亦不推断仍在运行的完整suite001只有这一组问题。
+
+最小衔接仅上述两文件复用`tests.support.v7_storage_identity.authenticated_storage_client(app,storage,...)`；BSON明确保留`raise_app_exceptions=False`。原全部assert、source/provenance校验、9个原BSON观察、reader/保存竞争及已接受v6直接发布false语义不变，不修改共享app来绕guard，也不把401纳入成功期望。
+上述映射先行追加时仅改文档，实际测试保持冻结；root完整001结束后才授权两处client替换。实际改动仅import及client上下文，BSON保留`raise_app_exceptions=False`，两个文件全部原assert AST（10条/3条）及provenance原样不变，生产/旧golden未改。
+
+正式仅运行这两文件联合**12 passed / 0skip / 7.93秒（9 BSON +1 provenance +2 interleave）**，原始日志`.local/v7-linked-publish-formal-001.log`、独立basetemp001、NO_PROXY和专用PG/Mongo开关。before/after SHA与完整assert AST审计见`.local/v7-linked-publish-fix-audit.json`；Ruff format/check两文件通过，未触ES/图、未重复此前已通过的五文件111范围。原完整001失败、本次6项诊断和正式12项分别保留；这组修复不关闭root另查的D039 E2E失败，后续完整套件/CI另核最终路径。

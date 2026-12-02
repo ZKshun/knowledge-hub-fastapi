@@ -1,0 +1,914 @@
+{
+  "node": "v22.23.2",
+  "dependencies": {
+    "@nestjs/common/pipes/validation.pipe.js": "5be8f691616ebb89f6289783d7323208bbca2f36fdb9015f53e0caf65c42a94c",
+    "class-validator/cjs/validation/ValidationExecutor.js": "8787073e5512449e187b2f3deb4ec2fdf7df89505c50909baf392abea41beee1",
+    "class-validator/cjs/decorator/string/MinLength.js": "647a90b1906968d7907a587accf73a4a3350bf72dcd063f6c41098c8a608fa57",
+    "class-validator/cjs/decorator/string/IsEmail.js": "c33f5c3c3b59d0690dafbf49e69de53cb6302ce32ee33d5bdf7a87b6e52f146d",
+    "passport-jwt/lib/auth_header.js": "448209b91c38a5667ae5bf37d9116cba5666217187b99f483cd84dbdcf47238d",
+    "passport-jwt/lib/extract_jwt.js": "2bb0f32f7f77b6e2b170da3ed2450e2ce1388c61b876e1200d9db1635d173a46"
+  },
+  "dtos": [
+    {
+      "name": "decision-approve-reviewComment-0",
+      "ok": true,
+      "value": {
+        "reviewComment": null
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-1",
+      "ok": true,
+      "value": {
+        "reviewComment": ""
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-2",
+      "ok": true,
+      "value": {
+        "reviewComment": " "
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-3",
+      "ok": true,
+      "value": {
+        "reviewComment": "normal"
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewComment-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerId-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-reviewerName-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-approve-0",
+      "ok": true,
+      "value": {}
+    },
+    {
+      "name": "decision-order-approve-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property unknown should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-approve-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist",
+            "property reviewerId should not exist",
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-approve-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 1 should not exist",
+            "property 2 should not exist",
+            "property z should not exist",
+            "property reviewerName should not exist",
+            "property reviewerId should not exist",
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-approve-4",
+      "ok": true,
+      "value": {}
+    },
+    {
+      "name": "decision-root-approve-2",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "decision-root-approve-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-root-approve-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-0",
+      "ok": true,
+      "value": {
+        "reviewComment": null
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-1",
+      "ok": true,
+      "value": {
+        "reviewComment": ""
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-2",
+      "ok": true,
+      "value": {
+        "reviewComment": " "
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-3",
+      "ok": true,
+      "value": {
+        "reviewComment": "normal"
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewComment-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerId-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-reviewerName-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-reject-0",
+      "ok": true,
+      "value": {}
+    },
+    {
+      "name": "decision-order-reject-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property unknown should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-reject-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist",
+            "property reviewerId should not exist",
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-reject-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 1 should not exist",
+            "property 2 should not exist",
+            "property z should not exist",
+            "property reviewerName should not exist",
+            "property reviewerId should not exist",
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-order-reject-4",
+      "ok": true,
+      "value": {}
+    },
+    {
+      "name": "decision-root-reject-2",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "decision-root-reject-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-root-reject-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  ],
+  "headers": []
+}

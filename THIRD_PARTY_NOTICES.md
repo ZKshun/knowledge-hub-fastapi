@@ -96,3 +96,33 @@ and plugins; neither is bundled into the Python package.
 The three fixed Neo4j Node distributions contain byte-identical LICENSE files
 (SHA256 `c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08`);
 the linked full notice covers all three adapted components.
+
+## v7 authentication and identity compatibility
+
+The fixed Node distributions below are evidence and adaptation sources, not
+production runtime dependencies. Full original notices are copied unchanged;
+`licenses/third-party/manifest.json` binds their exact paths and SHA256 values.
+Existing TypeORM0.3.27 and pg8.22.0 notices also cover `modules/identity/store.py`.
+
+| Upstream | Adapted or used portions | Original notices |
+| --- | --- | --- |
+| bcryptjs3.0.3 | `core/passwords.py`: UTF-16/UTF-8, cost/salt and comparison input semantics | [BSD-3-Clause](licenses/third-party/bcryptjs-3.0.3.txt) |
+| jsonwebtoken9.0.3 | `core/tokens.py`, `core/token_keys.py`: claims, key classification, errors and token assembly | [MIT](licenses/third-party/jsonwebtoken-9.0.3.txt) |
+| jws4.0.1 / jwa2.0.1 | JWT decoding and canonical HMAC comparison semantics | [jws MIT](licenses/third-party/jws-4.0.1.txt), [jwa MIT](licenses/third-party/jwa-2.0.1.txt) |
+| ms2.1.3 | `core/tokens.py`: original expiresIn string parser | [MIT](licenses/third-party/ms-2.1.3.txt) |
+| validator13.15.35 | `modules/identity/validation.py`: original length, email, byte-length and FQDN rules | [MIT](licenses/third-party/validator-13.15.35.txt) |
+| passport-jwt4.0.1 / passport0.7.0 | `modules/identity/guards.py`: Bearer extraction and verifier/strategy boundary | [passport-jwt MIT](licenses/third-party/passport-jwt-4.0.1.txt), [passport MIT](licenses/third-party/passport-0.7.0.txt) |
+| Nest JWT11.0.2 / Passport11.0.5 | JWT configuration and original guard error distinction | [JWT MIT](licenses/third-party/nestjs-jwt-11.0.2.txt), [Passport MIT](licenses/third-party/nestjs-passport-11.0.5.txt) |
+| pyca bcrypt5.0.0 | Independently installed password computation; no translated cryptographic core | [Apache-2.0](licenses/third-party/bcrypt-python-5.0.0-LICENSE.txt) |
+| PyJWT2.15.1 | Public algorithm implementations for signatures | [MIT](licenses/third-party/pyjwt-python-2.15.1-LICENSE.txt), [authors](licenses/third-party/pyjwt-python-2.15.1-AUTHORS.rst.txt) |
+| cryptography50.0.2 | Independently installed key loading and asymmetric cryptography, retaining the prior locked version | [license](licenses/third-party/cryptography-python-50.0.2-LICENSE.txt), [Apache-2.0](licenses/third-party/cryptography-python-50.0.2-LICENSE.APACHE.txt), [BSD](licenses/third-party/cryptography-python-50.0.2-LICENSE.BSD.txt) |
+
+The narrow ECDSA JOSE byte-length validation also follows
+[ecdsa-sig-formatter1.0.11 MIT](licenses/third-party/ecdsa-sig-formatter-1.0.11.txt).
+[asn1crypto1.5.1 MIT](licenses/third-party/asn1crypto-python-1.5.1-LICENSE.txt)
+is independently installed to read the original RSA-PSS algorithm constraints;
+it does not replace the cryptographic verifier.
+
+Python dependency distributions retain their own notices and bundled native
+component terms. No Node runtime, private test signing key, or original dependency
+folder is distributed in the application package.

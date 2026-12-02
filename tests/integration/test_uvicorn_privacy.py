@@ -8,6 +8,7 @@ import uvicorn
 from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
+from tests.support.unit_identity import UnitIdentityStore, authorization
 
 
 async def test_real_uvicorn_does_not_log_private_exception_or_rethrow(caplog):
@@ -16,7 +17,11 @@ async def test_real_uvicorn_does_not_log_private_exception_or_rethrow(caplog):
             raise RuntimeError("PRIVATE_UVICORN_SENTINEL")
 
     caplog.set_level(logging.INFO)
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=FailingStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=FailingStore(),
+        identity_store=UnitIdentityStore(),
+    )
     listener = socket.socket()
     listener.bind(("127.0.0.1", 0))
     listener.listen(16)
@@ -41,7 +46,7 @@ async def test_real_uvicorn_does_not_log_private_exception_or_rethrow(caplog):
             base_url=f"http://127.0.0.1:{listener.getsockname()[1]}", trust_env=False
         ) as client:
             response = await client.get(
-                "/documents/101", headers={"x-request-id": "uvicorn-privacy"}
+                "/documents/101", headers={"x-request-id": "uvicorn-privacy", **authorization(app)}
             )
             assert response.status_code == 500
             assert response.json() == {"statusCode": 500, "message": "Internal server error"}

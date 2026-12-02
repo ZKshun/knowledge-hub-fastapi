@@ -1,0 +1,3576 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "fixedMilliseconds": 1700000000123,
+  "secret": "synthetic-v7-security-contract-only",
+  "password": [
+    {
+      "name": "fixed-0",
+      "input": {
+        "password": "",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuujr5dF95nlffmIUNubpV71FPx1zncrEm",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-1",
+      "input": {
+        "password": "password",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-2",
+      "input": {
+        "password": "123456",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuxD0vCwu/f2ahNVJLL35ZYA2xuiRyPH6",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-3",
+      "input": {
+        "password": "密码和文本",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuP7E2G5QU3uFslNzveMQG2c.dcUG3Pfu",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-4",
+      "input": {
+        "password": "😀emoji",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuUUtr7cTvBsZG9iOVXCt39AQwcxQ7xM.",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-5",
+      "input": {
+        "password": "é",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuus3UV1xbAa8ng2NVRL2m8rWARWYKJELC",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-6",
+      "input": {
+        "password": "\ud800",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuNHKVunoVdar9PpN0DbE2rveD7i/g0je",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-7",
+      "input": {
+        "password": "\udc00",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuodiBt5nIFS8h0Oi1jEnAce0LSMNwDg.",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-8",
+      "input": {
+        "password": "𐀀",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuumbhkNQU/fk0rQQZj8ZlgAW2PhEEfcem",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-9",
+      "input": {
+        "password": "A\ud800B",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuuWk/KlZ54gNbFLBBCtDQj/kyeG8fefC",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-10",
+      "input": {
+        "password": "abc\u0000def",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuLreiLOahK3r2gLnjNhNOJnAIVKX5a7G",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-11",
+      "input": {
+        "password": "\u0000",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuujr5dF95nlffmIUNubpV71FPx1zncrEm",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-12",
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuNwBgvLVkAbj8.zFtvU/35t8A1B7R5fK",
+        "match": true,
+        "wrong": false,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-13",
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuiYfj.JCH/8Hff5KmeyaPABzfEqwvS.a",
+        "match": true,
+        "wrong": true,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-14",
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuiYfj.JCH/8Hff5KmeyaPABzfEqwvS.a",
+        "match": true,
+        "wrong": true,
+        "truncates": true
+      }
+    },
+    {
+      "name": "fixed-15",
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaé",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuB.HWjE6o7rrywvWU1kZbRVkOIzy1oy2",
+        "match": true,
+        "wrong": true,
+        "truncates": true
+      }
+    },
+    {
+      "name": "fixed-16",
+      "input": {
+        "password": "éééééééééééééééééééééééééééééééééééé",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu3WPvXjVwyQ/qCoOEhfsb8Hz5o0U5kEi",
+        "match": true,
+        "wrong": true,
+        "truncates": false
+      }
+    },
+    {
+      "name": "fixed-17",
+      "input": {
+        "password": "ééééééééééééééééééééééééééééééééééééé",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu3WPvXjVwyQ/qCoOEhfsb8Hz5o0U5kEi",
+        "match": true,
+        "wrong": true,
+        "truncates": true
+      }
+    },
+    {
+      "name": "fixed-18",
+      "input": {
+        "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀",
+        "salt": "$2b$10$abcdefghijklmnopqrstuu"
+      },
+      "value": {
+        "encoded": "$2b$10$abcdefghijklmnopqrstuuSDPXsPcjyXqvEdQcvINpaJJP/PE2QM.",
+        "match": true,
+        "wrong": true,
+        "truncates": true
+      }
+    },
+    {
+      "name": "stored-hash-0",
+      "input": {
+        "password": "password",
+        "encoded": ""
+      },
+      "value": false
+    },
+    {
+      "name": "stored-hash-1",
+      "input": {
+        "password": "password",
+        "encoded": "2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "value": false
+    },
+    {
+      "name": "stored-hash-2",
+      "input": {
+        "password": "password",
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbKx"
+      },
+      "value": false
+    },
+    {
+      "name": "stored-hash-3",
+      "input": {
+        "password": "password",
+        "encoded": "$2a$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "value": true
+    },
+    {
+      "name": "stored-hash-4",
+      "input": {
+        "password": "password",
+        "encoded": "$2y$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "value": true
+    },
+    {
+      "name": "stored-hash-5",
+      "input": {
+        "password": "password",
+        "encoded": "$2x$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Invalid salt revision: x$"
+      }
+    },
+    {
+      "name": "stored-hash-6",
+      "input": {
+        "password": "password",
+        "encoded": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Invalid salt version: !!"
+      }
+    },
+    {
+      "name": "stored-hash-7",
+      "input": {
+        "password": "password",
+        "encoded": "$2b$03$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal number of rounds (4-31): 3"
+      }
+    },
+    {
+      "name": "stored-hash-8",
+      "input": {
+        "password": "password",
+        "encoded": "$2b$32$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal number of rounds (4-31): 32"
+      }
+    },
+    {
+      "name": "stored-hash-9",
+      "input": {
+        "password": "password",
+        "encoded": "$2b$x0$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "value": false
+    },
+    {
+      "name": "stored-hash-10",
+      "input": {
+        "password": "password",
+        "encoded": "$2b$10$!bcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal salt length: 0 != 16"
+      }
+    },
+    {
+      "name": "stored-hash-11",
+      "input": {
+        "password": "password",
+        "encoded": "$2b$10$abcdefghijklmnopqrstuv5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "value": false
+    },
+    {
+      "name": "password-type-0",
+      "input": {
+        "password": {
+          "$js": "undefined"
+        },
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: undefined, string"
+      }
+    },
+    {
+      "name": "hash-type-0",
+      "input": {
+        "password": "password",
+        "encoded": {
+          "$js": "undefined"
+        }
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: string, undefined"
+      }
+    },
+    {
+      "name": "password-type-1",
+      "input": {
+        "password": null,
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: object, string"
+      }
+    },
+    {
+      "name": "hash-type-1",
+      "input": {
+        "password": "password",
+        "encoded": null
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: string, object"
+      }
+    },
+    {
+      "name": "password-type-2",
+      "input": {
+        "password": true,
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: boolean, string"
+      }
+    },
+    {
+      "name": "hash-type-2",
+      "input": {
+        "password": "password",
+        "encoded": true
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: string, boolean"
+      }
+    },
+    {
+      "name": "password-type-3",
+      "input": {
+        "password": 7,
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: number, string"
+      }
+    },
+    {
+      "name": "hash-type-3",
+      "input": {
+        "password": "password",
+        "encoded": 7
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: string, number"
+      }
+    },
+    {
+      "name": "password-type-4",
+      "input": {
+        "password": [],
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: object, string"
+      }
+    },
+    {
+      "name": "hash-type-4",
+      "input": {
+        "password": "password",
+        "encoded": []
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: string, object"
+      }
+    },
+    {
+      "name": "password-type-5",
+      "input": {
+        "password": {},
+        "encoded": "$2b$10$abcdefghijklmnopqrstuu5Lo0g67CiD3M4RpN1BmBb4Crp5w7dbK"
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: object, string"
+      }
+    },
+    {
+      "name": "hash-type-5",
+      "input": {
+        "password": "password",
+        "encoded": {}
+      },
+      "error": {
+        "name": "Error",
+        "message": "Illegal arguments: string, object"
+      }
+    },
+    {
+      "name": "random-cost10",
+      "input": {
+        "password": "synthetic-password",
+        "rounds": 10
+      },
+      "value": {
+        "encoded": "$2b$10$5JlxbUWNb34nuqsyoKa7y.tfPFhp51LtYHxn055HcnO0d38kD5DNK",
+        "rounds": 10,
+        "match": true
+      }
+    },
+    {
+      "name": "seed-comment-password",
+      "input": {
+        "password": "123456",
+        "encoded": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi"
+      },
+      "value": true
+    }
+  ],
+  "expiry": [
+    {
+      "name": "expiry-0",
+      "input": {
+        "value": {
+          "$js": "undefined"
+        }
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.lRsiEielVO6umBzUi-UJ9knqpzqx3NWMNZxhBE_X4Aw"
+      }
+    },
+    {
+      "name": "expiry-1",
+      "input": {
+        "value": null
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan"
+        }
+      }
+    },
+    {
+      "name": "expiry-2",
+      "input": {
+        "value": ""
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan"
+        }
+      }
+    },
+    {
+      "name": "expiry-3",
+      "input": {
+        "value": "2h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.lRsiEielVO6umBzUi-UJ9knqpzqx3NWMNZxhBE_X4Aw"
+      }
+    },
+    {
+      "name": "expiry-4",
+      "input": {
+        "value": "7d"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 604800
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwNjA0ODAwfQ.E4_7sSRGtuMihYBq7Yk-WRwXvOnuP4g-E-_7io9EarU"
+      }
+    },
+    {
+      "name": "expiry-5",
+      "input": {
+        "value": "0s"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 0
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDAwfQ._7OQaj3S1J8yBW7G249ZKCsUiR7h88BtIu0f1QqJma4"
+      }
+    },
+    {
+      "name": "expiry-6",
+      "input": {
+        "value": "01h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 3600
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAzNjAwfQ.HT8ftpGb0QQDz0PRO9zEHqTUJuNjNU_AfRNoqRCUVIw"
+      }
+    },
+    {
+      "name": "expiry-7",
+      "input": {
+        "value": "2H"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.lRsiEielVO6umBzUi-UJ9knqpzqx3NWMNZxhBE_X4Aw"
+      }
+    },
+    {
+      "name": "expiry-8",
+      "input": {
+        "value": " 2h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-9",
+      "input": {
+        "value": "2h "
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-10",
+      "input": {
+        "value": "2h\n"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-11",
+      "input": {
+        "value": "2h\r\n"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-12",
+      "input": {
+        "value": "2h "
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-13",
+      "input": {
+        "value": "2h "
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-14",
+      "input": {
+        "value": "1h\n"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-15",
+      "input": {
+        "value": "1h\r\n"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-16",
+      "input": {
+        "value": "1h "
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-17",
+      "input": {
+        "value": "1h "
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-18",
+      "input": {
+        "value": "120"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDAwfQ._7OQaj3S1J8yBW7G249ZKCsUiR7h88BtIu0f1QqJma4"
+      }
+    },
+    {
+      "name": "expiry-19",
+      "input": {
+        "value": "0"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDAwfQ._7OQaj3S1J8yBW7G249ZKCsUiR7h88BtIu0f1QqJma4"
+      }
+    },
+    {
+      "name": "expiry-20",
+      "input": {
+        "value": "1.5h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA1NDAwfQ.y8lYMXoM4CQ1TzbM6YMLioC0QV9cNASGtV2cQ0A5r2c"
+      }
+    },
+    {
+      "name": "expiry-21",
+      "input": {
+        "value": "-1s"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNjk5OTk5OTk5fQ.Ksvm6uSGcPkr-PidFdEYG6vqXA_IZ0Bj62Ejy3kRDsk"
+      }
+    },
+    {
+      "name": "expiry-22",
+      "input": {
+        "value": ".5h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAxODAwfQ.gFGjGmm4YRTTDihg2_b_dAahMNyilQe5E3hQ4hcYhb0"
+      }
+    },
+    {
+      "name": "expiry-23",
+      "input": {
+        "value": "2 hours"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.lRsiEielVO6umBzUi-UJ9knqpzqx3NWMNZxhBE_X4Aw"
+      }
+    },
+    {
+      "name": "expiry-24",
+      "input": {
+        "value": "1 week"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwNjA0ODAwfQ.E4_7sSRGtuMihYBq7Yk-WRwXvOnuP4g-E-_7io9EarU"
+      }
+    },
+    {
+      "name": "expiry-25",
+      "input": {
+        "value": "1y"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzMxNTU3NjAwfQ.sRK6TzS9Yk79VY-7ntEBGfP8kdnVzK7qCnCeCxX7ReM"
+      }
+    },
+    {
+      "name": "expiry-26",
+      "input": {
+        "value": "1 ms"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDAwfQ._7OQaj3S1J8yBW7G249ZKCsUiR7h88BtIu0f1QqJma4"
+      }
+    },
+    {
+      "name": "expiry-27",
+      "input": {
+        "value": "1millisecond"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDAwfQ._7OQaj3S1J8yBW7G249ZKCsUiR7h88BtIu0f1QqJma4"
+      }
+    },
+    {
+      "name": "expiry-28",
+      "input": {
+        "value": "1."
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-29",
+      "input": {
+        "value": "+2h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-30",
+      "input": {
+        "value": "１h"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-31",
+      "input": {
+        "value": "1e3"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-32",
+      "input": {
+        "value": "1h\t"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-33",
+      "input": {
+        "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999s"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 1e+101
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60"
+        }
+      }
+    },
+    {
+      "name": "expiry-34",
+      "input": {
+        "value": "99999999999999999999999999999999999999999999999999999999999999999999999999999999s"
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 1e+80
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxZSs4MH0.otDl-2i58tBX-H-GcfABge59Hvu6j_kIf5ei4tT3q5k"
+      }
+    },
+    {
+      "name": "expiry-35",
+      "input": {
+        "value": 0
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDAwfQ._7OQaj3S1J8yBW7G249ZKCsUiR7h88BtIu0f1QqJma4"
+      }
+    },
+    {
+      "name": "expiry-36",
+      "input": {
+        "value": 120
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMTIwfQ.rSOJLrWE3eoc3ZjrwHEiWa8WmSR-QhpssWVJTPo4Ej0"
+      }
+    },
+    {
+      "name": "expiry-37",
+      "input": {
+        "value": 1.5
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan"
+        }
+      }
+    },
+    {
+      "name": "expiry-38",
+      "input": {
+        "value": false
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan"
+        }
+      }
+    },
+    {
+      "name": "expiry-39",
+      "input": {
+        "value": []
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan"
+        }
+      }
+    },
+    {
+      "name": "expiry-40",
+      "input": {
+        "value": {}
+      },
+      "seconds": {
+        "name": "seconds",
+        "input": {},
+        "value": 7200
+      },
+      "token": {
+        "name": "token",
+        "input": {},
+        "error": {
+          "name": "Error",
+          "message": "\"expiresIn\" should be a number of seconds or string representing a timespan"
+        }
+      }
+    }
+  ],
+  "signing": [
+    {
+      "name": "secret-0",
+      "input": {
+        "secret": {
+          "$js": "undefined"
+        },
+        "payload": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access"
+        },
+        "expiresIn": "2h"
+      },
+      "error": {
+        "name": "Error",
+        "message": "secretOrPrivateKey must have a value"
+      }
+    },
+    {
+      "name": "strategy-secret-0",
+      "input": {
+        "secret": {
+          "$js": "undefined"
+        }
+      },
+      "value": {
+        "name": "jwt",
+        "verifyOptions": {
+          "audience": {
+            "$js": "undefined"
+          },
+          "issuer": {
+            "$js": "undefined"
+          },
+          "algorithms": {
+            "$js": "undefined"
+          },
+          "ignoreExpiration": false
+        }
+      }
+    },
+    {
+      "name": "secret-1",
+      "input": {
+        "secret": "",
+        "payload": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access"
+        },
+        "expiresIn": "2h"
+      },
+      "error": {
+        "name": "Error",
+        "message": "secretOrPrivateKey must have a value"
+      }
+    },
+    {
+      "name": "strategy-secret-1",
+      "input": {
+        "secret": ""
+      },
+      "error": {
+        "name": "TypeError",
+        "message": "JwtStrategy requires a secret or key"
+      }
+    },
+    {
+      "name": "secret-2",
+      "input": {
+        "secret": "synthetic-v7-security-contract-only",
+        "payload": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access"
+        },
+        "expiresIn": "2h"
+      },
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.lRsiEielVO6umBzUi-UJ9knqpzqx3NWMNZxhBE_X4Aw"
+    },
+    {
+      "name": "strategy-secret-2",
+      "input": {
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "value": {
+        "name": "jwt",
+        "verifyOptions": {
+          "audience": {
+            "$js": "undefined"
+          },
+          "issuer": {
+            "$js": "undefined"
+          },
+          "algorithms": {
+            "$js": "undefined"
+          },
+          "ignoreExpiration": false
+        }
+      }
+    },
+    {
+      "name": "secret-3",
+      "input": {
+        "secret": "密钥😀\ud800",
+        "payload": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access"
+        },
+        "expiresIn": "2h"
+      },
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.kV3AKjS7OC-NgZ-NUH-YDYqsP3FY82aJTzaEA11Lk0E"
+    },
+    {
+      "name": "strategy-secret-3",
+      "input": {
+        "secret": "密钥😀\ud800"
+      },
+      "value": {
+        "name": "jwt",
+        "verifyOptions": {
+          "audience": {
+            "$js": "undefined"
+          },
+          "issuer": {
+            "$js": "undefined"
+          },
+          "algorithms": {
+            "$js": "undefined"
+          },
+          "ignoreExpiration": false
+        }
+      }
+    },
+    {
+      "name": "secret-4",
+      "input": {
+        "secret": "-----BEGIN PUBLIC KEY-----\ninvalid\n-----END PUBLIC KEY-----",
+        "payload": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access"
+        },
+        "expiresIn": "2h"
+      },
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.G4Ne5QS44FJpW79yY1W_CI5phE5uay6M-a9f5krjV1A"
+    },
+    {
+      "name": "strategy-secret-4",
+      "input": {
+        "secret": "-----BEGIN PUBLIC KEY-----\ninvalid\n-----END PUBLIC KEY-----"
+      },
+      "value": {
+        "name": "jwt",
+        "verifyOptions": {
+          "audience": {
+            "$js": "undefined"
+          },
+          "issuer": {
+            "$js": "undefined"
+          },
+          "algorithms": {
+            "$js": "undefined"
+          },
+          "ignoreExpiration": false
+        }
+      }
+    },
+    {
+      "name": "rsa-private-sign-default",
+      "input": {
+        "secretKind": "synthetic-rsa-private"
+      },
+      "error": {
+        "name": "Error",
+        "message": "secretOrPrivateKey must be a symmetric key when using HS256"
+      }
+    },
+    {
+      "name": "rsa-public-sign-default",
+      "input": {
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.ALSiGj4EPqI5y3kkQ-6-EGYHbLuFSJK-RQFd1H4CVE0"
+    }
+  ],
+  "verification": [
+    {
+      "name": "HS256",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.lRsiEielVO6umBzUi-UJ9knqpzqx3NWMNZxhBE_X4Aw",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "HS384",
+      "input": {
+        "token": "eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.0LK2YZDN7ttpym2Oc0SmTKmFAllszsmc6b2onZddPx6Til8KdjL79kWYcd857jYO",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "HS512",
+      "input": {
+        "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidXNlcm5hbWUiOiLmtYvor5Xwn5iAXHVkODAwIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.hz6CM1x1gd-oRQQjTo4CLqOk-XV02Uc5r2SLWZw_cq1lJypzQaAPfKdhMxaPS_PuuV3iQ0r-Ql1ERrdEqCwmYw",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "username": "测试😀\ud800",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "malformed-0",
+      "input": {
+        "token": {
+          "$js": "undefined"
+        },
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      }
+    },
+    {
+      "name": "malformed-1",
+      "input": {
+        "token": null,
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      }
+    },
+    {
+      "name": "malformed-2",
+      "input": {
+        "token": "",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      }
+    },
+    {
+      "name": "malformed-3",
+      "input": {
+        "token": 0,
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be provided"
+        }
+      }
+    },
+    {
+      "name": "malformed-4",
+      "input": {
+        "token": true,
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be a string"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be a string"
+        }
+      }
+    },
+    {
+      "name": "malformed-5",
+      "input": {
+        "token": {},
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be a string"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be a string"
+        }
+      }
+    },
+    {
+      "name": "malformed-6",
+      "input": {
+        "token": [],
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be a string"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt must be a string"
+        }
+      }
+    },
+    {
+      "name": "malformed-7",
+      "input": {
+        "token": "a.b",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt malformed"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt malformed"
+        }
+      }
+    },
+    {
+      "name": "malformed-8",
+      "input": {
+        "token": "a.b.c.d",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt malformed"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt malformed"
+        }
+      }
+    },
+    {
+      "name": "malformed-9",
+      "input": {
+        "token": "a.b.c",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "malformed-10",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFw.",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt malformed"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt malformed"
+        }
+      }
+    },
+    {
+      "name": "malformed-11",
+      "input": {
+        "token": " eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFw",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "malformed-12",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFw ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "malformed-13",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwF!",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "malformed-14",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFa",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid signature"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid signature"
+        }
+      }
+    },
+    {
+      "name": "malformed-15",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt signature is required"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt signature is required"
+        }
+      }
+    },
+    {
+      "name": "malformed-16",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFw=",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "malformed-17",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9=.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFw",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "noncanonical-equal-signature-bytes",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFx",
+        "secret": "synthetic-v7-security-contract-only",
+        "equalDecodedBytes": true
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid signature"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid signature"
+        }
+      }
+    },
+    {
+      "name": "payload-0",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.8DRn9RKiuuyDmgkyXP0fqJixeiXAceI-AcIMkTCx9GI",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "payload-1",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6InJlZnJlc2gifQ.K9g2QkklR_VaZW8cpuLb55ZdRn-1PpZcgtO-Ux59Mqs",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "refresh"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "refresh"
+        }
+      }
+    },
+    {
+      "name": "payload-2",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiYWNjZXNzIn0.2djz3cyYPMtD5StROOqpHun3rK69Wcj5O-2Tuih04cg",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "payload-3",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOm51bGwsInR5cGUiOiJhY2Nlc3MifQ.XUNnH79fpaiiPU5IC1zM2uXimQz22EOUC5FS01KY78s",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": null,
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": null,
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "payload-4",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjE3LCJ0eXBlIjoiYWNjZXNzIn0.Jttihj7T5f_G0Ph1ELRKFu4JWZ8UIr2D1T4vOMUz3xc",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": 17,
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": 17,
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "payload-5",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOnsibmVzdGVkIjp0cnVlfSwidHlwZSI6ImFjY2VzcyJ9.N93Byzwr6u5iqXKqIh4--qQak_4Q-v0Jg86s2htAa80",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": {
+            "nested": true
+          },
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": {
+            "nested": true
+          },
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "payload-6",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOltdLCJ0eXBlIjoiYWNjZXNzIn0.HWOp0998UOgUaOBjJwzz_ecuhFst9gS1hqAMJTSI67A",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": [],
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": [],
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "payload-7",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6Im5vdC1udW1iZXIiLCJhdWQiOlsidW5jb25maWd1cmVkIl0sImlzcyI6NywianRpIjpudWxsfQ.EzDwg96knNdlsWlD0tKWOFr6qVjvplT7_4ADpiro0lQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": "not-number",
+          "aud": [
+            "unconfigured"
+          ],
+          "iss": 7,
+          "jti": null
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": "not-number",
+          "aud": [
+            "unconfigured"
+          ],
+          "iss": 7,
+          "jti": null
+        }
+      }
+    },
+    {
+      "name": "payload-8",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMTAwMH0.brs5bLzHm9JXawXuWBTaeJtARRekUopM4R2YGkfAtk4",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700001000
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700001000
+        }
+      }
+    },
+    {
+      "name": "payload-9",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTY5OTk5OTk5OX0.igWYyrJnDUWJs269WGRRGbNSYXkNnGZusDaq8ebeAlI",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "2023-11-14T22:13:19.000Z"
+          }
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "2023-11-14T22:13:19.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "payload-10",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTcwMDAwMDAwMH0.FFeaBaMpGISXWjPAj-b286EQNRVSc830xBeb0JFZD8k",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "2023-11-14T22:13:20.000Z"
+          }
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "2023-11-14T22:13:20.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "payload-11",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTcwMDAwMDAwMX0.NnKmTJPn7UPH_t81jaOkmFRSdeiycGZkcHaRPSBuEOg",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "exp": 1700000001
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "exp": 1700000001
+        }
+      }
+    },
+    {
+      "name": "payload-12",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MH0.2-HUYWt1KiYfMepb1BFhN28iOmn1ACnZrgNAZtka84g",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "1970-01-01T00:00:00.000Z"
+          }
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "1970-01-01T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "payload-13",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6LTF9.KAvWKOLZLwb8bH3IbOzXYr6renJheZGry9jWwYtR8j8",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "1969-12-31T23:59:59.000Z"
+          }
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "1969-12-31T23:59:59.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "payload-14",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MS41fQ.3XXXXAcPX7Rz5LB2TDBd09UxmAc8N5qP8-f60QXvtso",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "1970-01-01T00:00:01.500Z"
+          }
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "TokenExpiredError",
+          "message": "jwt expired",
+          "expiredAt": {
+            "$date": "1970-01-01T00:00:01.500Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "payload-15",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6IjE3MDAwMDAwMDAifQ.wUvx4F2qB4XknEfJA7eSEtX7XPlI4ManjVLr69-WgmU",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      }
+    },
+    {
+      "name": "payload-16",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6bnVsbH0.ihyZfp8K7OX0wTg7kM2zq0-wkt5No8y4bgRbs82O5hs",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      }
+    },
+    {
+      "name": "payload-17",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6dHJ1ZX0.v1RvBp6phU0Q-lQ7Bqdl_AvIO4oFAfiZAkl3Ynja5H4",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      }
+    },
+    {
+      "name": "payload-18",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6W119.rEyRDO-OUlAoR2CgprsNZlWOurjh-s6ASAK1Dxp2DpQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      }
+    },
+    {
+      "name": "payload-19",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6e319._6dff8EiSWnKtnlOmrexDba0Wy3LSLzcSdb9peByoek",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid exp value"
+        }
+      }
+    },
+    {
+      "name": "payload-20",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6MTY5OTk5OTk5OX0.rjyMxkJ7PXsfbohMXPi76XBli4zE8D39Qr8RxlPSLCU",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 1699999999
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 1699999999
+        }
+      }
+    },
+    {
+      "name": "payload-21",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6MTcwMDAwMDAwMH0._1CQw9aKqbdoD5ByvOXcl_sjszIFMMikFEpkOec4R3E",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 1700000000
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 1700000000
+        }
+      }
+    },
+    {
+      "name": "payload-22",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6MTcwMDAwMDAwMX0.nbDy3_Zbp4UO5sLdQ1VJPZAERQ-kLZJ__vZmBA1bbGE",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "NotBeforeError",
+          "message": "jwt not active",
+          "date": {
+            "$date": "2023-11-14T22:13:21.000Z"
+          }
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "NotBeforeError",
+          "message": "jwt not active",
+          "date": {
+            "$date": "2023-11-14T22:13:21.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "payload-23",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6MH0.9JTwPUWFw0pW5vUCljmvpH0Z5vdhaQKhbFrHvsidGMk",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 0
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 0
+        }
+      }
+    },
+    {
+      "name": "payload-24",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6LTF9.a4HrIdgV2-54WGX-HghMVvSR1b9PcVhmtJPoxZ7ppyQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": -1
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": -1
+        }
+      }
+    },
+    {
+      "name": "payload-25",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6MS41fQ.eiOqWriJDL84AFzUhjx8xK83xm0taUptDFv6lD8Kkro",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 1.5
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "nbf": 1.5
+        }
+      }
+    },
+    {
+      "name": "payload-26",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6IjE3MDAwMDAwMDAifQ.xKF_XtcnRww7_bS6cRndHuC40-mPHqQ-lDY1yXL9l6M",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      }
+    },
+    {
+      "name": "payload-27",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6bnVsbH0.wxVwk_hpV1jqQRK18FW0wWtme70AVLS8QZ16XEf2JwU",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      }
+    },
+    {
+      "name": "payload-28",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6dHJ1ZX0.nTYeftwmca4K9nbq0nqiC-cYsXvfPeQOPGGA39akNA8",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      }
+    },
+    {
+      "name": "payload-29",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6W119.yaLBA_KVGLHedIHsYhRYxCOdBEXG1EOIZszPDdwB0Pk",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      }
+    },
+    {
+      "name": "payload-30",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsIm5iZiI6e319.YYMRw6-_7CB3BN1vnT0qnaxJ5gfKIs_nAHzJhRcETmg",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid nbf value"
+        }
+      }
+    },
+    {
+      "name": "raw-payload-0",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bnVsbA.PHSX0hPNRrg92IzHvRPL1HjQc0NYZdDFIn-DGsjDw5Y",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'nbf')"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'nbf')"
+        }
+      }
+    },
+    {
+      "name": "raw-payload-1",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dHJ1ZQ.aI-whzKZQPByKlg0WFFBgELLj1Q5bNviR_zkbpxEy0g",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": true
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": true
+      }
+    },
+    {
+      "name": "raw-payload-2",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.Nw.vYAryzMtk7-3iZVEwsQACPu83kGBfel6YHJ14kQ6qrg",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": 7
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": 7
+      }
+    },
+    {
+      "name": "raw-payload-3",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.InN0cmluZyI.3LUpGb15__4hvQ88tLuWX9fjfrPNOCSPOQ0_R0cdSrU",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": "string"
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": "string"
+      }
+    },
+    {
+      "name": "raw-payload-4",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.W10.Mi8KKdSaQApxKfqA7TjPdIzc27wIQui3NVvsoFW7M4M",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": []
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": []
+      }
+    },
+    {
+      "name": "raw-payload-5",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjFlNDAwLCJ0eXBlIjoiYWNjZXNzIn0.TafxeBFxhY0fbOEfzRA6IhjzWyTUvHi5aFxGw4WXpE0",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "exp": {
+            "$js": "Infinity"
+          },
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "exp": {
+            "$js": "Infinity"
+          },
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "raw-payload-6",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYmYiOi0xZTQwMCwidHlwZSI6ImFjY2VzcyJ9.NJRX0dnnspF-CFz42ooX8DAsjMwnizY2MhfGS-2E_Eo",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "nbf": {
+            "$js": "-Infinity"
+          },
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "nbf": {
+            "$js": "-Infinity"
+          },
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "raw-payload-7",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e2Jyb2tlbg.-mB2g06AcwgvrFw4Q4N2nVA95dlALPdQ7cbwDrUVRAQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "SyntaxError",
+          "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        }
+      }
+    },
+    {
+      "name": "header-0",
+      "input": {
+        "token": "bnVsbA.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.vLJOZbqPAEVH_wzjprCLanU5GkpvunFAltoN6AZtroc",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "header-1",
+      "input": {
+        "token": "dHJ1ZQ.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.onx7RTXPEDkanbs5306f3zaJoDL4geUXpT9afm0fCdk",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-2",
+      "input": {
+        "token": "Nw.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.2VhuIkXnp49InbplaBUlvp7R_MXNw0yyA1Ygt0F26wQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-3",
+      "input": {
+        "token": "W10.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.APF7M5U9mJIdoc4VRlXKthqBMIzWkCGUywA7LqSYpDo",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-4",
+      "input": {
+        "token": "e30.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.g5jQwwYhINLIkRUCfpMQFYXSWgKy9lpejKwR8b7i4To",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-5",
+      "input": {
+        "token": "eyJhbGciOiJoczI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.y6vU2kfIzbAJulvIycVpDYkmHwmbzLcgX6vpmWsTjeI",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-6",
+      "input": {
+        "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.ENV6Qa--sVxyqL_hrMzNC2VbSg2tHV6YP2C4AWosHo0",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-7",
+      "input": {
+        "token": "eyJhbGciOjcsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.mG4tiQfMBp3QdqvpyAY7SuvRpkFfKwiH-j9WF1JT9gE",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid algorithm"
+        }
+      }
+    },
+    {
+      "name": "header-8",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.QHD2cHraLjhSFZg89RtSLdlaVGE21zjDBiBk3_zxaI8",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "header-9",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6Im90aGVyIn0.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.whMm4lARj8FZgUxvN009S9jDS6uCECojwZI0LRj8hSc",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "header-10",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImNyaXQiOlsidW5rbm93biJdLCJ1bmtub3duIjp0cnVlfQ.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9._zqc6AF_lyKy5zYNghWCYNPIALwGylkNxA0SuMij3tY",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "header-11",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImI2NCI6ZmFsc2V9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.s1HhB4_77OZfiD6I3so_kTBXR0k8ZA4vLlk6H_EF-y0",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access"
+        }
+      }
+    },
+    {
+      "name": "missing-secret",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.1p0XL5Nq-kOJX2KuLC02VuK9V6LJ_rb8-8kpgXSzwFw",
+        "secret": ""
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "secret or public key must be provided"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "secret or public key must be provided"
+        }
+      }
+    },
+    {
+      "name": "unsigned",
+      "input": {
+        "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyJ9.",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt signature is required"
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "jwt signature is required"
+        }
+      }
+    },
+    {
+      "name": "untyped-payload-0",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.bnVsbA.XUBEw8nlzTyValtwGmvUwfVqZrXcytsQX2-OFqo_t-A",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": "null"
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": "null"
+      }
+    },
+    {
+      "name": "untyped-payload-1",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.dHJ1ZQ.i3QbGGffUep1kWbvHA1AuPhDJbW-xZNeHkBK02n4maw",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": "true"
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": "true"
+      }
+    },
+    {
+      "name": "untyped-payload-2",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.Nw.n9As7XoVFHZlEor8brNLeOX2vlc5engp_QsmFF0QaMQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": "7"
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": "7"
+      }
+    },
+    {
+      "name": "untyped-payload-3",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.InN0cmluZyI.KgfBP6WNnU8MXwXGKMxKCj6OZAQNUi0FI2YaIlKP0zg",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": "\"string\""
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": "\"string\""
+      }
+    },
+    {
+      "name": "untyped-payload-4",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.W10.cjcWJdlDmwFkS-ZmP97vD5om1jeqhJwEAPJ7viz3wsI",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": []
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": []
+      }
+    },
+    {
+      "name": "untyped-payload-5",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiJ9.e2Jyb2tlbg.pZfTE-7csfytDcyuA-XM7fB_PI5ieMjFMU6pjzqSeUQ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": "{broken"
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": "{broken"
+      }
+    },
+    {
+      "name": "RS256",
+      "input": {
+        "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.uA4JuwYQxGrGSgbLl3unRyHbU1Rdg04HzwKmgrEFFo3B2HiMHrmmUEjHEJUSnTTp5V1xnSrucxObTvqgvBpVc6_u29qPDIKX-ZA5iEM866bLWK9HSXlYxAesKgPiVNKIC7GhN-mcccuROtdIeC4nTTRf3B6z9MM-Nqlg9JMLpibzvpoGvq_la8vyZF2OF8qn4S9IXgWvhnQXtjnmR3HyftXh2g8Q8CgbsZWeiCf72k38TqIXYw9J_kLkKOjK_9EFMmM2P3QKel7ktwMddPlx2XN1cz9Z3hZZXB2b1mrXSPJK5tXymgVK5bCm_Arp35h3qDitwK8V-82NDKkWsYV_ag",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "RS384",
+      "input": {
+        "token": "eyJhbGciOiJSUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.JLZq22O8zKgRvaho83IMmh98g11EW4ndkvzVxSujgVbTcsltL0QHJIjrZroMjRmLdH7J5D2d77hhFXGUcmSAAYYvAZPm8dJmsMqSvnhbHBh7bTys9Fk-NrqwuVcN5luXWnbgTSXhSKGC7fFQdHCpNZ21POVye5umOcdPQ1Tf0llNLOenSyRTRO9YXJF1h6GiFFhs0-H11HVqhT7QJyre84JR9EHUszS5Y7Qt6eBFnLCVRA_SNv1bXDoQR2yrhNG5eMqPwCAb9mscyvCbs8jdtMe8kNVN66c0OyxueoTpnl2TqM6NdEOC6_ktWdU4CSozEAoFy934pidm4NX-enYQIg",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "RS512",
+      "input": {
+        "token": "eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.DZEzMK8fwgJljsRcvuiADdn_tp-kk2OLCUAK7nEYVu3HenvKo8K5Mo5-8bJVOg_hT1chPXEwxg3-QiUdBECDJMNiXHdeLEWlGp6qaCV64oXV4HgIZ1fLV9WbqjHuItykE_CjI7b-ADQXG80XG7icqC4Uqv-pATAqHWFmL7qFAkgPVfGgn0X8QEz8PXhS4Ly_uF638PGgmEHwYTxe-j-vUEN3n_JQBfX7G02t7HmWNCpkcj2EdsdnXsOkrrqCZTJ4aZI5YgW2DkqiX4wsFN5qftsfdUN2GWhQdOnlpgt365TUNJTpDoVOAF4s2GJSmdE9fFcg9alcFc5yXPTAFfwCOg",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "PS256",
+      "input": {
+        "token": "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.iB8S_A4n2qpUsnPRCl5OLDSHZBZpMiDEf1wi8yG6Lnrfg5aBwOxxQ3S5UP2wOfrFQ6CnsORwzGOy-HHnITJ-CtwjHjiv-Kg-DnDBiEBVpQYWV8Bqhf-T47XGQDujiAlNhXNLXw2g74JpFlyoiVtl3Ph_JGclibgQqxYrEFEudwi_r6oA6HJZXD8ivHV5VW5Dq_nldjrJvGAkC-K0OwZfBG9zaIkuhjw3lXncT3KswfuMbxJh3-_ac4AGDCWNzW0vabj6c6QpxgahB8MlLHPkABa2sT6Rl5l51XfyXBuOlFLZtgT5VX6i2JLD4nSThVk4I707BUoZ7ADs0zCUOvAdoA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "PS384",
+      "input": {
+        "token": "eyJhbGciOiJQUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.XX2Fzo0kudUpFAiCnvQ-R9bxsx5UNAR97_JHO5jfVhpc_0gM8eOEfK3uB28Lcm2iAHb4EUrf8dqxjVAIpj9u_efX8A7z6U6gLP-AaoqNod6FQ5FOiqR-kuvEKrsHtsmCWNzZf0HC7C5Y0Vgn4lKJzwU-n7P68oLh-MnDQp0IH7PCIZ8j_lYvDlrFS9si5_LIYAQdGaXnL1CsGaEr0mzDyyXZpkvxr9lVfRFxzziP67jxgDwtCJG0GyMTlvV6KaMybevH24CbH4j0Zigy7IkbZfTfGJqVRcdDAnALwAxJVyLKu0jt5MbNAvW63kYJ02FUNas7O3664eP2n6v0LM_WJA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "PS512",
+      "input": {
+        "token": "eyJhbGciOiJQUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.Oi-RBf0bzpYiRbS2d2EmypBBAJ9ccxz7FqeRMHvWpQcHab7XVuE_xAf_V0eCPCwCKpYYfHI71r85oDaxDRgzh5O02qiN3I736R5nRBHVDKbddVmmorVXyWWeJsGhDpZCgyXx6IedfwrKAxfVkVZpWVe_B9ji_cnY7o6xzO24Qng6m_m0nKcu9RzElMJd0_5MTNiz-fkat4c0knqhASPJNKVCCjAHLlA6I8qqRu2xjCFA4F4x26M7FCr-KBl0wUh2B5nVO7PGnCXMLtR6GCCfyXJ0Jbesx9XvU2SBUPlJHHR7EWHsBMTONqsgxcVrP8KU1HmLsgeGMSkGiuZTTIZ_mQ",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxNeDiU0CsW1zjpjSCRl5\ngDvapncsoXxL4NJWzOIkLD7TBaq3ngCDcyD9T4QKuFB8JoP3ghQXOALdTRYORXw3\nam/jykVWmJtXizqdlCr7NoJRxbvsM9HmbwiMUi24TnfC+oACu4U9MyEb3APw9anR\n02oKtQwX7teXB/4eA45JTdqAGzZtHmY8xM+QtXo8jbuaNt3guHdHh5vI2q3QQ1dw\n6VpfZ0aJWeRalnOg5ZXnymiZ0F6efD9P4nNMLSIfgCezyaSO3knBeW8iO2HuiJG7\nIeqaAd+XJc86OS2jYrIrniwLfSG+ocN7NYeaS9uq4KVzYbtRgraLX4+hy9tqDwgK\nNQIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "ES256",
+      "input": {
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.m65MuVgSfOS4Zj_NPZ9gTAdrA7CGW3uXtEzIpzx4LK9jSmdwuf1JuUiFL9IJ4m2gmWX_w1VZRcDKYtKJ2FKSLg",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEue2LEek5L/HZAIV0/x0OMw+Ezwem\nsJysj2dlPefTWqtxsIiQIlu8oLi18/0ElM6rw5coe8hGFFt+7wpHpv8hAQ==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "ES384",
+      "input": {
+        "token": "eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.AzoPp_0bblNj4awfGl93uTnYOYukfO2gXfWwR0lQv-moO1xsc0Pmk8WjFhu1ac18rocnf5YjdXO4ABBEcl9FKupi5Vat6o_3NlkWRdJYFl20AyE8_A2pZjHbSN_1JDjr",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE5OFdp6+RVPrE7/ENt/40ND8GjsDQHzgr\n4RRLhSxT5YUQneDi9Cg21N8ya5crM85HGHQIioT7fKfh44kRnmUVaU4w1NfpFZ7/\nemLns0tiKYLirssf8zGA7XxqQ3SJ4k8Q\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    },
+    {
+      "name": "ES512",
+      "input": {
+        "token": "eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMDAwMDAwMDAwMDAwMDAxIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDA3MjAwfQ.Ad88AyEMjR639XH_E40CHInvNQ_m9Kw4EqPbtiwYdbN3Fq1sV-Hbsyb8CqbPXBv65K_mdVK-SZku025O4H4QmkVPAZpwyLwVl97YGtxQBvi7u6tzfeLn7iRjNFhkv5YyDRHvFT2j63dEtzSsttTOKqZGthrmvIha2Esb8gjSpteu68c7",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBRqmdBGIMVIeAGdAT9RPUJS4DmQ5a\ng+Z1/wtdKmmvEHIFS/y1oQaIT4J9T+QBICQMT9f6kdeo3yZUnemJ4fYk1koAB3lI\nr774Iq+x6gWs7iBtWLFmX04XDQnZfLOnfxPoAadCobTg4wakb9vHaJINBqurcqHo\nv9Q0FqjOu6INn2CSaFs=\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "name": "service",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      },
+      "passport": {
+        "name": "passport",
+        "input": {},
+        "value": {
+          "sub": "1000000000000000001",
+          "type": "access",
+          "iat": 1700000000,
+          "exp": 1700007200
+        }
+      }
+    }
+  ]
+}

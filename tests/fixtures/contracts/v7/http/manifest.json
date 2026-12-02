@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "node": "v22.23.2",
+  "counts": {
+    "defaultHTTP": 405,
+    "noReviewHTTP": 19,
+    "directDTO": 151,
+    "directBearer": 25
+  },
+  "outputs": {
+    "default.json": "d0ebd25b574b8c3f55867e463163fe22c2f8580d3a1aa954d9a9fad085ddb46d",
+    "no-review.json": "67392df9aedf50e6d3078701ae137712eb805251676c7050c7fd2f3af559174b",
+    "sdk-inputs.json": "5d606fa2ba1ec55d54fc6dabd1c895027b797dc7db11ebedde7d3038784a4096",
+    "sdk.json": "59a1cea2eee6f7b630a80920f829075f0be3ab9ea310298bc9024f78b0465e22",
+    "sdk-manifest.json": "a2acf62ca80967b3c91ef3e54bafa23e67346870e3cfe739ee37fb17d8570fc0",
+    "source-build.json": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984"
+  },
+  "recipes": {
+    "scripts/legacy_v7/http_capture.py": "11038bb5cacf17f1ea4915a1807cbc49998f3430c3af0025e5a240e3cdee6b37",
+    "scripts/legacy_v7/http_cases.py": "b0620d23e6ee65fce4aacb80f833f40c56a906afe502b32c189177391067560d",
+    "scripts/legacy_v7/http_sdk.cjs": "3fac2fba88b6c3fb76b259ab94d51082200af4802474eeadd9562893143ac138",
+    "scripts/legacy_v7/http_sdk_capture.py": "2531fb6a90e32f8120625a87d3aa4abf1047f055c0d007967aa6f8640052a5c6",
+    "scripts/legacy_v7/http_support.py": "f6f132b77acfe42931912aee7ade81d3815fb214f224c5a1443310cc9e23b568",
+    "scripts/legacy_v7/launch.py": "31f773872fc5898793a133de7b1d315f12b6f80018d92f6806b83184f51324b1"
+  },
+  "scope": "Synthetic fixed original HTTP over real PG/Mongo; all index, graph, MQ and object storage clients explicitly disabled. Direct SDK evidence separately identified."
+}

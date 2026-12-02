@@ -1,0 +1,805 @@
+[
+  {
+    "name": "build-id-0",
+    "op": "build",
+    "id": "101"
+  },
+  {
+    "name": "build-id-1",
+    "op": "build",
+    "id": "000101"
+  },
+  {
+    "name": "build-id-2",
+    "op": "build",
+    "id": "+101"
+  },
+  {
+    "name": "build-id-3",
+    "op": "build",
+    "id": " 101 "
+  },
+  {
+    "name": "build-id-4",
+    "op": "build",
+    "id": "0x65"
+  },
+  {
+    "name": "build-id-5",
+    "op": "build",
+    "id": "0o145"
+  },
+  {
+    "name": "build-id-6",
+    "op": "build",
+    "id": "0b1100101"
+  },
+  {
+    "name": "build-id-7",
+    "op": "build",
+    "id": "9_01"
+  },
+  {
+    "name": "build-id-8",
+    "op": "build",
+    "id": "999"
+  },
+  {
+    "name": "build-id-9",
+    "op": "build",
+    "id": ""
+  },
+  {
+    "name": "build-id-10",
+    "op": "build",
+    "id": "a/b"
+  },
+  {
+    "name": "build-id-11",
+    "op": "build",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "build-id-12",
+    "op": "build",
+    "id": "-9223372036854775809"
+  },
+  {
+    "name": "build-id-13",
+    "op": "build",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "build-id-14",
+    "op": "build",
+    "id": null
+  },
+  {
+    "name": "build-id-15",
+    "op": "build",
+    "id": 101
+  },
+  {
+    "name": "build-id-16",
+    "op": "build",
+    "id": 101.5
+  },
+  {
+    "name": "build-id-17",
+    "op": "build",
+    "id": true
+  },
+  {
+    "name": "build-id-18",
+    "op": "build",
+    "id": false
+  },
+  {
+    "name": "build-id-19",
+    "op": "build",
+    "id": []
+  },
+  {
+    "name": "build-id-20",
+    "op": "build",
+    "id": [
+      101
+    ]
+  },
+  {
+    "name": "build-id-21",
+    "op": "build",
+    "id": {}
+  },
+  {
+    "name": "build-id-22",
+    "op": "build",
+    "id": {
+      "id": "101"
+    }
+  },
+  {
+    "name": "roles-id-23",
+    "op": "roles",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "roles-id-24",
+    "op": "roles",
+    "id": null
+  },
+  {
+    "name": "roles-id-25",
+    "op": "roles",
+    "id": 101
+  },
+  {
+    "name": "roles-id-26",
+    "op": "roles",
+    "id": false
+  },
+  {
+    "name": "roles-id-27",
+    "op": "roles",
+    "id": []
+  },
+  {
+    "name": "roles-id-28",
+    "op": "roles",
+    "id": {}
+  },
+  {
+    "name": "roles-id-29",
+    "op": "roles",
+    "id": "a/b"
+  },
+  {
+    "name": "username-30",
+    "op": "findUsername",
+    "username": "alice"
+  },
+  {
+    "name": "username-31",
+    "op": "findUsername",
+    "username": "ALICE"
+  },
+  {
+    "name": "username-32",
+    "op": "findUsername",
+    "username": " alice "
+  },
+  {
+    "name": "username-33",
+    "op": "findUsername",
+    "username": "absent"
+  },
+  {
+    "name": "username-34",
+    "op": "findUsername",
+    "username": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "username-35",
+    "op": "findUsername",
+    "username": null
+  },
+  {
+    "name": "username-36",
+    "op": "findUsername",
+    "username": false
+  },
+  {
+    "name": "username-37",
+    "op": "findUsername",
+    "username": 101
+  },
+  {
+    "name": "username-38",
+    "op": "findUsername",
+    "username": {}
+  },
+  {
+    "name": "username-39",
+    "op": "findUsername",
+    "username": []
+  },
+  {
+    "name": "build-disabled-0",
+    "op": "build",
+    "status": 0
+  },
+  {
+    "name": "build-disabled-2",
+    "op": "build",
+    "status": 2
+  },
+  {
+    "name": "build-disabled-9",
+    "op": "build",
+    "status": 9
+  },
+  {
+    "name": "build-disabled--1",
+    "op": "build",
+    "status": -1
+  },
+  {
+    "name": "build-deleted",
+    "op": "build",
+    "deleted": true
+  },
+  {
+    "name": "build-role-disabled",
+    "op": "build",
+    "roleDisabled": true
+  },
+  {
+    "name": "build-no-roles",
+    "op": "build",
+    "noLinks": true
+  },
+  {
+    "name": "reviewer-ids",
+    "op": "reviewers",
+    "reviewerUsers": true
+  },
+  {
+    "name": "reviewer-role-disabled-still-selected",
+    "op": "reviewers",
+    "reviewerUsers": true,
+    "roleDisabled": true
+  },
+  {
+    "name": "register-normal",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-null-optionals",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": null,
+      "realName": null
+    }
+  },
+  {
+    "name": "register-empty-optionals",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "",
+      "realName": ""
+    }
+  },
+  {
+    "name": "register-unicode",
+    "op": "register",
+    "input": {
+      "username": "合成😀\ud800",
+      "password": "synthetic-password",
+      "email": "合成@example.invalid",
+      "realName": "名字😀\ud800"
+    }
+  },
+  {
+    "name": "register-duplicate",
+    "op": "register",
+    "input": {
+      "username": "alice",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-case-distinct",
+    "op": "register",
+    "input": {
+      "username": "ALICE",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-space-preserved",
+    "op": "register",
+    "input": {
+      "username": " alice ",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-empty-username",
+    "op": "register",
+    "input": {
+      "username": "",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-missing-username",
+    "op": "register",
+    "input": {
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-null-username",
+    "op": "register",
+    "input": {
+      "username": null,
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-long-username",
+    "op": "register",
+    "input": {
+      "username": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-nul-username",
+    "op": "register",
+    "input": {
+      "username": "a\u0000b",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-long-email",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "email": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  },
+  {
+    "name": "register-long-name",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": "synthetic-password",
+      "realName": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    }
+  },
+  {
+    "name": "register-bad-password",
+    "op": "register",
+    "input": {
+      "username": "new-user",
+      "password": null
+    }
+  },
+  {
+    "name": "register-reuse-deleted-username",
+    "op": "register",
+    "deleted": true,
+    "input": {
+      "username": "alice",
+      "password": "synthetic-password"
+    }
+  },
+  {
+    "name": "register-missing-role-retains-user",
+    "op": "register",
+    "missingRole": true
+  },
+  {
+    "name": "register-fail-hash",
+    "op": "register",
+    "fail": "hash"
+  },
+  {
+    "name": "register-fail-user.save",
+    "op": "register",
+    "fail": "user.save"
+  },
+  {
+    "name": "register-fail-role.findOne",
+    "op": "register",
+    "fail": "role.findOne"
+  },
+  {
+    "name": "register-fail-link.findOne",
+    "op": "register",
+    "fail": "link.findOne"
+  },
+  {
+    "name": "register-fail-link.save",
+    "op": "register",
+    "fail": "link.save"
+  },
+  {
+    "name": "register-user-save-trigger",
+    "op": "register",
+    "trigger": "user-insert"
+  },
+  {
+    "name": "register-link-save-trigger-retains-user",
+    "op": "register",
+    "trigger": "link-insert"
+  },
+  {
+    "name": "register-colliding-user-id-updates-existing",
+    "op": "register",
+    "idSequence": [
+      "101",
+      "901"
+    ]
+  },
+  {
+    "name": "assign-existing-no-id",
+    "op": "assign"
+  },
+  {
+    "name": "assign-new",
+    "op": "assign",
+    "roleCode": "ROLE_ADMIN"
+  },
+  {
+    "name": "assign-disabled-role",
+    "op": "assign",
+    "roleCode": "ROLE_REVIEWER",
+    "roleDisabled": true
+  },
+  {
+    "name": "assign-missing-role",
+    "op": "assign",
+    "roleCode": "ROLE_MISSING"
+  },
+  {
+    "name": "assign-missing-user-fk",
+    "op": "assign",
+    "id": "999",
+    "roleCode": "ROLE_ADMIN"
+  },
+  {
+    "name": "assign-colliding-link-id-updates-existing",
+    "op": "assign",
+    "roleCode": "ROLE_ADMIN",
+    "idSequence": [
+      "301"
+    ]
+  },
+  {
+    "name": "touch-80",
+    "op": "touch",
+    "id": "101"
+  },
+  {
+    "name": "touch-81",
+    "op": "touch",
+    "id": "999"
+  },
+  {
+    "name": "touch-82",
+    "op": "touch",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "touch-83",
+    "op": "touch",
+    "id": null
+  },
+  {
+    "name": "touch-84",
+    "op": "touch",
+    "id": false
+  },
+  {
+    "name": "touch-85",
+    "op": "touch",
+    "id": []
+  },
+  {
+    "name": "touch-86",
+    "op": "touch",
+    "id": {}
+  },
+  {
+    "name": "touch-87",
+    "op": "touch",
+    "id": "a/b"
+  },
+  {
+    "name": "touch-deleted-user-still-updates",
+    "op": "touch",
+    "deleted": true
+  },
+  {
+    "name": "login-normal",
+    "op": "login"
+  },
+  {
+    "name": "login-missing",
+    "op": "login",
+    "username": "absent"
+  },
+  {
+    "name": "login-deleted",
+    "op": "login",
+    "deleted": true
+  },
+  {
+    "name": "login-disabled-before-compare",
+    "op": "login",
+    "status": 0,
+    "password": "wrong"
+  },
+  {
+    "name": "login-wrong-password",
+    "op": "login",
+    "password": "wrong"
+  },
+  {
+    "name": "login-null-password",
+    "op": "login",
+    "password": null
+  },
+  {
+    "name": "login-malformed-stored-hash",
+    "op": "login",
+    "storedPassword": "not-a-bcrypt-hash"
+  },
+  {
+    "name": "login-fail-compare",
+    "op": "login",
+    "fail": "compare"
+  },
+  {
+    "name": "login-fail-roles.query",
+    "op": "login",
+    "fail": "roles.query"
+  },
+  {
+    "name": "login-fail-user.update",
+    "op": "login",
+    "fail": "user.update"
+  },
+  {
+    "name": "login-fail-sign.access",
+    "op": "login",
+    "fail": "sign.access"
+  },
+  {
+    "name": "login-fail-sign.refresh",
+    "op": "login",
+    "fail": "sign.refresh"
+  },
+  {
+    "name": "login-touch-trigger",
+    "op": "login",
+    "trigger": "user-update"
+  },
+  {
+    "name": "login-user-removed-after-credentials",
+    "op": "login",
+    "deleteAfterCredentials": true
+  },
+  {
+    "name": "login-expiry-103",
+    "op": "login",
+    "accessExpires": "2h"
+  },
+  {
+    "name": "login-expiry-104",
+    "op": "login",
+    "accessExpires": "120"
+  },
+  {
+    "name": "login-expiry-105",
+    "op": "login",
+    "accessExpires": "3w"
+  },
+  {
+    "name": "login-expiry-106",
+    "op": "login",
+    "accessExpires": "2H"
+  },
+  {
+    "name": "login-expiry-107",
+    "op": "login",
+    "accessExpires": " 2h "
+  },
+  {
+    "name": "login-expiry-108",
+    "op": "login",
+    "accessExpires": 3600
+  },
+  {
+    "name": "login-expiry-109",
+    "op": "login",
+    "accessExpires": null
+  },
+  {
+    "name": "login-expiry-110",
+    "op": "login",
+    "accessExpires": "invalid"
+  },
+  {
+    "name": "refresh-normal",
+    "op": "refresh"
+  },
+  {
+    "name": "refresh-invalid-token",
+    "op": "refresh",
+    "token": "not-a-token"
+  },
+  {
+    "name": "refresh-access-token",
+    "op": "refresh",
+    "payload": {
+      "sub": "101",
+      "type": "access"
+    }
+  },
+  {
+    "name": "refresh-sub-114",
+    "op": "refresh",
+    "payload": {
+      "sub": {
+        "$undefined": true
+      },
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-115",
+    "op": "refresh",
+    "payload": {
+      "sub": null,
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-116",
+    "op": "refresh",
+    "payload": {
+      "sub": 101,
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-117",
+    "op": "refresh",
+    "payload": {
+      "sub": false,
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-118",
+    "op": "refresh",
+    "payload": {
+      "sub": [],
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-119",
+    "op": "refresh",
+    "payload": {
+      "sub": {},
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-120",
+    "op": "refresh",
+    "payload": {
+      "sub": "a/b",
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-sub-121",
+    "op": "refresh",
+    "payload": {
+      "sub": "999",
+      "type": "refresh"
+    }
+  },
+  {
+    "name": "refresh-disabled",
+    "op": "refresh",
+    "status": 0
+  },
+  {
+    "name": "refresh-deleted",
+    "op": "refresh",
+    "deleted": true
+  },
+  {
+    "name": "refresh-role-disabled",
+    "op": "refresh",
+    "roleDisabled": true
+  },
+  {
+    "name": "refresh-string-payload",
+    "op": "refresh",
+    "payload": "synthetic-string"
+  },
+  {
+    "name": "refresh-null-verifier-result-boundary",
+    "op": "refresh",
+    "verifyResult": null
+  },
+  {
+    "name": "refresh-fail-verify",
+    "op": "refresh",
+    "fail": "verify"
+  },
+  {
+    "name": "refresh-fail-user.findOne",
+    "op": "refresh",
+    "fail": "user.findOne"
+  },
+  {
+    "name": "refresh-fail-roles.query",
+    "op": "refresh",
+    "fail": "roles.query"
+  },
+  {
+    "name": "refresh-fail-sign.access",
+    "op": "refresh",
+    "fail": "sign.access"
+  },
+  {
+    "name": "refresh-fail-sign.refresh",
+    "op": "refresh",
+    "fail": "sign.refresh"
+  },
+  {
+    "name": "me-two-reads-null-input",
+    "op": "meSequence",
+    "id": null
+  },
+  {
+    "name": "me-user-disabled-between-reads",
+    "op": "meSequence",
+    "changeBetweenReads": "disable"
+  },
+  {
+    "name": "me-user-deleted-between-reads",
+    "op": "meSequence",
+    "changeBetweenReads": "delete"
+  },
+  {
+    "name": "me-role-disabled-between-reads",
+    "op": "meSequence",
+    "changeBetweenReads": "role-disable"
+  },
+  {
+    "name": "build-invalid-after-seven-empty-reads",
+    "op": "warmInvalid",
+    "id": "a/b"
+  },
+  {
+    "name": "roles-invalid-after-seven-empty-reads",
+    "op": "warmInvalid",
+    "id": "a/b",
+    "target": "roles"
+  },
+  {
+    "name": "register-same-username-race",
+    "op": "raceRegister"
+  },
+  {
+    "name": "assign-same-pair-race",
+    "op": "raceAssign"
+  }
+]

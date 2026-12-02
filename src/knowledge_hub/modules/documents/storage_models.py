@@ -1,7 +1,7 @@
 from base64 import b64decode, b64encode
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
-from typing import Literal, NotRequired, TypedDict
+from typing import Literal, NotRequired, TypedDict, cast
 from uuid import uuid4
 
 from bson import ObjectId
@@ -11,6 +11,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql.elements import Cast
 
 from knowledge_hub.core.identifiers import DocumentId
+from knowledge_hub.core.js_values import js_string
 from knowledge_hub.core.text import content_length
 from knowledge_hub.core.text import node_utf8_string as node_utf8_string
 from knowledge_hub.integrations.postgres.database import Base
@@ -172,8 +173,12 @@ def to_document(row: DocumentRow, *, raw_status: bool = False) -> Document:
     )
 
 
-def _bigint(value: str | None) -> Cast[int] | None:
-    return bigint_parameter(value) if value is not None else None
+def _bigint(value: str | int | float | None) -> Cast[int] | None:
+    # The source pg SDK stringifies Number at binding time, preserving the raw
+    # numeric actor on the business entity and its immediate response/publisher.
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        value = js_string(value)
+    return bigint_parameter(cast(str, value)) if value is not None else None
 
 
 def _text(value: str | None) -> str | None:

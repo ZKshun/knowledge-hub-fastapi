@@ -8,6 +8,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.storage_models import DocumentRow
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
+from tests.support.v7_contract_identity import authenticated_headers
 
 SOURCE = json.loads(
     (Path(__file__).parents[1] / "fixtures/contracts/v1-text-encoding.json").read_text(
@@ -30,6 +31,7 @@ async def test_postgres_node_utf8_encoding_preserves_create_response_and_readbac
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
             base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client:
             created = await client.post(
                 "/documents",

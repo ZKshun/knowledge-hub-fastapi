@@ -5,7 +5,6 @@ from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
-import httpx
 import pytest
 from bson import json_util
 from bson.codec_options import DatetimeConversion
@@ -27,6 +26,11 @@ from knowledge_hub.modules.documents.storage_models import OperationRecord
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.storage import Databases
 from tests.support.v3_publish_replay import LABELS, check_result, seed, snapshot
+from tests.support.v7_storage_identity import (
+    authenticated_storage_client,
+    configure_storage_identity,
+    publication_after_identity_prefix,
+)
 
 CURRENT_ROOT = Path("tests/fixtures/contracts/v6/http")
 CURRENT = json_util.loads(
@@ -119,6 +123,7 @@ def publish_app(storage: Databases, publisher: RecordingPublisher) -> FastAPI:
             documents=store, store=None, publisher=publisher, ids=ids, clock=clock
         ),
     )
+    configure_storage_identity(app, store, ids, clock)
     return app
 
 
@@ -130,9 +135,7 @@ async def test_publish_matches_original_http_and_two_database_outcome(
     await seed(storage, record)
     publisher = RecordingPublisher()
     app = publish_app(storage, publisher)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         started = datetime.now(UTC)
         response = await client.request(
             record["request"]["method"],
@@ -151,9 +154,7 @@ async def test_publisher_failure_does_not_undo_committed_publication(storage: Da
     await seed(storage, record)
     publisher = RecordingPublisher(fail=True)
     app = publish_app(storage, publisher)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         started = datetime.now(UTC)
         response = await client.put(record["request"]["path"])
         ended = datetime.now(UTC)
@@ -185,7 +186,7 @@ async def test_publication_commits_before_mongo_without_post_commit_sql_reload(
         trace.append("publisher")
 
     def sql_execute(connection, cursor, statement, parameters, context, executemany):
-        trace.append(statement.split(None, 1)[0].lower())
+        trace.append(("sql", statement, parameters))
 
     def commit(connection):
         trace.append("commit")
@@ -193,18 +194,16 @@ async def test_publication_commits_before_mongo_without_post_commit_sql_reload(
     monkeypatch.setattr(type(collection), "find_one", find_one)
     monkeypatch.setattr(publisher, "after_publish", after_publish)
     engine = storage.postgres.engine.sync_engine
-    event.listen(engine, "before_cursor_execute", sql_execute)
-    event.listen(engine, "commit", commit)
-    try:
-        async with httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-        ) as client:
+    async with authenticated_storage_client(app, storage) as client:
+        event.listen(engine, "before_cursor_execute", sql_execute)
+        event.listen(engine, "commit", commit)
+        try:
             response = await client.put(record["request"]["path"])
-    finally:
-        event.remove(engine, "before_cursor_execute", sql_execute)
-        event.remove(engine, "commit", commit)
+        finally:
+            event.remove(engine, "before_cursor_execute", sql_execute)
+            event.remove(engine, "commit", commit)
     assert response.status_code == record["response"]["status"]
-    assert trace == (
+    assert publication_after_identity_prefix(trace) == (
         ["select", "select", "select", "update", "commit", "mongo", "publisher"]
         if label == "draft-1"
         else ["select", "select", "select", "update"]
@@ -237,9 +236,7 @@ async def test_publication_does_not_consult_v1_recovery_journal(storage: Databas
         values = asdict(operation)
         values["document_id"] = int(operation.document_id)
         session.add(OperationRow(**values))
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         started = datetime.now(UTC)
         response = await client.put(record["request"]["path"])
         ended = datetime.now(UTC)
@@ -262,9 +259,7 @@ async def test_v6_false_create_publishes_title_patch_get_stay_silent_delete_clea
     app.state.document_services.ids = SimpleNamespace(
         next_id=lambda: DocumentId("9007199254740993")
     )
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         created = await client.post(
             "/documents",
             json={"title": "Synthetic published create", "content": "Synthetic text", "status": 1},
@@ -299,9 +294,7 @@ async def test_publish_delivers_saved_metadata_and_raw_bson_before_http_json(
     )
     publisher = RecordingPublisher()
     app = publish_app(storage, publisher)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://python.test"
-    ) as client:
+    async with authenticated_storage_client(app, storage) as client:
         response = await client.put(record["request"]["path"])
     assert response.status_code == 200
     assert len(publisher.details) == 1

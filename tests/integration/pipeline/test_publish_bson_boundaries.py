@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-import httpx
 import pytest
 from bson import json_util
 from bson.codec_options import DatetimeConversion
@@ -13,6 +12,7 @@ from knowledge_hub.modules.pipeline.orchestrator import PipelineOrchestrator
 from tests.integration.pipeline.test_publish_http import RecordingPublisher, publish_app
 from tests.support.v3_publish_evidence import checked_artifact
 from tests.support.v3_publish_replay import observation, seed
+from tests.support.v7_storage_identity import authenticated_storage_client
 
 ROOT = Path("tests/fixtures/contracts/v3/publish/bson-boundaries")
 MANIFEST = json.loads((ROOT / "manifest.json").read_bytes())
@@ -46,10 +46,7 @@ async def test_real_bson_code_and_date_publication_reader_boundaries(storage, ca
     )
     publisher = RecordingPublisher()
     app = publish_app(storage, publisher)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-        base_url="http://python.test",
-    ) as client:
+    async with authenticated_storage_client(app, storage, raise_app_exceptions=False) as client:
         response = await client.put("/documents/" + record["document_id"] + "/publish")
     assert response.status_code == case["status"]
     assert response.json()["content"] == original_response["content"]

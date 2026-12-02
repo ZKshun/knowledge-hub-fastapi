@@ -1,0 +1,2308 @@
+{
+  "node": "v22.23.2",
+  "dependencies": {
+    "@nestjs/common/pipes/validation.pipe.js": "5be8f691616ebb89f6289783d7323208bbca2f36fdb9015f53e0caf65c42a94c",
+    "class-validator/cjs/validation/ValidationExecutor.js": "8787073e5512449e187b2f3deb4ec2fdf7df89505c50909baf392abea41beee1",
+    "class-validator/cjs/decorator/string/MinLength.js": "647a90b1906968d7907a587accf73a4a3350bf72dcd063f6c41098c8a608fa57",
+    "class-validator/cjs/decorator/string/IsEmail.js": "c33f5c3c3b59d0690dafbf49e69de53cb6302ce32ee33d5bdf7a87b6e52f146d",
+    "passport-jwt/lib/auth_header.js": "448209b91c38a5667ae5bf37d9116cba5666217187b99f483cd84dbdcf47238d",
+    "passport-jwt/lib/extract_jwt.js": "2bb0f32f7f77b6e2b170da3ed2450e2ce1388c61b876e1200d9db1635d173a46"
+  },
+  "dtos": [
+    {
+      "name": "dto-login-username-missing",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-username-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-username-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-username-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-username-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-username-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-username-5",
+      "ok": true,
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-6",
+      "ok": true,
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-username-7",
+      "ok": true,
+      "value": {
+        "username": "valid",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-login-password-missing",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-password-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-password-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-password-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-password-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-password-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-password-5",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": ""
+      }
+    },
+    {
+      "name": "dto-login-password-6",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": " "
+      }
+    },
+    {
+      "name": "dto-login-password-7",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "valid"
+      }
+    },
+    {
+      "name": "dto-login-order-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-order-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 1 should not exist",
+            "property 2 should not exist",
+            "property z should not exist",
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-order-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property email should not exist",
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-order-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-order-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property unknown should not exist",
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-root-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-root-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-root-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist",
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-root-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-root-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-login-root-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-missing",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-username-5",
+      "ok": true,
+      "value": {
+        "username": "",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-6",
+      "ok": true,
+      "value": {
+        "username": " ",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-username-7",
+      "ok": true,
+      "value": {
+        "username": "valid",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-password-missing",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-password-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-missing",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-email-0",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "email": null
+      }
+    },
+    {
+      "name": "dto-register-email-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-email-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-realName-missing",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7"
+      }
+    },
+    {
+      "name": "dto-register-realName-0",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": null
+      }
+    },
+    {
+      "name": "dto-register-realName-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "realName must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-realName-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "realName must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-realName-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "realName must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-realName-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "realName must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-realName-5",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": ""
+      }
+    },
+    {
+      "name": "dto-register-realName-6",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": " "
+      }
+    },
+    {
+      "name": "dto-register-realName-7",
+      "ok": true,
+      "value": {
+        "username": "v7-dto-probe",
+        "password": "synthetic-pass-7",
+        "realName": "valid"
+      }
+    },
+    {
+      "name": "dto-register-order-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-order-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 1 should not exist",
+            "property 2 should not exist",
+            "property z should not exist",
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-order-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string",
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-order-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-order-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property unknown should not exist",
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-root-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-root-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-root-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist",
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-root-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-root-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-register-root-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-missing",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-5",
+      "ok": true,
+      "value": {
+        "refreshToken": ""
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-6",
+      "ok": true,
+      "value": {
+        "refreshToken": " "
+      }
+    },
+    {
+      "name": "dto-refresh-refreshToken-7",
+      "ok": true,
+      "value": {
+        "refreshToken": "valid"
+      }
+    },
+    {
+      "name": "dto-refresh-order-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-order-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 1 should not exist",
+            "property 2 should not exist",
+            "property z should not exist",
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-order-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property password should not exist",
+            "property username should not exist",
+            "property email should not exist",
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-order-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-order-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property unknown should not exist",
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-root-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-root-3",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-root-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property 0 should not exist",
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-root-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-root-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "dto-refresh-root-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "password-unicode-0",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "password-unicode-1",
+      "ok": true,
+      "value": {
+        "username": "v7-password-1",
+        "password": "123456"
+      }
+    },
+    {
+      "name": "password-unicode-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "password-unicode-3",
+      "ok": true,
+      "value": {
+        "username": "v7-password-3",
+        "password": "😀😀😀😀😀😀"
+      }
+    },
+    {
+      "name": "password-unicode-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "password-unicode-5",
+      "ok": true,
+      "value": {
+        "username": "v7-password-5",
+        "password": "a️a️a️a️a️a️"
+      }
+    },
+    {
+      "name": "password-unicode-6",
+      "ok": true,
+      "value": {
+        "username": "v7-password-6",
+        "password": "ááá"
+      }
+    },
+    {
+      "name": "password-unicode-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "password must be longer than or equal to 6 characters"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "password-unicode-8",
+      "ok": true,
+      "value": {
+        "username": "v7-password-8",
+        "password": "\ud800\ud800\ud800\ud800\ud800\ud800"
+      }
+    },
+    {
+      "name": "password-unicode-9",
+      "ok": true,
+      "value": {
+        "username": "v7-password-9",
+        "password": "\udc00\udc00\udc00\udc00\udc00\udc00"
+      }
+    },
+    {
+      "name": "password-unicode-10",
+      "ok": true,
+      "value": {
+        "username": "v7-password-10",
+        "password": "️️️️️️"
+      }
+    },
+    {
+      "name": "password-unicode-11",
+      "ok": true,
+      "value": {
+        "username": "v7-password-11",
+        "password": "\u0000\u0000\u0000\u0000\u0000\u0000"
+      }
+    },
+    {
+      "name": "password-unicode-12",
+      "ok": true,
+      "value": {
+        "username": "v7-password-12",
+        "password": "      "
+      }
+    },
+    {
+      "name": "email-0",
+      "ok": true,
+      "value": {
+        "username": "v7-email-0",
+        "password": "synthetic-pass-7",
+        "email": null
+      }
+    },
+    {
+      "name": "email-1",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-2",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-3",
+      "ok": true,
+      "value": {
+        "username": "v7-email-3",
+        "password": "synthetic-pass-7",
+        "email": "a@example.com"
+      }
+    },
+    {
+      "name": "email-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-5",
+      "ok": true,
+      "value": {
+        "username": "v7-email-5",
+        "password": "synthetic-pass-7",
+        "email": "a@localhost.local"
+      }
+    },
+    {
+      "name": "email-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-8",
+      "ok": true,
+      "value": {
+        "username": "v7-email-8",
+        "password": "synthetic-pass-7",
+        "email": "a+b@example.com"
+      }
+    },
+    {
+      "name": "email-9",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-10",
+      "ok": true,
+      "value": {
+        "username": "v7-email-10",
+        "password": "synthetic-pass-7",
+        "email": "\"a b\"@example.com"
+      }
+    },
+    {
+      "name": "email-11",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-12",
+      "ok": true,
+      "value": {
+        "username": "v7-email-12",
+        "password": "synthetic-pass-7",
+        "email": "用户@例子.公司"
+      }
+    },
+    {
+      "name": "email-13",
+      "ok": true,
+      "value": {
+        "username": "v7-email-13",
+        "password": "synthetic-pass-7",
+        "email": "ü@example.com"
+      }
+    },
+    {
+      "name": "email-14",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-15",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-16",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-17",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-18",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-19",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-20",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "email-21",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "email must be an email"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-0",
+      "ok": true,
+      "value": {}
+    },
+    {
+      "name": "decision-approve-1",
+      "ok": true,
+      "value": {
+        "reviewComment": null
+      }
+    },
+    {
+      "name": "decision-approve-2",
+      "ok": true,
+      "value": {
+        "reviewComment": ""
+      }
+    },
+    {
+      "name": "decision-approve-3",
+      "ok": true,
+      "value": {
+        "reviewComment": " "
+      }
+    },
+    {
+      "name": "decision-approve-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-approve-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist",
+            "property reviewerId should not exist",
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-0",
+      "ok": true,
+      "value": {}
+    },
+    {
+      "name": "decision-reject-1",
+      "ok": true,
+      "value": {
+        "reviewComment": null
+      }
+    },
+    {
+      "name": "decision-reject-2",
+      "ok": true,
+      "value": {
+        "reviewComment": ""
+      }
+    },
+    {
+      "name": "decision-reject-3",
+      "ok": true,
+      "value": {
+        "reviewComment": " "
+      }
+    },
+    {
+      "name": "decision-reject-4",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-5",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerId should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-6",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "decision-reject-7",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "property reviewerName should not exist",
+            "property reviewerId should not exist",
+            "reviewComment must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "LoginDto-undefined",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "RegisterDto-undefined",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "username must be a string",
+            "password must be longer than or equal to 6 characters",
+            "password must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "RefreshTokenDto-undefined",
+      "ok": false,
+      "error": {
+        "name": "BadRequestException",
+        "message": "Bad Request Exception",
+        "status": 400,
+        "response": {
+          "message": [
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    },
+    {
+      "name": "ReviewDecisionDto-undefined",
+      "ok": true,
+      "value": {}
+    }
+  ],
+  "headers": [
+    {
+      "value": null,
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": "",
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": 0,
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": false,
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": [],
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": {},
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": [
+        "Bearer one"
+      ],
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": "Bearer",
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": "Bearer ",
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": "Bearer one",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "bearer one",
+      "parsed": {
+        "scheme": "bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "BEARER one",
+      "parsed": {
+        "scheme": "BEARER",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Basic one",
+      "parsed": {
+        "scheme": "Basic",
+        "value": "one"
+      },
+      "token": null
+    },
+    {
+      "value": "Bearer  one",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Bearer\tone",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": " Bearer one",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Bearer one two",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "junk Bearer one",
+      "parsed": {
+        "scheme": "junk",
+        "value": "Bearer"
+      },
+      "token": null
+    },
+    {
+      "value": "Bearer one,two",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one,two"
+      },
+      "token": "one,two"
+    },
+    {
+      "value": "Bearer\none",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Bearer\r\none",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Bearer one",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Bearer﻿one",
+      "parsed": {
+        "scheme": "Bearer",
+        "value": "one"
+      },
+      "token": "one"
+    },
+    {
+      "value": "Bearer​one",
+      "parsed": null,
+      "token": null
+    },
+    {
+      "value": "Bearerone",
+      "parsed": null,
+      "token": null
+    }
+  ]
+}

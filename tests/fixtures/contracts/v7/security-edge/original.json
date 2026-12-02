@@ -1,0 +1,515 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "fixedMilliseconds": 1700000000123,
+  "verification": [
+    {
+      "name": "HMAC-tail-0",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.qB-EjA1JJ19VfQZl0L6FXshYSD6pn_-pVNeK7oEFkrs\n",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "HMAC-tail-1",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.qB-EjA1JJ19VfQZl0L6FXshYSD6pn_-pVNeK7oEFkrs\r",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "HMAC-tail-2",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.qB-EjA1JJ19VfQZl0L6FXshYSD6pn_-pVNeK7oEFkrs\r\n",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "HMAC-tail-3",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.qB-EjA1JJ19VfQZl0L6FXshYSD6pn_-pVNeK7oEFkrs ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "HMAC-tail-4",
+      "input": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.qB-EjA1JJ19VfQZl0L6FXshYSD6pn_-pVNeK7oEFkrs ",
+        "secret": "synthetic-v7-security-contract-only"
+      },
+      "service": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "JsonWebTokenError",
+          "message": "invalid token"
+        }
+      }
+    },
+    {
+      "name": "ES256-short-0",
+      "input": {
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.A",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+BjRL4a1A8zPKrQstlryyjIZc+C\np0jRnJdWPD/m3vbJO72tAuNOKnb0BEKKCsLSsioiAsFKJ/G1MdLa5ye05w==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"0\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"0\""
+        }
+      }
+    },
+    {
+      "name": "ES256-short-1",
+      "input": {
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+BjRL4a1A8zPKrQstlryyjIZc+C\np0jRnJdWPD/m3vbJO72tAuNOKnb0BEKKCsLSsioiAsFKJ/G1MdLa5ye05w==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"1\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"1\""
+        }
+      }
+    },
+    {
+      "name": "ES256-short-2",
+      "input": {
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AAA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+BjRL4a1A8zPKrQstlryyjIZc+C\np0jRnJdWPD/m3vbJO72tAuNOKnb0BEKKCsLSsioiAsFKJ/G1MdLa5ye05w==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"2\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"2\""
+        }
+      }
+    },
+    {
+      "name": "ES256-short-3",
+      "input": {
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AAAA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+BjRL4a1A8zPKrQstlryyjIZc+C\np0jRnJdWPD/m3vbJO72tAuNOKnb0BEKKCsLSsioiAsFKJ/G1MdLa5ye05w==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"3\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"3\""
+        }
+      }
+    },
+    {
+      "name": "ES256-short-4",
+      "input": {
+        "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.29b7KE58nJ5yqF88gldFOCH9_KLPR50v7hWaoEocflsevX3xpJ-ooOze_c9nt_qz2p1tNtevgg5A72wd5o0sQ",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+BjRL4a1A8zPKrQstlryyjIZc+C\np0jRnJdWPD/m3vbJO72tAuNOKnb0BEKKCsLSsioiAsFKJ/G1MdLa5ye05w==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"63\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES256\" signatures must be \"64\" bytes, saw \"63\""
+        }
+      }
+    },
+    {
+      "name": "ES384-short-0",
+      "input": {
+        "token": "eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.A",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEnFgnQBdfnTigbOr7hdD8RJ08IL9oJQwt\nt+OpZnm67aVBrk6tHpkOLkQ11sZ+5CUx2pAuQt9RH09Oa1Quc5oud7KEhPIwbTHt\ncqMGlwXoNzvIyVj5JHzUxP55euAYbcCL\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"0\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"0\""
+        }
+      }
+    },
+    {
+      "name": "ES384-short-1",
+      "input": {
+        "token": "eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEnFgnQBdfnTigbOr7hdD8RJ08IL9oJQwt\nt+OpZnm67aVBrk6tHpkOLkQ11sZ+5CUx2pAuQt9RH09Oa1Quc5oud7KEhPIwbTHt\ncqMGlwXoNzvIyVj5JHzUxP55euAYbcCL\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"1\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"1\""
+        }
+      }
+    },
+    {
+      "name": "ES384-short-2",
+      "input": {
+        "token": "eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AAA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEnFgnQBdfnTigbOr7hdD8RJ08IL9oJQwt\nt+OpZnm67aVBrk6tHpkOLkQ11sZ+5CUx2pAuQt9RH09Oa1Quc5oud7KEhPIwbTHt\ncqMGlwXoNzvIyVj5JHzUxP55euAYbcCL\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"2\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"2\""
+        }
+      }
+    },
+    {
+      "name": "ES384-short-3",
+      "input": {
+        "token": "eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AAAA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEnFgnQBdfnTigbOr7hdD8RJ08IL9oJQwt\nt+OpZnm67aVBrk6tHpkOLkQ11sZ+5CUx2pAuQt9RH09Oa1Quc5oud7KEhPIwbTHt\ncqMGlwXoNzvIyVj5JHzUxP55euAYbcCL\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"3\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"3\""
+        }
+      }
+    },
+    {
+      "name": "ES384-short-4",
+      "input": {
+        "token": "eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.VebanO4dQVSxz9p5UkcmHh2Kf4BOguEIDzu6HnFQI7CLOn_sUTA2pWFouUHv7KnZ9jwjLZWoNAFh6UAutCVELXVik7tTExI1Mf1g-tZJyOd3lPt4ajjaI9coynbIqpp",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEnFgnQBdfnTigbOr7hdD8RJ08IL9oJQwt\nt+OpZnm67aVBrk6tHpkOLkQ11sZ+5CUx2pAuQt9RH09Oa1Quc5oud7KEhPIwbTHt\ncqMGlwXoNzvIyVj5JHzUxP55euAYbcCL\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"95\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES384\" signatures must be \"96\" bytes, saw \"95\""
+        }
+      }
+    },
+    {
+      "name": "ES512-short-0",
+      "input": {
+        "token": "eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.A",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBj6JrGxrcOjifQrKvk303iB6MCXFA\ncUgyWafi/AvWuYHYrsY/TMCBgzlBcM1vBFpuYQ9L6VuGqLwm2eAVB3DUG1MB6i6U\nICTWAlKSJ6fLarUlb26WZ5tzzwdFxJZ2E9mc6ya0So3p+JA/2RTRtIN9fZTjiiLL\nVHE3MTsQSGPc80CnR38=\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"0\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"0\""
+        }
+      }
+    },
+    {
+      "name": "ES512-short-1",
+      "input": {
+        "token": "eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBj6JrGxrcOjifQrKvk303iB6MCXFA\ncUgyWafi/AvWuYHYrsY/TMCBgzlBcM1vBFpuYQ9L6VuGqLwm2eAVB3DUG1MB6i6U\nICTWAlKSJ6fLarUlb26WZ5tzzwdFxJZ2E9mc6ya0So3p+JA/2RTRtIN9fZTjiiLL\nVHE3MTsQSGPc80CnR38=\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"1\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"1\""
+        }
+      }
+    },
+    {
+      "name": "ES512-short-2",
+      "input": {
+        "token": "eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AAA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBj6JrGxrcOjifQrKvk303iB6MCXFA\ncUgyWafi/AvWuYHYrsY/TMCBgzlBcM1vBFpuYQ9L6VuGqLwm2eAVB3DUG1MB6i6U\nICTWAlKSJ6fLarUlb26WZ5tzzwdFxJZ2E9mc6ya0So3p+JA/2RTRtIN9fZTjiiLL\nVHE3MTsQSGPc80CnR38=\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"2\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"2\""
+        }
+      }
+    },
+    {
+      "name": "ES512-short-3",
+      "input": {
+        "token": "eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.AAAA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBj6JrGxrcOjifQrKvk303iB6MCXFA\ncUgyWafi/AvWuYHYrsY/TMCBgzlBcM1vBFpuYQ9L6VuGqLwm2eAVB3DUG1MB6i6U\nICTWAlKSJ6fLarUlb26WZ5tzzwdFxJZ2E9mc6ya0So3p+JA/2RTRtIN9fZTjiiLL\nVHE3MTsQSGPc80CnR38=\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"3\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"3\""
+        }
+      }
+    },
+    {
+      "name": "ES512-short-4",
+      "input": {
+        "token": "eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDAsImlhdCI6MTcwMDAwMDAwMH0.IDarKTt-l0XXpD-MmryWFTmuP6_69S-0Ji3TgOyF1Nz1Yg0JOC8a88ZFNyVdTCK3PwegvxrE3UA8DKNIANkXLYQABvqxM-tcCbYIaMjz5o9kJt8CrkxewHjZE4T9MVL_DXE5Cw0sMJbV9H7AW7t4YMAJ15QJaKTa2AgW0y9esPk-GuJ",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBj6JrGxrcOjifQrKvk303iB6MCXFA\ncUgyWafi/AvWuYHYrsY/TMCBgzlBcM1vBFpuYQ9L6VuGqLwm2eAVB3DUG1MB6i6U\nICTWAlKSJ6fLarUlb26WZ5tzzwdFxJZ2E9mc6ya0So3p+JA/2RTRtIN9fZTjiiLL\nVHE3MTsQSGPc80CnR38=\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"131\""
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "TypeError",
+          "message": "\"ES512\" signatures must be \"132\" bytes, saw \"131\""
+        }
+      }
+    },
+    {
+      "name": "PSS-restricted-PS256",
+      "input": {
+        "token": "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDB9.WPOUQl17N4dEEk9bEt210ti7jBe3QwnixvbukiH7edcDSS_el6zIurm_YszkqpMUIhoxmSJ8P7IVYFIapgBK9Cm3SuSGdH-pUO5TxVy-R6ofwY2f8OS66lB_nq9gRFHbFQez8ri44vpETHVjo5uYuki3gU1eYnFKF7hCpKQuRhfFhFwTfydletYyk_Aw7pmdBkQpdi9N8APd6S6i-sMi1ya8Dn4O55Wm8RR76behbsWGBtZeL5yzBgZo9dzRfDibgQ_VIB3fDU-O_hUs10-QOhsYYWjz-UcjPQO5j452nGepN9B73PlY0dLqLtJfscCvXzixPpK7rHQ71aO4mnd5cA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBVjBBBgkqhkiG9w0BAQowNKAPMA0GCWCGSAFlAwQCAQUAoRwwGgYJKoZIhvcN\nAQEIMA0GCWCGSAFlAwQCAQUAogMCASADggEPADCCAQoCggEBAJR99KSYVQhzD/3s\nyzo9mSjNDydZ3LXaTKgLKSWgKgtlqOiF+k0UqYJnicqPL8li7mEOstM3lLigI7iW\nvHGX9wpteVKdYIC9m6OO11rppWYDLLvO+VRasMqcS2LrMALiPGeTqV506c/Gk/vx\nm5dmEdxH8XR6hoYJ/x6m+R3rXXVcE7QyWnbjRkIWOBs8U9Mmp92DQRx3IGG6O73X\nQUQAaiooecTGeD857lTBdSDBz0ABz+lWoXRBH9smgI2J7A6hsiDLm++suC2M94on\nWW02BVcpLtB0pXNoQZyoTtx8hoEnWT+wxIHXVkbAvDmx9uU+NSiqbq4XVuoWamoT\ni0cDqKcCAwEAAQ==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "value": {
+          "sub": "review",
+          "exp": 1700001000
+        }
+      },
+      "passport": {
+        "value": {
+          "sub": "review",
+          "exp": 1700001000
+        }
+      }
+    },
+    {
+      "name": "PSS-restricted-PS384",
+      "input": {
+        "token": "eyJhbGciOiJQUzM4NCIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDB9.M-PXNgf3Ft_b0aHhC4Eu4KzfOHQahdOGcQKLURJEELMb4vXl55p6rZwDt_vqWshC9ItlhKl_6TXFAtu3ulgPS6grF9xPcThqZkknQHBa5wZJFp7Ra0zrWe0pWakhf2sNp-LpIhOt6iyVVKjmgmd07ZdoN73kcvPxv-Zy4Zl7LSuUnw7FqPBmauTCkxB9W2IwN-QO1QHirWhgVmB4gAL9KZ3hFBzP18g0_hfnUBOwkMutA02TBRrUYNv4tnUES-mC6RaY39KGsfWsPb98AXPI8pQS8NOiktASN3FZu2DNnVG5zkiVOakjVjWNd4XDJbJaEiZ6zwKiG7EdeCWhY0ONjg",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBVjBBBgkqhkiG9w0BAQowNKAPMA0GCWCGSAFlAwQCAQUAoRwwGgYJKoZIhvcN\nAQEIMA0GCWCGSAFlAwQCAQUAogMCASADggEPADCCAQoCggEBAJR99KSYVQhzD/3s\nyzo9mSjNDydZ3LXaTKgLKSWgKgtlqOiF+k0UqYJnicqPL8li7mEOstM3lLigI7iW\nvHGX9wpteVKdYIC9m6OO11rppWYDLLvO+VRasMqcS2LrMALiPGeTqV506c/Gk/vx\nm5dmEdxH8XR6hoYJ/x6m+R3rXXVcE7QyWnbjRkIWOBs8U9Mmp92DQRx3IGG6O73X\nQUQAaiooecTGeD857lTBdSDBz0ABz+lWoXRBH9smgI2J7A6hsiDLm++suC2M94on\nWW02BVcpLtB0pXNoQZyoTtx8hoEnWT+wxIHXVkbAvDmx9uU+NSiqbq4XVuoWamoT\ni0cDqKcCAwEAAQ==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of \"alg\" PS384."
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of \"alg\" PS384."
+        }
+      }
+    },
+    {
+      "name": "PSS-restricted-RS256",
+      "input": {
+        "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDB9.VY7cLJJEEutqx5SknHmWcbo9Dvtf15A0k0Ld-qrX5SvX3O6_jsO_FC3sQt-XURGgA7da2FiXRneTlSZR3pZTpJbmwieV-RhCrkLBXqzWrGI9-OvHkI3ntrHz8KQXzvGpQZ7BQzVUMk8ggyk-Upxe_z8Kt5_4FrTijSO9jaYUzTpTovW8e7qh8jgwcCxY_-T_jHnnVX514fRkow9pPAVIGYZ16ZI4ypF7f-yvX4Xb9HNdUdMkdCaKSqNpttlnbY7ZXhcPU24Jbl00YtgbYwnKJ1D5xxDY41l9vkJiEe-YGQIrKTyzZvcUnCU-7g-Zmxn8lL6GCXcZyeiVBrDLi-pEpw",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBVjBBBgkqhkiG9w0BAQowNKAPMA0GCWCGSAFlAwQCAQUAoRwwGgYJKoZIhvcN\nAQEIMA0GCWCGSAFlAwQCAQUAogMCASADggEPADCCAQoCggEBAJR99KSYVQhzD/3s\nyzo9mSjNDydZ3LXaTKgLKSWgKgtlqOiF+k0UqYJnicqPL8li7mEOstM3lLigI7iW\nvHGX9wpteVKdYIC9m6OO11rppWYDLLvO+VRasMqcS2LrMALiPGeTqV506c/Gk/vx\nm5dmEdxH8XR6hoYJ/x6m+R3rXXVcE7QyWnbjRkIWOBs8U9Mmp92DQRx3IGG6O73X\nQUQAaiooecTGeD857lTBdSDBz0ABz+lWoXRBH9smgI2J7A6hsiDLm++suC2M94on\nWW02BVcpLtB0pXNoQZyoTtx8hoEnWT+wxIHXVkbAvDmx9uU+NSiqbq4XVuoWamoT\ni0cDqKcCAwEAAQ==\n-----END PUBLIC KEY-----\n"
+      },
+      "service": {
+        "error": {
+          "name": "Error",
+          "message": "\"alg\" parameter for \"rsa-pss\" key type must be one of: PS256, PS384, PS512."
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "Error",
+          "message": "\"alg\" parameter for \"rsa-pss\" key type must be one of: PS256, PS384, PS512."
+        }
+      }
+    },
+    {
+      "name": "PSS-invalid-hash384",
+      "input": {
+        "token": "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDB9.apcx5RJBEt1CR6aw4yPgKPVZRdLC2033QxGbquufO1_-DpIaf_XxzJ_MKad1i2yrtqspvRm6KFXTZyF7eiiTauhwdDbNnzApL1QrMZchENtpZlV0niEiKyFsCHmF-jTxBkFblQbXJN1_QY0TkvIhzo_r29L_QhQfWg2T2VFSpd-O6mjD2ojMbof6XF-_n_f8wE7IQ5dDFNlhvtlp3aBQqkj9iyC1UgGnm-mQpjrlNaLWuFx46VtI3hZ1eZFNGDU5TVl0etqIF3OZct1iVsouWVqEF1HxHgZ6ybzIVWsz3e_FIQDumRXuOHCSYTVPfy4zFjqJrYWppbErCiZ1suUORA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBVjBBBgkqhkiG9w0BAQowNKAPMA0GCWCGSAFlAwQCAgUAoRwwGgYJKoZIhvcN\nAQEIMA0GCWCGSAFlAwQCAgUAogMCATADggEPADCCAQoCggEBALUMcLfQ5Pxf7RGu\n07KDHyTG9k/tF6KlM7Mh2CeU+lwQ3JBuUt2VdpxkD9fipKAW7zAjrdgXk1msO4Jn\n9egVVpyCKwsf5xkImwE6xIxwaaLH0mmmG+GuQiPBr/hukH7IsH/NYCQsuQXJbt5s\nkLQLhJ0R3d0L/JH0k/2pL+dHtQJ8btbwDV+gYE3M4Nv84fP6InBn+UGdNS1p0Pwg\n4DmmtWbte2a6aN79X2mwFnBflGWwFVHgI9azMy8nPDWmoCxta2GdlueX5eJ5SdgF\nYXgby2DObp2odHsegPNRCrUH/fwn+YW9VZA5KJHT0dv/yJZpc2xC7e7IKRLl99JZ\nqt1YUR8CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "parameters": {
+          "hashAlgorithm": "sha384",
+          "mgf1HashAlgorithm": "sha384",
+          "saltLength": 48
+        }
+      },
+      "service": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of \"alg\" PS256."
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of \"alg\" PS256."
+        }
+      }
+    },
+    {
+      "name": "PSS-invalid-mgf384",
+      "input": {
+        "token": "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDB9.IyI_gjnQBrBPdo1lmzJQaO3pVgLJbZBmPUshdhBBnzTdLAEC4kCriHTHajIHObvUmeFE_1eN-SlABmEq3zUZhMMOUOPLAppku2rt_nqTQ9w26QU3Tr7oq3Y4xMaMRaO0dvJRX4KLB6FNtxJ8SYlCvB9vyFHKMfzDU0qnY9Qd7qL0Zorj-L3kGvlxtx-ps099FlHm-CCb-p3sNkfBNC0Q2QLybXKjqTBwESkiezPsxHWUiCPTV251eR23hLQATvn5Vp65XwfKsOwEsZbn7QhlpA-0t-o8mqQqocr0Wfb2XFM0oAJkQSrRoppHWkzvGl8u9qZfhx5LEjuH_KtmeQt5yA",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBVjBBBgkqhkiG9w0BAQowNKAPMA0GCWCGSAFlAwQCAQUAoRwwGgYJKoZIhvcN\nAQEIMA0GCWCGSAFlAwQCAgUAogMCASADggEPADCCAQoCggEBALj0qYGWfFCSqNtt\ndyZZiAjJ6NBT/GJvzIgDDEMH1V7sBQUt/0hz0PhB9TJT3tjVt/0utlNfeG7umSsE\n3smzxVDlhfo2t+afumUxUKCLxv0uc22+LUk8V/cJYyQvUCa1UBuYO9SxJgt4GnnV\nWTjGdouUqxi9b2r3h6xGRaTTwouPsyFpRzXlZiOqcuVXWUxvpzRWICvuzJDHeApb\nS3VZ3D89agzOOSIvmDaXrEA1s7y5ylSPrC/jvtrXbu0u2/oCrRNX7dRYioAq5dHn\nmP3oNLTigjZqtNH82yiLX72EljJOc2JphT5m+sZ034tUdirSl1270NO+RLrF2itt\n30eJAWECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "parameters": {
+          "hashAlgorithm": "sha256",
+          "mgf1HashAlgorithm": "sha384",
+          "saltLength": 32
+        }
+      },
+      "service": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of \"alg\" PS256."
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of \"alg\" PS256."
+        }
+      }
+    },
+    {
+      "name": "PSS-invalid-salt64",
+      "input": {
+        "token": "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyZXZpZXciLCJleHAiOjE3MDAwMDEwMDB9.fBBOHqK_TPLz3pt9So0fhSuFhOqSZSCVaThLMNtjbXBnEwxWzGV1wH6LhEvzA7DgM61SUGEABL-t64RcoBDPXU0XwTRu3NCltXVLNLtIKsaOMHHMlwaXHRJzB1w3ugpYD7WVgAz9iVuWiZ7wPQiaHrldUrBBuW4Fr2lBt-lErfkWkYvXn1v1Zk5KourTMP9QYhD3b5H2kz2rW39FAkHoYCdoHGkdzTPwPEraeClm8ryAkkwdwFgtWTi_ic9Mo5VnkHzeR7jLUHLxgHVS05YH_UWr-jtoqeE_SkwYGwltja7Aszztio331hwz0gjO9uwHYvDNLeGmhhkLVkABkeZrAw",
+        "secret": "-----BEGIN PUBLIC KEY-----\nMIIBVjBBBgkqhkiG9w0BAQowNKAPMA0GCWCGSAFlAwQCAQUAoRwwGgYJKoZIhvcN\nAQEIMA0GCWCGSAFlAwQCAQUAogMCAUADggEPADCCAQoCggEBAKJvsUZVZN5zWutn\nsDFzw4EO7oxYAv2GUuOwZ2rCqncy1FL44f6zJoS+GEB9b0XVLMm2fMuTidJ8GP0a\n3QBQrR5WSOG2Aj9PV/S+78CEYN4vvcparWSFPw+m4kC+s2pJX3aDbKut36JsgGWa\n6xhVDTjH2sqYtiFgFfEuyaVlwQeiZjYUdRIjNWiE+JSqwBV0UYy6aMhFDRPp5xqC\nx44Mj1/FUo0fMf9fpbYpXOflESMzFIMbaP2u36dsjjv1glyM275h7nUzlO76iF1K\nK9+VL+KlNjdn7U+xNhNodFSVnFP90/48SzyzyoWt+aykjfH3L2WjKClG+xmjK3I/\nq4lfVLUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "parameters": {
+          "hashAlgorithm": "sha256",
+          "mgf1HashAlgorithm": "sha256",
+          "saltLength": 64
+        }
+      },
+      "service": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameter saltLength does not meet the requirements of \"alg\" PS256."
+        }
+      },
+      "passport": {
+        "error": {
+          "name": "Error",
+          "message": "Invalid key for this operation, its RSA-PSS parameter saltLength does not meet the requirements of \"alg\" PS256."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "dtos": [
+    {
+      "name": "decision-approve-reviewComment-0",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": null
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a206e756c6c7d"
+    },
+    {
+      "name": "decision-approve-reviewComment-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": ""
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a2022227d"
+    },
+    {
+      "name": "decision-approve-reviewComment-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": " "
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202220227d"
+    },
+    {
+      "name": "decision-approve-reviewComment-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "normal"
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a20226e6f726d616c227d"
+    },
+    {
+      "name": "decision-approve-reviewComment-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": 1
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a20317d"
+    },
+    {
+      "name": "decision-approve-reviewComment-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": false
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a2066616c73657d"
+    },
+    {
+      "name": "decision-approve-reviewComment-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": []
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a205b5d7d"
+    },
+    {
+      "name": "decision-approve-reviewComment-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": {}
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a207b7d7d"
+    },
+    {
+      "name": "decision-approve-reviewerId-0",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": null
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a206e756c6c7d"
+    },
+    {
+      "name": "decision-approve-reviewerId-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": ""
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a2022227d"
+    },
+    {
+      "name": "decision-approve-reviewerId-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": " "
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a202220227d"
+    },
+    {
+      "name": "decision-approve-reviewerId-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": "normal"
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a20226e6f726d616c227d"
+    },
+    {
+      "name": "decision-approve-reviewerId-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": 1
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a20317d"
+    },
+    {
+      "name": "decision-approve-reviewerId-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": false
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a2066616c73657d"
+    },
+    {
+      "name": "decision-approve-reviewerId-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": []
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a205b5d7d"
+    },
+    {
+      "name": "decision-approve-reviewerId-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": {}
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a207b7d7d"
+    },
+    {
+      "name": "decision-approve-reviewerName-0",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": null
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a206e756c6c7d"
+    },
+    {
+      "name": "decision-approve-reviewerName-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": ""
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a2022227d"
+    },
+    {
+      "name": "decision-approve-reviewerName-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": " "
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a202220227d"
+    },
+    {
+      "name": "decision-approve-reviewerName-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": "normal"
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a20226e6f726d616c227d"
+    },
+    {
+      "name": "decision-approve-reviewerName-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": 1
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a20317d"
+    },
+    {
+      "name": "decision-approve-reviewerName-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": false
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a2066616c73657d"
+    },
+    {
+      "name": "decision-approve-reviewerName-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": []
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a205b5d7d"
+    },
+    {
+      "name": "decision-approve-reviewerName-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": {}
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a207b7d7d"
+    },
+    {
+      "name": "decision-order-approve-0",
+      "dto": "ReviewDecisionDto",
+      "value": {},
+      "originalBodyHex": "7b7d"
+    },
+    {
+      "name": "decision-order-approve-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "unknown": 1
+      },
+      "originalBodyHex": "7b22756e6b6e6f776e223a20317d"
+    },
+    {
+      "name": "decision-order-approve-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerName": 1,
+        "reviewerId": false,
+        "reviewComment": []
+      },
+      "originalBodyHex": "7b2272657669657765724e616d65223a20312c202272657669657765724964223a2066616c73652c2022726576696577436f6d6d656e74223a205b5d7d"
+    },
+    {
+      "name": "decision-order-approve-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "z": 0,
+        "2": 0,
+        "1": 0,
+        "reviewerName": 1,
+        "reviewerId": 1,
+        "reviewComment": 1
+      },
+      "originalBodyHex": "7b227a223a20302c202232223a20302c202231223a20302c202272657669657765724e616d65223a20312c202272657669657765724964223a20312c2022726576696577436f6d6d656e74223a20317d"
+    },
+    {
+      "name": "decision-order-approve-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "__proto__": 1,
+        "constructor": 1
+      },
+      "originalBodyHex": "7b225f5f70726f746f5f5f223a20312c2022636f6e7374727563746f72223a20317d"
+    },
+    {
+      "name": "decision-root-approve-2",
+      "dto": "ReviewDecisionDto",
+      "value": [],
+      "originalBodyHex": "5b5d"
+    },
+    {
+      "name": "decision-root-approve-3",
+      "dto": "ReviewDecisionDto",
+      "value": [
+        {}
+      ],
+      "originalBodyHex": "5b7b7d5d"
+    },
+    {
+      "name": "decision-root-approve-4",
+      "dto": "ReviewDecisionDto",
+      "value": [
+        1
+      ],
+      "originalBodyHex": "5b315d"
+    },
+    {
+      "name": "decision-reject-reviewComment-0",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": null
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a206e756c6c7d"
+    },
+    {
+      "name": "decision-reject-reviewComment-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": ""
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a2022227d"
+    },
+    {
+      "name": "decision-reject-reviewComment-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": " "
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202220227d"
+    },
+    {
+      "name": "decision-reject-reviewComment-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "normal"
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a20226e6f726d616c227d"
+    },
+    {
+      "name": "decision-reject-reviewComment-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": 1
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a20317d"
+    },
+    {
+      "name": "decision-reject-reviewComment-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": false
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a2066616c73657d"
+    },
+    {
+      "name": "decision-reject-reviewComment-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": []
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a205b5d7d"
+    },
+    {
+      "name": "decision-reject-reviewComment-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": {}
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a207b7d7d"
+    },
+    {
+      "name": "decision-reject-reviewerId-0",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": null
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a206e756c6c7d"
+    },
+    {
+      "name": "decision-reject-reviewerId-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": ""
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a2022227d"
+    },
+    {
+      "name": "decision-reject-reviewerId-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": " "
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a202220227d"
+    },
+    {
+      "name": "decision-reject-reviewerId-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": "normal"
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a20226e6f726d616c227d"
+    },
+    {
+      "name": "decision-reject-reviewerId-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": 1
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a20317d"
+    },
+    {
+      "name": "decision-reject-reviewerId-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": false
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a2066616c73657d"
+    },
+    {
+      "name": "decision-reject-reviewerId-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": []
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a205b5d7d"
+    },
+    {
+      "name": "decision-reject-reviewerId-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerId": {}
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724964223a207b7d7d"
+    },
+    {
+      "name": "decision-reject-reviewerName-0",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": null
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a206e756c6c7d"
+    },
+    {
+      "name": "decision-reject-reviewerName-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": ""
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a2022227d"
+    },
+    {
+      "name": "decision-reject-reviewerName-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": " "
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a202220227d"
+    },
+    {
+      "name": "decision-reject-reviewerName-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": "normal"
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a20226e6f726d616c227d"
+    },
+    {
+      "name": "decision-reject-reviewerName-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": 1
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a20317d"
+    },
+    {
+      "name": "decision-reject-reviewerName-5",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": false
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a2066616c73657d"
+    },
+    {
+      "name": "decision-reject-reviewerName-6",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": []
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a205b5d7d"
+    },
+    {
+      "name": "decision-reject-reviewerName-7",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewComment": "valid",
+        "reviewerName": {}
+      },
+      "originalBodyHex": "7b22726576696577436f6d6d656e74223a202276616c6964222c202272657669657765724e616d65223a207b7d7d"
+    },
+    {
+      "name": "decision-order-reject-0",
+      "dto": "ReviewDecisionDto",
+      "value": {},
+      "originalBodyHex": "7b7d"
+    },
+    {
+      "name": "decision-order-reject-1",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "unknown": 1
+      },
+      "originalBodyHex": "7b22756e6b6e6f776e223a20317d"
+    },
+    {
+      "name": "decision-order-reject-2",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "reviewerName": 1,
+        "reviewerId": false,
+        "reviewComment": []
+      },
+      "originalBodyHex": "7b2272657669657765724e616d65223a20312c202272657669657765724964223a2066616c73652c2022726576696577436f6d6d656e74223a205b5d7d"
+    },
+    {
+      "name": "decision-order-reject-3",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "z": 0,
+        "2": 0,
+        "1": 0,
+        "reviewerName": 1,
+        "reviewerId": 1,
+        "reviewComment": 1
+      },
+      "originalBodyHex": "7b227a223a20302c202232223a20302c202231223a20302c202272657669657765724e616d65223a20312c202272657669657765724964223a20312c2022726576696577436f6d6d656e74223a20317d"
+    },
+    {
+      "name": "decision-order-reject-4",
+      "dto": "ReviewDecisionDto",
+      "value": {
+        "__proto__": 1,
+        "constructor": 1
+      },
+      "originalBodyHex": "7b225f5f70726f746f5f5f223a20312c2022636f6e7374727563746f72223a20317d"
+    },
+    {
+      "name": "decision-root-reject-2",
+      "dto": "ReviewDecisionDto",
+      "value": [],
+      "originalBodyHex": "5b5d"
+    },
+    {
+      "name": "decision-root-reject-3",
+      "dto": "ReviewDecisionDto",
+      "value": [
+        {}
+      ],
+      "originalBodyHex": "5b7b7d5d"
+    },
+    {
+      "name": "decision-root-reject-4",
+      "dto": "ReviewDecisionDto",
+      "value": [
+        1
+      ],
+      "originalBodyHex": "5b315d"
+    }
+  ],
+  "headers": []
+}

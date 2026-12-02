@@ -10,6 +10,7 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.core.text import utf16_prefix
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.v1_state import snapshot
+from tests.support.v7_contract_identity import authenticated_headers
 
 ROOT = Path(__file__).parents[1] / "fixtures/contracts/v2/parser"
 CASES = [
@@ -30,6 +31,7 @@ async def test_each_format_through_http_preserves_parser_result_and_store_bounda
         httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
             base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client,
     ):
         response = await client.post(

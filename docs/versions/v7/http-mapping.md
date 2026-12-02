@@ -1,6 +1,6 @@
 # v7 HTTP、认证顺序与 DTO 映射
 
-2026-12-02，**mapping：正式先行映射，尚未采证或实现**。v6 已通过 [PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12) 合并；Python v7 从已验收 main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建，关联 [Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。
+2026-12-02，**原证据与实现已冻结，最终限定374项/438步HTTP通过，独审C0/I0/M0，旧HTTP衔接进行中**。先行映射提交 `48c65e96cc4fa5eb9b26eaab790d853156e57cf5`，随后才导出/构建/采证；[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14) 关联 [Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)。v6 已通过 [PR12](https://github.com/ZKshun/knowledge-hub-fastapi/pull/12) 合并；Python v7 从已验收 main `a9d9a55862e87528975fe3196a04bd644fda6c46` 创建。
 固定原 v7：`84bc6b1054354b3b5bdff9a24e11f82fdbf07160`；比较 v6：
 `95917a30f695cb8df97e1f7f0060aeba033b50ab`。遵循：**移植不是重写，不顺便优化；先映射再代码；不确定先查原项目**。
 
@@ -11,14 +11,14 @@
 
 - **S**：用 `git show <固定 SHA>:<路径>` 只读核验的应用源码/锁。下文原行号均指固定 Git blob，不指参考仓库工作分支。
 - **D**：只读已存在 `.local/legacy-v6/node_modules` 的依赖源码。已比对 v6/v7 锁定相同 Nest 11.1.28、class-validator 0.15.1、class-transformer 0.5.1、validator 13.15.35、Express 5.2.1、router 2.2.0；D 是源码推导，不是 v7 运行记录。正式 v7 导出安装后仍须重核依赖文件。
-- **R**：全部未运行。当前已创建 v7 分支/Issue 并编写正式映射；没有导出、安装、构建或启动 v7，没有实现或测试。正式映射独审并先行提交后，才按计划原采证→RED→最小移植。
+- **R**：先行映射后原锁构建 68 源/181 编译，Node22.23.2；默认审核真实 HTTP 405 项、精确 false 免审 19 项，直接 ValidationPipe 151 项及 Passport Bearer 25 项已归档。具体输入/输出/文件指纹见[HTTP 证据](../../../tests/fixtures/contracts/v7/http/README.md)。直接 SDK 不是 HTTP；下方原计划的未覆盖项仍明确待证，不能把样本数视为全部分支验收。
 - 固定源盘点由[总映射](source-mapping.md)聚合；密码/JWT原语的完整选型与采证见[原语映射](security-mapping.md)，本专题不预设 Python SDK 默认等价。已独审本地 HTTP 草稿 C0/I0/M0，本次转正式保留其全部源/依赖指纹；草稿审查不能替代后续 R。
 - 没有 logout、令牌撤销表、作者所有权检查或按角色过滤文档列表；不能从接口注释或路线图补出这些功能。
 
 ## 2. 路由总表：5 个 auth + 16 个 documents
 
 `A` = `src/auth/auth.controller.ts`，`C` = `src/document/document.controller.ts`。
-表内成功状态为 S 无 `@HttpCode` 覆盖 + D `RouterResponseController.getStatusByMethod` 推导（POST 201，其余 200），尚待 R 确认响应头、body、HEAD。
+表内成功状态为 S 无 `@HttpCode` 覆盖 + D `RouterResponseController.getStatusByMethod` 推导（POST 201，其余 200），原先待 R 的响应头、body、HEAD 已由第 11 节逐路由观测确认。
 `J` = 必须经 JWT strategy 建立数据库当前用户；`J+R` = 再要求给定角色任一命中。
 
 | # | 方法与路径 | 原访问条件 | 输入 / 当前用户用途 | 默认成功状态 | 源行 |
@@ -47,7 +47,7 @@
 
 总共只有 **5 个操作**有 Roles metadata。不能把“审核相关接口”的源注释扩大为 D9–D11 也要求审核角色。
 RolesGuard 是 `requiredRoles.some(role => user.roles.includes(role))`，没有额外 ADMIN 超级通行分支。
-非受限文档操作即使登录用户 roles 为空也不因此拒绝；仍需 R 实测有效用户/空角色。
+非受限文档操作即使登录用户 roles 为空也不因此拒绝；原 `route-empty-*` 已实测这一边界。
 
 原 `GET /` 在 `src/app.controller.ts:9–13` 新加 Public，`AppService` 仍返回 `Hello World!`。
 现 Python factory 没有该路由；`docs/versions/v1/spec.md` 的 API 范围只交付五个 `/documents`，
@@ -59,23 +59,23 @@ RolesGuard 是 `requiredRoles.some(role => user.roles.includes(role))`，没有�
 ### 3.1 应用源码确定的认证语义（S）
 
 `AuthModule` 按 JwtAuthGuard、RolesGuard 顺序注册两个 APP_GUARD。JwtAuthGuard 使用 handler/class
-`getAllAndOverride('isPublic', ...)`；truthy 即放行，不解析 Authorization。公开接口即使带坏 token，也不应先做 JWT 校验（实际 HTTP 待 R）。
+`getAllAndOverride('isPublic', ...)`；truthy 即放行，不解析 Authorization。公开接口即使带坏 token，也不应先做 JWT 校验（原 Public 坏 Authorization 请求已在第 11 节实测）。
 RolesGuard 无 requirements/空 requirements 则放行；有 requirements 且无 user.roles/空 roles 或无任一命中，抛 ForbiddenException `权限不足`。
 
 JwtStrategy 使用 Bearer extractor，`ignoreExpiration: false`；`payload.type !== 'access'` 抛
 UnauthorizedException `无效的 access token`，否则 `buildAuthUser(payload.sub)`。AuthUser 类型注解不是 payload 运行时 schema；
 不能提前把 sub 强制成非空字符串、拒绝数组/数字或补 JWT username/roles 作为可信用户快照。
-尤其 **payload.sub 缺失/null 是否被 TypeORM 忽略 id 条件**属于 SDK/数据库 R，必须按原实际查询结果决定，不按 Python 类型猜。
+尤其 **payload.sub 缺失/null 被 TypeORM 忽略 id 条件**已由 A 实库与本 HTTP 证据确认；原角色查询仍用 raw sub，不按 Python 类型猜。
 
 `jwt-auth.guard.ts:41–44` 实际为 `if (err || !user) throw err ?? UnauthorizedException('未登录或 token 已失效')`。
 源码注释“统一 401”不准确：非空 err 原样抛出。用户查不到的 404、禁用的 401、数据库错误的 500 可能跨 guard 保留，
-必须 R 证实，不能 blanket catch 变成 401。Passport 的 info 不被转发；缺/坏/过期 token 最终文案待原库 callback 采证。
+原 `bearer-*` 已证不能 blanket catch 变成 401：缺用户 404、坏 BIGINT 500 原样到异常层。Passport 的 info 不被转发；缺/坏签名/过期 token 为 401 `未登录或 token 已失效`，refresh 当 access 为 401 `无效的 access token`。
 
 `buildAuthUser` 每次查未软删用户、判断 `status === 1`、查询启用 role code。`GET /auth/me` 已通过 strategy 读一次，
 controller 再 `getMe(user.userId)` 读一次；不能为了减少查询合并。`reviewer-ids` 的权限允许 ADMIN，但返回查询只包含 ROLE_REVIEWER
 关系；不得把 ADMIN-only 用户自动加入数组。用户名/角色读取、JWT expiry 与密码原语的完整行为见根盘点。
 
-### 3.2 框架源码可推导的阶段（D，交叉错误仍待 R）
+### 3.2 框架源码可推导的阶段（D，交叉错误 R 收敛见第 11 节）
 
 ```text
 请求 → Express 全局 JSON/urlencoded parser
@@ -92,7 +92,7 @@ GuardsConsumer.for-of 顺序 await；FileInterceptor 先完成 multer 再 next.h
 同一个 handler 的参数处理使用 `Promise.all(paramsOptions.map(resolveParamValue))`，不能将 TS 参数声明顺序当成多项失败的固定优先级。
 CurrentUser 属于 custom decorator；当前 ValidationPipe 未开启 validateCustomDecorators，不能对 AuthUser 注解新增自动 body 型校验。
 
-因此待证最小交叉：坏 JSON + 无 token；坏 URI + 无 token；合法 JSON/坏 DTO + 无 token；
+先行计划的最小交叉（本轮 R 见第 11 节）：坏 JSON + 无 token；坏 URI + 无 token；合法 JSON/坏 DTO + 无 token；
 USER + 受限 route + 坏 DTO；REVIEWER + 坏 DTO；无 token + 坏 multipart/超限文件；有 token + 同坏 multipart。
 未知 route/错误 method 不应凭“全局守卫”就推断 401：Nest guard 属于匹配路由的执行包装，Express 404/OPTIONS/HEAD 行为要 R。
 同理 URI 匹配阶段可能在 method 不符时先报 URIError；现 v6 已有这个契约，不能挪进 JWT 之后。
@@ -140,7 +140,7 @@ allow_display_name=false、allow_underscores=false、allow_utf8_local_part=true�
 根 JSON `null`/字符串/数字/布尔、数组、空 body、没有或错误 Content-Type、urlencoded 重复键应分 parser、pipe 两阶段：
 全局 JSON strict 可能在 DTO 前拒绝 primitive；ValidationPipe 对 nil/primitive 的直接调用行为不能直接当真实 HTTP。
 unknown keys（包括 numeric key 顺序）、`__proto__`/`constructor` 去除、缺失/null 的结果必须用原 HTTP 采证。
-某些 DTO 形状能过 pipe 后使原 service 500 时，不得借新 Python schema 先变 400；本轮没有这种 R 结论。
+某些 DTO 形状能过 pipe 后使原 service 500 时，不得借新 Python schema 先变 400。已捕获可过 IsEmail、但超过原 PG email VARCHAR(100) 的合成输入进入 500；源 DTO 不提前套用数据库长度。
 
 ## 5. actor 与审核人来源改变的是可观察副作用
 
@@ -202,7 +202,7 @@ upload 的 `read_upload` 在 handler 内，须确保 wrapper 先鉴权，才能�
 应避免借认证衔接重测/修改不相关业务。共享 `tests/contract/api_support.py`、test fixtures/身份DI需根协调所有权后再实施。
 若纯HTTP contract以注入identity reader隔离外部PG，必须仍执行真实guard/token验证并另有真实PG认证集成证据；不能把所有请求直接放行。
 
-## 8. 最小新增 R 矩阵（计划，全部未运行）
+## 8. 最小新增 R 矩阵（先行计划，实际覆盖见第 11 节）
 
 采集必须来自正式固定 v7 compiled/lock；合成专用PG用户/角色/文档数据；before/input/响应原bytes/副作用与版本hash归档。
 JWT随机性只在声明的token时间/签名观测层处理，不能用宽松normalized响应掩盖权限/字段差异。
@@ -222,7 +222,7 @@ JWT随机性只在声明的token时间/签名观测层处理，不能用宽松no
 
 ## 9. 共享接口与后续采证门槛
 
-1. identity公开模型、DI及端口由[共享接口](interface-mapping.md)统一：A定义唯一AuthUser/身份服务，B负责本专题router/schema/guard，root负责共享app接线与密码原语；具体guard wrapper仍以R为准，不预定普通Depends顺序。
+1. identity公开模型、DI及端口由[共享接口](interface-mapping.md)统一：A定义唯一AuthUser/身份服务，B负责本专题router/schema/guard，root负责共享app接线与密码原语；R后明确采用IdentityRoute包装，不能改成普通Depends并假设先后不变。
 2. demo根Public仅原旁证；沿v1已接受文档API范围继续排除；OpenAPI保留现有Python工程入口，不以Nest业务guard新增限制。
 3. 旧v6reviewer body输入会真实变400，必须新v7golden；不能只给旧测试补管理员token后假称结果均不变。
 4. AuthUser/payload annotations不是运行时校验。sub缺省、null/root DTO等未证宽度要保留到原SDK/数据库，不提前“更安全”收紧。
@@ -275,4 +275,36 @@ JWT随机性只在声明的token时间/签名观测层处理，不能用宽松no
 | .pnpm/validator@13.15.35/node_modules/validator/lib/isLength.js | ba76bb8085769df3207edcdb0cefeab0d8e55d5827962426df8a8770d6af5be8 |
 | .pnpm/validator@13.15.35/node_modules/validator/lib/isEmail.js | 87b76ec61c0be294d4aea38fbc77e717c8fa9b354c1c034bc6dcde0b7fadf4ab |
 
-本次只将已独审草稿转为正式 HTTP 映射并核导航/指纹；没有运行 v7 测试或访问真实 .env/用户PDF/外部模型，没有修改生产、旧golden或其他所有者文件。全部R仍未运行。
+上述 S/D 指纹保留先行映射时的原记录；新固定 v7 依赖实际指纹另见 `sdk.json` 的 dependencies，不以旧 v6 导出替代新 R。未访问真实 .env/用户 PDF/付费模型，旧 golden 不变。
+
+## 11. 原 HTTP/SDK 采证收敛（映射之后、对应实现之前）
+
+所有采集器先通过统一 Ruff 格式/check、strict mypy 门禁。原 DDL 在不存在的专用 PG/Mongo 库执行，库带明确 owner marker；HTTP 使用原编译 main 与原全局守卫，没有替换应用服务。注册/登录创建五种合成身份，角色分配、禁用/恢复等测试准备以明确 SQL 记录，前后完整 PG/Mongo 视图按 SHA 去重保存。密钥、密码、正文、请求均为专用合成值。
+
+| 已证原边界 | R 输入与观测 | Python 收敛职责 |
+| --- | --- | --- |
+| 21 路由×匿名/USER/REVIEWER/ADMIN-only/空 roles | `route-*`；三 Public 的坏 Authorization 不参与认证；五个 Roles 操作按任一命中，其余只需身份 | identity route wrapper 在匹配后、FastAPI 参数/正文校验前运行；未知 method/route 不额外认证 |
+| 错误先后 | `precedence-*`：坏 JSON 先于坏 URI；URI 解码错误先于 JWT；USER 的受限请求先 403，再谈 DTO；REVIEWER 同输入进入 DTO 400；坏 multipart 匿名先 401 | 复用全局 body parser；URI 验证仍在 guard 外；认证 wrapper 包住 FastAPI handler，上传读取留 handler 内 |
+| 路由/HEAD | `routing-*`、`method-*`：大小写/尾斜线命中；escaped static 与重复 slash 不被修正成正常路径；未知/wrong method/OPTIONS 404；HEAD 参加认证并保留无 body | identity 窄 transport 只规范原字面静态路径；保留 raw URL；显式 HEAD 路由与既有 response middleware |
+| 宽 payload 与原异常 | missing/null sub 的 `/auth/me` 200：guard 查首用户但空 roles，handler 再按 canonical ID 查询得实际 roles；不存在 ID 404；object/list/false sub 500；string payload 到 type 检查 401 | `JwtCodec.verify(token)->object`；仅 verify 失败转通用 401，strategy type/user 异常不 blanket catch；不增加 sub schema |
+| 角色实时性 | `live-*`：旧 token 在用户禁用时 401、软删时 404；改名字立即反映；禁用/删除角色关系立刻影响角色守卫；`reviewer-ids-disabled-role` 仍列启用未删审核用户 | 不缓存 actor 或使用 token roles；me 保留第二次调用；reviewer IDs 沿原 SQL，不加 role.status 条件 |
+| DTO 精确顺序 | `sdk.json`151 direct + HTTP `dto-*`；未知 numeric keys→普通 unknown→字段错误；Register password 非字符串先 MinLength 文案再 IsString | identity.schemas 复用原 `object_fields` 与 `LegacyValidationError`，新的 password/email 规则放 identity 局部，不改旧文档规则 |
+| Unicode/email | emoji 与 selector/组合序列、孤立 surrogate；nullable email；UTF8 local、quoted local、无 TLD/显示名/长度边界 | 按固定 validator 默认配置与 UTF16 算法做最小适配，不引入 EmailStr/新的长度修剪；保留 DTO→PG 的失败边界 |
+| 决策输入与 actor | `decision-*`：reviewerId/name 即使 null 也 unknown；workflow 普通用户提审、另一个用户读写/删除成功、审核人姓名来自身份 | 仅 body.reviewComment；C 的 actor/reviewer 服务接口承接；不加所有权限制 |
+| Bearer 解析 | 25 direct 与实际 HTTP `bearer-*`；大小写、空白及尾词沿 `/(\S+)\s+(\S+)/`；重复 Authorization 按 Node 首个头；query token 不接受 | identity.guards 使用 JavaScript 空白集合和 first header；无需改 JWT 原语选择 |
+
+当前直接 DTO/角色/普通 multipart 范围已证；完整405默认+19免审已在 Python真实双库逐步回放通过。另14条原HTTP续采见 `http/additional`：创建actor缺省/null/显式均201，空bigint字段500；PATCH缺省/null/显式均200、空updateBy500；两真实TXT上传201并验证actor回退/显式覆盖；匿名只发送50 MiB+1 multipart声明头、未发送正文即401，已认证同一实际完整正文413。续采先核全库状态等于405末态，保留父证据hash，不覆盖原观察。me 两读间受控并发与全旧版本认证衔接仍由对应后续scope处理。C 的 direct actor、A 的真实身份存储与根密码/JWT证据只在各自报告列明覆盖，不伪装成本 HTTP 的额外观测。
+
+回放比较沿已验收 v1 的 JSON 字段/类型/值语义，原响应 bytes 永久保留；不因中文 Unicode escape 与原 UTF8 直出差异修改全局 serializer。HEAD 仍比较空 body/status/Content-Type，并分别用原对应 GET 原 bytes、新应用对应 GET 实际 bytes 严格验证各自 Content-Length；该长度是已接受 JSON 表示差异的派生，不是删除 header 断言。非 JSON/空响应仍按原 bytes 和长度检查。动态 ID 明确绑定，时间格式及每条存储前后时间是否变化单独核对；真实签发 token 还检查 HMAC、claims完整字段/类型、相对expiry，不能用全值替换掩盖未验签 token。
+
+真实双库首轮 Python 回放在 `setup-login-user` 得到有效差异：原 `expiresIn` JSON 为 `7200`，初版 Python 为 `7200.0`，严格字段类型比较失败。应用 `access_expires_seconds` 保留原 JS Number 的浮点计算及宽指数范围；仅 `LoginResponse` 序列化边界复用已验收 `number_text` 再转为对应 JSON 数值形状，非有限数沿 JSON.stringify 为 null。没有放宽 comparator，也没有在 core 再做一次转换；后续实际登录已越过该项。最终374项中已包含全部438步HTTP实库对照，见[实施记录](http-implementation.md)。
+
+Mongo副作用回放复用既有 `tests/support/v1_state.py` 的已验收内部标记验证：先核 `operationId` 的 UUID、对应SQL日志、document/content关联及补偿状态，再仅排除该内部字段；空creationFence只有满足原已接受的完整空白/删除/日志条件才排除。其余所有业务字段仍严格匹配。不能把这个既有恢复差异报成新的v7生产缺陷或无条件删任意未知字段；v7不改变v1恢复行为。
+
+启动旁证：最初3113/3114在 Windows `3113–3212` excluded TCP range 内，两原 main 均 listen EACCES、exit1；未处理 HTTP 请求。失败日志/旧 recipe 保留 `.local`，未改系统网络配置。改为实际 bind 验证可用的43113/43114（预留回归43115），库/worker27/28/29不变；重新静态检查并真实重采 SDK002，正式 manifest 绑定当前 recipe。端口权限失败不作为业务合同。
+
+旧 v6 DTO 回归承接：`test_v6_schemas.py` 的 query/create/patch 与未变 reviewComment 断言保留。64 个审核 DTO 原输入以冻结 v6 body 字节重新交给固定 v7 `ValidationPipe`，另存 v7 direct DTO 证据；其中36个含已删除 reviewerId/name 的输入必须按新 unknown-field 结果判定，不启用 v6 body 兼容开关。此采证只证明 DTO 阶段，不替代真实 guard/HTTP。C 已归档的8个原 Controller 参数 trace另在 Python router层核对 realName 缺省/null→username、空字符串不回退，且保留 comment 原空白。
+
+动态 ID 比较仅沿明确绑定替换完整字段值及精确 `Document <已绑定ID> not found` 消息中的 ID；未绑定ID与其余消息文字仍完整比较，不泛化替换任意数字/错误内容。
+
+续采 `additional-patch-empty` 同时提交 summary 与空 updateBy，原Mongo先保存摘要后PG BIGINT失败，故原after留下新摘要/updatedAt。Python遵守已验收D011/v1补偿，回放必须先断言同一500、完整业务after严格等于实际before、该document唯一update journal为compensated、恢复成功的last_error为null和对应Mongo rollback标记，再只把此content后续未再写入的原摘要/updatedAt投影为已核恢复前值。原记录不改；若后续原该content任何字段变化，投影立即拒绝。未新增v7恢复行为，未忽略任何业务列。

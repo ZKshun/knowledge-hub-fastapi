@@ -35,7 +35,13 @@ class UnconfiguredReviewStore:
     ) -> ReviewRecord:
         return _not_configured()
 
-    async def save_review(self, current: ReviewRecord, target: ReviewRecord) -> ReviewRecord:
+    async def save_review(
+        self,
+        current: ReviewRecord,
+        target: ReviewRecord,
+        *,
+        provided_fields: frozenset[str] | None = None,
+    ) -> ReviewRecord:
         return _not_configured()
 
     async def page_tasks(self, query: ReviewTaskQuery) -> ReviewPage:

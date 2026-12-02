@@ -8,6 +8,7 @@ from knowledge_hub.app.transport import LegacyTransportMiddleware
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.logging import request_id_context
 from tests.contract.api_support import MemoryStore
+from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
 
 
 async def test_chunked_json_is_replayed_once_without_losing_fields():
@@ -15,10 +16,16 @@ async def test_chunked_json_is_replayed_once_without_losing_fields():
         for part in [b'{"title":', b'"T","content":', b'"body"}']:
             yield part
 
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=ContractIdentityStore(),
+    )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app), base_url="http://test"
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client:
             response = await client.post(
                 "/documents",
@@ -40,10 +47,16 @@ async def test_streaming_over_limit_stops_consuming_before_unbounded_body():
             sent += 1
             yield b" " * 8192
 
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=ContractIdentityStore(),
+    )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app), base_url="http://test"
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://test",
+            headers=authenticated_headers(app),
         ) as client:
             response = await client.post(
                 "/documents", content=chunks(), headers={"content-type": "application/json"}

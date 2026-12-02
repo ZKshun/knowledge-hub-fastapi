@@ -1,4 +1,3 @@
-import httpx
 from sqlalchemy import select
 
 from knowledge_hub.app.factory import create_app
@@ -6,6 +5,7 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.storage_models import DocumentRow
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from tests.support.storage import Databases
+from tests.support.v7_storage_identity import REVIEWER_ID, authenticated_storage_client
 
 
 async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases) -> None:
@@ -15,9 +15,8 @@ async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases
         document_store=store,
     )
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
-            base_url="http://test",
+        async with authenticated_storage_client(
+            app, storage, base_url="http://test", raise_app_exceptions=False
         ) as client:
             created = await client.post(
                 "/documents",
@@ -31,6 +30,7 @@ async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases
             original = created.json()
             identifier = original["id"]
             assert original["createBy"] == original["updateBy"] == "9007199254740993"
+            assert original["authorId"] == REVIEWER_ID
             assert (await client.get(f"/documents/{identifier}")).json() == original
             page = (await client.get("/documents?title=life&pageSize=1")).json()
             assert page["total"] == 1 and "content" not in page["items"][0]
@@ -42,6 +42,7 @@ async def test_real_http_contract_and_dual_database_lifecycle(storage: Databases
             ]:
                 response = await client.patch(f"/documents/{identifier}", json=payload)
                 assert response.status_code == 200
+                assert response.json()["updateBy"] == REVIEWER_ID
                 raw = await storage.collection.find_one({"documentId": identifier})
                 assert raw is not None and raw["version"] == version
             assert response.json()["content"] == "" and response.json()["wordCount"] == 0

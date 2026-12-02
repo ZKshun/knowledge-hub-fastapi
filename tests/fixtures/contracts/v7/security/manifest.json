@@ -1,0 +1,393 @@
+{
+  "sourceCommit": "84bc6b1054354b3b5bdff9a24e11f82fdbf07160",
+  "node": "v22.23.2",
+  "buildManifestSha256": "af896088a23ef390c5e1222f85837c601552a09c90f6128489213a3154ce1984",
+  "recipeSha256": "84226354182cf98956f0efe96b4f3c492dbace3691fa1dd408dd1501b9a96d4f",
+  "evidenceSha256": "84c80dbb017c26f26ee40cf5254a936e988c47e45433c3b068727d91ff038dcb",
+  "sdk": [
+    {
+      "name": "bcryptjs",
+      "version": "3.0.3",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/index.js",
+          "sha256": "e2f9a84ca97cf0330da7af00f4b93dd4672f391c912306f7047d244cc19e0a5b"
+        },
+        {
+          "path": "node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/package.json",
+          "sha256": "ddeec15021f8f246928cc914f665266e60d0f1eaec05a1c333ece29e2bc30195"
+        },
+        {
+          "path": "node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/umd/index.js",
+          "sha256": "ed01b52b436504d8bb7086d93fee4bd8edbb22d8ed88e1b456e0c604f30e79c4"
+        },
+        {
+          "path": "node_modules/.pnpm/bcryptjs@3.0.3/node_modules/bcryptjs/umd/package.json",
+          "sha256": "8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a"
+        }
+      ]
+    },
+    {
+      "name": "@nestjs/jwt",
+      "version": "11.0.2",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/.commitlintrc.json",
+          "sha256": "b23bdab3a28db817d27c2de57887dea68ed6bd198dbf7381b0d8e04dcf9a019b"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/.release-it.json",
+          "sha256": "9e6f00e487c5a180237c578e04018445c934d17249570c4966da4914e5b64d0e"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/index.js",
+          "sha256": "0b9ae1b58db9cf339ffeb21840d7f93e463703f7ee9ea9e84f439acfc5ee1f53"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/interfaces/index.js",
+          "sha256": "09797b4effa71870cd99fa7c384e48635cacb0dd5b3da8819f9326277af66494"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/interfaces/jwt-module-options.interface.js",
+          "sha256": "75ce766e87cb6e3d101a16cc361d38d282e86ced83de67037cadb83927319c75"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/jwt.constants.js",
+          "sha256": "d0d39fb26c869caf1ae355a4c6e606c55559284aba11549527f9a5d0c77ed4f9"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/jwt.errors.js",
+          "sha256": "0a0ac356823bc2ab47b44efb25ca608495a69c053b1f1b64ebbd6bd47a80d2b2"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/jwt.module.js",
+          "sha256": "7ddf59fe55dfd2bd5e79ce15450c5180a16564a21a56edf6ce3e713ebd8cd5c0"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/jwt.providers.js",
+          "sha256": "bb0a135ba475d72a6e87ae143b27ae1e4eed358b051e4eaa5219bbb88626cb11"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/dist/jwt.service.js",
+          "sha256": "00eba9e5aa8d9ea470789f2bc3bca5e0ab646c137acc16c59c935117f3e1cd3c"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/index.js",
+          "sha256": "f654b5aa2ae694e9cb10a3eef9b249331bc95e63bf9590cbb62a9f8e40c585c9"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/jest.json",
+          "sha256": "151bfeedef6d8c402c0e920d8303ae52425574f3213017d0753e1529410dbba0"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/package.json",
+          "sha256": "657d6440ed6ed5d3540d04f88c74c5939d3151391d023e812e9b85ec90b7fa8b"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/renovate.json",
+          "sha256": "0459bf43ed708adeb8c34e399ffda45894c15887c6206c5ad6f154e44461cd7b"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+jwt@11.0.2_@nestjs+_de34c47c1aef6bafecc6e07ab53eb522/node_modules/@nestjs/jwt/tsconfig.build.json",
+          "sha256": "1251c6fd956722670e5a86843ff011846673de366591cc93e87d3d4d8e3b07d5"
+        }
+      ]
+    },
+    {
+      "name": "@nestjs/config",
+      "version": "4.0.4",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/.vscode/settings.json",
+          "sha256": "37ee132546f7f1f7bd76c76799f23f8d195afedba3d494016af1a5c230b35692"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/conditional.module.js",
+          "sha256": "2265202db341767eba4cbfa171f6eef222d4d778c9dc0dbeee897dc99702cb4e"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/config-host.module.js",
+          "sha256": "7b1c45810ac67253fa03e5b58cbf11da939c90ccc9ca1fbb7eaef6eadd2cfb79"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/config.constants.js",
+          "sha256": "9313cb093af8808d9aa0b33cc163df2e5ebe3a15a6c6f19826f42b71c751784a"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/config.module.js",
+          "sha256": "7e980e8b3ce574252094c2748533dc80b270d9db787c5df7f70f90e7b1d9e5bc"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/config.service.js",
+          "sha256": "9bf27a984a30ee28ea3931963998878db14b3171264a5cb7572a39133dc60956"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/index.js",
+          "sha256": "916118d14f126cb0b40a85624ed7a8f35b0eaec89c10fdba0f271164e1cf787a"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/interfaces/config-change-event.interface.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/interfaces/config-factory.interface.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/interfaces/config-module-options.interface.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/interfaces/index.js",
+          "sha256": "e4d83db43a7937b04fb0b3f736dcad74fdf02e1ce04b3e25db622c3b2bb5e547"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/types/config-object.type.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/types/config.type.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/types/index.js",
+          "sha256": "fd46eb53d2318cf952e26040c1bed9605e5aba858c9fa18f32df0df422d68238"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/types/no-infer.type.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/types/path-value.type.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/utils/create-config-factory.util.js",
+          "sha256": "6542acbe31445ba0930dbea99120d2bc32e3c396340e658e6123e29ef357cd9b"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/utils/get-config-token.util.js",
+          "sha256": "719bbacfc61fa9b131c42042ef092d95dcd7e64e56cd91ba9f56ac7a37d87ef6"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/utils/get-registration-token.util.js",
+          "sha256": "c0cd3fbfb0e9cf860b06d903b941948cef89145f8ee76a806355364f38e84806"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/utils/index.js",
+          "sha256": "db171237c09c9e68c9eb5f9c0dc45d4b3df4708a7784e3a0617babd954905f32"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/utils/merge-configs.util.js",
+          "sha256": "693bea9b6fefb29f997e063364797441684c19c2cbc413892f2e761d2c28371d"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/dist/utils/register-as.util.js",
+          "sha256": "14fb921f0d2ca367b04e253e65fed646fc62faf2074b3667b275edb2e7da992b"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/index.js",
+          "sha256": "f654b5aa2ae694e9cb10a3eef9b249331bc95e63bf9590cbb62a9f8e40c585c9"
+        },
+        {
+          "path": "node_modules/.pnpm/@nestjs+config@4.0.4_@nestj_52d564b896890bcbeb5d17f451974c6e/node_modules/@nestjs/config/package.json",
+          "sha256": "494b1ec68391feba844d9e40db8889125cfbf09a43090b217b1e4e750810c97e"
+        }
+      ]
+    },
+    {
+      "name": "passport-jwt",
+      "version": "4.0.1",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/lib/auth_header.js",
+          "sha256": "448209b91c38a5667ae5bf37d9116cba5666217187b99f483cd84dbdcf47238d"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/lib/extract_jwt.js",
+          "sha256": "2bb0f32f7f77b6e2b170da3ed2450e2ce1388c61b876e1200d9db1635d173a46"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/lib/helpers/assign.js",
+          "sha256": "446ae83e75a71e9e45a55be9b3cd63907497020b9d22e1354be9d7dcf0e2b510"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/lib/index.js",
+          "sha256": "cb277ce7d7860f5d4100750610ba91bcb3853c83a8a15b129ead2f1f97260eb0"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/lib/strategy.js",
+          "sha256": "281ec322d33b0506bd84598f2926eb4eddf8538677ddae7aac736a854128419d"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/lib/verify_jwt.js",
+          "sha256": "5b21a152b1f894b4ca418a94c078e367ffd7857c09aa0fe3cb6fde3902dce817"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/package.json",
+          "sha256": "8c343692c310759968b93e84369bf01667d59744b76c0f508f0ede3c78c1768d"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/auth_header-test.js",
+          "sha256": "460eb1b9229b41727a65cac57ceb2b8f47c81590a1c9d3d47e399dca4bb81cb7"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/bootstrap.js",
+          "sha256": "2edd14a75e3870059e5705ecf6b7fa1c39638893d2c01dfa810db2f3ae4c0c0d"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/extractors-test.js",
+          "sha256": "33014cc0d93c6a8a45d1795a1f7c4b4edf630e0c25b3e28ba8eff6054ce0cde2"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/mock_request.js",
+          "sha256": "4dac7091d98a352db6d824d7afac3298d427fe5516bdab6324c66e4c017fc362"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/strategy-init-test.js",
+          "sha256": "32594b529c78508dd29d8a03d23e581c0d1e65c236dc3fb09a3834326d733bd9"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/strategy-requests-test.js",
+          "sha256": "76b34bd557caefd125a6baa9e685f958914e6212fdeec25d9afdd1907e715de4"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/strategy-validation-test.js",
+          "sha256": "aedcd8c55cf18f771246b00b4766747e0b20de42e8b0db84d3cb13ce6971155b"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/strategy-verify-test.js",
+          "sha256": "7aba64c200c21873bb7e3e67d2a38404aa6fc780e678de87ba79bf89ea537b0c"
+        },
+        {
+          "path": "node_modules/.pnpm/passport-jwt@4.0.1/node_modules/passport-jwt/test/testdata.js",
+          "sha256": "4d681f89aae25bf37064a220e70782d296829dad811f210885b745d3c8e4b542"
+        }
+      ]
+    },
+    {
+      "name": "jsonwebtoken",
+      "version": "9.0.3",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/decode.js",
+          "sha256": "32fa49ba4da4e2eb75f91a84385d8718660fe5b51192ed317c6161b5d72a4a89"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/index.js",
+          "sha256": "aae460b3f08f3f8b1cb229ee226fb084540fec04b6ddc8fc01463068ebf4b7de"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js",
+          "sha256": "aa5ce3d7b296793af5743836266b41c225f53ed3622fb93547b370876bfd6863"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/JsonWebTokenError.js",
+          "sha256": "35fdb68dea632779c5fa58f225fd02d65a6d8e15a004928a18b48724da423428"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/NotBeforeError.js",
+          "sha256": "7e7de14d16fc9c308c53d4303309e4f924116d470ffec8e91436064382df95ca"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/psSupported.js",
+          "sha256": "422fd617085929da78d1c4b2d4618af81bec231bffc635301056b4bd09a11b21"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js",
+          "sha256": "affc2e0df7e8928b52c2a3078cf2b31541bc39d764ddfbbd5047bb70b3d2147f"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/timespan.js",
+          "sha256": "328f90a9a030c4d63159c75123e679c80e851ea9ea732d7f3345db7f4cd519d7"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/TokenExpiredError.js",
+          "sha256": "ba5ac1133bbd1db3ebc297f04657b256294771f1688a42588abebdef172f5c70"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/lib/validateAsymmetricKey.js",
+          "sha256": "46c209d93f601141c15ed4c5b91a4d5742048f2bfbd04d1aaa5831c03f2b856b"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/package.json",
+          "sha256": "3a49dada910349920f89122254957f18d3b887159b0cb14a672cb5ba85fed17e"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/sign.js",
+          "sha256": "00779cf25c179c89ff359a5544dea41850efb1c227f5c081cac04cf637ff53a8"
+        },
+        {
+          "path": "node_modules/.pnpm/jsonwebtoken@9.0.3/node_modules/jsonwebtoken/verify.js",
+          "sha256": "fa01db296dfa5585bff7b097187ef65fcb017d636ab9900799eb53e0acee0b85"
+        }
+      ]
+    },
+    {
+      "name": "jws",
+      "version": "4.0.1",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/jws@4.0.1/node_modules/jws/index.js",
+          "sha256": "52b3ac7e9675ed8ef5a1ca48679f0d0da7e1f4639e297a503c9b541846704c52"
+        },
+        {
+          "path": "node_modules/.pnpm/jws@4.0.1/node_modules/jws/lib/data-stream.js",
+          "sha256": "21b28bf70f771856223b8f48c563ac6f7f0158eefe7ca5955dedc122f901fa20"
+        },
+        {
+          "path": "node_modules/.pnpm/jws@4.0.1/node_modules/jws/lib/sign-stream.js",
+          "sha256": "75bb778ed57146e9ee1b3cb0235bbbf78c17bfc1e85d34903a9067b41207b7e5"
+        },
+        {
+          "path": "node_modules/.pnpm/jws@4.0.1/node_modules/jws/lib/tostring.js",
+          "sha256": "f564b878221935e72e05caf3fbc483d44550f10958144d00fb2665beae771bfc"
+        },
+        {
+          "path": "node_modules/.pnpm/jws@4.0.1/node_modules/jws/lib/verify-stream.js",
+          "sha256": "ee9d879a54d2efc1174f67ad8ae570d0f7fac26a05bd70b92c828173b3449fef"
+        },
+        {
+          "path": "node_modules/.pnpm/jws@4.0.1/node_modules/jws/package.json",
+          "sha256": "a934389f53e2ac8909d5399410c1ede3e35397be9e9f521bde25b61e1fee0b2f"
+        }
+      ]
+    },
+    {
+      "name": "jwa",
+      "version": "2.0.1",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/jwa@2.0.1/node_modules/jwa/index.js",
+          "sha256": "44700c7211635c48bafc0048c080d5c3d44eb3186a57db987e5f00370b3f68b4"
+        },
+        {
+          "path": "node_modules/.pnpm/jwa@2.0.1/node_modules/jwa/package.json",
+          "sha256": "53610fa0143c2cdef9d280e0c029ededf688930648358d4f3e35a081d75219d8"
+        }
+      ]
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "files": [
+        {
+          "path": "node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js",
+          "sha256": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9"
+        },
+        {
+          "path": "node_modules/.pnpm/ms@2.1.3/node_modules/ms/package.json",
+          "sha256": "1a6b4d9739790c0b94ab96c8cc0507e281c164c311ff4fbf5e57fb8d26290b40"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "password": 45,
+    "expiry": 41,
+    "signing": 12,
+    "verification": 90
+  },
+  "syntheticKeysOnly": true,
+  "privateKeysArchived": false
+}

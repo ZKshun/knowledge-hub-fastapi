@@ -9,6 +9,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.ingestion import dispatcher
 from tests.contract.api_support import MemoryStore
+from tests.support.unit_identity import UnitIdentityStore, authorization
 
 
 async def test_owned_storage_initializes_without_delaying_http_and_closes_after_cancel(monkeypatch):
@@ -33,13 +34,15 @@ async def test_owned_storage_initializes_without_delaying_http_and_closes_after_
             return True
 
     monkeypatch.setattr(lifespan, "RustfsStorage", Storage)
-    app = create_app(Settings(_env_file=None), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None), document_store=MemoryStore(), identity_store=UnitIdentityStore()
+    )
     async with (
         app.router.lifespan_context(app),
         httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
     ):
         await asyncio.wait_for(entered.wait(), 1)
-        assert (await client.get("/documents")).status_code == 200
+        assert (await client.get("/documents", headers=authorization(app))).status_code == 200
         assert events == ["created"]
     assert events == ["created", "initialization-finished", "closed"]
     assert not hasattr(app.state, "ingestion_services")
@@ -90,11 +93,16 @@ async def test_cancelled_parser_releases_event_loop_and_never_creates_document(m
             finished.set()
 
     monkeypatch.setattr(dispatcher, "parse_docx", blocked_parse)
-    app = create_app(Settings(_env_file=None, rustfs_enabled=False), document_store=MemoryStore())
+    app = create_app(
+        Settings(_env_file=None, rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=UnitIdentityStore(),
+    )
     async with (
         app.router.lifespan_context(app),
         httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
     ):
+        client.headers.update(authorization(app))
         upload = asyncio.create_task(
             client.post("/documents/upload/parse", files={"file": ("synthetic.docx", b"data")})
         )

@@ -1,6 +1,6 @@
 # Coding Agent 项目入口
 
-2026-12-02 当前导航：v6已通过PR12合并main，隔离工作树`../knowledge-hub-fastapi-port`的v7从已验收main `a9d9a55`创建，Issue13已建，正在先行映射，尚未运行或实现；[status当前首节](docs/refactor/status.md)和实际Git为准。下方附加的v1/v2运行段是历史现场，不作为当前待办。
+2026-12-02 当前导航：v6已通过PR12合并main，隔离工作树`../knowledge-hub-fastapi-port`的v7从已验收main `a9d9a55`创建，Issue13/PR14已建，映射48c65e96先提交后四组原R归档，正按证据实现v7，尚未整版验收；[status当前首节](docs/refactor/status.md)和实际Git为准。下方附加的v1/v2运行段是历史现场，不作为当前待办。
 
 ## 必须遵守
 

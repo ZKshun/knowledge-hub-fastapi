@@ -17,7 +17,7 @@ from knowledge_hub.modules.documents.schemas import (
 )
 from knowledge_hub.modules.reviews.models import ReviewPage, ReviewRecord, ReviewTaskQuery
 
-_DECISION_FIELDS = ("reviewComment", "reviewerId", "reviewerName")
+_DECISION_FIELDS = ("reviewComment",)
 _QUERY_FIELDS = ("status", "page", "pageSize")
 
 
@@ -54,8 +54,6 @@ def validate_review_query(value: object) -> dict[str, object]:
 class ReviewDecisionRequest(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, extra="forbid")
     review_comment: StrictStr | None = None
-    reviewer_id: StrictStr | None = None
-    reviewer_name: StrictStr | None = None
 
     @model_validator(mode="before")
     @classmethod
