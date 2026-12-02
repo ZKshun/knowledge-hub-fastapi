@@ -394,3 +394,11 @@ Windows完整首轮3714pass/12fail/0skip、93.64%、2239.01秒；未作为完整
 ### 2026-12-02 v7 实现验收
 
 实现5a9c147已push，精确head [Linux CI46816535735](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46816535735)/job143239450791完整3726passed、0skip、94.14%、378.22秒，全部静态/锁/平台构建/隔离服务步骤成功。Windows首轮12失败如实保留；11项漏认证已窄修和独审，D039未经生产调整在单项及Linux完整中通过，原存储错误具体根因未确诊。包独审C0/I0/M0，146生产/59许可/RECORD及wheel导入验证通过；1165旧golden、CLI168指纹不变。现实现accepted，最终验收文档head CI与PR14merge仍待完成。新四用户文件备份/patch/guarded恢复预案已准备，未修改原main。
+
+### 2026-12-02 v7 最终集成与v8映射启动
+
+最终v7 2b4cff9的CI46817983629/job143244311556实际3726passed/0skip/94.17%/352.02秒；PR14已merge为bad3e047b8635bb67f32628c6b695a2be0f2ca91，Issue13closed，main/v7同树e01bbeae且远端分支保留。原用户四文件经新备份/stash保护后FF，按guarded恢复保持20+/1−、两个AST相同、study两hash不变。首次Git宿主账户dubious ownership用精确单命令safe.directory处理；首次sandbox恢复写入0后经正式宿主权限完成，不改全局信任。所有旧stash/备份保留，新stash ea0365eb5076d479d8f3a624130832aca10e3357。
+
+随后严格从更新main创建v8/Issue15，固定源7c36ac86，31路径只读预读转正式规格/总表/迁移与三方专题/共享接口/契约/计划。当前只有Markdown，尚无v8原导出/安装/运行、代码或服务；映射独审并提交后才开始原R与实现，仍按移植/不优化/先映射三原则持续执行。
+
+v8正式先行映射三路独审C0/I0/M0，原31变化blob与A17/B17专题来源均核（交集不相加算唯一源）。根17Markdown/286本地链接/无v8导出/纯文档门禁通过；验证码trim误述按固定源严格相等无trim修正，C表格/授权措辞窄修。没有运行v8或写业务/collector代码，接下来先提交推送映射并关联PR，然后按原锁隔离构建和采证。

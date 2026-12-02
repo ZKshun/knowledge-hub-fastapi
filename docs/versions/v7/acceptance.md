@@ -1,5 +1,7 @@
 # v7 验收记录
 
+2026-12-02最终集成完成：最终v7 `2b4cff97452492ff2cc03143c3d6877e01dc6b39` 的[CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)为3726pass/0skip/94.17%/352.02秒，全部步骤成功；PR14已merge为main `bad3e047b8635bb67f32628c6b695a2be0f2ca91`，Issue13关闭，远端main/v7同树并保留分支。原main四用户文件20+/1−及study原样恢复，备份/stash保留。下文实现验收与等待资料CI文字为先前阶段记录，以本段为最终状态。
+
 2026-12-02，状态 **accepted（实现已验收；最终资料CI与PR集成待完成）**。v7起点main `a9d9a55862e87528975fe3196a04bd644fda6c46`；先行映射commit `48c65e96cc4fa5eb9b26eaab790d853156e57cf5`先提交，实现`5a9c147653c401b81dee3f3eccdbf76740a79e2f`已提交推送，精确head完整Linux CI通过。固定Nest源`84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)以Closes #13关联。
 
 这是移植不是重写，不顺便优化；先映射再代码；不确定先查原项目。对照[规格](spec.md)、[计划](../../superpowers/plans/2026-12-02-v7.md)、[契约](../../contracts/v7.md)。

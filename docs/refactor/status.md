@@ -1,5 +1,19 @@
 # 当前重构状态
 
+## 2026-12-02 v8 正式映射（当前，优先于下方历史）
+
+**v7已验收合并；v8 mapping，未原导出/安装/运行或写业务代码。** 活动隔离工作树`../knowledge-hub-fastapi-port`，实际分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`，31变化路径。[规格](../versions/v8/spec.md)、[总映射](../versions/v8/source-mapping.md)、[接口](../versions/v8/interface-mapping.md)、[契约](../contracts/v8.md)、[计划](../superpowers/plans/2026-12-02-v8.md)为入口。
+
+- **这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。** 压缩和交接必须保留。已授权持续v1–v21、MIT公开仓库、每版Issue/PR/验收合并推送；仅D039批准PDF共享图片挂起修复。除原v1 CRUD恢复外不加身份/Redis/邮件补偿、outbox、原子消费、token撤销或业务重试。
+- v7 [PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)已merge、Issue13closed；保留v7 `2b4cff97452492ff2cc03143c3d6877e01dc6b39` 与main同树 `e01bbeaef447f496888dad076d57d510375239f0`。最终 [CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)/job143244311556：**3726pass/0skip/94.17%/352.02秒**，全部静态/锁/平台包/隔离服务成功；实现CI46816535735为3726pass/94.14%/378.22秒。最终资料只12Markdown差异，独审C0/I0/M0。
+- Windows完整001仍按事实保留3714pass/12fail/93.64%/2239.01秒；11旧测试漏认证已窄修并独审，D039曾ObjectStorageError，具体存储根因未确诊，未改生产/PDF/超时；原单项与后续两次完整Linux皆通过。CLI/包/许可结果见[v7验收](../versions/v7/acceptance.md)，不把失败改写为通过。
+- 原Python main已FF后恢复四份用户改动，仍未暂存20+/1−，两Python AST等于已验收main；study两原hash不变。新stash`ea0365eb5076d479d8f3a624130832aca10e3357`、`.local/v7-user-before-sync-files/`、patch SHA`25426d41a3fa9d560627b79e06c0b8dba1516330774a8316925b1b7c3c368ba9`及所有旧备份保留。恢复脚本先dry-run通过，sandbox写原文件拒绝且写入0；正式宿主权限应用后完整验证成功，`.local/v7-user-restore-audit.json`。未改用户文字或提交study。
+- v8范围：新11users+5roles+4auth操作，候选业务总41；email_verified SMALLINT默认1、Redis双键/TTL、回环SMTP、原logout仅消息。源现无邮箱unique/角色替换事务/激活原子消费；保持待激活login先status再verified、PG邮箱精确匹配与Redis lowercase差异。原新增列只在CREATE，Python沿显式0004升级，保留0003和旧数据。
+- 正式映射唯一writer：A identity-storage/interface；B http/contract；C infrastructure/auth-flow；root spec/source/migration/plan/状态。之后生产分界按总表：A身份模型/store/UserService/RoleService；B HTTP/DTO/guards；C Redis/SMTP/activation/reset/email；root AuthService/config/迁移/装配/整体。仅最小迁出UserService且同对象重导出，统计唯一同store的两个文档只读查询，不另造模块。
+- 所有v8 R未执行；只读本地四预盘点草案已转正式资料中。必须完整映射独审、Git仅Markdown和源/链接核验、提交push并建Closes #15 PR后，才导出/安装/采证/写代码。旧v7服务/专属库/卷保留，无v8服务已启动；SMTP未来硬限回环合成sink，模型不付费。
+- 三路正式映射独审已收口C0/I0/M0。仅文案/呈现问题：C表格管道转义、授权沿既有授权而非再询问、B误写验证码trim已按源严格相等且不trim修正；均窄修关闭。根17Markdown/286本地链接/31固定源blob及无v8导出、Git docs-only门禁通过。
+- **下一步：先提交push映射并建Closes #15 PR；之后固定v8原锁导出构建，原R→RED→最小移植、完整门禁、逐版继续。** 无待用户问题，不在小阶段询问继续。
+
 ## 2026-12-02 v7 原实现与完整链路验证（当前，优先于下方历史）
 
 **v6 merged；v7实现已accepted，最终资料CI与PR14集成待完成。** 活动隔离工作树`../knowledge-hub-fastapi-port`，v7严格从已验收main `a9d9a55862e87528975fe3196a04bd644fda6c46`派生；HEAD/origin/v7为实现`5a9c147653c401b81dee3f3eccdbf76740a79e2f`；先行映射48c65e96早于代码。[Issue13](https://github.com/ZKshun/knowledge-hub-fastapi/issues/13)、[草稿PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)，Closes #13。以Git核对，不能把映射CI当实现验收。
