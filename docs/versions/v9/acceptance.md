@@ -1,10 +1,10 @@
 # v9 验收记录
 
-2026-12-03，执行者/root及三路实现/审查agent；状态 **verifying，尚未整版验收**。
+2026-12-03，执行者/root及三路实现/审查agent；状态 **accepted：实现整版验收通过；最终资料CI与PR集成按下述门禁继续**。
 
-最新两模式原完整流程、Python完整链路回放及各自独审已完成。Windows完整suite001已结束，104项同源历史测试装配失败已窄修并完成限定复测，完整Linux CI待验证；正式CLI002已通过；Linux包、最终CI和集成仍未完成。Windows包002已按修正后的helper及CLI文档实际重建，内容门禁与独审C0/I0/M0。
+最新两模式原完整流程、Python完整链路回放及各自独审已完成。Windows完整suite001已结束，104项同源历史测试装配失败已窄修并完成限定复测，实现head的两次完整Linux CI及平台包均已通过；正式CLI002已通过；最终资料提交CI与PR集成仍待核验。Windows包002已按修正后的helper及CLI文档实际重建，内容门禁与独审C0/I0/M0。
 
-- Python分支v9，HEAD/origin为先行映射`94c793a8e4e2cb69279fb86804ac7bdea11c4d8c`，生产实现尚未提交。
+- Python分支v9，实现HEAD/origin为`0c13dd5d90c6516caaeeb296cdaa5a24dec1a2e1`；先行映射94c793a早于代码。PR CI47042478874与push47042471954均success，各8076 passed/0 skipped；覆盖率分别94.30%和94.34%。
 - 固定Nest源`64dedb2f442aed9d54b15da9877f34f38a256081`；起点main`752fe61f583a9c6fabea8e863a879b7ad53d1dfe`。
 - [规格](spec.md)、[先行映射](source-mapping.md)、[契约](../../contracts/v9.md)、[实施计划](../../superpowers/plans/2026-12-02-v9.md)、[学习讲义](implementation-flow-report.md)、[正式CLI](cli-verification.md)。
 - Windows、Python3.12、锁定依赖；PostgreSQL16.15与原隔离多存储服务。模型和SMTP仅回环合成。
@@ -19,7 +19,7 @@
 | R9.4 团队CRUD/树/分页 | teams.router→TeamService→PG；保留无唯一/父负责人FK、软删后成员删除失败 | 原312团队观察及HTTP通过；[团队映射](team-storage-mapping.md) |
 | R9.5 团队成员 | raw数组→用户数量核对→逐成员检查/save；count与list过滤不同 | 成员重复/等价ID、禁用或软删用户、局部失败真实对照通过 |
 | R9.6 迁移/生命周期 | 0005追加5表30seed；旧迁移不改；同PG显式装配；未配置明确报错 | 39迁移回归、4装配unit、1共享PG所有权通过；[迁移映射](migration-mapping.md) |
-| R9.7 历史与完整交付 | 旧41加新21操作；认证/邮件/权限/团队贯穿文档三管线与CLI | 历史8项真实流程通过；新版两模式原R和Python回放通过并独审关闭；正式CLI002已通过，整版门禁/发布未完成 |
+| R9.7 历史与完整交付 | 旧41加新21操作；认证/邮件/权限/团队贯穿文档三管线与CLI | 历史8项真实流程通过；新版两模式原R和Python回放通过并独审关闭；正式CLI002、双平台包及完整实现CI已通过，最终资料CI/PR集成另核 |
 
 ## 已执行的限定验证
 
@@ -48,7 +48,7 @@
 | 正式CLI002真实TCP | harness0；72 raw HTTP、31管理/20文档/18MQ、7管理命令、2SMTP/3embedding3chat；429绑定始末同，实际CTRL_BREAK/server3/完整关闭日志/无forced | [CLI验证](cli-verification.md)、`.local/v9-cli-actual-002-root-summary.json` |
 | 项目版本及锁 | 0.9.0；94外部依赖记录不变；离线锁校验通过 | `.local/v9-lock-version-update.json` |
 
-公开原版证据位于`tests/fixtures/contracts/v9`；各映射记录其来源、哈希与作用。本地`.local`保存过程日志、独审和失败诊断，不随包发布，不假称它们是公开链接。最终全套验证和交付记录将在完成后补入本页。
+公开原版证据位于`tests/fixtures/contracts/v9`；各映射记录其来源、哈希与作用。本地`.local`保存过程日志、独审和失败诊断，不随包发布，不假称它们是公开链接。完整Linux实现验证及平台包证据已列于本页末节，最终资料CI/PR集成按门禁核验。
 
 ## 已完成的整版检查
 
@@ -69,7 +69,7 @@ Windows在2026-12-03 03:40:32–03:42:20 UTC实际执行`uv build --out-dir .loc
 
 Python每次身份、管理或文档操作都比较十张PG表全列、Mongo、Redis前后状态，并保留动态ID关系、原数组顺序、真实bcrypt/JWT、host/PG时钟分类及既有2ms窗口。免审两次`replay-index`发布前一次实际收到的INDEX原bytes，比较重放后的消息、索引和完整状态，未伪造HTTP请求。31个管理请求中包含权限403、绑定权限删除400、角色外键500、Public团队树403和raw `true` HTML；原失败与部分写入没有被跳过。A额外6探针确认权限缺项/调序/额外字段被拒绝，raw `true` HTML通过，字符串`"true"`和JSON content-type替代被拒绝。
 
-两模式真实比较了PG/Mongo/Redis、RabbitMQ三消息管线、ES双索引、Neo4j、回环模型请求和邮件。完整流程测试中RustFS明确关闭，不能据此声称上传链已覆盖；上传已由正式CLI002的真实37byte TXT/RustFS GET单独验证；相应完整Linux suite仍待执行。3项作者结果与3项独立结果范围相同，不与auth23/state50或此前逐域数量相加作为整版测试数。
+两模式真实比较了PG/Mongo/Redis、RabbitMQ三消息管线、ES双索引、Neo4j、回环模型请求和邮件。完整流程测试中RustFS明确关闭，不能据此声称上传链已覆盖；上传已由正式CLI002的真实37byte TXT/RustFS GET单独验证；相应完整Linux suite已在实现head通过。3项作者结果与3项独立结果范围相同，不与auth23/state50或此前逐域数量相加作为整版测试数。
 
 ## 差异与尚未完成项
 
@@ -84,11 +84,11 @@ Python每次身份、管理或文档操作都比较十张PG表全列、Mongo、R
 
 Python首轮完整默认通过；免审在状态比较器初始化时发现两条消息重放没有request。修正仅按真实shape处理非HTTP步骤，原状态比较仍保留；普通HTTP缺request仍拒绝。比较器早前首次TTL只判上界和固定seed密码可被重盐归一的问题也已用反例修正并独审关闭。这些是测试比较器缺口，不是生产TTL或密码行为失败，未修改原证据或生产语义。
 
-以下尚未完成：修后完整无跳过suite/覆盖率、Linux包内容门禁、全版收口与精确实现head CI。正式CLI002已通过，独立产物复核C0/I0/M0。Windows首轮8076项中7972通过/104失败/0skip/0error，104项全部缺少同一必需依赖；修后限定结果已通过，精确head Linux完整CI仍待执行，不能从限定回放推断整版通过。先行映射的5279项CI仅验证旧实现，不能用于本版验收。
+尚待完成的是最终资料提交CI及PR集成；修后完整无跳过suite、覆盖率、Linux包内容门禁和独审均已通过。正式CLI002已通过，独立产物复核C0/I0/M0。Windows首轮8076项中7972通过/104失败/0skip/0error，104项全部缺少同一必需依赖；修后限定结果及精确head Linux完整8076项均已通过；完整结论取自实际全套日志，不从限定回放推断。先行映射的5279项CI仅验证旧实现，不能用于本版验收。
 
 ## 集成
 
-[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)为open；[草稿PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)以`Closes #17`关联，本次提交前远端只有先行映射；当前实现提交将触发精确head完整CI。v9尚未合并或发布完成。用户已授权验收后的提交、推送与PR合并；验收完成后保留远端v9，保护用户四文件与学习资料，同步main，再从更新后的已验收main继续v10。
+[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)为open；[草稿PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)以`Closes #17`关联，实现0c13dd5d已推送，两次精确head完整CI均success。v9尚未合并或发布完成。用户已授权验收后的提交、推送与PR合并；验收完成后保留远端v9，保护用户四文件与学习资料，同步main，再从更新后的已验收main继续v10。
 
 
 ## Windows最终候选包002
@@ -97,4 +97,20 @@ Python首轮完整默认通过；免审在状态比较器初始化时发现两�
 
 证据为`.local/v9-package-build002-{before,after,result}.json`、`v9-package-ci-gate002-result.json`及`v9-package-result-independent-review-002.md/json`。本节等构建后结果文案不在002冻结快照，最后的精确head Linux构建包含最新文案；不将旧001或002称作后来文案的原始包。许可、RECORD、生产源码、迁移、完整sdist集合和排除规则均实检，不把仅构建成功当内容通过。
 
-发布范围增量独审C0/I0/M0（`.local/v9-publication-delta-review-001.md/json`），CLI表行的免审场景夸大已改为实际默认发布/替换/归档/删除并独立关闭；Windows全套失败轮及限定修正仍分别列示。完整Linux CI、最终验收和合并尚未完成。
+发布范围增量独审C0/I0/M0（`.local/v9-publication-delta-review-001.md/json`），CLI表行的免审场景夸大已改为实际默认发布/替换/归档/删除并独立关闭；Windows全套失败轮及限定修正仍分别列示。完整Linux实现CI及实现验收已通过；最终资料CI与PR合并尚待核验。
+
+
+## Linux完整实现CI与包
+
+实现提交`0c13dd5d90c6516caaeeb296cdaa5a24dec1a2e1`的两次独立完整CI均success。每次均执行全部8076项，不合并两次计数，也不拿先行映射CI的5279项代替本版。
+
+| 运行 | 实际checkout与结果 |
+| --- | --- |
+| [PR实现CI47042478874](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/47042478874) / job144034006710 | merge-preview `58de36875bd457e4da62fcc8ddb7df426cd8863d`；8076 passed、0 failed/error/skipped，1545.68秒，coverage94.30% |
+| [push实现CI47042471954](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/47042471954) / job144033984537 | 直接checkout实现`0c13dd5d`；8076 passed、0 failed/error/skipped，1603.71秒，coverage94.34% |
+
+两个checkout树均为`02188eb9db50aab7dc6c71a24f623599e7f69e2d`。各17步骤全部success，包括完整测试与服务正常停止；八真实开关全部启用，85%门槛保留，没有改变原30分钟workflow时限。Ruff723文件、strict mypy286源文件、锁95包（项目自身+94外部）通过。Linux实际Python3.12.14；模型/SMTP仍仅回环合成。
+
+两次Linux包原bytes相同：wheel179生产Python、67许可、252个RECORD，较Windows多一个预期`knowledge_hub/integrations/png_codec/_chromium_zlib.so`，SHA256 `96360c226a6fbd966c7bde7954b7b3c066d7ee649e87a6b56e96b8b3ba8e956b`；sdist2829文件/2827输入/148docs/1940fixture，SHA256 `1070a408e0c0fc0b5c4d3607cb40e0ed5bf00e454a201704f71a0ee83e09dcd9`。完整RECORD、源码、许可原bytes、0005及旧迁移、排除规则均由实际CI内容门禁验证。
+
+完整原日志在`.local/v9-implementation-ci-pr.log`与`push.log`，监控与独立GitHub树核对见`.local/v9-implementation-ci-monitor.md/json`；root另核日志摘要和两job终态。PR日志SHA256 `a27e09a1ded1e00f08c8d9284272c83f40d9819b95932c9ae00b81fe152e5751`。Windows失败轮与107限定修正记录保留，Linux全套现已覆盖最终helper。最终资料只是Markdown更新，生产、测试、原夹具和429 CLI绑定没有变化；该资料提交仍按原workflow接受精确head完整CI，成功后才合并PR18、核Issue17关闭、远端main/v9同树并保护用户文件同步main。

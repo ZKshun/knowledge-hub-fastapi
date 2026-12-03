@@ -1,6 +1,6 @@
 # v9 学习讲义：权限、身份与团队怎样连接起来
 
-2026-12-03，当前为验证阶段。核心实现、逐域回放以及新版默认/免审完整业务链已通过，原版证据与Python主编排的独审均已关闭；正式CLI002与Windows包已通过；修后完整Linux CI和整版发布仍未完成。实际范围见[验收记录](acceptance.md)。来源固定Nest `64dedb2f442aed9d54b15da9877f34f38a256081`，比较基准为Python v8已验收main `752fe61f`。这是按[先行映射](source-mapping.md)移植，不借机改变原业务规则。
+2026-12-03，当前实现已验收。核心实现、逐域回放以及新版默认/免审完整业务链已通过，原版证据与Python主编排的独审均已关闭；正式CLI002与Windows包已通过；修后完整Linux8076项和双平台包已通过，最终资料CI/PR集成继续按门禁核验。实际范围见[验收记录](acceptance.md)。来源固定Nest `64dedb2f442aed9d54b15da9877f34f38a256081`，比较基准为Python v8已验收main `752fe61f`。这是按[先行映射](source-mapping.md)移植，不借机改变原业务规则。
 
 ## 1. 主要需求闭环
 
@@ -178,4 +178,4 @@ Python作者的两模式真实回放加原provenance校验为3 passed/0 skip/48.
 
 第三项provenance测试从仓库里的档案核source/runtime、recipe快照、原HTTP/MQ/model/SMTP bytes；不依赖`.local`、原Nest目录、node_modules或私有环境。两原Node实际为强制停止，exit4294967295且无runtime-ending，关闭事实同样保留，未称为优雅关闭。Windows文件共享锁导致的采证写盘失败只在完整临时文件的替换处有限恢复，没有重复业务请求。
 
-完整流程测试使用真实PG/Mongo/Redis、RabbitMQ、ES、Neo4j与回环模型/SMTP，RustFS在该组测试中关闭；上传链已由[正式CLI002](cli-verification.md)的真实37byte TXT和RustFS GET验证，72个TCP请求与7条管理命令通过，429绑定三时刻一致，应用正常关闭。Windows首完整suite因旧测试辅助装配漏传新增依赖产生104失败，窄修后的相关107项实库用例通过；Windows包002内容检查已通过；修后完整Linux suite、最终覆盖率、Linux包与GitHub精确head CI仍待完成，不能用各组限定通过数相加代替整版验收。当前实现尚未提交到PR，发布与合并状态以[验收记录](acceptance.md)和[当前状态](../../refactor/status.md)为准。
+完整流程测试使用真实PG/Mongo/Redis、RabbitMQ、ES、Neo4j与回环模型/SMTP，RustFS在该组测试中关闭；上传链已由[正式CLI002](cli-verification.md)的真实37byte TXT和RustFS GET验证，72个TCP请求与7条管理命令通过，429绑定三时刻一致，应用正常关闭。Windows首完整suite因旧测试辅助装配漏传新增依赖产生104失败，窄修后的相关107项实库用例通过；Windows包002内容检查已通过；修后完整Linux suite实际8076 passed/0 skip，PR覆盖94.30%（push94.34%），Linux包和17个CI步骤均success；完整结论来自整版运行，未将限定通过数相加。当前实现0c13dd5d已提交推送到PR，实现完整CI已通过，发布与合并状态以[验收记录](acceptance.md)和[当前状态](../../refactor/status.md)为准。

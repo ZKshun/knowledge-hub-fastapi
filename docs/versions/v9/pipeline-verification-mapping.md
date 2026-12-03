@@ -1,6 +1,6 @@
 # v9 权限与团队贯穿真实文档管线的验证映射
 
-2026-12-02先行验证映射；2026-12-03默认原R003与免审原R002完整成功，Python两模式限定回放及独审已通过。**正式CLI、完整suite及发布尚未完成。**固定源64dedb2f442aed9d54b15da9877f34f38a256081；v9先行总映射94c793a已提交并关联PR18。移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。
+2026-12-02先行验证映射；2026-12-03默认原R003与免审原R002完整成功，Python两模式限定回放及独审已通过。**正式CLI002与实现完整Linux8076项均已通过，最终资料CI及PR集成见[验收](acceptance.md)。**固定源64dedb2f442aed9d54b15da9877f34f38a256081；v9先行总映射94c793a已提交并关联PR18。移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。
 
 本表落实[规格R9.7](spec.md)，衔接[HTTP](http-mapping.md)、[权限](permission-storage-mapping.md)、[团队](team-storage-mapping.md)与[迁移](migration-mapping.md)。v8的邮箱、验证码、旧令牌、文档审核/免审、Rabbit三消息、ES双索引和Neo4j证据保持原bytes，v9使用固定新构建重采。下列正常路径和预期错误是S/D候选，具体响应/顺序必须原R，不预填通过数。
 
@@ -63,7 +63,7 @@ R002使用全新默认模式PG/Mongo `knowledge_hub_legacy_v9_pipeline_r002`、R
 
 候选0.9.0 CLI使用新独占PG/Mongo/vhost/bucket/Redis和回环端口，执行0005 upgrade/down/up、Mongo索引初始化两次、v1恢复命令两次、真实TCP的新身份/权限/团队与文档默认链及TXT上传。收录62个业务OpenAPI操作并核HTTP实际可达性；工程OpenAPI不冒称原接口。
 
-生产、迁移、实际比较器、输入和启动命令文件在startup/ready/ending绑定；任何绑定文件变化都须真实重跑，不仅更新hash。正常关闭自有进程并保存退出代码/实际日志，不能把强杀当优雅关闭。正式CLI002已实际通过，详见[正式CLI报告](cli-verification.md)：429绑定三时刻一致，72实际HTTP、7管理命令、37byte TXT/RustFS及正常关闭；两模式原链路与Python回放的限定验证已完成，整版验收和发布仍待执行。本表不是部署声明。
+生产、迁移、实际比较器、输入和启动命令文件在startup/ready/ending绑定；任何绑定文件变化都须真实重跑，不仅更新hash。正常关闭自有进程并保存退出代码/实际日志，不能把强杀当优雅关闭。正式CLI002已实际通过，详见[正式CLI报告](cli-verification.md)：429绑定三时刻一致，72实际HTTP、7管理命令、37byte TXT/RustFS及正常关闭；两模式原链路与Python回放的限定验证已完成，实现完整Linux8076项/0skip及双平台包也已通过；最终资料CI和PR集成按验收门禁继续。本表不是部署声明。
 
 
 ## 实际完成补记（2026-12-03）

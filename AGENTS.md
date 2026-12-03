@@ -1,6 +1,6 @@
 # Coding Agent 项目入口
 
-2026-12-03 当前导航：v8已通过PR16合并main752fe61f；隔离工作树`../knowledge-hub-fastapi-port`的v9先行映射94c793a已推送并建PR18。核心Python实现、逐域回放和两模式完整链路已独审通过，正式CLI002已通过；Windows首轮历史测试装配遗漏已窄修并限定复验，Windows最终包已通过，当前提交实现并等待精确提交完整Linux CI；尚未验收合并。以[status当前首节](docs/refactor/status.md)和实际Git为准。
+2026-12-03 当前导航：v8已通过PR16合并main752fe61f；隔离工作树`../knowledge-hub-fastapi-port`的v9先行映射94c793a已推送并建PR18。核心Python实现、逐域回放和两模式完整链路已独审通过，正式CLI002已通过；Windows首轮历史测试装配遗漏已窄修并限定复验，Windows最终包已通过，实现0c13dd5d已提交推送，精确提交两次Linux完整8076项/0skip及双平台包已验收；最终资料CI/PR18集成仍须核验。以[status当前首节](docs/refactor/status.md)和实际Git为准。
 
 ## 必须遵守
 

@@ -1,6 +1,6 @@
 # v9 规格：权限管理与团队管理
 
-2026-12-02，状态为 **verifying：Python v9逐域及两模式完整链路已独审通过，整版门禁尚未全部通过**。先行映射94c793a已提交推送，[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)以Closes #17关联。权限402项、团队312项和迁移catalog原R已完成，HTTP/SDK三模式采证及独立证据复核已完成；完成情况以[状态](../../refactor/status.md)为准，不将原版观察数当Python通过数。分支 v9 从已验收 main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe` 派生。[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)记录本版用途。固定 Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，对照 v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，27个变化路径。
+2026-12-03，状态为 **accepted：实现、完整Linux8076项、正式CLI及双平台包已验收；最终资料CI/PR集成继续按门禁核验**。先行映射94c793a已提交推送，[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)以Closes #17关联。权限402项、团队312项和迁移catalog原R已完成，HTTP/SDK三模式采证及独立证据复核已完成；完成情况以[状态](../../refactor/status.md)为准，不将原版观察数当Python通过数。分支 v9 从已验收 main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe` 派生。[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)记录本版用途。固定 Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，对照 v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，27个变化路径。
 
 **这是移植不是重写，不许顺便优化。先产出映射表再写代码。不确定先查固定原项目，仍无答案的关键问题才询问。** 用户已授权持续完成 v1–v21、MIT公开仓库和每版 Issue/PR/验收合并推送；只有 D039 PDF共享图片挂起是获准的源缺陷修复。不在小阶段询问继续。
 
@@ -32,4 +32,4 @@ S=固定应用、DDL、锁文件事实；D=同版本SDK与已接受Python架构�
 
 完成全部R9项并保存“需求→入口→服务→存储/失败顺序→响应→证据”记录；范围内新旧协议、真实PG/Mongo/Redis/SMTP及文档三管线验证通过。全仓Ruff format/check（check使用 `--no-cache`）、strict mypy、锁检查、完整suite（不得以限定次数相加替代）、覆盖率≥85%、Windows/Linux包内容与许可验证、正式CLI绑定和独立审查均通过，才可 accepted。
 
-映射必须先独审、提交并推送，PR以 `Closes #17` 关联，之后才导出/安装/运行原v9和实现；此前置已完成。最终精确head CI通过再merge；核Issue关闭、远端main/v9保留且同树，保护用户四文件和study后同步本地主分支，再从新main继续v10。Python实现及限定验证已完成；正式CLI002已通过；修后完整Linux CI、最终双平台包和发布尚未完成。
+映射必须先独审、提交并推送，PR以 `Closes #17` 关联，之后才导出/安装/运行原v9和实现；此前置已完成。最终精确head CI通过再merge；核Issue关闭、远端main/v9保留且同树，保护用户四文件和study后同步本地主分支，再从新main继续v10。Python实现及限定验证已完成；正式CLI002已通过；修后完整Linux CI与双平台包均已通过；最终资料CI和PR集成尚待核验。

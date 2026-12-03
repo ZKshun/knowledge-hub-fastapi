@@ -8,13 +8,13 @@
 
 ## 当前状态
 
-2026-12-03：**v8已通过[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)合并main；v9权限和团队实现、逐域与两模式完整链路回放已独审通过，正在执行整版验收。** v8最终[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)5279 passed、0 skipped、覆盖94.29%；[v8验收](docs/versions/v8/acceptance.md)保存正式CLI、双平台包与验证范围。
+2026-12-03：**v8已通过[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)合并main；v9权限和团队实现已验收，完整Linux8076项/0跳过、覆盖94.30%，正式CLI与双平台包通过，最终资料CI/PR集成待核验。** v8最终[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)5279 passed、0 skipped、覆盖94.29%；[v8验收](docs/versions/v8/acceptance.md)保存正式CLI、双平台包与验证范围。
 
-v9从已验收main752fe61f派生，先行映射94c793a早于实现；[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)、[规格](docs/versions/v9/spec.md)、[计划](docs/superpowers/plans/2026-12-02-v9.md)。源版本固定64dedb2f，按映射保留原权限、团队及失败语义。整版验收尚未完成，正式CLI已通过，精确提交CI和最终发布仍未完成，接续以[当前状态](docs/refactor/status.md)为准。原工作区用户四文件和学习资料仍独立保护。
+v9从已验收main752fe61f派生，先行映射94c793a早于实现；[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)、[规格](docs/versions/v9/spec.md)、[计划](docs/superpowers/plans/2026-12-02-v9.md)。源版本固定64dedb2f，按映射保留原权限、团队及失败语义。实现整版验收及独审已完成，见[v9验收](docs/versions/v9/acceptance.md)和[实现讲义](docs/versions/v9/implementation-flow-report.md)；最终资料CI和PR集成继续按门禁核验，接续以[当前状态](docs/refactor/status.md)为准。原工作区用户四文件和学习资料仍独立保护。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
-**v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。业务闭环图描述最终目标，后续版本功能尚未实现。
+**v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。此段保留v1首次验收历史；业务闭环图描述最终目标，后续版本完成情况见上方当前状态。
 
 新会话从 [AGENTS.md](AGENTS.md) 开始，随后读取 [当前进度与下一步](docs/refactor/status.md) 和 [开发 SOP](docs/refactor/agent-sop.md)。
 

@@ -544,3 +544,17 @@ Windows完整suite001仍如实记录7972pass/104fail/0skip/0error；历史helper
 05:07:19–05:08:41 UTC真实构建成功，2830 Git可见输入始末同，精确CI代码内容门禁exit0、C有界产物复核C0/I0/M0。wheel179PY/67许可/251RECORD，与001生产bytes相同；sdist2829文件/2827inputs/148docs/1940fixtures，SHA4be05d3d46652efab4a86c62222eb85c4bad58596f3a9a422be5f70b20d72083。结果文案另记构建后范围，不重建同一生产Windows包；最终Linux exacthead会构建最新完整资料。
 
 发布增量独审C0/I0/M0，一处CLI文案误包含免审测试场景已按实际默认链改正并关闭。root复核1631旧bytes、381静态和429CLI绑定未变，原main六用户文件hash仍同，四文件恢复内存预演通过。接下来提交并push本版实现以执行必需完整Linux CI；不把旧Windows失败轮或限定结果冒称整版通过，PR18仍待验收合并。
+
+
+### v9 实现已推送，精确提交CI运行中
+
+05:25 UTC实现提交0c13dd5d90c6516caaeeb296cdaa5a24dec1a2e1（523路径）并推送origin/v9，提交后worktree干净，PR18已更新实际范围并保持Closes #17。PR run47042478874/job144034006710、push47042471954/job144033984537均为本提交；静态/锁、Linux构建与包内容门禁已成功，完整suite正在执行，尚无最终测试或覆盖率结论。提交后资料同步当前状态，未改生产/测试/原证据；最终结果齐全后再一次提交验收资料并核精确head CI。
+
+
+### v9 两次精确实现CI成功，整版实现验收关闭
+
+PR run47042478874/job144034006710与push47042471954/job144033984537均success、各17步骤全部通过，完整suite各8076 passed/0fail-error-skip，1545.68秒/1603.71秒，覆盖94.30%/94.34%。PR merge-preview58de36875bd457e4da62fcc8ddb7df426cd8863d与实现0c13dd5d同树02188eb9db50aab7dc6c71a24f623599e7f69e2d。两run没有超时，原30分钟配置不变；包括隔离服务关闭成功。
+
+Linux包179生产PY/67许可/252RECORD，唯一预期zlib.so；sdist2829/2827inputs/148docs/1940fixture，精确hash见验收。A保存两份完整原日志和监控报告，root独立核PR原日志、两job终态与包统计。Windows7972pass/104fail失败轮、107限定窄修和两个CLI轮记录仍分别保留，不改成Windows全套通过。
+
+实现已accepted，更新规格、验收、讲义、计划与导航；只改Markdown，不改生产/测试/原证据。最终资料提交仍跑精确head完整CI后才按授权合并PR18/核Issue17关闭/同步远端及保护用户改动，再从新main正式v10；无待用户决策。

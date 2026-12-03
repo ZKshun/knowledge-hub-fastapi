@@ -1,8 +1,8 @@
 # 当前重构状态
 
-## 2026-12-03 v9 完整流程通过、整版验收执行中（当前）
+## 2026-12-03 v9 实现验收通过、最终资料与PR集成（当前）
 
-**v8已合并；v9核心实现与逐域验证完成，两模式原版/Python完整流程及独立审查已通过，Windows完整suite001已结束，104失败均为同一历史测试辅助装配遗漏，已按先行映射窄修并完成限定实库/独审；正式CLI002已通过；Windows包002也已通过内容门禁与独审；精确提交Linux完整CI和发布仍未完成。** 活动worktree `../knowledge-hub-fastapi-port`、v9；本次实现提交前HEAD/origin/v9为先行映射`94c793a8e4e2cb69279fb86804ac7bdea11c4d8c`；实际新HEAD须用Git核验，完整CI尚待取得。accepted main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe`。[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18) Closes #17。[规格](../versions/v9/spec.md)、[计划](../superpowers/plans/2026-12-02-v9.md)、[验收](../versions/v9/acceptance.md)、[讲义](../versions/v9/implementation-flow-report.md)。
+**v8已合并；v9实现整版验收通过：两次精确实现CI各8076 passed/0skip，覆盖94.30%/94.34%；正式CLI002、Windows002/Linux包及独审均通过。历史Windows首轮失败和窄修验证保留。最终资料提交CI及PR18集成尚待核验。** 活动worktree `../knowledge-hub-fastapi-port`、v9；实现HEAD/origin/v9已推送`0c13dd5d90c6516caaeeb296cdaa5a24dec1a2e1`，先行映射94c793a仍早于代码。PR完整CI47042478874/job144034006710及push47042471954/job144033984537均success，17步骤全通过；每次8076项，1545.68/1603.71秒。PR checkout58de368与head0c13dd5d同树02188eb9。accepted main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe`。[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18) Closes #17。[规格](../versions/v9/spec.md)、[计划](../superpowers/plans/2026-12-02-v9.md)、[验收](../versions/v9/acceptance.md)、[讲义](../versions/v9/implementation-flow-report.md)。
 
 - **移植不是重写，不顺便优化；先映射再代码；不确定查固定源。** 持续授权v1–v21/MIT/逐版Issue+PR验收合并推送；仅D039源缺陷修复例外。不新增业务outbox/补偿/重试/撤销/新事务。原参考库只读，原main四用户文件和study不提交。无待用户决定事项，不在小阶段询问继续。
 - 固定Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，27变化路径、62业务操作；100源/277编译、原锁构建与全部采证绑定。权限402、团队312、迁移10表91列40seed、HTTP1379/DTO1654/primitive39/raw30/guard70原证据已冻结。旧v8的498HTTP同输入前缀保留，原SDK/HTTP配方不改。
@@ -25,8 +25,9 @@
 - 服务仍为PG55432/Mongo57017/RustFS59000/Rabbit55672、PythonES59201/sourceES59202、sourceNeo57687/Python57688、Redis56379及56380；源最新scope default_r003/DB5、no_review_r002/DB6。最新Node18152/88728已强制结束，launcher末检无漂移、exit4294967295且无runtime-ending，如实保留，不称优雅关闭。合成模型64956:58113、45756:58114及SMTP74944:58118和旧HTTP43124–26保留。仅回环模型/SMTP，源卷不动。
 - Windows包001真实build/CI同代码gate均exit0，2828输入始末无变化；179生产PY、67许可、251RECORD，sdist2827文件/146docs/1940fixture，0005和排除规则通过。证据.local/v9-package-build001-result.json及v9-package-ci-gate001-result.json；包是当时候选bytes，后续验收MD不伪称同一快照。C实际产物只读独审C0/I0/M0（v9-package-result-independent-review-001）；Linux由最终精确head CI验证。
 - **Windows包002实际通过**：2830输入始末同，wheel179生产PY/67许可/251RECORD、sdist2829文件/2827输入/148docs/1940fixture。wheel SHA98de3b4e…d1e8d、sdist4be05d3d…d72083；CI相同内容gate与C产物独审C0/I0/M0。构建后结果文案不冒充002快照，最新文案由最终Linux exacthead包覆盖。全版发布范围及增量审查关闭；root再次核1631历史bytes、381静态绑定和429CLI绑定无漂移。
+- **Linux实现整版CI已通过**：PR run47042478874与push47042471954各8076/0fail-error-skip，coverage94.30%/94.34%；未修改30分钟时限，17steps含关闭全部success。Linux wheel179PY/67许可/252RECORD（唯一预期zlib.so），sdist2829文件/2827输入/148docs/1940fixture；两run包原bytes相同，实际sha和完整日志见[验收末节](../versions/v9/acceptance.md)。最终资料只改Markdown，仍需该提交完整CI再合并。
 - 新用户备份.local/v9-user-before-sync-files及patch/audit已建立（6个文件：四tracked+两study），patch SHA a39253cd51caabfe69b7f1bea3c070d914655b24af12c73a60e29f067403db78；原main仍752fe61、20+/1−、两Python AST不变、study两hash不变。v9恢复器在内存中对当前候选四文件预演通过，尚未stash/FF/恢复。合并前重新核实际bytes，保留所有旧stash/备份，严禁重跑v8恢复器。
-- **下一步**：提交push已审实现并取得精确head Linux完整8076项/覆盖率/平台包结果→最终验收资料与精确head CI→PR18merge/Issue17closed/远端main-v9同树并保留v9→保护用户改动FFmain→从新accepted main继续v10。v10只读预览已完成（7744dad7、26路径、4新读操作/文档权限/actor/MQ变更/3seed/IK部署前置），未建分支或正式实现。
+- **下一步**：提交/push本次最终验收资料→核其精确head完整CI→PR18merge/Issue17closed/远端main-v9同树并保留v9→保护用户改动FFmain→从新accepted main继续v10。v10只读预览索引`.local/v10-readonly-preview-index.json`含11份源/SDK接点资料，未建分支、正式映射、导出安装或实现。
 
 ## 2026-12-02 v8完整实现验收（历史，最终集成见上节）
 
