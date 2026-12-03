@@ -11,6 +11,7 @@ from knowledge_hub.integrations.http.compression import BodyDecompressor
 from knowledge_hub.integrations.http.errors import BodyDecodingError
 from knowledge_hub.modules.documents.transport import document_requires_body
 from knowledge_hub.modules.identity.transport import identity_requires_body
+from knowledge_hub.modules.teams.transport import team_requires_body
 
 
 def parse_form(text: str, charset: str) -> dict[str, object]:
@@ -93,7 +94,11 @@ async def prepare_request_body(scope: Scope, receive: Receive) -> tuple[bool, by
     recognized = media_type in ("application/json", "application/x-www-form-urlencoded")
     has_body = "content-length" in headers or "transfer-encoding" in headers
     if not recognized or not has_body:
-        required = document_requires_body(scope) or identity_requires_body(scope)
+        required = (
+            document_requires_body(scope)
+            or identity_requires_body(scope)
+            or team_requires_body(scope)
+        )
         return (True, b"") if required else (False, None)
     form = media_type == "application/x-www-form-urlencoded"
     charset = _charset(content_type, form=form)

@@ -438,3 +438,123 @@ C两I经014门禁正式原3R/3RED窄修，A独立239pass关闭；rootpipeline时
 ## 2026-12-02 v8完整Linux实现验收通过
 
 339b226对应CI46834311057/job143298835081全部17步骤成功，5279passed/0skipped/94.32%/866.25秒，与本地collection5279一致。源码/Linux平台wheel实际RECORD/完整输入/许可/原生依赖/排除验证通过。Windows004同门禁、CLI003及187绑定、全部领域与最终文档独审已通过。当前仅更新验收Markdown，不改变生产/比较器/原证据；最终资料提交CI与PR16 merge、用户保护同步main仍待完成。v9仍仅.local只读预读，遵守先合并再派生。
+
+## 2026-12-02 v8合并完成与v9正式映射
+
+- v8最终9bc29858完整Linux CI46837605656/job143309819661为5279pass/0skip/94.29%/798.36秒，17步骤success；独审C0/I0/M0。PR16已merge为752fe61f，Issue15closed，main/v8远端同树8097bc04，版本分支保留。PR描述已补最终结果。
+- 原main保护stash368cb87a及新备份/patch均保留，FF752fe61后四文件20+/1−文字与两个Python AST、study hashes核验成功；.local/v8-user-restore-audit.json，无用户内容提交。下一版需重新保护当前文件。
+- v9从已验收main派生，Issue17已建；固定源64dedb2f的27路径先读。A权限/接口、B HTTP/契约、C团队、root规格/总表/迁移/计划/导航，正式映射独审中；只有Markdown，未导出原v9或写collector/生产。工程目录裁决D045同步architecture。
+- 下一步独审/源与链接核验→映射提交push/Closes #17 PR→固定原R→RED→移植。所有v9运行验证未执行，无用户待决策。九任务Docker服务此前恢复healthy，新R前重核，不清卷或启动其他项目服务。
+
+- v9先行映射三路独审C0/I0/M0，所有文案/格式Minor关闭；root20Markdown/317链接/27固定源blob及无v9导出门禁通过。08:36Z仅TCP预检现数据库端口可连，旧模型58103/58104与SMTP58108超时；不把端口检查算v9原R，后续新回环实例另建。
+
+- v9映射94c793a已push并建draft PR18 Closes #17；随后固定64ded导出、原锁offline install14.7s/build0，100source277compiled精确核验，manifest SHA f64ee27d…60d0。三领域与root编写专属collector，尚无原业务R或生产代码；全静态gate后才运行。新独立Redis56380 healthy、回环SMTP58118启动（ready74944/launcher45520），旧资源保留。
+
+- 原采证脚本独审：团队312输入准备、root独立7项安全测试0skip/0.18s，C0/I0/M0。root migration finalizer两I经5纯内存RED（3fail）→5GREEN，collect/postflight/recipe漂移/KeyboardInterrupt都保留错误并exit1，C独立复核关闭；新增正式5回归0skip/0.15s。权限402输入冻结待独审，HTTP同类finally留证正在窄修；所有原R继续等待全仓静态gate。无生产代码改动。
+
+- 全仓采证前静态001成功：Ruff660/check --no-cache、mypy263、Node7、uv95；356源/recipe前后同。权限finalizer2I经14纯probe独立复核关闭，团队cleanup双错4VM独立通过，原输入不变。B新两I（launcher child exit7仍return0、继承NODE_OPTIONS/PATH）纯模拟证实，窄修中；待重gate002及独审关闭再原R，尚无源DDL/服务采证。
+
+- static002完整通过，356绑定文件始末同，三领域和root collector独审均C0/I0/M0；09:23Z放行原R批。root原SQL26条实际成功，10表91列/23索引/40seed与先行映射一致，raw四产物和source/recipe稳定核验通过。A权限/C团队/B SDK+三HTTP模式原采证进行中，期间不改scripts/生产，Python0005等实现尚未开始。
+
+
+## 2026-12-03 v9 接续与权限独审
+
+核实际v9 HEAD/origin94c793a、main752fe61f，未提交实现继续在隔离port工作树。原450权限测试handle取得exit0，跨夜墙钟如实保留。root独审20冻结文件与固定源码并实际重跑28关键PG用例（19.63秒/0skip），C0/I0/M0；T4/T5前次限定验证保留，不重复冒称整版。
+
+T3独审识别原始guard的JS falsy和Set(string)语义差异；先补映射，再新增12源码推导测试，修前6fail/6pass，根因与固定原第34/42行一致。只修Python guard，两点不改变正常AuthUser数组模型，旧原配方/证据保持；回归和关闭审查继续。README/AGENTS/status/计划同步实际阶段，去除当前“生产尚未开始”的旧描述。
+
+10个隔离Docker服务healthy，旧SMTP/HTTP端口可达，新模型端口未起。B继续新全链配方及请求/响应合成provider，C独占Python ES/Neo写槽做历史全链适配。无用户决策待答，完整验收/CLI/远程实现提交尚未进行。
+
+
+## 2026-12-03 v9 全链准备复核
+
+T3原始guard修正1900项限定通过，A独立82项关闭I1；历史v7HTTP和v7/v8全链同一命令8pass/118.55秒，源码新增五表状态保持。root核1631旧Git blob全部字节相同。环境离线同步0.9.0仅重装项目自身；首次本地cache缺hatchling失败保留，宿主既有cache成功，无依赖升级。
+
+全仓static003通过：Ruff709、mypy286、8 Node syntax、uv95，380源码/配方前后相同（02:01:23–02:02:15Z）。T6独审发现pipeline复用HTTP启动入口scope不匹配，以及最终persist遮盖主错误两项，B据实际纯probe修正，新R仍未运行。
+
+只读资源预检发现旧原ES59200含50文档/28分块，未清理。先更新全链验证映射，再用同8.17.0 Compose定义创建独立kh-fastapi-v9-pipeline-source服务/新卷，59202 healthy且空索引；原Neo总节点0。B将launcher和所有复用查询helper的运行时目标一致改59202，旧helper文件保持，修后重新独审与全静态。
+
+正式CLI候选未执行。C独审补失败前attempt/raw留存、逐资源独立finalizer及import依赖闭包，13纯probe通过；root再复核发现强制server exit0不符合已接受Windows CTRL_BREAK/uvicorn信号重抛的实际exit3，已要求按明确发送的信号和完整shutdown日志限定识别，不改生产。完整suite/新管线/CLI/包/PR实现提交仍待执行。
+
+
+## 2026-12-03 v9 默认原全链R001失败留证与R002预先映射
+
+ready002两I已关闭，A独立23pass，root static004全部通过（711格式、286mypy、9Node、锁95，381始末绑定同）后才放行。新本地模型58113/14实际PID64956/45756；SMTP74944/NOOP250；默认Node13344:43127就绪并绑定4307 SDK。
+
+实际R001在首注册请求201后，最终checkpoint原子替换observed文件遭WinError5失败。PG用户3→4、用户角色4→5，其余8表不变；Redis13新增激活双键，SMTP1封；完整raw/前后快照及failure/capture-run已保存。source/runtime/recipe无漂移。B运行时未读observed，输出同sandbox账户拥有且无Deny；独立200次相同replace成功，锁来源不确定，不归因用户或业务，不给HTTP重试。
+
+为保留现场，先正式追加R002隔离映射，root预检新_r002 PG/Mongo不存在、新-r002 vhost404、Redis4为空。B须先停止仅本次Node并完成旧launcher后检，再改default资源常量和专属scope；失败R001库/vhost/Redis13/邮件/原始配方快照保留。新R002须重新独审与gate005后真执行，免审原资源不变。
+
+CLI候选root独立13+11纯probe通过，但无实际CLI；全套测试runner/Windows包build及精确CI包gate已准备但均未运行。新学习讲义和verifying验收草稿资料审查C0/I0/M0，212链接通过。C只读预览v10以便后续映射，不得提前建分支或实现。
+
+
+## 2026-12-03 v9 默认完整原流程成功与免审采证写盘诊断
+
+- ready003/全仓005实际通过后，默认原R002 exit0，14身份、31管理、20文档请求、18MQ、模型3+3、SMTP2；source/runtime/recipe始末一致，canonical及default-002封存。A离线逐raw/前后状态/模型与邮件/SDK独审，启动provenance补充仍在进行。
+- 同配方免审原R001在已完成14身份、19管理及首文档发布后，第二请求发送前本地checkpoint遇WinError5失败。保留PG/Mongo/Redis/邮件/ES/图和全部失败证据；host执行也复现，不能归因沙箱账户，不原样循环重跑。
+- root纯Win32实验显示目标文件读句柄无共享删除会令Path.replace报WinError5（源锁为32），释放即可替换；实际外部持锁者仍未知。先更新完整链路映射，再由B实施只在采证本地替换层对Windows5/32有限≤1秒重试及诊断、真实持锁RED/GREEN；绝不重复业务请求或更改生产。新原R须新隔离scope、独审、全静态及始末绑定，旧成功和失败recipe不覆盖。
+- C基于已成功原default负责新状态比较helper/unit，B主回放/e2e，root正式CLI仍未运行，完整suite/包/CI/PR尚待完成。原main四用户文件及study保持，未提交当前大量实现。
+
+
+## 2026-12-03 v9 两模式原整链成功、回放独审与用户备份
+
+ready004通过root独审34安全测试/真实Win32锁004及全仓006（381绑定同）后，default003与no-review002实际success，分别20step18MQ/16step35MQ；各14auth+31管理，模型3+3/6+6，SMTP各2。每模式实际2条本地replace瞬时拒绝恢复，无业务重发。155文件原档案含完整provenance已封存；旧default002及失败R原bytes保留。最新两Node强停后launcher后检无漂移，4294967295及缺runtime-ending如实记录，不称优雅退出。
+
+A auth23pure通过且root独立23+原JWT10核验关闭。C state42pure后，A独审发现首次TTL下界和初始固定seed bcrypt两个比较器缺口；C先行映射/5RED→48GREEN，A复审中，无生产、旧helper或原recipe变化。B开始真实Python整链编排/e2e，C接原新两R只读独审。CLI候选按真实state owner key对齐，13+11纯probe通过，尚未真实启动。
+
+只读备份原main四用户文件与两study，patch SHA a39253cd51caabfe69b7f1bea3c070d914655b24af12c73a60e29f067403db78。原20+/1−及AST/study不变，v9恢复器内存候选预检通过；未stash、未FF、未恢复或写main。完整suite/CLI/包/提交/CI/merge仍待执行。
+
+
+## 2026-12-03 v9 整版验收启动
+
+两模式原R和Python完整流程已独审关闭；作者3pass/48.49秒、独立3pass/44.77秒/0skip，160绑定始末相同。全静态007通过。完整suite001以八真实开关、独立coverage/JUnit实际启动，尚无最终结果。运行器10纯异常场景/root独审通过，不计为完整suite。生产、测试、采证recipe及fixtures冻结；root独占共享服务，文档与只读发布复核并行。正式CLI及双平台包、精确head CI、PR18合并尚未执行。
+
+
+## 2026-12-03 v9 Windows包001通过
+
+全套001仍运行时，在文档/源码临时冻结下完成独立非服务build及当前CI逐字片段校验，两步exit0。2828候选输入始末同；wheel179生产PY/67许可证/251RECORD，sdist2827files/146docs/1940fixtures。原始build/gate日志与哈希在.local保留；候选未提交，随后仅验收MD更新。未声明Linux、全套或CLI通过。
+
+
+## 2026-12-03 v9 全套001发现历史发布测试装配遗漏
+
+全套未结束时约84%起历史publication成组F。只读集合8076项，用进度位置定位test_publish_bson_boundaries/http/interleavings/v4，未改测试源。纯调用configure_storage_identity实际复现required permission_store缺失且未访问DB；全仓AST确认只有该调用点遗漏。另旧trace辅助仍只投影两查询，需按固定v9真实五查询精确验证后保留完整业务序列。A先映射并准备.local候选，待全套终态后再改helper。保留完整001与Windows包001快照，不提前宣称修复或整版通过。
+
+
+## 2026-12-03 v9 全套001终态与单文件修正启动
+
+03:35:13–04:35:03 UTC，Windows全8076项=7972pass/104fail/0error/0skip，3579.71秒、coverage93.940431%；2563绑定始末同、无次错。root逐JUnit确认104全是公共helper漏required permission_store，四文件9/38/2/55。公开补充映射已先保存，A只修改v7_storage_identity.py，显式真实PG依赖及严格五查询前缀，保留全部业务tail/原golden，限定实库重跑中。整版新复验采用精确head Linux CI，不重复同一Windows整套一小时；零skip/85%/真实八开关门槛不变，Windows首轮失败与限定修后结果分别如实保存。之后root关键trace独审、static008、正式CLI、新Windows包002与提交CI。
+
+
+## 2026-12-03 v9 发布辅助闭环与CLI001失败
+
+单helper按先行映射适配后，四文件107pass/0skip/93.47秒、2127绑定同；root独立2真实trace pass/37 deselected/2.57秒，C0/I0/M0。static008通过381绑定同；首轮2563绑定仅helper改变，无生产/原R变化。正式CLI001实际失败于模型就绪predicate：Windows venv启动器PID66276与模型实际63464不同，旧脚本要求相等而等待10秒失败。6管理+3Git已执行，应用未启动/业务HTTP0；原失败scope保留，startup=end8b3a56…26de，自有端口关闭、shared端口保持。A只对.local harness先映射再修正PID身份验证，生产/原model_server/超时及原R不改；新完整CLI尚未运行。
+
+
+## 2026-12-03 v9 正式CLI002通过，准备最终包和远程完整CI
+
+正式CLI002实际04:49:51–04:51:21 UTC通过，目录`.local/v9-cli-20261203_044951_297664`。72双向rawHTTP（原65+额外7）、62业务OpenAPI、7管理命令+3只读Git、20文档步骤/18MQ、3 embedding+3 chat、2SMTP和37byte TXT/RustFS GET完成。429文件startup/ready/ending及current一致，摘要68549d424cb226387c4b4726f3b9d0577e9804e8bb05b5d1e7407defbbeba965；ZIP与20manifest逐hash已核。实际CTRL_BREAK、四段关闭日志、server3/harness0且无forced，Redis owner和自有端口已释放，共享端口保持。root原始产物审查完成，C独审已完成C0/I0/M0。正式报告见[CLI](../versions/v9/cli-verification.md)。
+
+此前CLI001的Windows launcher/runtime PID不等导致就绪误拒绝，只有.local harness按先行映射窄修；旧真实RED、新双模型GREEN、32纯用例与root独立32通过。当前7129bad9…ff40b；生产、原R、10秒及关闭函数不改，全部失败和早期诊断保留。
+
+Windows完整suite001仍如实记录7972pass/104fail/0skip/0error；历史helper修后107实库和root2关键trace通过、static008通过。修后全套使用下一精确提交Linux CI，不能将限定数相加或把旧失败轮写成通过。Windows包002将在Git可见文档冻结后实际重建；Linux包、完整CI及PR18合并尚未完成。原main用户文件与study未动，持续完成v1–v21，不在本阶段停下询问。
+
+
+### v9 Windows包002及发布增量收口
+
+05:07:19–05:08:41 UTC真实构建成功，2830 Git可见输入始末同，精确CI代码内容门禁exit0、C有界产物复核C0/I0/M0。wheel179PY/67许可/251RECORD，与001生产bytes相同；sdist2829文件/2827inputs/148docs/1940fixtures，SHA4be05d3d46652efab4a86c62222eb85c4bad58596f3a9a422be5f70b20d72083。结果文案另记构建后范围，不重建同一生产Windows包；最终Linux exacthead会构建最新完整资料。
+
+发布增量独审C0/I0/M0，一处CLI文案误包含免审测试场景已按实际默认链改正并关闭。root复核1631旧bytes、381静态和429CLI绑定未变，原main六用户文件hash仍同，四文件恢复内存预演通过。接下来提交并push本版实现以执行必需完整Linux CI；不把旧Windows失败轮或限定结果冒称整版通过，PR18仍待验收合并。
+
+
+### v9 实现已推送，精确提交CI运行中
+
+05:25 UTC实现提交0c13dd5d90c6516caaeeb296cdaa5a24dec1a2e1（523路径）并推送origin/v9，提交后worktree干净，PR18已更新实际范围并保持Closes #17。PR run47042478874/job144034006710、push47042471954/job144033984537均为本提交；静态/锁、Linux构建与包内容门禁已成功，完整suite正在执行，尚无最终测试或覆盖率结论。提交后资料同步当前状态，未改生产/测试/原证据；最终结果齐全后再一次提交验收资料并核精确head CI。
+
+
+### v9 两次精确实现CI成功，整版实现验收关闭
+
+PR run47042478874/job144034006710与push47042471954/job144033984537均success、各17步骤全部通过，完整suite各8076 passed/0fail-error-skip，1545.68秒/1603.71秒，覆盖94.30%/94.34%。PR merge-preview58de36875bd457e4da62fcc8ddb7df426cd8863d与实现0c13dd5d同树02188eb9db50aab7dc6c71a24f623599e7f69e2d。两run没有超时，原30分钟配置不变；包括隔离服务关闭成功。
+
+Linux包179生产PY/67许可/252RECORD，唯一预期zlib.so；sdist2829/2827inputs/148docs/1940fixture，精确hash见验收。A保存两份完整原日志和监控报告，root独立核PR原日志、两job终态与包统计。Windows7972pass/104fail失败轮、107限定窄修和两个CLI轮记录仍分别保留，不改成Windows全套通过。
+
+实现已accepted，更新规格、验收、讲义、计划与导航；只改Markdown，不改生产/测试/原证据。最终资料提交仍跑精确head完整CI后才按授权合并PR18/核Issue17关闭/同步远端及保护用户改动，再从新main正式v10；无待用户决策。

@@ -10,6 +10,7 @@ import pytest
 
 from knowledge_hub.core.json_values import UNDEFINED
 from tests.support.v8_identity_ports import unused_verification_arguments
+from tests.support.v9_permission_legacy import HistoricalPermissionReader
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures/contracts/v7/identity"
 OBSERVED = json.loads((FIXTURES / "observed.json").read_text(encoding="utf-8"))
@@ -127,6 +128,7 @@ def services(*, status=1, missing_role=False):
     store = Store(events, status=status, missing_role=missing_role)
     tokens = Tokens(events)
     users = module.UserService(
+        permissions=HistoricalPermissionReader(),
         store=store,
         passwords=Passwords(events),
         ids=Ids(events),

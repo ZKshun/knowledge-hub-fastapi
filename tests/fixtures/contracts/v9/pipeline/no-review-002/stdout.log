@@ -1,0 +1,14 @@
+{"step": "create-published", "status": 201, "messages": 3}
+{"step": "published-body-index", "status": 200, "messages": 3}
+{"step": "published-title-only", "status": 200, "messages": 0}
+{"step": "published-to-draft", "status": 200, "messages": 3}
+{"step": "republish", "status": 200, "messages": 3}
+{"step": "patch-empty", "status": 200, "messages": 3}
+{"step": "publish-empty", "status": 200, "messages": 3}
+{"step": "patch-provider-failure", "status": 200, "messages": 3}
+{"step": "publish-provider-failure", "status": 200, "messages": 3}
+{"step": "delete-published", "status": 200, "messages": 3}
+{"step": "create-second-draft", "status": 201, "messages": 0}
+{"step": "explicit-submit-when-false", "status": 201, "messages": 0}
+{"step": "explicit-approve-when-false", "status": 201, "messages": 3}
+{"step": "delete-second", "status": 200, "messages": 3}

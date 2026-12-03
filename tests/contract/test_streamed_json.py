@@ -9,6 +9,7 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.core.logging import request_id_context
 from tests.contract.api_support import MemoryStore
 from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 async def test_chunked_json_is_replayed_once_without_losing_fields():
@@ -20,6 +21,7 @@ async def test_chunked_json_is_replayed_once_without_losing_fields():
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=ContractIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(
@@ -51,6 +53,7 @@ async def test_streaming_over_limit_stops_consuming_before_unbounded_body():
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=ContractIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(

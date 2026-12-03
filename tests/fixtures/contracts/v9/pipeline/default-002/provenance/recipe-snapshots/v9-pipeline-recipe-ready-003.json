@@ -1,0 +1,72 @@
+{
+  "time": "2026-12-03T02:29:21.638501+00:00",
+  "stage": "ready003 minimal default R002 isolation; independent review and gate005 pending",
+  "files": {
+    "scripts/legacy_v9/pipeline_capture.py": {
+      "bytes": 38956,
+      "sha256": "f4c06c3564d838e4a05058cf89c539d8ee7e752f4851a40c834e7b0f974b3509"
+    },
+    "scripts/legacy_v9/pipeline_http.py": {
+      "bytes": 3897,
+      "sha256": "881f6d2a18a2deecd43d3741e85d08a984d9935862e0554bf39f889c94ac1da1"
+    },
+    "scripts/legacy_v9/pipeline_identity.py": {
+      "bytes": 5375,
+      "sha256": "27157b9a7b0f11e9882d222209390a641269fa7821b4f13ce39ba5de42ba8576"
+    },
+    "scripts/legacy_v9/pipeline_launch.py": {
+      "bytes": 15630,
+      "sha256": "8f5eb636955f7ddb4be8dad44a9eaa60ecfebdb72086e5ce646f3011bb71f409"
+    },
+    "scripts/legacy_v9/pipeline_management.py": {
+      "bytes": 5965,
+      "sha256": "9c8f66658ce1b861feced7f602ee40a06e5e9584dcc0c53bf46f3f8776b77556"
+    },
+    "scripts/legacy_v9/pipeline_model_server.py": {
+      "bytes": 5187,
+      "sha256": "7015f3192378f98583cfc30d4f087737eb15032e4b8a6f5a58552089a217f783"
+    },
+    "scripts/legacy_v9/pipeline_redis_owner.cjs": {
+      "bytes": 1198,
+      "sha256": "9dbe0372d2e8e1c548362d42eae82d581df5c041e01bef1d977eadb538da44ff"
+    },
+    "scripts/legacy_v9/pipeline_start_original.mjs": {
+      "bytes": 2873,
+      "sha256": "8c880191cd5d0e43c88bddf33e60128d8924264436cdd54cc5721068a8303cdd"
+    },
+    "tests/unit/test_v9_pipeline_capture_safety.py": {
+      "bytes": 16131,
+      "sha256": "d7afc4dfffd010da115fb6823dc77e889c7304e4c968878ef12ba3bb195e02c7"
+    },
+    "tests/unit/test_v9_pipeline_entry_scope.py": {
+      "bytes": 6642,
+      "sha256": "6319b2cead8e3b74ec655c07faf8dfbb5d93aa243c7e30523e81ab34e35ad09f"
+    },
+    "tests/unit/test_v9_pipeline_final_write.py": {
+      "bytes": 4318,
+      "sha256": "0eaa1833053c905d250ad28ceab50abfc80eded5c10680fc4fdc1a86a865e8f5"
+    }
+  },
+  "changedSince002": [
+    "scripts/legacy_v9/pipeline_identity.py",
+    "scripts/legacy_v9/pipeline_launch.py",
+    "scripts/legacy_v9/pipeline_redis_owner.cjs",
+    "scripts/legacy_v9/pipeline_start_original.mjs",
+    "tests/unit/test_v9_pipeline_capture_safety.py",
+    "tests/unit/test_v9_pipeline_entry_scope.py"
+  ],
+  "reportSha256": "2ef2fb249a3a0af659ad1ab09f2bcea507fc7f9a6e49d548045c82162cafa629",
+  "mappingSha256": "b19e9d68f1781f201750250182bb8a9865c4e1171b09e4ea503bf3ce17c1410b",
+  "checks": {
+    "pureSafetyTests": 27,
+    "ruffFiles": 9,
+    "mypySources": 6,
+    "nodeSyntax": 2
+  },
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "buildManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "originalRuns": 1,
+  "originalSuccessfulRuns": 0,
+  "failedRunPreserved": ".local/v9-pipeline-default-capture-001",
+  "pythonPipelineReplayImplemented": false
+}

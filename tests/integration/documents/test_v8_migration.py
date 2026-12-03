@@ -57,7 +57,7 @@ async def test_v8_upgrade_preserves_every_existing_row_and_default(databases: Da
             )
         )
     before = await snapshot(databases)
-    await databases.migrate()
+    await databases.migrate("0004")
     after = await snapshot(databases)
     assert [row.pop("email_verified") for row in after["kh_user"]] == [1] * 4
     assert before == after
@@ -72,7 +72,7 @@ async def test_v8_upgrade_preserves_every_existing_row_and_default(databases: Da
             )
         ).one()
         assert tuple(row) == ("smallint", "NO", "1")
-    await databases.migrate()
+    await databases.migrate("0004")
     stable = await snapshot(databases)
     for row in stable["kh_user"]:
         row.pop("email_verified")
@@ -80,7 +80,7 @@ async def test_v8_upgrade_preserves_every_existing_row_and_default(databases: Da
 
 
 async def test_v8_downgrade_only_removes_added_column(databases: Databases):
-    await databases.migrate()
+    await databases.migrate("0004")
     async with databases.postgres.engine.begin() as connection:
         await connection.execute(
             text(
@@ -101,7 +101,7 @@ async def test_v8_downgrade_only_removes_added_column(databases: Databases):
         await connection.run_sync(downgrade)
         assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
     assert await snapshot(databases) == before
-    await databases.migrate()
+    await databases.migrate("0004")
     after = await snapshot(databases)
     assert [row.pop("email_verified") for row in after["kh_user"]] == [1] * 3
     assert after == before
@@ -115,14 +115,14 @@ async def test_v8_conflicting_column_is_not_adopted_or_stamped(databases: Databa
         )
     before = await snapshot(databases)
     with pytest.raises(DBAPIError):
-        await databases.migrate()
+        await databases.migrate("0004")
     assert await snapshot(databases) == before
     async with databases.postgres.engine.connect() as connection:
         assert await connection.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
 
 
 async def test_v8_smallint_range_null_and_email_not_unique(databases: Databases):
-    await databases.migrate()
+    await databases.migrate("0004")
     for value in (0, 1, 9, -32768, 32767):
         async with databases.postgres.engine.begin() as connection:
             await connection.execute(
@@ -144,7 +144,7 @@ async def test_v8_matches_original_catalog_and_seed_values(databases: Databases)
             encoding="utf-8"
         )
     )
-    await databases.migrate()
+    await databases.migrate("0004")
     tables = "('kh_user','kh_role','kh_user_role')"
     queries = {
         "columns": f"SELECT table_name,column_name,data_type,is_nullable,column_default,character_maximum_length FROM information_schema.columns WHERE table_schema=:schema AND table_name IN {tables} ORDER BY table_name,ordinal_position",
@@ -212,6 +212,6 @@ async def test_original_create_if_absent_does_not_upgrade_v7(databases: Database
             {"schema": databases.schema},
         )
         assert count == 0
-    await databases.migrate()
+    await databases.migrate("0004")
     async with databases.postgres.engine.connect() as connection:
         assert await connection.scalar(text("SELECT min(email_verified) FROM kh_user")) == 1

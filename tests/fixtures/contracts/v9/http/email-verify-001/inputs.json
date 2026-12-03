@@ -1,0 +1,494 @@
+[
+  {
+    "name": "setup-register-user",
+    "method": "POST",
+    "path": "/auth/register",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d75736572222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "user_id",
+        "userId"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-login-user",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d75736572222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "user_access",
+        "accessToken"
+      ],
+      [
+        "user_refresh",
+        "refreshToken"
+      ]
+    ],
+    "before_sql": [
+      {
+        "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+        "parameters": [
+          "{user_id}"
+        ]
+      },
+      {
+        "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+        "parameters": [
+          "900000000000000201",
+          "{user_id}",
+          "2000000000000000003"
+        ]
+      }
+    ],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-register-reviewer",
+    "method": "POST",
+    "path": "/auth/register",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d7265766965776572222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "reviewer_id",
+        "userId"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-login-reviewer",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d7265766965776572222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "reviewer_access",
+        "accessToken"
+      ],
+      [
+        "reviewer_refresh",
+        "refreshToken"
+      ]
+    ],
+    "before_sql": [
+      {
+        "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+        "parameters": [
+          "{reviewer_id}"
+        ]
+      },
+      {
+        "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+        "parameters": [
+          "900000000000000202",
+          "{reviewer_id}",
+          "2000000000000000002"
+        ]
+      }
+    ],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-register-admin",
+    "method": "POST",
+    "path": "/auth/register",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d61646d696e222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "admin_id",
+        "userId"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-login-admin",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d61646d696e222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "admin_access",
+        "accessToken"
+      ],
+      [
+        "admin_refresh",
+        "refreshToken"
+      ]
+    ],
+    "before_sql": [
+      {
+        "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+        "parameters": [
+          "{admin_id}"
+        ]
+      },
+      {
+        "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+        "parameters": [
+          "900000000000000203",
+          "{admin_id}",
+          "2000000000000000001"
+        ]
+      }
+    ],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-register-empty",
+    "method": "POST",
+    "path": "/auth/register",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d656d707479222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "empty_id",
+        "userId"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-login-empty",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d656d707479222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "empty_access",
+        "accessToken"
+      ],
+      [
+        "empty_refresh",
+        "refreshToken"
+      ]
+    ],
+    "before_sql": [
+      {
+        "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+        "parameters": [
+          "{empty_id}"
+        ]
+      }
+    ],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-register-live",
+    "method": "POST",
+    "path": "/auth/register",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d6c697665222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "live_id",
+        "userId"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "setup-login-live",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d687474702d6c697665222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "live_access",
+        "accessToken"
+      ],
+      [
+        "live_refresh",
+        "refreshToken"
+      ]
+    ],
+    "before_sql": [
+      {
+        "statement": "DELETE FROM kh_user_role WHERE user_id=%s",
+        "parameters": [
+          "{live_id}"
+        ]
+      },
+      {
+        "statement": "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(%s,%s,%s)",
+        "parameters": [
+          "900000000000000205",
+          "{live_id}",
+          "2000000000000000001"
+        ]
+      }
+    ],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-register",
+    "method": "POST",
+    "path": "/auth/register",
+    "body_hex": "7b22757365726e616d65223a202276382d6d61696c222c202270617373776f7264223a202273796e7468657469632d706173732d38222c2022656d61696c223a20226d61696c2d7638406578616d706c652e696e76616c6964227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "mail_id",
+        "userId"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": [
+      [
+        "activation_token",
+        "email:activation:user:{mail_id}"
+      ]
+    ]
+  },
+  {
+    "name": "email-login-before-activation",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d6d61696c222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-login-enabled-unverified",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d6d61696c222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [
+      {
+        "statement": "UPDATE kh_user SET status=1 WHERE id=%s",
+        "parameters": [
+          "{mail_id}"
+        ]
+      }
+    ],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-verify",
+    "method": "GET",
+    "path": "/auth/verify-email?token={activation_token}",
+    "body_hex": "",
+    "content_type": null,
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-verify-reused",
+    "method": "GET",
+    "path": "/auth/verify-email?token={activation_token}",
+    "body_hex": "",
+    "content_type": null,
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-login",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d6d61696c222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [
+      [
+        "mail_access",
+        "accessToken"
+      ],
+      [
+        "mail_refresh",
+        "refreshToken"
+      ]
+    ],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-send-code",
+    "method": "POST",
+    "path": "/auth/password/reset/send-code",
+    "body_hex": "7b22656d61696c223a20226d61696c2d7638406578616d706c652e696e76616c6964227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": [
+      [
+        "reset_code",
+        "password:reset:code:mail-v8@example.invalid"
+      ]
+    ]
+  },
+  {
+    "name": "email-send-cooldown",
+    "method": "POST",
+    "path": "/auth/password/reset/send-code",
+    "body_hex": "7b22656d61696c223a20226d61696c2d7638406578616d706c652e696e76616c6964227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-reset-space-code",
+    "method": "POST",
+    "path": "/auth/password/reset",
+    "body_hex": "7b22656d61696c223a20226d61696c2d7638406578616d706c652e696e76616c6964222c2022636f6465223a2022207b72657365745f636f64657d20222c20226e657750617373776f7264223a202272657365742d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-reset",
+    "method": "POST",
+    "path": "/auth/password/reset",
+    "body_hex": "7b22656d61696c223a20226d61696c2d7638406578616d706c652e696e76616c6964222c2022636f6465223a20227b72657365745f636f64657d222c20226e657750617373776f7264223a202272657365742d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-reset-reused",
+    "method": "POST",
+    "path": "/auth/password/reset",
+    "body_hex": "7b22656d61696c223a20226d61696c2d7638406578616d706c652e696e76616c6964222c2022636f6465223a20227b72657365745f636f64657d222c20226e657750617373776f7264223a202272657365742d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-old-token-after-reset",
+    "method": "GET",
+    "path": "/auth/me",
+    "body_hex": "",
+    "content_type": null,
+    "authorization": "Bearer {mail_access}",
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-logout",
+    "method": "POST",
+    "path": "/auth/logout",
+    "body_hex": "",
+    "content_type": null,
+    "authorization": "Bearer {mail_access}",
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-old-token-after-logout",
+    "method": "GET",
+    "path": "/auth/me",
+    "body_hex": "",
+    "content_type": null,
+    "authorization": "Bearer {mail_access}",
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-old-password",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d6d61696c222c202270617373776f7264223a202273796e7468657469632d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-new-password",
+    "method": "POST",
+    "path": "/auth/login",
+    "body_hex": "7b22757365726e616d65223a202276382d6d61696c222c202270617373776f7264223a202272657365742d706173732d38227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  },
+  {
+    "name": "email-case-sensitive-pg",
+    "method": "POST",
+    "path": "/auth/password/reset/send-code",
+    "body_hex": "7b22656d61696c223a20224d41494c2d5638406578616d706c652e696e76616c6964227d",
+    "content_type": "application/json",
+    "authorization": null,
+    "bind": [],
+    "before_sql": [],
+    "headers": [],
+    "redis_bind": []
+  }
+]

@@ -1,0 +1,478 @@
+{
+  "statements": [
+    "-- 文档元数据表\nCREATE TABLE IF NOT EXISTS kh_document (\n    id BIGINT PRIMARY KEY,\n    title VARCHAR NOT NULL,\n    content_id VARCHAR NOT NULL UNIQUE,\n    summary VARCHAR,\n    category_id BIGINT,\n    team_id BIGINT,\n    author_id BIGINT,\n    cover_image VARCHAR,\n    tags VARCHAR,\n    status SMALLINT NOT NULL DEFAULT 0,\n    remark VARCHAR,\n    view_count INT NOT NULL DEFAULT 0,\n    like_count INT NOT NULL DEFAULT 0,\n    comment_count INT NOT NULL DEFAULT 0,\n    favourite_count INT NOT NULL DEFAULT 0,\n    word_count INT NOT NULL DEFAULT 0,\n    publish_time TIMESTAMP,\n    is_public BOOLEAN NOT NULL DEFAULT false,\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    create_by BIGINT,\n    update_by BIGINT,\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+    "-- 文档发布审核记录\n-- 一次「提交审核」一行；approve/reject 后 review_result 非空，不再出现在待办列表\nCREATE TABLE IF NOT EXISTS kh_document_review (\n    id BIGINT PRIMARY KEY,                          -- 审核记录 ID（雪花）\n    document_id BIGINT NOT NULL,                    -- 被审文档 ID → kh_document.id\n    reviewer_id BIGINT,                             -- 审核人 ID；待审时为 NULL\n    reviewer_name VARCHAR,                          -- 审核人姓名\n    review_result SMALLINT,                         -- NULL=待审 1=通过 2=驳回\n    review_comment VARCHAR,                         -- 审核意见（驳回必填）\n    before_status SMALLINT NOT NULL,                -- 提审前文档 status（0 草稿 / 1 已发布）\n    reviewed_at TIMESTAMP,                          -- 审核完成时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW()     -- 提交审核时间\n)",
+    "-- 按文档查审核历史\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_document_id ON kh_document_review(document_id)",
+    "-- 待办列表：仅 review_result IS NULL 的行\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_pending ON kh_document_review(review_result) WHERE review_result IS NULL",
+    "-- ==================== 用户与角色 ====================\n\nCREATE TABLE IF NOT EXISTS kh_user (\n    id BIGINT PRIMARY KEY,                          -- 用户 ID（雪花）\n    username VARCHAR(50) NOT NULL,                  -- 登录用户名\n    password VARCHAR(255) NOT NULL,                 -- 密码（bcrypt 哈希）\n    email VARCHAR(100),                             -- 邮箱（可选）\n    real_name VARCHAR(50),                          -- 真实姓名 / 显示名\n    avatar VARCHAR(500),                            -- 头像 URL\n    email_verified SMALLINT NOT NULL DEFAULT 1,     -- 0 未验证 1 已验证\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    last_login_at TIMESTAMP,                        -- 最后登录时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 创建时间\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 更新时间\n    deleted BOOLEAN NOT NULL DEFAULT false          -- 软删除标记\n)",
+    "-- 未删除用户名唯一\nCREATE UNIQUE INDEX IF NOT EXISTS uk_kh_user_username ON kh_user(username) WHERE deleted = false",
+    "CREATE TABLE IF NOT EXISTS kh_role (\n    id BIGINT PRIMARY KEY,                          -- 角色 ID（雪花）\n    role_name VARCHAR(50) NOT NULL,                 -- 角色名称（展示用）\n    role_code VARCHAR(50) NOT NULL UNIQUE,          -- 角色编码，如 ROLE_ADMIN / ROLE_REVIEWER / ROLE_USER\n    description VARCHAR(200),                     -- 角色描述\n    status SMALLINT NOT NULL DEFAULT 1              -- 0 禁用 1 启用\n)",
+    "CREATE TABLE IF NOT EXISTS kh_user_role (\n    id BIGINT PRIMARY KEY,                          -- 关联 ID（雪花）\n    user_id BIGINT NOT NULL REFERENCES kh_user(id), -- 用户 ID\n    role_id BIGINT NOT NULL REFERENCES kh_role(id), -- 角色 ID\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 分配时间\n    UNIQUE (user_id, role_id)\n)",
+    "CREATE INDEX IF NOT EXISTS idx_kh_user_role_user_id ON kh_user_role(user_id)",
+    "-- 预置角色\nINSERT INTO kh_role (id, role_name, role_code, description) VALUES\n    (2000000000000000001, '管理员', 'ROLE_ADMIN', '系统管理'),\n    (2000000000000000002, '审核员', 'ROLE_REVIEWER', '文档审核'),\n    (2000000000000000003, '普通用户', 'ROLE_USER', '默认角色')\nON CONFLICT (id) DO NOTHING",
+    "-- 测试账号（密码均为 123456，bcrypt）\nINSERT INTO kh_user (id, username, password, email, real_name, status) VALUES\n    (1000000000000000001, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'admin@company.com', '系统管理员', 1),\n    (1000000000000000002, 'reviewer', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'reviewer@company.com', '审核员张三', 1),\n    (1000000000000000003, 'user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'user@company.com', '普通用户李四', 1)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_user_role (id, user_id, role_id) VALUES\n    (3000000000000000001, 1000000000000000001, 2000000000000000001),  -- admin → 管理员\n    (3000000000000000002, 1000000000000000001, 2000000000000000002),  -- admin → 审核员\n    (3000000000000000003, 1000000000000000002, 2000000000000000002),  -- reviewer → 审核员\n    (3000000000000000004, 1000000000000000003, 2000000000000000003)   -- user → 普通用户\nON CONFLICT (id) DO NOTHING",
+    "-- ==================== 权限 RBAC ====================\n\nCREATE TABLE IF NOT EXISTS kh_permission (\n    id BIGINT PRIMARY KEY,                          -- 权限 ID（雪花）\n    parent_id BIGINT NOT NULL DEFAULT 0,            -- 父权限 ID，0 为根\n    permission_name VARCHAR(50) NOT NULL,           -- 权限名称\n    permission_code VARCHAR(100) NOT NULL UNIQUE,   -- 权限编码（运行时校验）\n    permission_type SMALLINT NOT NULL,              -- 1 菜单 2 按钮 3 接口\n    menu_url VARCHAR(200),                          -- 菜单路径\n    api_url VARCHAR(500),                           -- 接口 URL 模式\n    method VARCHAR(10),                             -- HTTP 方法\n    icon VARCHAR(50),                               -- 图标\n    sort INT NOT NULL DEFAULT 0,\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+    "CREATE TABLE IF NOT EXISTS kh_role_permission (\n    id BIGINT PRIMARY KEY,\n    role_id BIGINT NOT NULL REFERENCES kh_role(id),\n    permission_id BIGINT NOT NULL REFERENCES kh_permission(id),\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    UNIQUE (role_id, permission_id)\n)",
+    "CREATE TABLE IF NOT EXISTS kh_user_permission (\n    id BIGINT PRIMARY KEY,\n    user_id BIGINT NOT NULL REFERENCES kh_user(id),\n    permission_id BIGINT NOT NULL REFERENCES kh_permission(id),\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    UNIQUE (user_id, permission_id)\n)",
+    "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, menu_url, icon, sort) VALUES\n    (4000000000000000001, 0, '首页', 'dashboard', 1, '/dashboard', 'DashboardOutlined', 1),\n    (4000000000000000002, 0, '文档中心', 'document', 1, '/documents', 'FileTextOutlined', 2),\n    (4000000000000000003, 0, '搜索', 'search', 1, '/search', 'SearchOutlined', 3),\n    (4000000000000000004, 0, '个人中心', 'profile', 1, '/profile', 'UserOutlined', 4),\n    (4000000000000000005, 0, '系统管理', 'system', 1, '/admin', 'SettingOutlined', 5)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, sort) VALUES\n    (4000000000000000011, 4000000000000000002, '文档列表', 'document:list', 2, 1),\n    (4000000000000000012, 4000000000000000002, '创建文档', 'document:create', 2, 2),\n    (4000000000000000013, 4000000000000000002, '编辑文档', 'document:edit', 2, 3),\n    (4000000000000000014, 4000000000000000002, '删除文档', 'document:delete', 2, 4),\n    (4000000000000000015, 4000000000000000002, '文档审核', 'document:review', 2, 5)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, menu_url, sort) VALUES\n    (4000000000000000021, 4000000000000000005, '用户管理', 'system:user', 1, '/admin/users', 1),\n    (4000000000000000022, 4000000000000000005, '角色管理', 'system:role', 1, '/admin/roles', 2),\n    (4000000000000000023, 4000000000000000005, '权限管理', 'system:permission', 1, '/admin/permissions', 3),\n    (4000000000000000024, 4000000000000000005, '团队管理', 'system:team', 1, '/admin/teams', 4)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, sort) VALUES\n    (4000000000000000041, 4000000000000000023, '新增权限', 'system:permission:create', 2, 1),\n    (4000000000000000042, 4000000000000000023, '编辑权限', 'system:permission:edit', 2, 2),\n    (4000000000000000043, 4000000000000000023, '删除权限', 'system:permission:delete', 2, 3)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_role_permission (id, role_id, permission_id) VALUES\n    (4100000000000000001, 2000000000000000002, 4000000000000000011),\n    (4100000000000000002, 2000000000000000002, 4000000000000000015),\n    (4100000000000000003, 2000000000000000003, 4000000000000000001),\n    (4100000000000000004, 2000000000000000003, 4000000000000000002),\n    (4100000000000000005, 2000000000000000003, 4000000000000000011),\n    (4100000000000000006, 2000000000000000003, 4000000000000000012),\n    (4100000000000000007, 2000000000000000003, 4000000000000000003),\n    (4100000000000000008, 2000000000000000003, 4000000000000000004)\nON CONFLICT (id) DO NOTHING",
+    "-- ==================== 团队 ====================\n\nCREATE TABLE IF NOT EXISTS kh_team (\n    id BIGINT PRIMARY KEY,                          -- 团队 ID（雪花）\n    team_name VARCHAR(100) NOT NULL,                -- 团队名称\n    team_code VARCHAR(50),                          -- 团队编码\n    description VARCHAR(500),                       -- 描述\n    leader_id BIGINT,                               -- 负责人 → kh_user.id\n    parent_id BIGINT NOT NULL DEFAULT 0,            -- 父团队 ID，0 为根\n    sort INT NOT NULL DEFAULT 0,                    -- 排序\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+    "CREATE INDEX IF NOT EXISTS idx_kh_team_parent_id ON kh_team(parent_id)",
+    "CREATE TABLE IF NOT EXISTS kh_team_member (\n    id BIGINT PRIMARY KEY,                          -- 关联 ID（雪花）\n    team_id BIGINT NOT NULL REFERENCES kh_team(id),\n    user_id BIGINT NOT NULL REFERENCES kh_user(id),\n    member_role VARCHAR(20) NOT NULL DEFAULT 'member', -- leader / member\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    UNIQUE (team_id, user_id)\n)",
+    "CREATE INDEX IF NOT EXISTS idx_kh_team_member_user_id ON kh_team_member(user_id)",
+    "INSERT INTO kh_team (id, team_name, team_code, description, leader_id, parent_id, sort) VALUES\n    (8000000000000000001, '技术中心', 'TECH_CENTER', '研发与技术团队', 1000000000000000001, 0, 1),\n    (8000000000000000002, '后端开发组', 'BACKEND_TEAM', '后端开发', 1000000000000000001, 8000000000000000001, 1)\nON CONFLICT (id) DO NOTHING",
+    "INSERT INTO kh_team_member (id, team_id, user_id, member_role) VALUES\n    (9000000000000000001, 8000000000000000001, 1000000000000000001, 'leader'),\n    (9000000000000000002, 8000000000000000002, 1000000000000000001, 'leader'),\n    (9000000000000000003, 8000000000000000002, 1000000000000000003, 'member')\nON CONFLICT (id) DO NOTHING"
+  ],
+  "trace": [
+    {
+      "kind": "sql",
+      "query": "-- 文档元数据表\nCREATE TABLE IF NOT EXISTS kh_document (\n    id BIGINT PRIMARY KEY,\n    title VARCHAR NOT NULL,\n    content_id VARCHAR NOT NULL UNIQUE,\n    summary VARCHAR,\n    category_id BIGINT,\n    team_id BIGINT,\n    author_id BIGINT,\n    cover_image VARCHAR,\n    tags VARCHAR,\n    status SMALLINT NOT NULL DEFAULT 0,\n    remark VARCHAR,\n    view_count INT NOT NULL DEFAULT 0,\n    like_count INT NOT NULL DEFAULT 0,\n    comment_count INT NOT NULL DEFAULT 0,\n    favourite_count INT NOT NULL DEFAULT 0,\n    word_count INT NOT NULL DEFAULT 0,\n    publish_time TIMESTAMP,\n    is_public BOOLEAN NOT NULL DEFAULT false,\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    create_by BIGINT,\n    update_by BIGINT,\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 文档发布审核记录\n-- 一次「提交审核」一行；approve/reject 后 review_result 非空，不再出现在待办列表\nCREATE TABLE IF NOT EXISTS kh_document_review (\n    id BIGINT PRIMARY KEY,                          -- 审核记录 ID（雪花）\n    document_id BIGINT NOT NULL,                    -- 被审文档 ID → kh_document.id\n    reviewer_id BIGINT,                             -- 审核人 ID；待审时为 NULL\n    reviewer_name VARCHAR,                          -- 审核人姓名\n    review_result SMALLINT,                         -- NULL=待审 1=通过 2=驳回\n    review_comment VARCHAR,                         -- 审核意见（驳回必填）\n    before_status SMALLINT NOT NULL,                -- 提审前文档 status（0 草稿 / 1 已发布）\n    reviewed_at TIMESTAMP,                          -- 审核完成时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW()     -- 提交审核时间\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 按文档查审核历史\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_document_id ON kh_document_review(document_id)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 待办列表：仅 review_result IS NULL 的行\nCREATE INDEX IF NOT EXISTS idx_kh_document_review_pending ON kh_document_review(review_result) WHERE review_result IS NULL",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- ==================== 用户与角色 ====================\n\nCREATE TABLE IF NOT EXISTS kh_user (\n    id BIGINT PRIMARY KEY,                          -- 用户 ID（雪花）\n    username VARCHAR(50) NOT NULL,                  -- 登录用户名\n    password VARCHAR(255) NOT NULL,                 -- 密码（bcrypt 哈希）\n    email VARCHAR(100),                             -- 邮箱（可选）\n    real_name VARCHAR(50),                          -- 真实姓名 / 显示名\n    avatar VARCHAR(500),                            -- 头像 URL\n    email_verified SMALLINT NOT NULL DEFAULT 1,     -- 0 未验证 1 已验证\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    last_login_at TIMESTAMP,                        -- 最后登录时间\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 创建时间\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 更新时间\n    deleted BOOLEAN NOT NULL DEFAULT false          -- 软删除标记\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 未删除用户名唯一\nCREATE UNIQUE INDEX IF NOT EXISTS uk_kh_user_username ON kh_user(username) WHERE deleted = false",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_role (\n    id BIGINT PRIMARY KEY,                          -- 角色 ID（雪花）\n    role_name VARCHAR(50) NOT NULL,                 -- 角色名称（展示用）\n    role_code VARCHAR(50) NOT NULL UNIQUE,          -- 角色编码，如 ROLE_ADMIN / ROLE_REVIEWER / ROLE_USER\n    description VARCHAR(200),                     -- 角色描述\n    status SMALLINT NOT NULL DEFAULT 1              -- 0 禁用 1 启用\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_user_role (\n    id BIGINT PRIMARY KEY,                          -- 关联 ID（雪花）\n    user_id BIGINT NOT NULL REFERENCES kh_user(id), -- 用户 ID\n    role_id BIGINT NOT NULL REFERENCES kh_role(id), -- 角色 ID\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),    -- 分配时间\n    UNIQUE (user_id, role_id)\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE INDEX IF NOT EXISTS idx_kh_user_role_user_id ON kh_user_role(user_id)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 预置角色\nINSERT INTO kh_role (id, role_name, role_code, description) VALUES\n    (2000000000000000001, '管理员', 'ROLE_ADMIN', '系统管理'),\n    (2000000000000000002, '审核员', 'ROLE_REVIEWER', '文档审核'),\n    (2000000000000000003, '普通用户', 'ROLE_USER', '默认角色')\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- 测试账号（密码均为 123456，bcrypt）\nINSERT INTO kh_user (id, username, password, email, real_name, status) VALUES\n    (1000000000000000001, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'admin@company.com', '系统管理员', 1),\n    (1000000000000000002, 'reviewer', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'reviewer@company.com', '审核员张三', 1),\n    (1000000000000000003, 'user', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'user@company.com', '普通用户李四', 1)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_user_role (id, user_id, role_id) VALUES\n    (3000000000000000001, 1000000000000000001, 2000000000000000001),  -- admin → 管理员\n    (3000000000000000002, 1000000000000000001, 2000000000000000002),  -- admin → 审核员\n    (3000000000000000003, 1000000000000000002, 2000000000000000002),  -- reviewer → 审核员\n    (3000000000000000004, 1000000000000000003, 2000000000000000003)   -- user → 普通用户\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- ==================== 权限 RBAC ====================\n\nCREATE TABLE IF NOT EXISTS kh_permission (\n    id BIGINT PRIMARY KEY,                          -- 权限 ID（雪花）\n    parent_id BIGINT NOT NULL DEFAULT 0,            -- 父权限 ID，0 为根\n    permission_name VARCHAR(50) NOT NULL,           -- 权限名称\n    permission_code VARCHAR(100) NOT NULL UNIQUE,   -- 权限编码（运行时校验）\n    permission_type SMALLINT NOT NULL,              -- 1 菜单 2 按钮 3 接口\n    menu_url VARCHAR(200),                          -- 菜单路径\n    api_url VARCHAR(500),                           -- 接口 URL 模式\n    method VARCHAR(10),                             -- HTTP 方法\n    icon VARCHAR(50),                               -- 图标\n    sort INT NOT NULL DEFAULT 0,\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_role_permission (\n    id BIGINT PRIMARY KEY,\n    role_id BIGINT NOT NULL REFERENCES kh_role(id),\n    permission_id BIGINT NOT NULL REFERENCES kh_permission(id),\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    UNIQUE (role_id, permission_id)\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_user_permission (\n    id BIGINT PRIMARY KEY,\n    user_id BIGINT NOT NULL REFERENCES kh_user(id),\n    permission_id BIGINT NOT NULL REFERENCES kh_permission(id),\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    UNIQUE (user_id, permission_id)\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, menu_url, icon, sort) VALUES\n    (4000000000000000001, 0, '首页', 'dashboard', 1, '/dashboard', 'DashboardOutlined', 1),\n    (4000000000000000002, 0, '文档中心', 'document', 1, '/documents', 'FileTextOutlined', 2),\n    (4000000000000000003, 0, '搜索', 'search', 1, '/search', 'SearchOutlined', 3),\n    (4000000000000000004, 0, '个人中心', 'profile', 1, '/profile', 'UserOutlined', 4),\n    (4000000000000000005, 0, '系统管理', 'system', 1, '/admin', 'SettingOutlined', 5)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, sort) VALUES\n    (4000000000000000011, 4000000000000000002, '文档列表', 'document:list', 2, 1),\n    (4000000000000000012, 4000000000000000002, '创建文档', 'document:create', 2, 2),\n    (4000000000000000013, 4000000000000000002, '编辑文档', 'document:edit', 2, 3),\n    (4000000000000000014, 4000000000000000002, '删除文档', 'document:delete', 2, 4),\n    (4000000000000000015, 4000000000000000002, '文档审核', 'document:review', 2, 5)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, menu_url, sort) VALUES\n    (4000000000000000021, 4000000000000000005, '用户管理', 'system:user', 1, '/admin/users', 1),\n    (4000000000000000022, 4000000000000000005, '角色管理', 'system:role', 1, '/admin/roles', 2),\n    (4000000000000000023, 4000000000000000005, '权限管理', 'system:permission', 1, '/admin/permissions', 3),\n    (4000000000000000024, 4000000000000000005, '团队管理', 'system:team', 1, '/admin/teams', 4)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_permission (id, parent_id, permission_name, permission_code, permission_type, sort) VALUES\n    (4000000000000000041, 4000000000000000023, '新增权限', 'system:permission:create', 2, 1),\n    (4000000000000000042, 4000000000000000023, '编辑权限', 'system:permission:edit', 2, 2),\n    (4000000000000000043, 4000000000000000023, '删除权限', 'system:permission:delete', 2, 3)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_role_permission (id, role_id, permission_id) VALUES\n    (4100000000000000001, 2000000000000000002, 4000000000000000011),\n    (4100000000000000002, 2000000000000000002, 4000000000000000015),\n    (4100000000000000003, 2000000000000000003, 4000000000000000001),\n    (4100000000000000004, 2000000000000000003, 4000000000000000002),\n    (4100000000000000005, 2000000000000000003, 4000000000000000011),\n    (4100000000000000006, 2000000000000000003, 4000000000000000012),\n    (4100000000000000007, 2000000000000000003, 4000000000000000003),\n    (4100000000000000008, 2000000000000000003, 4000000000000000004)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "-- ==================== 团队 ====================\n\nCREATE TABLE IF NOT EXISTS kh_team (\n    id BIGINT PRIMARY KEY,                          -- 团队 ID（雪花）\n    team_name VARCHAR(100) NOT NULL,                -- 团队名称\n    team_code VARCHAR(50),                          -- 团队编码\n    description VARCHAR(500),                       -- 描述\n    leader_id BIGINT,                               -- 负责人 → kh_user.id\n    parent_id BIGINT NOT NULL DEFAULT 0,            -- 父团队 ID，0 为根\n    sort INT NOT NULL DEFAULT 0,                    -- 排序\n    status SMALLINT NOT NULL DEFAULT 1,             -- 0 禁用 1 启用\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    deleted BOOLEAN NOT NULL DEFAULT false\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE INDEX IF NOT EXISTS idx_kh_team_parent_id ON kh_team(parent_id)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE TABLE IF NOT EXISTS kh_team_member (\n    id BIGINT PRIMARY KEY,                          -- 关联 ID（雪花）\n    team_id BIGINT NOT NULL REFERENCES kh_team(id),\n    user_id BIGINT NOT NULL REFERENCES kh_user(id),\n    member_role VARCHAR(20) NOT NULL DEFAULT 'member', -- leader / member\n    created_at TIMESTAMP NOT NULL DEFAULT NOW(),\n    UNIQUE (team_id, user_id)\n)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "CREATE INDEX IF NOT EXISTS idx_kh_team_member_user_id ON kh_team_member(user_id)",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_team (id, team_name, team_code, description, leader_id, parent_id, sort) VALUES\n    (8000000000000000001, '技术中心', 'TECH_CENTER', '研发与技术团队', 1000000000000000001, 0, 1),\n    (8000000000000000002, '后端开发组', 'BACKEND_TEAM', '后端开发', 1000000000000000001, 8000000000000000001, 1)\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    },
+    {
+      "kind": "sql",
+      "query": "INSERT INTO kh_team_member (id, team_id, user_id, member_role) VALUES\n    (9000000000000000001, 8000000000000000001, 1000000000000000001, 'leader'),\n    (9000000000000000002, 8000000000000000002, 1000000000000000001, 'leader'),\n    (9000000000000000003, 8000000000000000002, 1000000000000000003, 'member')\nON CONFLICT (id) DO NOTHING",
+      "parameters": []
+    }
+  ],
+  "snapshot": {
+    "teams": [
+      {
+        "id": "8000000000000000001",
+        "team_name": "技术中心",
+        "team_code": "TECH_CENTER",
+        "description": "研发与技术团队",
+        "leader_id": "1000000000000000001",
+        "parent_id": "0",
+        "sort": 1,
+        "status": 1,
+        "created_at": {
+          "$date": "2026-12-02T09:23:59.585Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-02T09:23:59.585Z"
+        },
+        "deleted": false
+      },
+      {
+        "id": "8000000000000000002",
+        "team_name": "后端开发组",
+        "team_code": "BACKEND_TEAM",
+        "description": "后端开发",
+        "leader_id": "1000000000000000001",
+        "parent_id": "8000000000000000001",
+        "sort": 1,
+        "status": 1,
+        "created_at": {
+          "$date": "2026-12-02T09:23:59.585Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-02T09:23:59.585Z"
+        },
+        "deleted": false
+      }
+    ],
+    "members": [
+      {
+        "id": "9000000000000000001",
+        "team_id": "8000000000000000001",
+        "user_id": "1000000000000000001",
+        "member_role": "leader",
+        "created_at": {
+          "$date": "2026-12-02T09:23:59.587Z"
+        }
+      },
+      {
+        "id": "9000000000000000002",
+        "team_id": "8000000000000000002",
+        "user_id": "1000000000000000001",
+        "member_role": "leader",
+        "created_at": {
+          "$date": "2026-12-02T09:23:59.587Z"
+        }
+      },
+      {
+        "id": "9000000000000000003",
+        "team_id": "8000000000000000002",
+        "user_id": "1000000000000000003",
+        "member_role": "member",
+        "created_at": {
+          "$date": "2026-12-02T09:23:59.587Z"
+        }
+      }
+    ],
+    "users": [
+      {
+        "id": "1000000000000000001",
+        "username": "admin",
+        "real_name": "系统管理员",
+        "status": 1,
+        "email_verified": 1,
+        "deleted": false
+      },
+      {
+        "id": "1000000000000000002",
+        "username": "reviewer",
+        "real_name": "审核员张三",
+        "status": 1,
+        "email_verified": 1,
+        "deleted": false
+      },
+      {
+        "id": "1000000000000000003",
+        "username": "user",
+        "real_name": "普通用户李四",
+        "status": 1,
+        "email_verified": 1,
+        "deleted": false
+      }
+    ],
+    "teamTimeText": [
+      {
+        "id": "8000000000000000001",
+        "created_at": "2026-12-02 09:23:59.585172",
+        "updated_at": "2026-12-02 09:23:59.585172"
+      },
+      {
+        "id": "8000000000000000002",
+        "created_at": "2026-12-02 09:23:59.585172",
+        "updated_at": "2026-12-02 09:23:59.585172"
+      }
+    ],
+    "memberTimeText": [
+      {
+        "id": "9000000000000000001",
+        "created_at": "2026-12-02 09:23:59.587752"
+      },
+      {
+        "id": "9000000000000000002",
+        "created_at": "2026-12-02 09:23:59.587752"
+      },
+      {
+        "id": "9000000000000000003",
+        "created_at": "2026-12-02 09:23:59.587752"
+      }
+    ]
+  },
+  "catalog": {
+    "columns": [
+      {
+        "table_name": "kh_team",
+        "column_name": "id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "team_name",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": 100
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "team_code",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 50
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "description",
+        "data_type": "character varying",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": 500
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "leader_id",
+        "data_type": "bigint",
+        "is_nullable": "YES",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "parent_id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": "0",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "sort",
+        "data_type": "integer",
+        "is_nullable": "NO",
+        "column_default": "0",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "status",
+        "data_type": "smallint",
+        "is_nullable": "NO",
+        "column_default": "1",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "created_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "updated_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team",
+        "column_name": "deleted",
+        "data_type": "boolean",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team_member",
+        "column_name": "id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team_member",
+        "column_name": "team_id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team_member",
+        "column_name": "user_id",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "column_default": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "kh_team_member",
+        "column_name": "member_role",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "column_default": "'member'::character varying",
+        "character_maximum_length": 20
+      },
+      {
+        "table_name": "kh_team_member",
+        "column_name": "created_at",
+        "data_type": "timestamp without time zone",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "character_maximum_length": null
+      }
+    ],
+    "indexes": [
+      {
+        "tablename": "kh_team",
+        "indexname": "idx_kh_team_parent_id",
+        "indexdef": "CREATE INDEX idx_kh_team_parent_id ON public.kh_team USING btree (parent_id)"
+      },
+      {
+        "tablename": "kh_team",
+        "indexname": "kh_team_pkey",
+        "indexdef": "CREATE UNIQUE INDEX kh_team_pkey ON public.kh_team USING btree (id)"
+      },
+      {
+        "tablename": "kh_team_member",
+        "indexname": "idx_kh_team_member_user_id",
+        "indexdef": "CREATE INDEX idx_kh_team_member_user_id ON public.kh_team_member USING btree (user_id)"
+      },
+      {
+        "tablename": "kh_team_member",
+        "indexname": "kh_team_member_pkey",
+        "indexdef": "CREATE UNIQUE INDEX kh_team_member_pkey ON public.kh_team_member USING btree (id)"
+      },
+      {
+        "tablename": "kh_team_member",
+        "indexname": "kh_team_member_team_id_user_id_key",
+        "indexdef": "CREATE UNIQUE INDEX kh_team_member_team_id_user_id_key ON public.kh_team_member USING btree (team_id, user_id)"
+      }
+    ],
+    "constraints": [
+      {
+        "table_name": "kh_team",
+        "conname": "kh_team_pkey",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "kh_team_member",
+        "conname": "kh_team_member_pkey",
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "kh_team_member",
+        "conname": "kh_team_member_team_id_fkey",
+        "contype": "f",
+        "definition": "FOREIGN KEY (team_id) REFERENCES kh_team(id)"
+      },
+      {
+        "table_name": "kh_team_member",
+        "conname": "kh_team_member_team_id_user_id_key",
+        "contype": "u",
+        "definition": "UNIQUE (team_id, user_id)"
+      },
+      {
+        "table_name": "kh_team_member",
+        "conname": "kh_team_member_user_id_fkey",
+        "contype": "f",
+        "definition": "FOREIGN KEY (user_id) REFERENCES kh_user(id)"
+      }
+    ],
+    "postgres": [
+      {
+        "version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "timezone": "UTC"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-03T02:32:03.042006+00:00",
+  "http": 401,
+  "launcherPid": 81520,
+  "nodePid": 89860,
+  "port": 43127,
+  "database": "knowledge_hub_legacy_v9_pipeline_r002",
+  "redisDatabase": 4,
+  "sdkFiles": 4307,
+  "smtpNoop": 250
+}

@@ -36,9 +36,9 @@ knowledge-hub-fastapi/
 │   │   ├── ingestion/         # 文件、解析器及 Markdown 处理
 │   │   ├── pipeline/          # v3源同进程分块、Embedding与索引编排
 │   │   ├── reviews/           # 审核与发布状态机
-│   │   ├── identity/          # 登录、用户、角色、邮箱与密码流程
-│   │   ├── access_control/    # 权限计算和文档可见性策略
-│   │   ├── organizations/    # 团队树与成员
+│   │   ├── identity/          # 登录、用户、角色、权限、邮箱与密码流程
+│   │   ├── access_control/    # 后续文档可见性策略，按版创建
+│   │   ├── teams/            # v9团队树与成员
 │   │   ├── search/           # 文档级全文搜索
 │   │   ├── rag/              # 分块、混合召回、融合、重排
 │   │   ├── knowledge_graph/  # 抽取、建图、图谱读取
@@ -149,3 +149,7 @@ SafeExceptionMiddleware包在请求日志和协议适配外层，消费HTTP未�
 依赖必须锁定并通过安装及测试。库和框架建议依据官方文档：[FastAPI](https://fastapi.tiangolo.com/tutorial/bigger-applications/)、[SQLAlchemy](https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html)、[PyMongo Async](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/reference/migration/)、[Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html)。文档链接用于设计依据，实际版本以将来提交的 `uv.lock` 为准。
 
 v7按固定源`84bc6b10`在`modules/identity`承载AuthUser、注册/登录/角色用例、PG仓储与HTTP守卫；密码/JWT技术适配属于`core/security`，复用同一PG/ID/Clock。角色guard不替代用例，也不新增文档ownership过滤；actor只按原入口传到create/upload/PATCH及审核身份。注册两save及login touch/sign顺序不套v1 journal/补偿；三表与原种子仅显式迁移，启动不建表/补seed。共享接口和唯一写权见[v7接口映射](../versions/v7/interface-mapping.md)，当前为先行映射而非已运行结论。
+
+## v9 原模块目录落实
+
+按固定源UserModule/TeamModule，权限CRUD与身份权限计算以identity/permission_*聚合，团队使用modules/teams；原organizations只是未实施占位，现按源落实，不搬迁旧代码。access_control仅保留后续文档可见性，不在v9造空模块。公开存储投影UserRow/RoleRow/UserRoleRow允许对应原join/FK只读复用，业务service不访问另一模块私有仓储；teams筛deleted用户而不复用认证资格。新stores共享现有PostgresDatabase，不建额外pool。见D045及[v9接口](../versions/v9/interface-mapping.md)。

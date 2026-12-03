@@ -1,0 +1,12 @@
+{
+  "timestamp": "2024-01-02T03:04:05.678Z",
+  "password": "synthetic-v9-permission-password",
+  "passwordHash": "$2b$10$.lRjUbp1m6WT.tDyUWjW5O2TcsOI6SdFo3/L77b.3fng282jm5OWy",
+  "statements": [
+    "INSERT INTO kh_role(id,role_name,role_code,status) VALUES (201,'regular','ROLE_USER',1),(202,'admin','ROLE_ADMIN',1),(203,'reviewer','ROLE_REVIEWER',1),(204,'disabled','ROLE_DISABLED',0)",
+    "INSERT INTO kh_permission(id,parent_id,permission_name,permission_code,permission_type,sort,status,deleted,created_at,updated_at) VALUES (401,0,'root','root',1,1,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(402,401,'direct','direct',2,2,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(403,401,'role','role',2,3,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(404,401,'shared','shared',2,4,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(405,401,'disabled','disabled',2,5,0,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(406,401,'deleted','deleted',2,6,1,true,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(407,999,'orphan','orphan',1,7,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(408,405,'hidden child','hidden:child',2,8,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(409,0,'permission menu','system:permission',1,9,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(410,0,'list','document:list',2,10,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(411,0,'unbound','unbound',1,1,1,false,'2024-01-03T00:00:00Z','2024-01-03T00:00:00Z'),(412,413,'cycle-a','cycle:a',1,12,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(413,412,'cycle-b','cycle:b',1,13,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z'),(414,414,'self','self',1,14,1,false,'2024-01-02T03:04:05.678Z','2024-01-02T03:04:05.678Z')",
+    "INSERT INTO kh_user_role(id,user_id,role_id,created_at) VALUES(301,101,201,'2024-01-02T03:04:05.678Z'),(302,102,201,'2024-01-02T03:04:05.678Z'),(303,103,201,'2024-01-02T03:04:05.678Z')",
+    "INSERT INTO kh_role_permission(id,role_id,permission_id,created_at) VALUES(501,201,403,'2024-01-02T03:04:05.678Z'),(502,201,404,'2024-01-02T03:04:05.678Z'),(503,204,402,'2024-01-02T03:04:05.678Z')",
+    "INSERT INTO kh_user_permission(id,user_id,permission_id,created_at) VALUES(601,101,402,'2024-01-02T03:04:05.678Z'),(602,101,404,'2024-01-02T03:04:05.678Z'),(603,102,402,'2024-01-02T03:04:05.678Z'),(604,103,402,'2024-01-02T03:04:05.678Z')"
+  ]
+}

@@ -1,0 +1,27 @@
+{"case": "setup-register-user", "values": {"user_id": "386448214347468800"}}
+{"case": "setup-login-user", "values": {"user_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMTQzNDc0Njg4MDAiLCJ1c2VybmFtZSI6InY4LWh0dHAtdXNlciIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYyMDM2MzQsImV4cCI6MTc5NjIxMDgzNH0.9xWwEUnpD68IamCJoz-4aSjkVObQQ4QgFmML5k9jFDQ", "user_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMTQzNDc0Njg4MDAiLCJ1c2VybmFtZSI6InY4LWh0dHAtdXNlciIsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzk2MjAzNjM0LCJleHAiOjE3OTY4MDg0MzR9.alEliG5nDGK2Em2jrXmxPZw_4lLf1XolGdwh-pt7ruc"}}
+{"case": "setup-register-reviewer", "values": {"reviewer_id": "386448216864051200"}}
+{"case": "setup-login-reviewer", "values": {"reviewer_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMTY4NjQwNTEyMDAiLCJ1c2VybmFtZSI6InY4LWh0dHAtcmV2aWV3ZXIiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjAzNjM1LCJleHAiOjE3OTYyMTA4MzV9.7DgM3PBL4D4I1ujfE8P5fyitqVGcCC4n_jv6jsXfSLw", "reviewer_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMTY4NjQwNTEyMDAiLCJ1c2VybmFtZSI6InY4LWh0dHAtcmV2aWV3ZXIiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjIwMzYzNSwiZXhwIjoxNzk2ODA4NDM1fQ.KUMLqyGEXDUnBho6WU_MZV5EleYgjcNZqnHnGZ7ilUU"}}
+{"case": "setup-register-admin", "values": {"admin_id": "386448219049283584"}}
+{"case": "setup-login-admin", "values": {"admin_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMTkwNDkyODM1ODQiLCJ1c2VybmFtZSI6InY4LWh0dHAtYWRtaW4iLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjAzNjM1LCJleHAiOjE3OTYyMTA4MzV9.5DvgpXYgf7wqv789NajRju-maRDrsHhkh2lp3eqttiE", "admin_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMTkwNDkyODM1ODQiLCJ1c2VybmFtZSI6InY4LWh0dHAtYWRtaW4iLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjIwMzYzNSwiZXhwIjoxNzk2ODA4NDM1fQ.GNsDJHgQ7ISGWjssJ5t8V_SOHRsk7nw1udAJmG5H6zI"}}
+{"case": "setup-register-empty", "values": {"empty_id": "386448221293236224"}}
+{"case": "setup-login-empty", "values": {"empty_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMjEyOTMyMzYyMjQiLCJ1c2VybmFtZSI6InY4LWh0dHAtZW1wdHkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjAzNjM2LCJleHAiOjE3OTYyMTA4MzZ9.wxjjSTtn-UP9QtCTOLc_rAcQ6Op8oob3wKY1p4W3BB4", "empty_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMjEyOTMyMzYyMjQiLCJ1c2VybmFtZSI6InY4LWh0dHAtZW1wdHkiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjIwMzYzNiwiZXhwIjoxNzk2ODA4NDM2fQ.-I9Z9AHGAqoWs3CPdiQYHP3GTgS2y5REQIKteTsWlxk"}}
+{"case": "setup-register-live", "values": {"live_id": "386448223818207232"}}
+{"case": "setup-login-live", "values": {"live_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMjM4MTgyMDcyMzIiLCJ1c2VybmFtZSI6InY4LWh0dHAtbGl2ZSIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTYyMDM2MzYsImV4cCI6MTc5NjIxMDgzNn0.BebfrEZupKTMuH6VvLCoH_VQ_kEwbwK6H5VZJ3N3pJw", "live_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDgyMjM4MTgyMDcyMzIiLCJ1c2VybmFtZSI6InY4LWh0dHAtbGl2ZSIsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzk2MjAzNjM2LCJleHAiOjE3OTY4MDg0MzZ9.yFreS6v4mxi7G54uddD_AnXQnMt0Ek7h2G2dhtYjjKc"}}
+{"case": "manage-role-create", "values": {"managed_role": "386448488709476352"}}
+{"case": "manage-user-create", "values": {"managed_id": "386448491297361920"}}
+{"case": "manage-user-new-login", "values": {"managed_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDg0OTEyOTczNjE5MjAiLCJ1c2VybmFtZSI6InY4LW1hbmFnZWQiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjAzNzAzLCJleHAiOjE3OTYyMTA5MDN9.yuTVRihNPEX2wU8aUrAiokDdNy61Tmsf8oxsDopHcQM"}}
+{"case": "manage-role-unused-create", "values": {"unused_role": "386448509555167232"}}
+{"case": "email-register", "values": {"mail_id": "386448511778148352"}}
+{"case": "email-login", "values": {"mail_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDg1MTE3NzgxNDgzNTIiLCJ1c2VybmFtZSI6InY4LW1haWwiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjAzNzA1LCJleHAiOjE3OTYyMTA5MDV9.f1ojRpq7fKXfI3RkrIYHwb_xwKkn4rBAY0HGOWQRKps", "mail_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDg1MTE3NzgxNDgzNTIiLCJ1c2VybmFtZSI6InY4LW1haWwiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc5NjIwMzcwNSwiZXhwIjoxNzk2ODA4NTA1fQ.7XSAYA9fgwhzdmO7an5uBp3OFJKLeq2If0Utelz4K7A"}}
+{"case": "email-send-code", "values": {"reset_code": "557481"}}
+{"case": "workflow-create", "values": {"workflow_doc": "386448540907589632"}}
+{"case": "workflow-current", "values": {"workflow_review": "386448542979575808"}}
+{"case": "v9-coded-create", "values": {"coded_id": "386448547916271616"}}
+{"case": "v9-coded-login", "values": {"coded_access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDg1NDc5MTYyNzE2MTYiLCJ1c2VybmFtZSI6InY5LWNvZGVkIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc5NjIwMzcxNCwiZXhwIjoxNzk2MjEwOTE0fQ.ziquO2Oup5okOmARrPbL4vzdCMUcmutF9yV8qY1LStg", "coded_refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODY0NDg1NDc5MTYyNzE2MTYiLCJ1c2VybmFtZSI6InY5LWNvZGVkIiwidHlwZSI6InJlZnJlc2giLCJpYXQiOjE3OTYyMDM3MTQsImV4cCI6MTc5NjgwODUxNH0.uWIWyu1VRlPGol0vsGatJIN0a3Du7COCfab99t_DYNs"}}
+{"case": "v9-permission-create", "values": {"permission_id": "386449102386483200"}}
+{"case": "v9-permission-child", "values": {"child_permission_id": "386449108317229056"}}
+{"case": "v9-permission-role-create", "values": {"permission_role": "386449112591224832"}}
+{"case": "v9-team-create", "values": {"team_id": "386449130475737088"}}
+{"case": "v9-team-duplicate-code", "values": {"duplicate_team_id": "386449131025190912"}}
+{"case": "v9-team-child-create", "values": {"child_team_id": "386449135345324032"}}

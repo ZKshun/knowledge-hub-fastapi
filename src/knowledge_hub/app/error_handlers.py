@@ -21,6 +21,7 @@ from knowledge_hub.modules.identity.errors import (
 )
 from knowledge_hub.modules.ingestion.errors import UploadError
 from knowledge_hub.modules.reviews.errors import ReviewNotAllowed, ReviewNotFound
+from knowledge_hub.modules.teams.errors import TeamBadRequest, TeamNotFound
 
 _IDENTITY_ERRORS: dict[type[Exception], tuple[int, str]] = {
     IdentityBadRequest: (400, "Bad Request"),
@@ -59,9 +60,11 @@ async def application_error(request: Request, error: Exception) -> LegacyJSONRes
             DocumentWorkflowRejected,
             ReviewNotFound,
             ReviewNotAllowed,
+            TeamNotFound,
+            TeamBadRequest,
         ),
     ):
-        code = 404 if isinstance(error, (DocumentNotFound, ReviewNotFound)) else 400
+        code = 404 if isinstance(error, (DocumentNotFound, ReviewNotFound, TeamNotFound)) else 400
         return LegacyJSONResponse(
             {
                 "message": str(error),

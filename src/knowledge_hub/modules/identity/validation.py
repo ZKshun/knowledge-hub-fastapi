@@ -4,7 +4,7 @@ Derived from validator.js lib/isEmail.js, isFQDN.js, isByteLength.js and isLengt
 Copyright (c) 2018 Chris O'Hara <cohara87@gmail.com>; MIT (see third-party notices).
 DTO traversal follows Nest 11.1.28 ValidationPipe (Kamil Mysliwiec, MIT),
 class-transformer 0.5.1 and class-validator 0.15.1 (TypeStack, MIT).
-Only options/decorators used by the fixed v7/v8 controllers are exposed.
+Only options/decorators used by the fixed v7/v8/v9 controllers are exposed.
 """
 
 import math
@@ -33,6 +33,51 @@ _DTO_FIELDS = {
     "UpdateRoleDto": ("roleName", "description", "status"),
     "SendResetCodeDto": ("email",),
     "ResetPasswordByEmailDto": ("email", "code", "newPassword"),
+    "CreatePermissionDto": (
+        "permissionName",
+        "permissionCode",
+        "permissionType",
+        "parentId",
+        "menuUrl",
+        "apiUrl",
+        "method",
+        "icon",
+        "sort",
+        "status",
+    ),
+    "UpdatePermissionDto": (
+        "permissionName",
+        "permissionCode",
+        "permissionType",
+        "parentId",
+        "menuUrl",
+        "apiUrl",
+        "method",
+        "icon",
+        "sort",
+        "status",
+    ),
+    "QueryPermissionDto": ("keyword", "page", "pageSize"),
+    "AssignPermissionIdsDto": ("permissionIds",),
+    "CreateTeamDto": (
+        "teamName",
+        "teamCode",
+        "description",
+        "leaderId",
+        "parentId",
+        "sort",
+        "status",
+    ),
+    "UpdateTeamDto": (
+        "teamName",
+        "teamCode",
+        "description",
+        "leaderId",
+        "parentId",
+        "sort",
+        "status",
+    ),
+    "QueryTeamDto": ("keyword", "status", "page", "pageSize"),
 }
 _REQUIRED_FIELDS = {
     "LoginDto": ("username", "password"),
@@ -45,6 +90,18 @@ _REQUIRED_FIELDS = {
     "CreateRoleDto": ("roleName", "roleCode"),
     "SendResetCodeDto": ("email",),
     "ResetPasswordByEmailDto": ("email", "code", "newPassword"),
+    "CreatePermissionDto": ("permissionName", "permissionCode", "permissionType"),
+    "AssignPermissionIdsDto": ("permissionIds",),
+    "CreateTeamDto": ("teamName",),
+}
+_NUMERIC_FIELDS = {
+    "QueryUserDto": ("status", "page", "pageSize"),
+    "CreatePermissionDto": ("permissionType", "sort", "status"),
+    "UpdatePermissionDto": ("permissionType", "sort", "status"),
+    "QueryPermissionDto": ("page", "pageSize"),
+    "CreateTeamDto": ("sort", "status"),
+    "UpdateTeamDto": ("sort", "status"),
+    "QueryTeamDto": ("status", "page", "pageSize"),
 }
 
 
@@ -117,8 +174,19 @@ def _dto_field_messages(dto: str, field: str, value: object) -> list[str]:
         return []
     if field == "roleCodes":
         return _role_array_messages(dto, value)
-    if dto == "QueryUserDto" and field in ("status", "page", "pageSize"):
-        return _numeric_messages(field, value)
+    if field == "permissionIds":
+        strings = (
+            all(isinstance(item, str) for item in value)
+            if isinstance(value, list)
+            else isinstance(value, str)
+        )
+        return ([] if strings else ["each value in permissionIds must be a string"]) + (
+            [] if isinstance(value, list) else ["permissionIds must be an array"]
+        )
+    if field in _NUMERIC_FIELDS.get(dto, ()):
+        if field in ("page", "pageSize"):
+            return _numeric_messages(field, value)
+        return [] if _integer(value) else [f"{field} must be an integer number"]
     if field == "status":
         return (
             []
@@ -139,14 +207,15 @@ def transform_identity_dto(dto: str, value: object) -> object:
     """The fixed decorators/pipe, retaining direct root shapes and own undefined fields."""
     fields = _DTO_FIELDS[dto]
     data: dict[str, object] = dict.fromkeys(fields, UNDEFINED)
-    if dto == "QueryUserDto":
+    if dto in ("QueryUserDto", "QueryPermissionDto", "QueryTeamDto"):
         data.update({"page": 1, "pageSize": 20})
+    if isinstance(value, list) and "sort" in fields:
+        # ValidationPipe retains the array: class-validator sees Array.prototype.sort.
+        data["sort"] = value.sort
     given = object_fields(_plain_value(value))
     for field, item in given.items():
         data[field] = (
-            _number_field(item)
-            if dto == "QueryUserDto" and field in ("status", "page", "pageSize")
-            else _plain_value(item)
+            _number_field(item) if field in _NUMERIC_FIELDS.get(dto, ()) else _plain_value(item)
         )
     messages = [f"property {key} should not exist" for key in given if key not in fields]
     for field in fields:

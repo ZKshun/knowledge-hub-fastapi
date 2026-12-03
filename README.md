@@ -8,13 +8,13 @@
 
 ## 当前状态
 
-2026-12-02：**v7已验收并通过[PR14](https://github.com/ZKshun/knowledge-hub-fastapi/pull/14)合并main；v8已从更新main创建，先行映射2a982086已提交，原版证据已归档，实现fffce7a及修复339b226已推送，完整Linux5279项/0skip/94.32%通过，最终资料CI与PR16集成待完成。** v7最终[Linux CI46817983629](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46817983629)全部通过：3726 passed、0 skipped、覆盖94.17%；原版差分、正式CLI、独审、静态/锁及平台构建通过。[v7验收](docs/versions/v7/acceptance.md)、[讲义](docs/versions/v7/implementation-flow-report.md)、[CLI](docs/versions/v7/cli-verification.md)保存范围与历史失败。
+2026-12-03：**v8已通过[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)合并main；v9权限和团队实现已验收，完整Linux8076项/0跳过、覆盖94.30%，正式CLI与双平台包通过，最终资料CI/PR集成待核验。** v8最终[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)5279 passed、0 skipped、覆盖94.29%；[v8验收](docs/versions/v8/acceptance.md)保存正式CLI、双平台包与验证范围。
 
-main=`bad3e047`与保留v7同树；原工作区四份用户改动和学习资料已完整恢复。v8固定源7c36ac86，范围为用户/角色管理、邮箱激活、密码重置和Redis；[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[规格](docs/versions/v8/spec.md)、[总映射](docs/versions/v8/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v8.md)。v8原R与候选0.8.0实现/限定独审已完成，完整unit3634和[正式CLI](docs/versions/v8/cli-verification.md)通过，Windows004与Linux包门禁已核验，修复head339b226的[完整CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46834311057)通过5279项/0skip/94.32%/866.25秒；[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)关联Issue15，下一步以[状态](docs/refactor/status.md)为准。
+v9从已验收main752fe61f派生，先行映射94c793a早于实现；[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)、[规格](docs/versions/v9/spec.md)、[计划](docs/superpowers/plans/2026-12-02-v9.md)。源版本固定64dedb2f，按映射保留原权限、团队及失败语义。实现整版验收及独审已完成，见[v9验收](docs/versions/v9/acceptance.md)和[实现讲义](docs/versions/v9/implementation-flow-report.md)；最终资料CI和PR集成继续按门禁核验，接续以[当前状态](docs/refactor/status.md)为准。原工作区用户四文件和学习资料仍独立保护。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
-**v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。业务闭环图描述最终目标，后续版本功能尚未实现。
+**v1 五个 FastAPI 文档接口、双库存储与恢复、生命周期及协议适配已通过本地验收并合并 main**。原75份HTTP/双库证据重放通过；另补71份原版传输证据和1份SQL文本编码证据。新锁定环境与全新双库完整 **451项通过、0跳过，覆盖94.71%**；合并后关键回归197项通过。独立审查问题经原版证据驱动修复。当前进度及下一版入口见[状态](docs/refactor/status.md)。此段保留v1首次验收历史；业务闭环图描述最终目标，后续版本完成情况见上方当前状态。
 
 新会话从 [AGENTS.md](AGENTS.md) 开始，随后读取 [当前进度与下一步](docs/refactor/status.md) 和 [开发 SOP](docs/refactor/agent-sop.md)。
 
@@ -90,7 +90,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 
 Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get install build-essential libegl1 libfontconfig1`。构建时将原版固定的 Chromium zlib 编译为包内私有 PNG 依赖，以保持跨平台图片字节一致；Windows 使用现有 Skia 内置依赖，无需编译器。来源、安装包方式和平台验证范围见[固定依赖说明](vendor/chromium-zlib/README.md)。
 
-需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/56379/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
+需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/56379/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。下面沿用此前已验收版本的 CRUD 演示及其隔离服务：`kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS；这不代表 v9 正式 CLI 已运行。
 
 从空闲环境新建专用服务时使用下方 `kh-fastapi-v2-test` 项目。PostgreSQL 的[旧版 SQL 夹具](tests/fixtures/legacy_v1/postgresql/init.sql)仅用于原版契约库；FastAPI 自身另建全新命名的空库，迁移不接管已有无版本业务表。环境文件显式生成在 `.local/`，不读取真实 `.env`：
 

@@ -26,6 +26,7 @@ from tests.support.v8_identity import (
     wire,
     wrap_store,
 )
+from tests.support.v9_permission_legacy import HistoricalPermissionReader, historical_auth_shape
 
 
 @pytest.fixture
@@ -187,7 +188,11 @@ async def test_fixed_v8_service_and_pg(record, v8_postgres):
     store = PostgresIdentityStore(v8_postgres)
     wrap_store(store, replay, recipe, v8_postgres)
     users = importlib.import_module("knowledge_hub.modules.identity.user_service").UserService(
-        store=store, passwords=replay, ids=replay, clock=replay
+        permissions=HistoricalPermissionReader(),
+        store=store,
+        passwords=replay,
+        ids=replay,
+        clock=replay,
     )
     if recipe.get("deleteAfterCredentials"):
         original = users.validate_credentials
@@ -237,7 +242,7 @@ async def test_fixed_v8_service_and_pg(record, v8_postgres):
         equal_result(
             {"$undefined": True}
             if result is None and expected["value"] == {"$undefined": True}
-            else wire(result),
+            else historical_auth_shape(wire(result)),
             expected["value"],
             record,
             lower,

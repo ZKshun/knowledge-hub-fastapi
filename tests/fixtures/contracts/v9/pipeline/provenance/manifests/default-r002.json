@@ -1,0 +1,227 @@
+{
+  "kind": "original-v9-pipeline-evidence; default R002 success preserved; later both-mode rerun pending",
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "sourceBuildManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "captures": {
+    "default-002": {
+      "status": "success",
+      "canonical": "default-r002.json",
+      "recipeFreeze": "default-002/provenance/recipe-snapshots/v9-pipeline-recipe-ready-003.json",
+      "expectedCounts": {
+        "authentication": 14,
+        "management": 31,
+        "documentSteps": 20,
+        "messages": 18,
+        "embedding": 3,
+        "chat": 3,
+        "smtp": 2
+      }
+    }
+  },
+  "files": {
+    "default-002/capture-run.json": {
+      "bytes": 128351,
+      "sha256": "701c0e388647533571733b757afb42f9d50ff45208575ed5c3083759fa27bf14"
+    },
+    "default-002/chat-requests.jsonl": {
+      "bytes": 41099,
+      "sha256": "b39e8f77cdc4d1ae48b243a5338dfb6162c1428b9bcf7db17732d13413b075e0"
+    },
+    "default-002/checkpoints.jsonl": {
+      "bytes": 70972,
+      "sha256": "25f9d6110591e7583b30c6951b0a1d0e9b79c252a4257b0ee046177325f59d59"
+    },
+    "default-002/embedding-requests.jsonl": {
+      "bytes": 4835,
+      "sha256": "d3a744aabe894b441eb3ff6f15375644ce3b08ed23eb585362fade9e7dc244e0"
+    },
+    "default-002/manifest.json": {
+      "bytes": 723,
+      "sha256": "270ea129daafee4472ebb0882098d26a5106402ea0b3b485d9370c5310086007"
+    },
+    "default-002/observed.json": {
+      "bytes": 3817235,
+      "sha256": "d3058f2c8f6eb69aaaa60b1053f7589901063c4f791265a6a4e8d8ddae3177e5"
+    },
+    "default-002/provenance/models/chat-ready.json": {
+      "bytes": 864,
+      "sha256": "6a9bfde1df45d6aed0623808f956ef8f45fe784d56b4848772db2db897755b8d"
+    },
+    "default-002/provenance/models/embedding-ready.json": {
+      "bytes": 874,
+      "sha256": "9a6d80aca24e2b184cecad2ee36ee428157c7f2ff778c856a59dda959b06c38c"
+    },
+    "default-002/provenance/models/launches.json": {
+      "bytes": 1359,
+      "sha256": "4b948270ec63b6408f769a8cbbb4ba9921f02283b5bbf11749095da4172f18e7"
+    },
+    "default-002/provenance/models/preflight.json": {
+      "bytes": 611,
+      "sha256": "1c0fa8a364beedd489a72bc5662630b867c5a28c7b634d86c7acc0e9fc15ac12"
+    },
+    "default-002/provenance/recipe-snapshots/manifest.json": {
+      "bytes": 4020,
+      "sha256": "fad319c6b9c00870255b46a343482dd78241dc3932c67d6563fe47e7d1d47995"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v3/embedding_server.py.txt": {
+      "bytes": 3178,
+      "sha256": "ffa97e7d24ca4cf76f3f4cfd1fc7aa168001fd8212fd1f4526457899c7ff291b"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v5/chat_server.py.txt": {
+      "bytes": 3801,
+      "sha256": "e6ef6ad59907ba414f9c37c80df3913063e581cd12ec55fce27eeff74c1099e2"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v5/launch.py.txt": {
+      "bytes": 3363,
+      "sha256": "41ac2376ec194ac957749b9dbc394fbbf74fd3b3480b1b49749ab005e65434cf"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v5/pipeline_capture.py.txt": {
+      "bytes": 13999,
+      "sha256": "cb1498013a5a4530056a4557793c565a30039f2442d830009f516adf8586f916"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v5/pipeline_graph.py.txt": {
+      "bytes": 2115,
+      "sha256": "2a728b7683025d6438b19f79af5fe1cd9afa46672eaca7b92baa31a141f4b39c"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v8/smtp_sink.py.txt": {
+      "bytes": 7622,
+      "sha256": "9bd926a1e7a22dd7e9f2f7c6a4386b1eea77671b8e0168409cbc7947aa2565e0"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/http_evidence.py.txt": {
+      "bytes": 4490,
+      "sha256": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_capture.py.txt": {
+      "bytes": 38956,
+      "sha256": "f4c06c3564d838e4a05058cf89c539d8ee7e752f4851a40c834e7b0f974b3509"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_http.py.txt": {
+      "bytes": 3897,
+      "sha256": "881f6d2a18a2deecd43d3741e85d08a984d9935862e0554bf39f889c94ac1da1"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_identity.py.txt": {
+      "bytes": 5375,
+      "sha256": "27157b9a7b0f11e9882d222209390a641269fa7821b4f13ce39ba5de42ba8576"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_launch.py.txt": {
+      "bytes": 15630,
+      "sha256": "8f5eb636955f7ddb4be8dad44a9eaa60ecfebdb72086e5ce646f3011bb71f409"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_management.py.txt": {
+      "bytes": 5965,
+      "sha256": "9c8f66658ce1b861feced7f602ee40a06e5e9584dcc0c53bf46f3f8776b77556"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_model_server.py.txt": {
+      "bytes": 5187,
+      "sha256": "7015f3192378f98583cfc30d4f087737eb15032e4b8a6f5a58552089a217f783"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_redis_owner.cjs.txt": {
+      "bytes": 1198,
+      "sha256": "9dbe0372d2e8e1c548362d42eae82d581df5c041e01bef1d977eadb538da44ff"
+    },
+    "default-002/provenance/recipe-snapshots/scripts/legacy_v9/pipeline_start_original.mjs.txt": {
+      "bytes": 2873,
+      "sha256": "8c880191cd5d0e43c88bddf33e60128d8924264436cdd54cc5721068a8303cdd"
+    },
+    "default-002/provenance/recipe-snapshots/tests/unit/test_v9_pipeline_capture_safety.py.txt": {
+      "bytes": 16131,
+      "sha256": "d7afc4dfffd010da115fb6823dc77e889c7304e4c968878ef12ba3bb195e02c7"
+    },
+    "default-002/provenance/recipe-snapshots/tests/unit/test_v9_pipeline_entry_scope.py.txt": {
+      "bytes": 6642,
+      "sha256": "6319b2cead8e3b74ec655c07faf8dfbb5d93aa243c7e30523e81ab34e35ad09f"
+    },
+    "default-002/provenance/recipe-snapshots/tests/unit/test_v9_pipeline_final_write.py.txt": {
+      "bytes": 4318,
+      "sha256": "0eaa1833053c905d250ad28ceab50abfc80eded5c10680fc4fdc1a86a865e8f5"
+    },
+    "default-002/provenance/recipe-snapshots/v9-pipeline-recipe-ready-003.json": {
+      "bytes": 2858,
+      "sha256": "9164150aae069a98eb1895935415a4e0e495a7a6bf3f11020cd5b8f19b14a833"
+    },
+    "default-002/provenance/recipe-snapshots/v9-pipeline-task-report.md": {
+      "bytes": 7428,
+      "sha256": "2ef2fb249a3a0af659ad1ab09f2bcea507fc7f9a6e49d548045c82162cafa629"
+    },
+    "default-002/provenance/recipe-snapshots/v9-source-build-manifest.json": {
+      "bytes": 67125,
+      "sha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0"
+    },
+    "default-002/provenance/startup/completed.json": {
+      "bytes": 1674,
+      "sha256": "88c9fe598ac2d41e87fd485db667e1a2760ca257cc2728e019cb64730cea5782"
+    },
+    "default-002/provenance/startup/launcher-evidence/capture-run.json": {
+      "bytes": 125617,
+      "sha256": "2cbec998c19fe794d3bd5dceec6542a1e3708a5018156388274bca6281a4536b"
+    },
+    "default-002/provenance/startup/launcher-evidence/stderr.log": {
+      "bytes": 1048,
+      "sha256": "035495c347eca72357375a36d971aaf11121c6d1ab54f1f5072f273f08bb857c"
+    },
+    "default-002/provenance/startup/launcher-evidence/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "default-002/provenance/startup/runtime-start.json": {
+      "bytes": 957069,
+      "sha256": "75c96459d8b644e3f35a2b922c103257db26844d4b2d14940f08101b910a76ca"
+    },
+    "default-002/provenance/startup/startup.json": {
+      "bytes": 1037,
+      "sha256": "85efa1e2bcfd73b4855c5595b71fa7faa0c6775e4640ce133514c89093369e25"
+    },
+    "default-002/provenance/startup/stderr.log": {
+      "bytes": 6324,
+      "sha256": "e17899a48c82674fb931d23c3b42ee51091a6d7b4328ade6734820a3dcb6b832"
+    },
+    "default-002/provenance/startup/stdout.log": {
+      "bytes": 23397,
+      "sha256": "69aeac2e00836d813de8b96a370bf512e9e5c69505291dbf15c05d6f3dbf8996"
+    },
+    "default-002/provenance/v9-pipeline-default-capture-002-command.json": {
+      "bytes": 712,
+      "sha256": "d1b2f87b37fb3ee77e360bd62e2861de4007cc4e23c5dfe03901836d2a5e590c"
+    },
+    "default-002/provenance/v9-pipeline-default-capture-002.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "default-002/provenance/v9-pipeline-default-capture-002.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "default-002/provenance/v9-pipeline-default-launch-002.json": {
+      "bytes": 920,
+      "sha256": "4a8f0a20e9ba278bf6248de970485beb4cef50ef3632b01d4dfab472c8dc7f03"
+    },
+    "default-002/provenance/v9-pipeline-default-ready-002.json": {
+      "bytes": 244,
+      "sha256": "6f972e07c8709dc97ea09435e1d1aa7ddc0c4e2c97e0cf497c2492fa71ef715b"
+    },
+    "default-002/provenance/v9-pipeline-ready003-process-closed.json": {
+      "bytes": 355,
+      "sha256": "89ee96af0a23f8666eec227d80300784c687f47ac2641c2feb4a3ed07eab6fa8"
+    },
+    "default-002/provenance/v9-pipeline-ready003-process-stop.json": {
+      "bytes": 561,
+      "sha256": "cd352ef6342612c84df9515e468cf68358a5eaeda3b216f0a41a89a5377297dc"
+    },
+    "default-002/stderr.log": {
+      "bytes": 719,
+      "sha256": "11d4e1935137a01f2241f2eddc9fdaa4a41d699a3713981dd1790a25625e6f32"
+    },
+    "default-002/stdout.log": {
+      "bytes": 1206,
+      "sha256": "7d2b7ec73d4edb2477f7ccd597ef018c969a83a0e76daf6b3ab9c61dd3f9f6f0"
+    },
+    "default-r002.json": {
+      "bytes": 3817235,
+      "sha256": "d3058f2c8f6eb69aaaa60b1053f7589901063c4f791265a6a4e8d8ddae3177e5"
+    },
+    "default.json": {
+      "bytes": 3817235,
+      "sha256": "d3058f2c8f6eb69aaaa60b1053f7589901063c4f791265a6a4e8d8ddae3177e5"
+    }
+  }
+}

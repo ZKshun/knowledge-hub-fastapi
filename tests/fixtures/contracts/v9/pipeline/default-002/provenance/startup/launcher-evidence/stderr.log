@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\scripts\legacy_v9\http_evidence.py", line 83, in evidence_run
+    yield stdout, stderr
+  File "D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\scripts\legacy_v9\pipeline_launch.py", line 281, in main
+    launch(args, exported)
+  File "D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\scripts\legacy_v9\pipeline_launch.py", line 345, in launch
+    raise subprocess.CalledProcessError(exit_code, node_command)
+subprocess.CalledProcessError: Command '['node', 'D:\\lxs-projects\\knowledge-hub-project\\knowledge-hub\\knowledge-hub-fastapi-port\\scripts\\legacy_v9\\pipeline_start_original.mjs', 'D:\\lxs-projects\\knowledge-hub-project\\knowledge-hub\\knowledge-hub-fastapi-port\\.local\\legacy-v9', 'D:\\lxs-projects\\knowledge-hub-project\\knowledge-hub\\knowledge-hub-fastapi-port\\.local\\v9-pipeline-default-start-002']' returned non-zero exit status 4294967295.

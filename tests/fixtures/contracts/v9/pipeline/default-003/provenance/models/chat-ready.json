@@ -1,0 +1,25 @@
+{
+  "host": "127.0.0.1",
+  "port": 58114,
+  "kind": "chat",
+  "pid": 45756,
+  "log": "D:\\lxs-projects\\knowledge-hub-project\\knowledge-hub\\knowledge-hub-fastapi-port\\.local\\v9-pipeline-models-001\\chat.jsonl",
+  "recipes": {
+    "scripts/legacy_v9/pipeline_model_server.py": {
+      "bytes": 5187,
+      "sha256": "7015f3192378f98583cfc30d4f087737eb15032e4b8a6f5a58552089a217f783"
+    },
+    "scripts/legacy_v9/http_evidence.py": {
+      "bytes": 4490,
+      "sha256": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de"
+    },
+    "scripts/legacy_v3/embedding_server.py": {
+      "bytes": 3178,
+      "sha256": "ffa97e7d24ca4cf76f3f4cfd1fc7aa168001fd8212fd1f4526457899c7ff291b"
+    },
+    "scripts/legacy_v5/chat_server.py": {
+      "bytes": 3801,
+      "sha256": "e6ef6ad59907ba414f9c37c80df3913063e581cd12ec55fce27eeff74c1099e2"
+    }
+  }
+}

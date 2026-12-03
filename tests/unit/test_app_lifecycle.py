@@ -11,6 +11,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.unit_identity import UnitIdentityStore, authorization
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 def test_main_import_does_not_read_environment_or_construct_clients(monkeypatch):
@@ -79,6 +80,7 @@ async def test_request_logging_correlates_errors_without_private_body(caplog):
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=FailingStore(),
         identity_store=UnitIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     caplog.set_level(logging.INFO, logger="knowledge_hub")
     async with app.router.lifespan_context(app):

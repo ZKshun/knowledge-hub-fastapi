@@ -1,0 +1,94 @@
+{
+  "files": {
+    "scripts/legacy_v3/embedding_server.py": {
+      "snapshot": "scripts/legacy_v3/embedding_server.py.txt",
+      "bytes": 3178,
+      "sha256": "ffa97e7d24ca4cf76f3f4cfd1fc7aa168001fd8212fd1f4526457899c7ff291b"
+    },
+    "scripts/legacy_v5/chat_server.py": {
+      "snapshot": "scripts/legacy_v5/chat_server.py.txt",
+      "bytes": 3801,
+      "sha256": "e6ef6ad59907ba414f9c37c80df3913063e581cd12ec55fce27eeff74c1099e2"
+    },
+    "scripts/legacy_v5/launch.py": {
+      "snapshot": "scripts/legacy_v5/launch.py.txt",
+      "bytes": 3363,
+      "sha256": "41ac2376ec194ac957749b9dbc394fbbf74fd3b3480b1b49749ab005e65434cf"
+    },
+    "scripts/legacy_v5/pipeline_capture.py": {
+      "snapshot": "scripts/legacy_v5/pipeline_capture.py.txt",
+      "bytes": 13999,
+      "sha256": "cb1498013a5a4530056a4557793c565a30039f2442d830009f516adf8586f916"
+    },
+    "scripts/legacy_v5/pipeline_graph.py": {
+      "snapshot": "scripts/legacy_v5/pipeline_graph.py.txt",
+      "bytes": 2115,
+      "sha256": "2a728b7683025d6438b19f79af5fe1cd9afa46672eaca7b92baa31a141f4b39c"
+    },
+    "scripts/legacy_v8/smtp_sink.py": {
+      "snapshot": "scripts/legacy_v8/smtp_sink.py.txt",
+      "bytes": 7622,
+      "sha256": "9bd926a1e7a22dd7e9f2f7c6a4386b1eea77671b8e0168409cbc7947aa2565e0"
+    },
+    "scripts/legacy_v9/http_evidence.py": {
+      "snapshot": "scripts/legacy_v9/http_evidence.py.txt",
+      "bytes": 4490,
+      "sha256": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de"
+    },
+    "scripts/legacy_v9/pipeline_capture.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_capture.py.txt",
+      "bytes": 38956,
+      "sha256": "f4c06c3564d838e4a05058cf89c539d8ee7e752f4851a40c834e7b0f974b3509"
+    },
+    "scripts/legacy_v9/pipeline_http.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_http.py.txt",
+      "bytes": 3897,
+      "sha256": "881f6d2a18a2deecd43d3741e85d08a984d9935862e0554bf39f889c94ac1da1"
+    },
+    "scripts/legacy_v9/pipeline_identity.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_identity.py.txt",
+      "bytes": 5375,
+      "sha256": "27157b9a7b0f11e9882d222209390a641269fa7821b4f13ce39ba5de42ba8576"
+    },
+    "scripts/legacy_v9/pipeline_launch.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_launch.py.txt",
+      "bytes": 15630,
+      "sha256": "8f5eb636955f7ddb4be8dad44a9eaa60ecfebdb72086e5ce646f3011bb71f409"
+    },
+    "scripts/legacy_v9/pipeline_management.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_management.py.txt",
+      "bytes": 5965,
+      "sha256": "9c8f66658ce1b861feced7f602ee40a06e5e9584dcc0c53bf46f3f8776b77556"
+    },
+    "scripts/legacy_v9/pipeline_model_server.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_model_server.py.txt",
+      "bytes": 5187,
+      "sha256": "7015f3192378f98583cfc30d4f087737eb15032e4b8a6f5a58552089a217f783"
+    },
+    "scripts/legacy_v9/pipeline_redis_owner.cjs": {
+      "snapshot": "scripts/legacy_v9/pipeline_redis_owner.cjs.txt",
+      "bytes": 1198,
+      "sha256": "9dbe0372d2e8e1c548362d42eae82d581df5c041e01bef1d977eadb538da44ff"
+    },
+    "scripts/legacy_v9/pipeline_start_original.mjs": {
+      "snapshot": "scripts/legacy_v9/pipeline_start_original.mjs.txt",
+      "bytes": 2873,
+      "sha256": "8c880191cd5d0e43c88bddf33e60128d8924264436cdd54cc5721068a8303cdd"
+    },
+    "tests/unit/test_v9_pipeline_capture_safety.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_capture_safety.py.txt",
+      "bytes": 16131,
+      "sha256": "d7afc4dfffd010da115fb6823dc77e889c7304e4c968878ef12ba3bb195e02c7"
+    },
+    "tests/unit/test_v9_pipeline_entry_scope.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_entry_scope.py.txt",
+      "bytes": 6642,
+      "sha256": "6319b2cead8e3b74ec655c07faf8dfbb5d93aa243c7e30523e81ab34e35ad09f"
+    },
+    "tests/unit/test_v9_pipeline_final_write.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_final_write.py.txt",
+      "bytes": 4318,
+      "sha256": "0eaa1833053c905d250ad28ceab50abfc80eded5c10680fc4fdc1a86a865e8f5"
+    }
+  }
+}

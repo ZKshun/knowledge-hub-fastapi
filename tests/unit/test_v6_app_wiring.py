@@ -4,6 +4,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.unit_identity import UnitIdentityStore, authorization
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 class CountStore:
@@ -24,6 +25,7 @@ async def test_review_store_injection_uses_shared_lifespan_without_creating_data
         document_store=MemoryStore(),
         review_store=CountStore(),
         identity_store=UnitIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with app.router.lifespan_context(app):
         service = app.state.review_services.service
@@ -50,6 +52,7 @@ async def test_injected_document_store_without_review_store_fails_explicitly_on_
         Settings(rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=UnitIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(

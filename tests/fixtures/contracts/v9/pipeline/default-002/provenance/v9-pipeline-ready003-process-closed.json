@@ -1,0 +1,16 @@
+[
+  {
+    "folder": "v9-pipeline-default-start-002",
+    "exitCode": 4294967295,
+    "forcedTermination": true,
+    "bindingDrift": false,
+    "runtimeEndingExists": false
+  },
+  {
+    "folder": "v9-pipeline-no-review-start-001",
+    "exitCode": 4294967295,
+    "forcedTermination": true,
+    "bindingDrift": false,
+    "runtimeEndingExists": false
+  }
+]

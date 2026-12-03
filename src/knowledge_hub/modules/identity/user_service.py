@@ -31,16 +31,24 @@ from knowledge_hub.modules.identity.models import (
     UserStatistics,
     UserVO,
 )
+from knowledge_hub.modules.identity.permission_models import PermissionReader
 
 
 class UserService:
     def __init__(
-        self, *, store: IdentityStore, passwords: PasswordCodec, ids: IdGenerator, clock: Clock
+        self,
+        *,
+        store: IdentityStore,
+        passwords: PasswordCodec,
+        ids: IdGenerator,
+        clock: Clock,
+        permissions: PermissionReader,
     ) -> None:
         self.store = store
         self.passwords = passwords
         self.ids = ids
         self.clock = clock
+        self.permissions = permissions
 
     async def find_by_username(self, username: object) -> UserRecord | None:
         return await self.store.find_user_by_username(username)
@@ -55,7 +63,7 @@ class UserService:
         return user
 
     @staticmethod
-    def to_auth_user(user: UserRecord, roles: list[str]) -> AuthUser:
+    def to_auth_user(user: UserRecord, roles: list[str], permissions: list[str]) -> AuthUser:
         return AuthUser(
             user_id=user.id,
             username=user.username,
@@ -63,6 +71,7 @@ class UserService:
             email=user.email,
             avatar=user.avatar,
             roles=roles,
+            permissions=permissions,
         )
 
     async def build_auth_user(self, raw_id: object) -> AuthUser:
@@ -70,7 +79,8 @@ class UserService:
         if user.status != 1:
             raise IdentityUnauthorized("账户已禁用")
         roles = await self.store.role_codes(raw_id)
-        return self.to_auth_user(user, roles)
+        permissions = await self.permissions.get_user_permission_codes(raw_id)
+        return self.to_auth_user(user, roles, permissions)
 
     async def validate_credentials(self, username: object, password: object) -> AuthUser:
         user = await self.find_by_username(username)
@@ -83,7 +93,8 @@ class UserService:
         if not await self.passwords.compare(cast(str, password), user.password):
             raise IdentityUnauthorized("用户名或密码错误")
         roles = await self.store.role_codes(user.id)
-        return self.to_auth_user(user, roles)
+        permissions = await self.permissions.get_user_permission_codes(user.id)
+        return self.to_auth_user(user, roles, permissions)
 
     async def register(
         self, command: RegisterCommand, *, require_email_verification: object = UNDEFINED

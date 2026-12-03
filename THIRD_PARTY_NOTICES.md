@@ -103,6 +103,9 @@ The fixed Node distributions below are evidence and adaptation sources, not
 production runtime dependencies. Full original notices are copied unchanged;
 `licenses/third-party/manifest.json` binds their exact paths and SHA256 values.
 Existing TypeORM0.3.27 and pg8.22.0 notices also cover `modules/identity/store.py`.
+The v9 domain-local adaptations in `modules/identity/permission_store.py` and
+`modules/teams/store.py` use the same fixed upstream save/diff, find-options and
+parameter preparation semantics; the original notice files remain unchanged.
 
 | Upstream | Adapted or used portions | Original notices |
 | --- | --- | --- |

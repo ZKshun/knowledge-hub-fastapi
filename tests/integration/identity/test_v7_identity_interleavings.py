@@ -9,6 +9,7 @@ from sqlalchemy.exc import DBAPIError
 from knowledge_hub.modules.identity.models import RegisterCommand
 from knowledge_hub.modules.identity.service import UserService
 from tests.integration.identity.test_v7_identity_store import OBSERVED, seed, sqlstate, store
+from tests.support.v9_permission_legacy import HistoricalPermissionReader
 
 
 @pytest.mark.parametrize("name", ["register-same-username-race", "assign-same-pair-race"])
@@ -51,6 +52,7 @@ async def test_read_then_save_races_keep_one_pg_unique_failure(identity_postgres
         return hashes.pop(0)
 
     users = UserService(
+        permissions=HistoricalPermissionReader(),
         store=subject,
         passwords=SimpleNamespace(hash=encode),
         ids=SimpleNamespace(next_id=next_id),

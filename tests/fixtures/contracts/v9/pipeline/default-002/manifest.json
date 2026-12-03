@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "files": {
+    "capture-run.json": "701c0e388647533571733b757afb42f9d50ff45208575ed5c3083759fa27bf14",
+    "chat-requests.jsonl": "b39e8f77cdc4d1ae48b243a5338dfb6162c1428b9bcf7db17732d13413b075e0",
+    "checkpoints.jsonl": "25f9d6110591e7583b30c6951b0a1d0e9b79c252a4257b0ee046177325f59d59",
+    "embedding-requests.jsonl": "d3a744aabe894b441eb3ff6f15375644ce3b08ed23eb585362fade9e7dc244e0",
+    "observed.json": "d3058f2c8f6eb69aaaa60b1053f7589901063c4f791265a6a4e8d8ddae3177e5",
+    "stderr.log": "11d4e1935137a01f2241f2eddc9fdaa4a41d699a3713981dd1790a25625e6f32",
+    "stdout.log": "7d2b7ec73d4edb2477f7ccd597ef018c969a83a0e76daf6b3ab9c61dd3f9f6f0"
+  }
+}

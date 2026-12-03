@@ -31,6 +31,16 @@ from knowledge_hub.modules.identity.models import (
     UserRecord,
 )
 from knowledge_hub.modules.identity.password_reset import PasswordResetService
+from knowledge_hub.modules.identity.permission_models import (
+    NewPermissionValues,
+    NewRolePermissionValues,
+    NewUserPermissionValues,
+    PermissionQuery,
+    PermissionRecord,
+    PermissionStore,
+)
+from knowledge_hub.modules.identity.permission_service import PermissionService
+from knowledge_hub.modules.identity.permission_store import PostgresPermissionStore
 from knowledge_hub.modules.identity.role_service import RoleService
 from knowledge_hub.modules.identity.service import AuthService, UserService
 from knowledge_hub.modules.identity.store import PostgresIdentityStore
@@ -110,6 +120,75 @@ class UnconfiguredIdentityStore:
         _unconfigured()
 
 
+class UnconfiguredPermissionStore:
+    @staticmethod
+    def _unconfigured() -> Never:
+        raise RuntimeError("Permission store is not configured for the injected document store")
+
+    async def list_enabled_permissions(self) -> Never:
+        self._unconfigured()
+
+    async def find_permission_by_id(self, raw_id: object) -> Never:
+        self._unconfigured()
+
+    async def find_permission_by_code(self, code: object) -> Never:
+        self._unconfigured()
+
+    async def list_enabled_children(self, raw_parent_id: object) -> Never:
+        self._unconfigured()
+
+    async def save_new_permission(self, values: NewPermissionValues) -> Never:
+        self._unconfigured()
+
+    async def save_permission(self, permission: PermissionRecord) -> Never:
+        self._unconfigured()
+
+    async def count_existing_children(self, raw_parent_id: object) -> Never:
+        self._unconfigured()
+
+    async def count_role_permission_links(self, raw_permission_id: object) -> Never:
+        self._unconfigured()
+
+    async def count_user_permission_links(self, raw_permission_id: object) -> Never:
+        self._unconfigured()
+
+    async def query_permissions(self, query: PermissionQuery) -> Never:
+        self._unconfigured()
+
+    async def find_role_by_id(self, raw_role_id: object) -> Never:
+        self._unconfigured()
+
+    async def find_enabled_permissions_by_ids(self, raw_ids: object) -> Never:
+        self._unconfigured()
+
+    async def get_role_permission_ids(self, raw_role_id: object) -> Never:
+        self._unconfigured()
+
+    async def delete_role_permission_links(self, raw_role_id: object) -> Never:
+        self._unconfigured()
+
+    async def save_role_permission_link(self, values: NewRolePermissionValues) -> Never:
+        self._unconfigured()
+
+    async def get_user_direct_permission_ids(self, raw_user_id: object) -> Never:
+        self._unconfigured()
+
+    async def delete_user_permission_links(self, raw_user_id: object) -> Never:
+        self._unconfigured()
+
+    async def save_user_permission_link(self, values: NewUserPermissionValues) -> Never:
+        self._unconfigured()
+
+    async def direct_permission_codes(self, raw_user_id: object) -> Never:
+        self._unconfigured()
+
+    async def role_permission_codes(self, raw_user_id: object) -> Never:
+        self._unconfigured()
+
+    async def enabled_role_codes(self, raw_user_id: object) -> Never:
+        self._unconfigured()
+
+
 @asynccontextmanager
 async def verification_resources(
     config: Settings, redis_store: RedisStore | None, mailer: Mailer | None
@@ -134,6 +213,7 @@ def build_identity_services(
     *,
     documents: DocumentStore,
     store: IdentityStore | None,
+    permission_store: PermissionStore | None,
     config: Settings,
     ids: IdGenerator,
     clock: Clock,
@@ -147,8 +227,17 @@ def build_identity_services(
             if isinstance(documents, PostgresMongoDocumentStore)
             else UnconfiguredIdentityStore()
         )
+    if permission_store is None:
+        permission_store = (
+            PostgresPermissionStore(documents.postgres)
+            if isinstance(documents, PostgresMongoDocumentStore)
+            else UnconfiguredPermissionStore()
+        )
+    permissions = PermissionService(store=permission_store, ids=ids)
     tokens = JsonWebTokenCodec(secret=config.jwt_secret.get_secret_value(), clock=clock)
-    users = UserService(store=store, passwords=BcryptPasswordCodec(), ids=ids, clock=clock)
+    users = UserService(
+        store=store, passwords=BcryptPasswordCodec(), ids=ids, clock=clock, permissions=permissions
+    )
     return IdentityServices(
         auth=AuthService(
             users=users,
@@ -164,4 +253,5 @@ def build_identity_services(
         tokens=tokens,
         users=users,
         roles=RoleService(store=store, ids=ids),
+        permissions=permissions,
     )

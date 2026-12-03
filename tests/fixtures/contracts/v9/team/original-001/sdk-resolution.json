@@ -1,0 +1,20 @@
+{
+  "typeorm": {
+    "version": "0.3.27",
+    "entry": "node_modules/.pnpm/typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2/node_modules/typeorm/index.js",
+    "entrySha256": "1a7373bbb66d3d2f454ff0acd50f5d810198a88d1cc1679d726cf51f00e41d1c",
+    "packageSha256": "578c8b3ee0fff6f76e3f33b0414f1f5dbf56edb6e7bdc51aedba2265c83d4308"
+  },
+  "pg": {
+    "version": "8.22.0",
+    "entry": "node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/index.js",
+    "entrySha256": "3fad6e6d3d976edbabe0cbc9e1d39f4340bcb719bbbb186a0d3a24f3dbd4a94c",
+    "packageSha256": "bab5faf4410151a463078fffa326d10979150bfc330f0a29bd08948378ed3421"
+  },
+  "@nestjs/common": {
+    "version": "11.1.28",
+    "entry": "node_modules/.pnpm/@nestjs+common@11.1.28_clas_53bb0f92c6e94a17c26e8a0114a147c2/node_modules/@nestjs/common/index.js",
+    "entrySha256": "515f28d88083adba509bda17c1d51f270752a8ecdae66711c68c3fd585a8fc05",
+    "packageSha256": "53928a3dd2cc78973d397fae61584cba32de156b11327d126a5cc6e54a2cb2f9"
+  }
+}

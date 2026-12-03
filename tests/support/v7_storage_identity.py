@@ -18,6 +18,7 @@ def configure_storage_identity(app, documents, ids, clock):
     app.state.identity_services = build_identity_services(
         documents=documents,
         store=None,
+        permission_store=None,
         config=Settings(_env_file=None),
         ids=ids,
         clock=clock,
@@ -80,9 +81,9 @@ async def authenticated_storage_client(
 
 def publication_after_identity_prefix(trace):
     """Validate the exact guard SQL prefix before projecting old business trace."""
-    assert len(trace) >= 2
-    user, roles = trace[:2]
-    assert user[0] == roles[0] == "sql"
+    assert len(trace) >= 5
+    user, roles, direct, via_role, permission_roles = trace[:5]
+    assert user[0] == roles[0] == direct[0] == via_role[0] == permission_roles[0] == "sql"
     user_sql, roles_sql = user[1], roles[1]
     assert user_sql.startswith("SELECT kh_user.id, kh_user.username, kh_user.password,")
     assert "LEFT OUTER JOIN kh_user ON kh_user.id = identity_parameter.id_0" in user_sql
@@ -94,8 +95,37 @@ def publication_after_identity_prefix(trace):
     assert "kh_role.status =" in roles_sql
     assert tuple(user[2]) == (REVIEWER_ID, 1)
     assert tuple(roles[2]) == (REVIEWER_ID, 1)
+    direct_sql, via_role_sql, permission_roles_sql = direct[1], via_role[1], permission_roles[1]
+    assert direct_sql.startswith("SELECT kh_permission.permission_code, permission_parameter.id")
+    assert (
+        "kh_user_permission JOIN kh_permission ON kh_permission.id = kh_user_permission.permission_id"
+        in direct_sql
+    )
+    assert "kh_user_permission.user_id = permission_parameter.id" in direct_sql
+    assert via_role_sql.startswith(
+        "SELECT DISTINCT kh_permission.permission_code, permission_parameter.id"
+    )
+    assert (
+        "kh_user_role JOIN kh_role_permission ON kh_role_permission.role_id = kh_user_role.role_id"
+        in via_role_sql
+    )
+    assert (
+        "JOIN kh_permission ON kh_permission.id = kh_role_permission.permission_id" in via_role_sql
+    )
+    assert "kh_user_role.user_id = permission_parameter.id" in via_role_sql
+    assert "JOIN kh_role ON" not in via_role_sql and "kh_role.status" not in via_role_sql
+    for permission_sql in (direct_sql, via_role_sql):
+        assert "kh_permission.status =" in permission_sql
+        assert "kh_permission.deleted IS false" in permission_sql
+    assert permission_roles_sql.startswith("SELECT kh_role.role_code, permission_parameter.id")
+    assert "kh_user_role JOIN kh_role ON kh_role.id = kh_user_role.role_id" in permission_roles_sql
+    assert "kh_user_role.user_id = permission_parameter.id" in permission_roles_sql
+    assert "kh_role.status =" in permission_roles_sql
+    for permission_read in (direct, via_role, permission_roles):
+        assert tuple(permission_read[2]) == (REVIEWER_ID, 1)
+        assert "ORDER BY" not in permission_read[1]
     # No general SELECT filter: every remaining statement and event still enters
     # the original complete publication ordering oracle.
     return [
-        item[1].split(None, 1)[0].lower() if isinstance(item, tuple) else item for item in trace[2:]
+        item[1].split(None, 1)[0].lower() if isinstance(item, tuple) else item for item in trace[5:]
     ]

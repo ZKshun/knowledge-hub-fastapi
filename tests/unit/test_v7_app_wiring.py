@@ -7,6 +7,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.identity.models import UserRecord
 from tests.contract.api_support import MemoryStore
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 def test_authentication_configuration_preserves_original_defaults_and_empty_values(monkeypatch):
@@ -56,7 +57,10 @@ async def test_identity_injection_shares_ids_clock_and_keeps_me_second_read(monk
     monkeypatch.setattr(lifespan, "MongoDatabase", forbidden)
     store = IdentityStore()
     app = create_app(
-        Settings(rustfs_enabled=False), document_store=MemoryStore(), identity_store=store
+        Settings(rustfs_enabled=False),
+        document_store=MemoryStore(),
+        identity_store=store,
+        permission_store=HistoricalPermissionStore(),
     )
     async with app.router.lifespan_context(app):
         identity = app.state.identity_services
@@ -76,6 +80,7 @@ async def test_identity_injection_shares_ids_clock_and_keeps_me_second_read(monk
             "email": None,
             "avatar": None,
             "roles": ["ROLE_REVIEWER"],
+            "permissions": [],
         }
         assert store.calls == [
             ("user", "7001"),

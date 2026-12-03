@@ -11,7 +11,7 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from scripts.legacy_v7.launch import SECRET
 from tests.support.storage import Databases
-from tests.support.v7_http_replay import replay
+from tests.support.v9_legacy_http import replay
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures/contracts/v7/http"
 

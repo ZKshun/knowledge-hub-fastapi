@@ -9,6 +9,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.unit_identity import UnitIdentityStore, authorization
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 async def test_real_uvicorn_does_not_log_private_exception_or_rethrow(caplog):
@@ -21,6 +22,7 @@ async def test_real_uvicorn_does_not_log_private_exception_or_rethrow(caplog):
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=FailingStore(),
         identity_store=UnitIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     listener = socket.socket()
     listener.bind(("127.0.0.1", 0))

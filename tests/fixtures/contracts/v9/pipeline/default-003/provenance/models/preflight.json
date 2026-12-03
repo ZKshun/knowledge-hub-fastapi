@@ -1,0 +1,35 @@
+{
+  "checked": "2026-12-03T02:15:51.972129+00:00",
+  "models": {
+    "embedding": {
+      "pid": 64956,
+      "port": 58113,
+      "health": {
+        "synthetic": true,
+        "ready": true,
+        "kind": "embedding",
+        "pid": 64956
+      }
+    },
+    "chat": {
+      "pid": 45756,
+      "port": 58114,
+      "health": {
+        "synthetic": true,
+        "ready": true,
+        "kind": "chat",
+        "pid": 45756
+      }
+    }
+  },
+  "smtp": {
+    "port": 58118,
+    "noop": 250,
+    "ready": {
+      "host": "127.0.0.1",
+      "port": 58118,
+      "mode": "accept",
+      "pid": 74944
+    }
+  }
+}

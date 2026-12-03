@@ -1,6 +1,6 @@
 # v8 规格：用户角色管理、邮箱激活与密码重置
 
-2026-12-02，状态为实现完整验收通过、最终资料CI与PR集成待完成；原v8已固定构建采证，0.8.0完整Linux5279项/94.32%、正式CLI和双平台包门禁通过，详见[验收记录](acceptance.md)。v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。
+2026-12-02，状态为merged，最终资料CI5279项/0skip/94.29%通过并已由PR16合并main752fe61f；原v8已固定构建采证，0.8.0完整Linux5279项/94.32%、正式CLI和双平台包门禁通过，详见[验收记录](acceptance.md)。v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)。固定Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`，比较v7 `84bc6b1054354b3b5bdff9a24e11f82fdbf07160`。
 
 **这是移植不是重写，不许顺便优化；先产出映射表再写代码；不确定先查固定原项目，仍无答案的关键问题才询问。** 用户已授权持续完成v1–v21、MIT公开仓库和逐版Issue/PR合并推送，不在小阶段询问继续。
 

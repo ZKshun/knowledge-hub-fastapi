@@ -1,0 +1,32 @@
+{
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "started": "2026-12-02T09:24:08.803267+00:00",
+  "finished": "2026-12-02T09:24:14.307645+00:00",
+  "kind": "original-v9-direct-ValidationPipe-and-guards-not-HTTP",
+  "sourceManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "recipes": {
+    "scripts/legacy_v9/http_sdk_capture.py": "7e3cc8c6ff6ba66cd84f7b7e17dc7e3e2a38004eb9698fe41a3b8226b488f95a",
+    "scripts/legacy_v9/http_sdk.cjs": "36fb131885ac0ad11317ebbd1d943578ef911a6a3612c981ce1122d5a97abea3",
+    "scripts/legacy_v9/http_dto_cases.py": "9060ca8529e547a99f0ea4eda3a726ef4674a059a967e0bff4253919b6f314bb",
+    "scripts/legacy_v9/http_launch.py": "d23d0abaaa2a9a199ee532a62f54981184c3aee9b7b4d8828a1bf79500202279",
+    "scripts/legacy_v9/http_evidence.py": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de",
+    "scripts/legacy_v8/http_dto_cases.py": "49209cfb952d3eb36055636a39c0640452ef57404a5b1c4b236695847cb474ae"
+  },
+  "endingRecipes": {
+    "scripts/legacy_v9/http_sdk_capture.py": "7e3cc8c6ff6ba66cd84f7b7e17dc7e3e2a38004eb9698fe41a3b8226b488f95a",
+    "scripts/legacy_v9/http_sdk.cjs": "36fb131885ac0ad11317ebbd1d943578ef911a6a3612c981ce1122d5a97abea3",
+    "scripts/legacy_v9/http_dto_cases.py": "9060ca8529e547a99f0ea4eda3a726ef4674a059a967e0bff4253919b6f314bb",
+    "scripts/legacy_v9/http_launch.py": "d23d0abaaa2a9a199ee532a62f54981184c3aee9b7b4d8828a1bf79500202279",
+    "scripts/legacy_v9/http_evidence.py": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de",
+    "scripts/legacy_v8/http_dto_cases.py": "49209cfb952d3eb36055636a39c0640452ef57404a5b1c4b236695847cb474ae"
+  },
+  "outputs": {
+    "capture-run.json": "e3243e7d147639cbbff8a7133a1789a2f53312a69751b9943165afa93d1a430c",
+    "inputs.json": "acde7f61371326e11b4ca6b1422d53e3f1f0601c0283057ae2bf437615d4b6d5",
+    "observed.json": "8f1f5b6f92ced23e83f87c04c6488eb669270b12697f8165ed237abd2fab6e3c",
+    "sdk-dependencies-before.json": "63e1c410285ebeba271d30ab357d99cffaa2a58a7a423d365f81c3dae2631884",
+    "sdk-dependencies-ending.json": "63e1c410285ebeba271d30ab357d99cffaa2a58a7a423d365f81c3dae2631884",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "d68ddd13215307bedc83948882ba882833ff8d12f6b23c7a6a35886c9f26c156"
+  }
+}

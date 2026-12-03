@@ -27,8 +27,8 @@ jobs:
         run: uv sync --locked --all-groups --link-mode=copy
       - name: Check format, lint, types and lock
         run: |
-          uv run --locked ruff format --check .
-          uv run --locked ruff check .
+          uv run --locked ruff format --check --no-cache .
+          uv run --locked ruff check --no-cache .
           uv run --locked mypy src scripts migrations tests/contract/comparison.py
           uv lock --check --offline
       - name: Build source and platform wheel
@@ -115,6 +115,7 @@ jobs:
                   for name in expected | {".gitignore"}:
                       assert relative[name] == (root / name).read_bytes(), name
                   assert "migrations/versions/0004_identity_email_verification.py" in relative
+                  assert "migrations/versions/0005_permissions_and_teams.py" in relative
                   assert not any(n.endswith((".so", ".dylib", ".dll", ".pyd", ".exe", ".node")) for n in files)
                   details = {"completeSourceInputs": len(expected), "docs": sum(n.startswith("docs/") for n in expected), "contractFixtures": sum(n.startswith("tests/fixtures/contracts/") for n in expected)}
               for name in files:
@@ -152,6 +153,7 @@ jobs:
           KH_RUN_REDIS_TESTS: "1"
           REDIS_HOST: "127.0.0.1"
           REDIS_PORT: "56379"
+          KH_V9_REDIS_PORT: "56379"
           REDIS_DB: "8"
           KH_MQ_MANAGEMENT_USER: kh_pipeline
           KH_MQ_MANAGEMENT_PASSWORD: local-pipeline-contract-only

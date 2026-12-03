@@ -29,6 +29,11 @@ from tests.support.v8_pipeline import (
     identity_snapshot,
     metadata_step,
 )
+from tests.support.v9_legacy_permissions import (
+    assert_original_seed,
+    new_tables_snapshot,
+    pipeline_expected,
+)
 
 FIXTURES = Path("tests/fixtures/contracts/v8/pipeline")
 
@@ -134,7 +139,8 @@ async def test_original_v8_two_review_modes_and_three_pipelines(storage, mode, t
         or os.environ.get("KH_RUN_REDIS_TESTS") != "1"
     ):
         pytest.skip("Requires isolated MQ/ES/DB/Neo4j and both pipeline/graph switches")
-    source = json.loads((FIXTURES / f"{mode}.json").read_text("utf-8"))
+    source = pipeline_expected(json.loads((FIXTURES / f"{mode}.json").read_text("utf-8")))
+    new_tables = await assert_original_seed(storage)
     async with (
         identity_resources(storage.schema, tmp_path) as (redis, mail_port),
         embedding_http() as (provider, calls),
@@ -199,6 +205,7 @@ async def test_original_v8_two_review_modes_and_three_pipelines(storage, mode, t
                 identities = await replay_steps(
                     source, client, external, probe, exchange, storage, graph, redis, tmp_path
                 )
+                assert await new_tables_snapshot(storage) == new_tables
                 for identity in identities:
                     await external.delete(
                         ES + "/kh_document/_doc/" + identity, params={"refresh": "true"}

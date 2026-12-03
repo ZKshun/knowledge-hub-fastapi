@@ -1,0 +1,194 @@
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [NestFactory] Starting Nest application...
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MailerModule dependencies initialized +42ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] TypeOrmModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MongooseModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] PassportModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MailerModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] ConfigHostModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] AppModule dependencies initialized +14ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] ConfigModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] ConfigModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] RedisModule dependencies initialized +127ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] StorageModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] JwtModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MailerCoreModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MongooseCoreModule dependencies initialized +58ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MongooseModule dependencies initialized +5ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MongooseModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +54ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] PipelineModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] MqModule dependencies initialized +2ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] TeamModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] UserModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] AuthModule dependencies initialized +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [InstanceLoader] DocumentModule dependencies initialized +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] AppController {/}: +15ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/, GET} route +4ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] DocumentController {/documents}: +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents, POST} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/upload/parse, POST} route +2ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/reviews/tasks, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/reviews/tasks/pending-count, GET} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id/publish, PUT} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id/archive, PUT} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id/save-draft, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id/reviews/submit, POST} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id/reviews/current, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id/reviews/history, GET} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/reviews/tasks/:taskId/approve, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/reviews/tasks/:taskId/reject, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id, PATCH} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/documents/:id, DELETE} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] AuthController {/auth}: +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/register, POST} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/login, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/refresh, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/verify-email, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/password/reset/send-code, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/password/reset, POST} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/logout, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/me, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/auth/reviewer-ids, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] UserController {/users}: +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/me, PUT} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/me/stats, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/password/change, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/page, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id, PUT} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id, DELETE} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id/password/reset, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id/roles, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id/roles, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id/permissions, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/users/:id/permissions, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] RoleController {/roles}: +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles/list, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles/:id, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles/:id, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles/:id, DELETE} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles/:id/permissions, GET} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/roles/:id/permissions, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] PermissionController {/permissions}: +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/list, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/tree, GET} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/page, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/:id/children, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/:id, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/:id, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/permissions/:id, DELETE} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RoutesResolver] TeamController {/teams}: +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/:id, PUT} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/:id, DELETE} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/page, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/tree, GET} route +1ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/:id, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/:id/members, POST} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/:id/members, DELETE} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RouterExplorer] Mapped {/teams/:id/members, GET} route +0ms
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RabbitMqService] 正在连接 RabbitMQ：amqp://kh_pipeline:***@127.0.0.1:55672/legacy-v9-pipeline-r002（超时 15000ms）
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RabbitMqService] RabbitMQ 已连接：amqp://kh_pipeline:***@127.0.0.1:55672/legacy-v9-pipeline-r002
+[Nest] 89860  - 2026/12/03 02:31:59     LOG [RabbitMqService] RabbitMQ channel setup：声明拓扑并绑定消费者
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [RabbitMqService] RabbitMQ 拓扑已声明（RAG + Search + KG）
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [RabbitMqService] 已注册消费者：kh.rag.reindex.queue
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [RabbitMqService] 已注册消费者：kh.search.index.queue
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [RabbitMqService] 已注册消费者：kh.kg.graph.queue
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [RabbitMqService] RabbitMQ channel 就绪
+[Nest] 89860  - 2026/12/03 02:32:00    WARN [RustfsService] RustFS 已禁用（RUSTFS_ENABLED=false），文件上传将跳过
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [SearchIndexService] SearchIndex ES 已连接：http://127.0.0.1:59202, status=yellow
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [VectorIndexService] VectorIndex ES 已连接：http://127.0.0.1:59202, status=yellow
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [GraphBuildService] Neo4j 已连接：bolt://127.0.0.1:57687
+[Nest] 89860  - 2026/12/03 02:32:00     LOG [NestApplication] Nest application successfully started +400ms
+[Nest] 89860  - 2026/12/03 02:32:45     LOG [DocumentReviewService] 文档已提交审核：documentId=386706268095774720, reviewId=386706295878844416, beforeStatus=0
+[Nest] 89860  - 2026/12/03 02:32:52     LOG [DocumentReviewService] 审核驳回：reviewId=386706295878844416, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:53     LOG [DocumentService] 发布文档：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:53     LOG [DocumentReviewService] 文档已提交审核：documentId=386706268095774720, reviewId=386706330804813824, beforeStatus=0
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentPipelineConsumer] [KG] type=BUILD_BY_DOC_IDS, taskId=bdea6279-a526-48db-a56a-ef67d1c8642f, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentPipelineConsumer] [Search] type=INDEX, taskId=5b455320-4eba-4046-8115-a1cc1be3e13d, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentPipelineConsumer] [RAG] type=BY_DOC_IDS, taskId=9a16a185-f452-469c-a4f4-2eadde7216c5, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentPipelinePublisher] KG 建图已投递：documentId=386706268095774720, taskId=bdea6279-a526-48db-a56a-ef67d1c8642f
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentPipelinePublisher] RAG 重建索引已投递：documentId=386706268095774720, taskId=9a16a185-f452-469c-a4f4-2eadde7216c5
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentPipelinePublisher] ES 搜索索引已投递：documentId=386706268095774720, taskId=5b455320-4eba-4046-8115-a1cc1be3e13d
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [DocumentReviewService] 审核通过：reviewId=386706330804813824, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [PipelineOrchestrator] KG 开始建图：type=BUILD_BY_DOC_IDS, total=1
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [PipelineOrchestrator] RAG 开始索引：type=BY_DOC_IDS, total=1
+[Nest] 89860  - 2026/12/03 02:32:55     LOG [VectorIndexService] 已从 ES 删除文档向量块：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:55   DEBUG [ChunkingService] 文档分块完成：documentId=386706268095774720, totalChunks=1
+[Nest] 89860  - 2026/12/03 02:32:56   DEBUG [EmbeddingService] 嵌入完成：count=1
+[Nest] 89860  - 2026/12/03 02:32:56     LOG [GraphBuildService] KG 图谱已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:57     LOG [SearchIndexService] 搜索索引已写入 ES：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:32:57     LOG [VectorIndexService] ES 批量索引成功：1 chunks → kh_chunk
+[Nest] 89860  - 2026/12/03 02:32:57     LOG [PipelineOrchestrator] RAG 索引完成：documentId=386706268095774720, chunks=1
+[Nest] 89860  - 2026/12/03 02:32:57   DEBUG [ChunkingService] 文档分块完成：documentId=386706268095774720, totalChunks=1
+[Nest] 89860  - 2026/12/03 02:32:59     LOG [ExtractionService] KG 抽取完成：title=Synthetic v8 approval, elapsed=43ms, chars=57, entities=2
+[Nest] 89860  - 2026/12/03 02:32:59     LOG [GraphBuildService] KG 图谱构建完成：documentId=386706268095774720, chunks=1, entities=2
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [DocumentService] 发布文档：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [DocumentPipelineConsumer] [RAG] type=DELETE_BY_DOC_IDS, taskId=73d07bbc-2a1d-44a4-84f9-f6ab76b6d9e3, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [DocumentPipelineConsumer] [Search] type=DELETE, taskId=4985105e-cb4b-4e6a-b5b4-d059716b1ca4, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [DocumentPipelineConsumer] [KG] type=DELETE_BY_DOC_IDS, taskId=9c4b2416-ff62-4e1d-b817-9348e5675561, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [DocumentReviewService] 文档已提交审核：documentId=386706268095774720, reviewId=386706365235855360, beforeStatus=1
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [GraphBuildService] KG 图谱已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [SearchIndexService] 搜索索引已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:02     LOG [VectorIndexService] 已从 ES 删除文档向量块：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentPipelineConsumer] [RAG] type=BY_DOC_IDS, taskId=d203ce0d-3e5f-4164-a0db-61313e0b20fb, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentPipelineConsumer] [Search] type=INDEX, taskId=92a13bf0-21e6-40eb-9329-4b1996706441, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentPipelineConsumer] [KG] type=BUILD_BY_DOC_IDS, taskId=826d5d97-bbd4-4f84-8186-337724f29ce7, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentPipelinePublisher] RAG 重建索引已投递：documentId=386706268095774720, taskId=d203ce0d-3e5f-4164-a0db-61313e0b20fb
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentPipelinePublisher] ES 搜索索引已投递：documentId=386706268095774720, taskId=92a13bf0-21e6-40eb-9329-4b1996706441
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentPipelinePublisher] KG 建图已投递：documentId=386706268095774720, taskId=826d5d97-bbd4-4f84-8186-337724f29ce7
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [DocumentReviewService] 审核通过：reviewId=386706365235855360, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [PipelineOrchestrator] RAG 开始索引：type=BY_DOC_IDS, total=1
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [PipelineOrchestrator] KG 开始建图：type=BUILD_BY_DOC_IDS, total=1
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [VectorIndexService] 已从 ES 删除文档向量块：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:03   DEBUG [ChunkingService] 文档分块完成：documentId=386706268095774720, totalChunks=1
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [GraphBuildService] KG 图谱已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:03   DEBUG [EmbeddingService] 嵌入完成：count=1
+[Nest] 89860  - 2026/12/03 02:33:03   DEBUG [ChunkingService] 文档分块完成：documentId=386706268095774720, totalChunks=1
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [ExtractionService] KG 抽取完成：title=Synthetic v8 approval, elapsed=22ms, chars=55, entities=2
+[Nest] 89860  - 2026/12/03 02:33:03     LOG [SearchIndexService] 搜索索引已写入 ES：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:04     LOG [GraphBuildService] KG 图谱构建完成：documentId=386706268095774720, chunks=1, entities=2
+[Nest] 89860  - 2026/12/03 02:33:04     LOG [VectorIndexService] ES 批量索引成功：1 chunks → kh_chunk
+[Nest] 89860  - 2026/12/03 02:33:04     LOG [PipelineOrchestrator] RAG 索引完成：documentId=386706268095774720, chunks=1
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [DocumentPipelineConsumer] [RAG] type=DELETE_BY_DOC_IDS, taskId=addb24d4-1b63-4348-be97-1c7cdcd78fe5, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [DocumentPipelineConsumer] [Search] type=DELETE, taskId=95a5fcdf-0488-41d4-8bb9-a6a0ef3e6f72, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [DocumentPipelineConsumer] [KG] type=DELETE_BY_DOC_IDS, taskId=7f80ec51-6cf9-446f-a4a0-1d28052f09c6, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [DocumentService] 文档已归档：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [GraphBuildService] KG 图谱已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [SearchIndexService] 搜索索引已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:05     LOG [VectorIndexService] 已从 ES 删除文档向量块：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentService] 发布文档：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentPipelineConsumer] [RAG] type=BY_DOC_IDS, taskId=c56b0517-6b1c-46f7-bfe6-882d098dea7b, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentPipelineConsumer] [Search] type=INDEX, taskId=76d524cc-f1f2-4614-9077-79984ef39e6b, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentPipelineConsumer] [KG] type=BUILD_BY_DOC_IDS, taskId=cb38a4c7-b914-4d85-9b93-581746288a11, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentPipelinePublisher] RAG 重建索引已投递：documentId=386706268095774720, taskId=c56b0517-6b1c-46f7-bfe6-882d098dea7b
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentPipelinePublisher] ES 搜索索引已投递：documentId=386706268095774720, taskId=76d524cc-f1f2-4614-9077-79984ef39e6b
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentPipelinePublisher] KG 建图已投递：documentId=386706268095774720, taskId=cb38a4c7-b914-4d85-9b93-581746288a11
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [DocumentService] 文档发布成功：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [PipelineOrchestrator] KG 开始建图：type=BUILD_BY_DOC_IDS, total=1
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [PipelineOrchestrator] RAG 开始索引：type=BY_DOC_IDS, total=1
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [GraphBuildService] KG 图谱已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [VectorIndexService] 已从 ES 删除文档向量块：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07   DEBUG [ChunkingService] 文档分块完成：documentId=386706268095774720, totalChunks=1
+[Nest] 89860  - 2026/12/03 02:33:07   DEBUG [ChunkingService] 文档分块完成：documentId=386706268095774720, totalChunks=1
+[Nest] 89860  - 2026/12/03 02:33:07   DEBUG [EmbeddingService] 嵌入完成：count=1
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [ExtractionService] KG 抽取完成：title=Synthetic v8 approval, elapsed=16ms, chars=55, entities=2
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [GraphBuildService] KG 图谱构建完成：documentId=386706268095774720, chunks=1, entities=2
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [SearchIndexService] 搜索索引已写入 ES：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [VectorIndexService] ES 批量索引成功：1 chunks → kh_chunk
+[Nest] 89860  - 2026/12/03 02:33:07     LOG [PipelineOrchestrator] RAG 索引完成：documentId=386706268095774720, chunks=1
+[Nest] 89860  - 2026/12/03 02:33:08     LOG [DocumentPipelineConsumer] [KG] type=DELETE_BY_DOC_IDS, taskId=36854681-c1d9-4539-b69f-7f2d8a123ab8, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:08     LOG [DocumentPipelineConsumer] [RAG] type=DELETE_BY_DOC_IDS, taskId=93f97269-2090-4197-9691-6ee1b2fd711b, documentIds=["386706268095774720"]
+[Nest] 89860  - 2026/12/03 02:33:08     LOG [DocumentPipelineConsumer] [Search] type=DELETE, taskId=bb694150-b9e5-4a55-badd-44750bbca419, documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:08     LOG [DocumentService] 文档已保存为草稿：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:08     LOG [GraphBuildService] KG 图谱已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:09     LOG [SearchIndexService] 搜索索引已删除：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:09     LOG [VectorIndexService] 已从 ES 删除文档向量块：documentId=386706268095774720
+[Nest] 89860  - 2026/12/03 02:33:10     LOG [DocumentReviewService] 文档已提交审核：documentId=386706268095774720, reviewId=386706400619003904, beforeStatus=0

@@ -32,20 +32,36 @@ def _literal_route(parts: list[str]) -> bool:
 def _management_static(parts: list[str], method: str) -> bool:
     path = "/".join(parts).lower()
     if method in ("GET", "HEAD"):
-        return path in ("/users/page", "/users/me/stats", "/roles/list")
+        return path in (
+            "/users/page",
+            "/users/me/stats",
+            "/roles/list",
+            "/permissions/list",
+            "/permissions/tree",
+            "/permissions/page",
+        )
     if method == "PUT":
         return path in ("/users/me", "/users/password/change")
-    return method == "POST" and path in ("/users", "/roles")
+    return method == "POST" and path in ("/users", "/roles", "/permissions")
 
 
 def _management_parameter(parts: list[str], method: str) -> int | None:
     lowered = [part.lower() for part in parts]
-    if len(parts) < 3 or lowered[1] not in ("users", "roles") or not parts[2]:
+    if len(parts) < 3 or lowered[1] not in ("users", "roles", "permissions") or not parts[2]:
         return None
     if _management_static(parts, method):
         return None
     if len(parts) == 3 and method in ("GET", "HEAD", "PUT", "DELETE"):
         return 2
+    if len(parts) == 4:
+        if (
+            lowered[1] in ("users", "roles")
+            and lowered[3] == "permissions"
+            and method in ("GET", "HEAD", "PUT")
+        ):
+            return 2
+        if lowered[1] == "permissions" and lowered[3] == "children" and method in ("GET", "HEAD"):
+            return 2
     if lowered[1] != "users":
         return None
     if len(parts) == 4 and lowered[3] == "roles" and method in ("GET", "HEAD", "PUT"):
@@ -65,7 +81,7 @@ def normalize_identity_path(scope: Scope) -> None:
     elif _literal_route(decoded):
         scope["legacy_original_path"] = raw
         scope["path"] = raw
-    elif len(parts) > 1 and parts[1].lower() in ("users", "roles"):
+    elif len(parts) > 1 and parts[1].lower() in ("users", "roles", "permissions"):
         scope["legacy_original_path"] = raw
         parameter = _management_parameter(parts, scope["method"])
         if _management_static(parts, scope["method"]):
@@ -78,7 +94,7 @@ def normalize_identity_path(scope: Scope) -> None:
             scope["legacy_v6_raw_parameter"] = ("identity_id", parts[parameter])
         else:
             scope["path"] = raw
-    elif len(decoded) > 1 and decoded[1].lower() in ("users", "roles"):
+    elif len(decoded) > 1 and decoded[1].lower() in ("users", "roles", "permissions"):
         scope["legacy_original_path"] = raw
         scope["path"] = raw
 
@@ -94,6 +110,7 @@ def identity_requires_body(scope: Scope) -> bool:
             "/auth/password/reset/send-code",
             "/users",
             "/roles",
+            "/permissions",
         )
     parts = path.split("/")
     return method == "PUT" and (

@@ -11,7 +11,12 @@ from knowledge_hub.modules.identity.guards import (
     IdentityServices,
     current_user,
     get_identity_services,
+    permissions,
     roles,
+)
+from knowledge_hub.modules.identity.permission_schemas import (
+    AssignPermissionIdsRequest,
+    assignment_command,
 )
 from knowledge_hub.modules.identity.schemas import MessageResponse, request_body
 from knowledge_hub.modules.identity.user_schemas import (
@@ -155,6 +160,7 @@ async def get_user_roles(user_id: str, request: Request, services: Services) -> 
 
 @router.put("/{user_id}/roles")
 @roles("ROLE_ADMIN")
+@permissions("system:user")
 async def assign_roles(
     user_id: str,
     request: Request,
@@ -166,3 +172,35 @@ async def assign_roles(
     return UserRolesResponse(
         user_id=value, role_codes=await services.users.replace_roles(value, body.role_codes)
     )
+
+
+@router.get("/{user_id}/permissions")
+@router.head("/{user_id}/permissions", include_in_schema=False)
+@roles("ROLE_ADMIN")
+@permissions("system:user")
+async def get_user_permissions(
+    user_id: str, request: Request, services: Services
+) -> dict[str, object]:
+    value = _id(request, user_id)
+    await services.users.find_by_id_or_throw(value)
+    codes = await services.permissions.get_user_permission_codes(value)
+    direct = await services.permissions.get_user_direct_permission_ids(value)
+    return {"userId": value, "permissionCodes": codes, "directPermissionIds": direct}
+
+
+@router.put("/{user_id}/permissions")
+@roles("ROLE_ADMIN")
+@permissions("system:user")
+async def assign_user_permissions(
+    user_id: str,
+    request: Request,
+    services: Services,
+    payload: Annotated[AssignPermissionIdsRequest | None, Body()] = None,
+) -> dict[str, object]:
+    value = _id(request, user_id)
+    command = assignment_command(request_body(payload, AssignPermissionIdsRequest))
+    await services.users.find_by_id_or_throw(value)
+    return {
+        "userId": value,
+        "permissionIds": await services.permissions.assign_user_permissions(value, command),
+    }

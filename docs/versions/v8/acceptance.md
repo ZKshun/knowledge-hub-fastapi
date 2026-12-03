@@ -1,6 +1,6 @@
 # v8 验收记录
 
-2026-12-02，状态 **实现完整验收通过，最终资料CI与PR集成待完成，尚未合并**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现已提交推送为 `fffce7a0062b0b5916abcb52d0bfddc97446ff34`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
+2026-12-02，状态 **merged，完整验收通过并已通过PR16合并main**。Python分支v8从已验收main `bad3e047b8635bb67f32628c6b695a2be0f2ca91` 创建，先行映射 `2a982086a3a92a3eb6e936ae5c22b4c8663f9a61` 早于导出/采证/实现；候选0.8.0实现已提交推送为 `fffce7a0062b0b5916abcb52d0bfddc97446ff34`。[Issue15](https://github.com/ZKshun/knowledge-hub-fastapi/issues/15)、[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)以Closes #15关联。固定原Nest v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
 
 这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。MIT和逐版Issue/PR/验收合并推送已获授权，仅D039原缺陷修复例外继续保留。原main四份用户注释/文档与docs/study不在本版提交中。
 
@@ -17,7 +17,7 @@
 | R8.5 密码重置 | 精确PG邮箱→小写Redis键TTL600/冷却>540→6位code/SMTP；verify→PG改密→DEL | 原catch/cleanup覆盖错误、严格code比较、实际新密码登录/旧密码401，真实邮件绑定 |
 | R8.6 logout与旧token | logout仅message；PG每次构建AuthUser；改密/logout后旧Bearer/refresh仍有效 | 498原HTTP与14步身份链，重置前token贯穿后续文档审核 |
 | R8.7 Redis/SMTP/配置/DDL | 成熟redis-py/aiosmtplib技术协议适配；12raw配置；0004仅加SMALLINT默认1，保留旧行和0003 | [配置192原证据](configuration-evidence.md)、[基础设施](infrastructure-implementation.md)、6真实迁移与旧迁移回归 |
-| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI003及完整Linux CI均通过，最终资料CI/PR集成待完成 | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
+| R8.8 文档贯穿/交付 | 已验收文档三管线接新身份，默认/免审、PG/Mongo/Rabbit/ES/Neo4j；正式CLI003及完整Linux CI均通过，最终资料CI成功且PR16已merge | [全链映射和失败记录](pipeline-verification-mapping.md)，原默认20doc18msg/免审16doc35msg，各14身份/2mail |
 
 ## 当前验证
 
@@ -74,6 +74,12 @@ Linux wheel为py3-none-linux_x86_64，236个RECORD全部hash/size验证、163生
 
 最终独立文档预审C0/I0/M0，151本地链接有效；四部分教学讲义包含八条完整需求链，未关闭实现/交付问题为0。此次待提交变更仅验收Markdown，不修改187个CLI绑定文件或已验证生产代码。最终资料精确head CI仍必须通过才合并PR。
 
-## 集成
+## 集成前记录（历史，最终结果见下节）
 
-PR16仍草稿，Issue15开放；映射与实现fffce7a均已push。正式CLI及其产物独审、Windows包003和发布范围审查已完成；修复head339b226完整Linux CI已通过，最终资料CI仍待完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。
+当时PR16仍草稿，Issue15开放；映射与实现fffce7a均已push。正式CLI及其产物独审、Windows包003和发布范围审查已完成；修复head339b226完整Linux CI已通过，最终资料CI仍待完成。验收后通过PR合并，保留main/v8；同步原main前创建新用户改动备份并核恢复，再从更新main继续v9，无需逐阶段询问。
+
+## 2026-12-02 最终集成完成
+
+最终资料head `9bc29858cab1a7723ba80fd8166d9390dbe75641` 的[CI46837605656](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)/job143309819661全部17步骤success：**5279passed/0skipped/94.29%/798.36秒**。完整log与摘要保留`.local/v8-ci-final-docs-001.log`、`.local/v8-final-ci-summary.json`。Linux wheel SHA0704926902ecaf08690b8db493d514ac91183e77ee97f6270d1cad7ee278f99e，最终sdist SHA21dd9b9c11c09198b27a3a736dff6f22585d19b3c9f1728660a30eeb8f0f0da0；包门禁通过。实现CI的94.32%仍是另一实际运行，不替换为最终数字。
+
+PR16于08:19:21Z合并为 `752fe61f583a9c6fabea8e863a879b7ad53d1dfe`；Issue15closed/completed。远端main与保留v8同树 `8097bc049763e8636dc35c4a168a4cf0a2cabb11`。本地main已FF并恢复用户四文件20+/1−、Python AST及study原hash；stash368cb87a和所有备份保留，未提交用户内容。v9随后从该accepted main创建，继续既定任务。本节替代此前“最终资料CI/集成待完成”的时间点记录。

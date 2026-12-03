@@ -1,0 +1,2947 @@
+[
+  {
+    "name": "normal-listAll",
+    "op": "listAll"
+  },
+  {
+    "name": "normal-getTree",
+    "op": "getTree"
+  },
+  {
+    "name": "normal-page",
+    "op": "page"
+  },
+  {
+    "name": "normal-getById",
+    "op": "getById"
+  },
+  {
+    "name": "normal-getChildren",
+    "op": "getChildren"
+  },
+  {
+    "name": "normal-getRolePermissionIds",
+    "op": "getRolePermissionIds"
+  },
+  {
+    "name": "normal-getUserDirectPermissionIds",
+    "op": "getUserDirectPermissionIds"
+  },
+  {
+    "name": "normal-getUserPermissionCodes",
+    "op": "getUserPermissionCodes"
+  },
+  {
+    "name": "normal-buildAuthUser",
+    "op": "buildAuthUser"
+  },
+  {
+    "name": "normal-validateCredentials",
+    "op": "validateCredentials"
+  },
+  {
+    "name": "normal-login",
+    "op": "login"
+  },
+  {
+    "name": "normal-refresh",
+    "op": "refresh"
+  },
+  {
+    "name": "normal-getMe",
+    "op": "getMe"
+  },
+  {
+    "name": "normal-getUserPermissionsController",
+    "op": "getUserPermissionsController"
+  },
+  {
+    "name": "raw-id-14",
+    "op": "getById",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-id-15",
+    "op": "getChildren",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-id-16",
+    "op": "getRolePermissionIds",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-id-17",
+    "op": "getUserDirectPermissionIds",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-id-18",
+    "op": "getUserPermissionCodes",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-id-19",
+    "op": "buildAuthUser",
+    "id": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-id-20",
+    "op": "getById",
+    "id": null
+  },
+  {
+    "name": "raw-id-21",
+    "op": "getChildren",
+    "id": null
+  },
+  {
+    "name": "raw-id-22",
+    "op": "getRolePermissionIds",
+    "id": null
+  },
+  {
+    "name": "raw-id-23",
+    "op": "getUserDirectPermissionIds",
+    "id": null
+  },
+  {
+    "name": "raw-id-24",
+    "op": "getUserPermissionCodes",
+    "id": null
+  },
+  {
+    "name": "raw-id-25",
+    "op": "buildAuthUser",
+    "id": null
+  },
+  {
+    "name": "raw-id-26",
+    "op": "getById",
+    "id": ""
+  },
+  {
+    "name": "raw-id-27",
+    "op": "getChildren",
+    "id": ""
+  },
+  {
+    "name": "raw-id-28",
+    "op": "getRolePermissionIds",
+    "id": ""
+  },
+  {
+    "name": "raw-id-29",
+    "op": "getUserDirectPermissionIds",
+    "id": ""
+  },
+  {
+    "name": "raw-id-30",
+    "op": "getUserPermissionCodes",
+    "id": ""
+  },
+  {
+    "name": "raw-id-31",
+    "op": "buildAuthUser",
+    "id": ""
+  },
+  {
+    "name": "raw-id-32",
+    "op": "getById",
+    "id": "0"
+  },
+  {
+    "name": "raw-id-33",
+    "op": "getChildren",
+    "id": "0"
+  },
+  {
+    "name": "raw-id-34",
+    "op": "getRolePermissionIds",
+    "id": "0"
+  },
+  {
+    "name": "raw-id-35",
+    "op": "getUserDirectPermissionIds",
+    "id": "0"
+  },
+  {
+    "name": "raw-id-36",
+    "op": "getUserPermissionCodes",
+    "id": "0"
+  },
+  {
+    "name": "raw-id-37",
+    "op": "buildAuthUser",
+    "id": "0"
+  },
+  {
+    "name": "raw-id-38",
+    "op": "getById",
+    "id": "000402"
+  },
+  {
+    "name": "raw-id-39",
+    "op": "getChildren",
+    "id": "000402"
+  },
+  {
+    "name": "raw-id-40",
+    "op": "getRolePermissionIds",
+    "id": "000402"
+  },
+  {
+    "name": "raw-id-41",
+    "op": "getUserDirectPermissionIds",
+    "id": "000402"
+  },
+  {
+    "name": "raw-id-42",
+    "op": "getUserPermissionCodes",
+    "id": "000402"
+  },
+  {
+    "name": "raw-id-43",
+    "op": "buildAuthUser",
+    "id": "000402"
+  },
+  {
+    "name": "raw-id-44",
+    "op": "getById",
+    "id": " 402 "
+  },
+  {
+    "name": "raw-id-45",
+    "op": "getChildren",
+    "id": " 402 "
+  },
+  {
+    "name": "raw-id-46",
+    "op": "getRolePermissionIds",
+    "id": " 402 "
+  },
+  {
+    "name": "raw-id-47",
+    "op": "getUserDirectPermissionIds",
+    "id": " 402 "
+  },
+  {
+    "name": "raw-id-48",
+    "op": "getUserPermissionCodes",
+    "id": " 402 "
+  },
+  {
+    "name": "raw-id-49",
+    "op": "buildAuthUser",
+    "id": " 402 "
+  },
+  {
+    "name": "raw-id-50",
+    "op": "getById",
+    "id": "+402"
+  },
+  {
+    "name": "raw-id-51",
+    "op": "getChildren",
+    "id": "+402"
+  },
+  {
+    "name": "raw-id-52",
+    "op": "getRolePermissionIds",
+    "id": "+402"
+  },
+  {
+    "name": "raw-id-53",
+    "op": "getUserDirectPermissionIds",
+    "id": "+402"
+  },
+  {
+    "name": "raw-id-54",
+    "op": "getUserPermissionCodes",
+    "id": "+402"
+  },
+  {
+    "name": "raw-id-55",
+    "op": "buildAuthUser",
+    "id": "+402"
+  },
+  {
+    "name": "raw-id-56",
+    "op": "getById",
+    "id": "4.02e2"
+  },
+  {
+    "name": "raw-id-57",
+    "op": "getChildren",
+    "id": "4.02e2"
+  },
+  {
+    "name": "raw-id-58",
+    "op": "getRolePermissionIds",
+    "id": "4.02e2"
+  },
+  {
+    "name": "raw-id-59",
+    "op": "getUserDirectPermissionIds",
+    "id": "4.02e2"
+  },
+  {
+    "name": "raw-id-60",
+    "op": "getUserPermissionCodes",
+    "id": "4.02e2"
+  },
+  {
+    "name": "raw-id-61",
+    "op": "buildAuthUser",
+    "id": "4.02e2"
+  },
+  {
+    "name": "raw-id-62",
+    "op": "getById",
+    "id": "0x192"
+  },
+  {
+    "name": "raw-id-63",
+    "op": "getChildren",
+    "id": "0x192"
+  },
+  {
+    "name": "raw-id-64",
+    "op": "getRolePermissionIds",
+    "id": "0x192"
+  },
+  {
+    "name": "raw-id-65",
+    "op": "getUserDirectPermissionIds",
+    "id": "0x192"
+  },
+  {
+    "name": "raw-id-66",
+    "op": "getUserPermissionCodes",
+    "id": "0x192"
+  },
+  {
+    "name": "raw-id-67",
+    "op": "buildAuthUser",
+    "id": "0x192"
+  },
+  {
+    "name": "raw-id-68",
+    "op": "getById",
+    "id": "a/b"
+  },
+  {
+    "name": "raw-id-69",
+    "op": "getChildren",
+    "id": "a/b"
+  },
+  {
+    "name": "raw-id-70",
+    "op": "getRolePermissionIds",
+    "id": "a/b"
+  },
+  {
+    "name": "raw-id-71",
+    "op": "getUserDirectPermissionIds",
+    "id": "a/b"
+  },
+  {
+    "name": "raw-id-72",
+    "op": "getUserPermissionCodes",
+    "id": "a/b"
+  },
+  {
+    "name": "raw-id-73",
+    "op": "buildAuthUser",
+    "id": "a/b"
+  },
+  {
+    "name": "raw-id-74",
+    "op": "getById",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "raw-id-75",
+    "op": "getChildren",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "raw-id-76",
+    "op": "getRolePermissionIds",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "raw-id-77",
+    "op": "getUserDirectPermissionIds",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "raw-id-78",
+    "op": "getUserPermissionCodes",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "raw-id-79",
+    "op": "buildAuthUser",
+    "id": "9223372036854775808"
+  },
+  {
+    "name": "raw-id-80",
+    "op": "getById",
+    "id": 402
+  },
+  {
+    "name": "raw-id-81",
+    "op": "getChildren",
+    "id": 402
+  },
+  {
+    "name": "raw-id-82",
+    "op": "getRolePermissionIds",
+    "id": 402
+  },
+  {
+    "name": "raw-id-83",
+    "op": "getUserDirectPermissionIds",
+    "id": 402
+  },
+  {
+    "name": "raw-id-84",
+    "op": "getUserPermissionCodes",
+    "id": 402
+  },
+  {
+    "name": "raw-id-85",
+    "op": "buildAuthUser",
+    "id": 402
+  },
+  {
+    "name": "raw-id-86",
+    "op": "getById",
+    "id": true
+  },
+  {
+    "name": "raw-id-87",
+    "op": "getChildren",
+    "id": true
+  },
+  {
+    "name": "raw-id-88",
+    "op": "getRolePermissionIds",
+    "id": true
+  },
+  {
+    "name": "raw-id-89",
+    "op": "getUserDirectPermissionIds",
+    "id": true
+  },
+  {
+    "name": "raw-id-90",
+    "op": "getUserPermissionCodes",
+    "id": true
+  },
+  {
+    "name": "raw-id-91",
+    "op": "buildAuthUser",
+    "id": true
+  },
+  {
+    "name": "raw-id-92",
+    "op": "getById",
+    "id": []
+  },
+  {
+    "name": "raw-id-93",
+    "op": "getChildren",
+    "id": []
+  },
+  {
+    "name": "raw-id-94",
+    "op": "getRolePermissionIds",
+    "id": []
+  },
+  {
+    "name": "raw-id-95",
+    "op": "getUserDirectPermissionIds",
+    "id": []
+  },
+  {
+    "name": "raw-id-96",
+    "op": "getUserPermissionCodes",
+    "id": []
+  },
+  {
+    "name": "raw-id-97",
+    "op": "buildAuthUser",
+    "id": []
+  },
+  {
+    "name": "raw-id-98",
+    "op": "getById",
+    "id": {}
+  },
+  {
+    "name": "raw-id-99",
+    "op": "getChildren",
+    "id": {}
+  },
+  {
+    "name": "raw-id-100",
+    "op": "getRolePermissionIds",
+    "id": {}
+  },
+  {
+    "name": "raw-id-101",
+    "op": "getUserDirectPermissionIds",
+    "id": {}
+  },
+  {
+    "name": "raw-id-102",
+    "op": "getUserPermissionCodes",
+    "id": {}
+  },
+  {
+    "name": "raw-id-103",
+    "op": "buildAuthUser",
+    "id": {}
+  },
+  {
+    "name": "raw-id-104",
+    "op": "getById",
+    "id": "999"
+  },
+  {
+    "name": "raw-id-105",
+    "op": "getChildren",
+    "id": "999"
+  },
+  {
+    "name": "raw-id-106",
+    "op": "getRolePermissionIds",
+    "id": "999"
+  },
+  {
+    "name": "raw-id-107",
+    "op": "getUserDirectPermissionIds",
+    "id": "999"
+  },
+  {
+    "name": "raw-id-108",
+    "op": "getUserPermissionCodes",
+    "id": "999"
+  },
+  {
+    "name": "raw-id-109",
+    "op": "buildAuthUser",
+    "id": "999"
+  },
+  {
+    "name": "equivalent-existing-id-getRolePermissionIds",
+    "op": "getRolePermissionIds",
+    "id": "000201"
+  },
+  {
+    "name": "equivalent-existing-id-getUserDirectPermissionIds",
+    "op": "getUserDirectPermissionIds",
+    "id": "000101"
+  },
+  {
+    "name": "equivalent-existing-id-getUserPermissionCodes",
+    "op": "getUserPermissionCodes",
+    "id": "000101"
+  },
+  {
+    "name": "equivalent-existing-id-buildAuthUser",
+    "op": "buildAuthUser",
+    "id": "000101"
+  },
+  {
+    "name": "raw-dto-root-114",
+    "op": "create",
+    "input": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-dto-root-115",
+    "op": "update",
+    "input": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-dto-root-116",
+    "op": "assignRolePermissions",
+    "input": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-dto-root-117",
+    "op": "assignUserPermissions",
+    "input": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "raw-dto-root-118",
+    "op": "create",
+    "input": null
+  },
+  {
+    "name": "raw-dto-root-119",
+    "op": "update",
+    "input": null
+  },
+  {
+    "name": "raw-dto-root-120",
+    "op": "assignRolePermissions",
+    "input": null
+  },
+  {
+    "name": "raw-dto-root-121",
+    "op": "assignUserPermissions",
+    "input": null
+  },
+  {
+    "name": "raw-dto-root-122",
+    "op": "create",
+    "input": []
+  },
+  {
+    "name": "raw-dto-root-123",
+    "op": "update",
+    "input": []
+  },
+  {
+    "name": "raw-dto-root-124",
+    "op": "assignRolePermissions",
+    "input": []
+  },
+  {
+    "name": "raw-dto-root-125",
+    "op": "assignUserPermissions",
+    "input": []
+  },
+  {
+    "name": "raw-dto-root-126",
+    "op": "create",
+    "input": 42
+  },
+  {
+    "name": "raw-dto-root-127",
+    "op": "update",
+    "input": 42
+  },
+  {
+    "name": "raw-dto-root-128",
+    "op": "assignRolePermissions",
+    "input": 42
+  },
+  {
+    "name": "raw-dto-root-129",
+    "op": "assignUserPermissions",
+    "input": 42
+  },
+  {
+    "name": "raw-dto-root-130",
+    "op": "create",
+    "input": ""
+  },
+  {
+    "name": "raw-dto-root-131",
+    "op": "update",
+    "input": ""
+  },
+  {
+    "name": "raw-dto-root-132",
+    "op": "assignRolePermissions",
+    "input": ""
+  },
+  {
+    "name": "raw-dto-root-133",
+    "op": "assignUserPermissions",
+    "input": ""
+  },
+  {
+    "name": "create-empty",
+    "op": "create",
+    "input": {}
+  },
+  {
+    "name": "create-normal",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-empty-strings",
+    "op": "create",
+    "input": {
+      "permissionName": "",
+      "permissionCode": "",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-nulls",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "parentId": null,
+      "menuUrl": null,
+      "apiUrl": null,
+      "method": null,
+      "icon": null,
+      "sort": null,
+      "status": null
+    }
+  },
+  {
+    "name": "create-all-fields",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "parentId": "401",
+      "menuUrl": "/x",
+      "apiUrl": "/x/:id",
+      "method": "PUT",
+      "icon": "icon",
+      "sort": 9,
+      "status": 9
+    }
+  },
+  {
+    "name": "create-duplicate",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "direct",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-deleted-code",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "deleted",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-case-code",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "DIRECT",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-missing-parent",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "parentId": "999"
+    }
+  },
+  {
+    "name": "create-null-name",
+    "op": "create",
+    "input": {
+      "permissionName": null,
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-long-name",
+    "op": "create",
+    "input": {
+      "permissionName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-long-code",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-nul-name",
+    "op": "create",
+    "input": {
+      "permissionName": "a\u0000b",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-unicode",
+    "op": "create",
+    "input": {
+      "permissionName": "名字😀\ud800",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    }
+  },
+  {
+    "name": "create-smallint-overflow",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 40000
+    }
+  },
+  {
+    "name": "create-non-enum-type",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 9
+    }
+  },
+  {
+    "name": "create-raw-types",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": "2",
+      "parentId": 401,
+      "sort": "3",
+      "status": "1"
+    }
+  },
+  {
+    "name": "create-self-parent-unchecked",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "parentId": "901"
+    },
+    "idSequence": [
+      "901"
+    ]
+  },
+  {
+    "name": "create-long-menuUrl",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "menuUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "name": "create-long-apiUrl",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "apiUrl": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "name": "create-long-method",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "method": "xxxxxxxxxxx"
+    }
+  },
+  {
+    "name": "create-long-icon",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "icon": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  {
+    "name": "create-range-sort-156",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "sort": 2147483648
+    }
+  },
+  {
+    "name": "create-range-sort-157",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "sort": 1.5
+    }
+  },
+  {
+    "name": "create-range-status-158",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2,
+      "status": 40000
+    }
+  },
+  {
+    "name": "create-fault-159",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    },
+    "failAt": {
+      "stage": "permission.findOne",
+      "call": 1
+    }
+  },
+  {
+    "name": "create-fault-160",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    },
+    "failAt": {
+      "stage": "permission.save",
+      "call": 1
+    }
+  },
+  {
+    "name": "create-fault-161",
+    "op": "create",
+    "input": {
+      "permissionName": "合成权限",
+      "permissionCode": "new:permission",
+      "permissionType": 2
+    },
+    "failAt": {
+      "stage": "id",
+      "call": 1
+    }
+  },
+  {
+    "name": "update-permissionName-162",
+    "op": "update",
+    "input": {
+      "permissionName": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-permissionName-163",
+    "op": "update",
+    "input": {
+      "permissionName": null
+    }
+  },
+  {
+    "name": "update-permissionName-164",
+    "op": "update",
+    "input": {
+      "permissionName": ""
+    }
+  },
+  {
+    "name": "update-permissionName-165",
+    "op": "update",
+    "input": {
+      "permissionName": 0
+    }
+  },
+  {
+    "name": "update-permissionName-166",
+    "op": "update",
+    "input": {
+      "permissionName": false
+    }
+  },
+  {
+    "name": "update-permissionCode-167",
+    "op": "update",
+    "input": {
+      "permissionCode": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-permissionCode-168",
+    "op": "update",
+    "input": {
+      "permissionCode": null
+    }
+  },
+  {
+    "name": "update-permissionCode-169",
+    "op": "update",
+    "input": {
+      "permissionCode": ""
+    }
+  },
+  {
+    "name": "update-permissionCode-170",
+    "op": "update",
+    "input": {
+      "permissionCode": 0
+    }
+  },
+  {
+    "name": "update-permissionCode-171",
+    "op": "update",
+    "input": {
+      "permissionCode": false
+    }
+  },
+  {
+    "name": "update-permissionType-172",
+    "op": "update",
+    "input": {
+      "permissionType": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-permissionType-173",
+    "op": "update",
+    "input": {
+      "permissionType": null
+    }
+  },
+  {
+    "name": "update-permissionType-174",
+    "op": "update",
+    "input": {
+      "permissionType": ""
+    }
+  },
+  {
+    "name": "update-permissionType-175",
+    "op": "update",
+    "input": {
+      "permissionType": 0
+    }
+  },
+  {
+    "name": "update-permissionType-176",
+    "op": "update",
+    "input": {
+      "permissionType": false
+    }
+  },
+  {
+    "name": "update-parentId-177",
+    "op": "update",
+    "input": {
+      "parentId": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-parentId-178",
+    "op": "update",
+    "input": {
+      "parentId": null
+    }
+  },
+  {
+    "name": "update-parentId-179",
+    "op": "update",
+    "input": {
+      "parentId": ""
+    }
+  },
+  {
+    "name": "update-parentId-180",
+    "op": "update",
+    "input": {
+      "parentId": 0
+    }
+  },
+  {
+    "name": "update-parentId-181",
+    "op": "update",
+    "input": {
+      "parentId": false
+    }
+  },
+  {
+    "name": "update-menuUrl-182",
+    "op": "update",
+    "input": {
+      "menuUrl": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-menuUrl-183",
+    "op": "update",
+    "input": {
+      "menuUrl": null
+    }
+  },
+  {
+    "name": "update-menuUrl-184",
+    "op": "update",
+    "input": {
+      "menuUrl": ""
+    }
+  },
+  {
+    "name": "update-menuUrl-185",
+    "op": "update",
+    "input": {
+      "menuUrl": 0
+    }
+  },
+  {
+    "name": "update-menuUrl-186",
+    "op": "update",
+    "input": {
+      "menuUrl": false
+    }
+  },
+  {
+    "name": "update-apiUrl-187",
+    "op": "update",
+    "input": {
+      "apiUrl": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-apiUrl-188",
+    "op": "update",
+    "input": {
+      "apiUrl": null
+    }
+  },
+  {
+    "name": "update-apiUrl-189",
+    "op": "update",
+    "input": {
+      "apiUrl": ""
+    }
+  },
+  {
+    "name": "update-apiUrl-190",
+    "op": "update",
+    "input": {
+      "apiUrl": 0
+    }
+  },
+  {
+    "name": "update-apiUrl-191",
+    "op": "update",
+    "input": {
+      "apiUrl": false
+    }
+  },
+  {
+    "name": "update-method-192",
+    "op": "update",
+    "input": {
+      "method": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-method-193",
+    "op": "update",
+    "input": {
+      "method": null
+    }
+  },
+  {
+    "name": "update-method-194",
+    "op": "update",
+    "input": {
+      "method": ""
+    }
+  },
+  {
+    "name": "update-method-195",
+    "op": "update",
+    "input": {
+      "method": 0
+    }
+  },
+  {
+    "name": "update-method-196",
+    "op": "update",
+    "input": {
+      "method": false
+    }
+  },
+  {
+    "name": "update-icon-197",
+    "op": "update",
+    "input": {
+      "icon": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-icon-198",
+    "op": "update",
+    "input": {
+      "icon": null
+    }
+  },
+  {
+    "name": "update-icon-199",
+    "op": "update",
+    "input": {
+      "icon": ""
+    }
+  },
+  {
+    "name": "update-icon-200",
+    "op": "update",
+    "input": {
+      "icon": 0
+    }
+  },
+  {
+    "name": "update-icon-201",
+    "op": "update",
+    "input": {
+      "icon": false
+    }
+  },
+  {
+    "name": "update-sort-202",
+    "op": "update",
+    "input": {
+      "sort": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-sort-203",
+    "op": "update",
+    "input": {
+      "sort": null
+    }
+  },
+  {
+    "name": "update-sort-204",
+    "op": "update",
+    "input": {
+      "sort": ""
+    }
+  },
+  {
+    "name": "update-sort-205",
+    "op": "update",
+    "input": {
+      "sort": 0
+    }
+  },
+  {
+    "name": "update-sort-206",
+    "op": "update",
+    "input": {
+      "sort": false
+    }
+  },
+  {
+    "name": "update-status-207",
+    "op": "update",
+    "input": {
+      "status": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "update-status-208",
+    "op": "update",
+    "input": {
+      "status": null
+    }
+  },
+  {
+    "name": "update-status-209",
+    "op": "update",
+    "input": {
+      "status": ""
+    }
+  },
+  {
+    "name": "update-status-210",
+    "op": "update",
+    "input": {
+      "status": 0
+    }
+  },
+  {
+    "name": "update-status-211",
+    "op": "update",
+    "input": {
+      "status": false
+    }
+  },
+  {
+    "name": "update-empty",
+    "op": "update",
+    "input": {}
+  },
+  {
+    "name": "update-existing-code",
+    "op": "update",
+    "input": {
+      "permissionCode": "shared"
+    }
+  },
+  {
+    "name": "update-self-parent",
+    "op": "update",
+    "input": {
+      "parentId": "402"
+    }
+  },
+  {
+    "name": "update-equivalent-parent",
+    "op": "update",
+    "id": "000402",
+    "input": {
+      "parentId": "402"
+    }
+  },
+  {
+    "name": "update-indirect-cycle",
+    "op": "update",
+    "id": "401",
+    "input": {
+      "parentId": "402"
+    }
+  },
+  {
+    "name": "update-deleted-code",
+    "op": "update",
+    "input": {
+      "permissionCode": "deleted"
+    }
+  },
+  {
+    "name": "update-concurrent-field",
+    "op": "update",
+    "input": {
+      "permissionName": "changed"
+    },
+    "after": [
+      {
+        "stage": "permission.findOne",
+        "call": 1,
+        "sql": [
+          "UPDATE kh_permission SET icon='concurrent' WHERE id=402"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "update-removed-row",
+    "op": "update",
+    "id": "411",
+    "input": {
+      "permissionName": "changed"
+    },
+    "after": [
+      {
+        "stage": "permission.findOne",
+        "call": 1,
+        "sql": [
+          "DELETE FROM kh_permission WHERE id=411"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "delete-401",
+    "op": "delete",
+    "id": "401"
+  },
+  {
+    "name": "delete-402",
+    "op": "delete",
+    "id": "402"
+  },
+  {
+    "name": "delete-403",
+    "op": "delete",
+    "id": "403"
+  },
+  {
+    "name": "delete-405",
+    "op": "delete",
+    "id": "405"
+  },
+  {
+    "name": "delete-406",
+    "op": "delete",
+    "id": "406"
+  },
+  {
+    "name": "delete-407",
+    "op": "delete",
+    "id": "407"
+  },
+  {
+    "name": "delete-408",
+    "op": "delete",
+    "id": "408"
+  },
+  {
+    "name": "delete-411",
+    "op": "delete",
+    "id": "411"
+  },
+  {
+    "name": "delete-999",
+    "op": "delete",
+    "id": "999"
+  },
+  {
+    "name": "delete-disabled-child",
+    "op": "delete",
+    "id": "401",
+    "setup": [
+      "DELETE FROM kh_user_permission",
+      "DELETE FROM kh_role_permission",
+      "UPDATE kh_permission SET status=0 WHERE parent_id=401"
+    ]
+  },
+  {
+    "name": "delete-role-count-does-not-shortcircuit-user",
+    "op": "delete",
+    "id": "403",
+    "failAt": {
+      "stage": "userPermission.count",
+      "call": 1
+    }
+  },
+  {
+    "name": "delete-softdeleted-user-link",
+    "op": "delete",
+    "id": "402",
+    "setup": [
+      "DELETE FROM kh_user_permission WHERE user_id<>103",
+      "DELETE FROM kh_role_permission"
+    ]
+  },
+  {
+    "name": "delete-count-then-new-link",
+    "op": "delete",
+    "id": "411",
+    "after": [
+      {
+        "stage": "userPermission.count",
+        "call": 1,
+        "sql": [
+          "INSERT INTO kh_user_permission(id,user_id,permission_id) VALUES(899,101,411)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "delete-fault-233",
+    "op": "delete",
+    "id": "411",
+    "failAt": {
+      "stage": "permission.findOne",
+      "call": 1
+    }
+  },
+  {
+    "name": "delete-fault-234",
+    "op": "delete",
+    "id": "411",
+    "failAt": {
+      "stage": "permission.count",
+      "call": 1
+    }
+  },
+  {
+    "name": "delete-fault-235",
+    "op": "delete",
+    "id": "411",
+    "failAt": {
+      "stage": "rolePermission.count",
+      "call": 1
+    }
+  },
+  {
+    "name": "delete-fault-236",
+    "op": "delete",
+    "id": "411",
+    "failAt": {
+      "stage": "userPermission.count",
+      "call": 1
+    }
+  },
+  {
+    "name": "delete-fault-237",
+    "op": "delete",
+    "id": "411",
+    "failAt": {
+      "stage": "permission.save",
+      "call": 1
+    }
+  },
+  {
+    "name": "page-238",
+    "op": "page",
+    "query": {}
+  },
+  {
+    "name": "page-239",
+    "op": "page",
+    "query": {
+      "page": 1,
+      "pageSize": 2
+    }
+  },
+  {
+    "name": "page-240",
+    "op": "page",
+    "query": {
+      "page": 2,
+      "pageSize": 2
+    }
+  },
+  {
+    "name": "page-241",
+    "op": "page",
+    "query": {
+      "page": 99,
+      "pageSize": 2
+    }
+  },
+  {
+    "name": "page-242",
+    "op": "page",
+    "query": {
+      "page": null,
+      "pageSize": null
+    }
+  },
+  {
+    "name": "page-243",
+    "op": "page",
+    "query": {
+      "keyword": " "
+    }
+  },
+  {
+    "name": "page-244",
+    "op": "page",
+    "query": {
+      "keyword": " direct "
+    }
+  },
+  {
+    "name": "page-245",
+    "op": "page",
+    "query": {
+      "keyword": "%"
+    }
+  },
+  {
+    "name": "page-246",
+    "op": "page",
+    "query": {
+      "keyword": "_"
+    }
+  },
+  {
+    "name": "page-247",
+    "op": "page",
+    "query": {
+      "keyword": 42
+    }
+  },
+  {
+    "name": "page-248",
+    "op": "page",
+    "query": {
+      "keyword": []
+    }
+  },
+  {
+    "name": "page-249",
+    "op": "page",
+    "query": {
+      "page": "2",
+      "pageSize": "2"
+    }
+  },
+  {
+    "name": "page-250",
+    "op": "page",
+    "query": {
+      "page": 0
+    }
+  },
+  {
+    "name": "page-251",
+    "op": "page",
+    "query": {
+      "page": -1
+    }
+  },
+  {
+    "name": "page-252",
+    "op": "page",
+    "query": {
+      "pageSize": 0
+    }
+  },
+  {
+    "name": "page-253",
+    "op": "page",
+    "query": {
+      "pageSize": -1
+    }
+  },
+  {
+    "name": "page-254",
+    "op": "page",
+    "query": {
+      "page": {
+        "$number": "NaN"
+      }
+    }
+  },
+  {
+    "name": "page-255",
+    "op": "page",
+    "query": {
+      "pageSize": {
+        "$number": "Infinity"
+      }
+    }
+  },
+  {
+    "name": "page-256",
+    "op": "page",
+    "query": {
+      "status": 0
+    }
+  },
+  {
+    "name": "page-raw-root-257",
+    "op": "page",
+    "query": {
+      "$undefined": true
+    }
+  },
+  {
+    "name": "page-raw-root-258",
+    "op": "page",
+    "query": null
+  },
+  {
+    "name": "page-raw-root-259",
+    "op": "page",
+    "query": 42
+  },
+  {
+    "name": "page-raw-root-260",
+    "op": "page",
+    "query": ""
+  },
+  {
+    "name": "page-raw-root-261",
+    "op": "page",
+    "query": []
+  },
+  {
+    "name": "tree-disabled-parent",
+    "op": "getTree",
+    "setup": [
+      "UPDATE kh_permission SET status=0 WHERE id=401"
+    ]
+  },
+  {
+    "name": "tree-deleted-parent",
+    "op": "getTree",
+    "setup": [
+      "UPDATE kh_permission SET deleted=true WHERE id=401"
+    ]
+  },
+  {
+    "name": "tree-id-zero-cycle",
+    "op": "getTree",
+    "setup": [
+      "INSERT INTO kh_permission(id,parent_id,permission_name,permission_code,permission_type) VALUES(0,0,'cycle zero','zero',1)"
+    ]
+  },
+  {
+    "name": "assign-raw-265",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "assign-raw-266",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": {
+        "$undefined": true
+      }
+    }
+  },
+  {
+    "name": "assign-raw-267",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": null
+    }
+  },
+  {
+    "name": "assign-raw-268",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": null
+    }
+  },
+  {
+    "name": "assign-raw-269",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-raw-270",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-raw-271",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-272",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-273",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "403",
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-274",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "403",
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-275",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-276",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-277",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "000402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-278",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "000402"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-279",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "405"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-280",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "405"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-281",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "406"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-282",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "406"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-283",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "999"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-284",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "999"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-285",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        ""
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-286",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        ""
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-287",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "9223372036854775808"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-288",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "9223372036854775808"
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-289",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        402
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-290",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        402
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-291",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        null
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-292",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        null
+      ]
+    }
+  },
+  {
+    "name": "assign-raw-293",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-raw-294",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-raw-295",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": {}
+    }
+  },
+  {
+    "name": "assign-raw-296",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": {}
+    }
+  },
+  {
+    "name": "assign-raw-297",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": 42
+    }
+  },
+  {
+    "name": "assign-raw-298",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": 42
+    }
+  },
+  {
+    "name": "assign-raw-299",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": false
+    }
+  },
+  {
+    "name": "assign-raw-300",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": false
+    }
+  },
+  {
+    "name": "assign-raw-301",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": ""
+    }
+  },
+  {
+    "name": "assign-raw-302",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": ""
+    }
+  },
+  {
+    "name": "assign-raw-303",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": "402"
+    }
+  },
+  {
+    "name": "assign-raw-304",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": "402"
+    }
+  },
+  {
+    "name": "assign-target-305",
+    "op": "assignRolePermissions",
+    "id": "999",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-306",
+    "op": "assignRolePermissions",
+    "id": "999",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-target-307",
+    "op": "assignRolePermissions",
+    "id": "000201",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-308",
+    "op": "assignRolePermissions",
+    "id": "000201",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-target-309",
+    "op": "assignRolePermissions",
+    "id": {
+      "$undefined": true
+    },
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-310",
+    "op": "assignRolePermissions",
+    "id": {
+      "$undefined": true
+    },
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-target-311",
+    "op": "assignRolePermissions",
+    "id": null,
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-312",
+    "op": "assignRolePermissions",
+    "id": null,
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-fault-313",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "permission.find",
+      "call": 1
+    }
+  },
+  {
+    "name": "assign-fault-314",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "rolePermission.delete",
+      "call": 1
+    }
+  },
+  {
+    "name": "assign-fault-315",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "rolePermission.save",
+      "call": 1
+    }
+  },
+  {
+    "name": "assign-second-save-assignRolePermissions",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "rolePermission.save",
+      "call": 2
+    }
+  },
+  {
+    "name": "assign-duplicate-generated-id-assignRolePermissions",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "idSequence": [
+      "901",
+      "901"
+    ]
+  },
+  {
+    "name": "assign-second-id-failure-assignRolePermissions",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "id",
+      "call": 2
+    }
+  },
+  {
+    "name": "assign-trigger-second-assignRolePermissions",
+    "op": "assignRolePermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "trigger": "role-link"
+  },
+  {
+    "name": "assign-target-320",
+    "op": "assignUserPermissions",
+    "id": "999",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-321",
+    "op": "assignUserPermissions",
+    "id": "999",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-target-322",
+    "op": "assignUserPermissions",
+    "id": "000201",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-323",
+    "op": "assignUserPermissions",
+    "id": "000201",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-target-324",
+    "op": "assignUserPermissions",
+    "id": {
+      "$undefined": true
+    },
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-325",
+    "op": "assignUserPermissions",
+    "id": {
+      "$undefined": true
+    },
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-target-326",
+    "op": "assignUserPermissions",
+    "id": null,
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "assign-target-327",
+    "op": "assignUserPermissions",
+    "id": null,
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "assign-fault-328",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "permission.find",
+      "call": 1
+    }
+  },
+  {
+    "name": "assign-fault-329",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "userPermission.delete",
+      "call": 1
+    }
+  },
+  {
+    "name": "assign-fault-330",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "userPermission.save",
+      "call": 1
+    }
+  },
+  {
+    "name": "assign-second-save-assignUserPermissions",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "userPermission.save",
+      "call": 2
+    }
+  },
+  {
+    "name": "assign-duplicate-generated-id-assignUserPermissions",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "idSequence": [
+      "901",
+      "901"
+    ]
+  },
+  {
+    "name": "assign-second-id-failure-assignUserPermissions",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "failAt": {
+      "stage": "id",
+      "call": 2
+    }
+  },
+  {
+    "name": "assign-trigger-second-assignUserPermissions",
+    "op": "assignUserPermissions",
+    "input": {
+      "permissionIds": [
+        "402",
+        "403"
+      ]
+    },
+    "trigger": "user-link"
+  },
+  {
+    "name": "disabled-deleted-user-335",
+    "op": "getUserDirectPermissionIds",
+    "id": "102",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-336",
+    "op": "getUserPermissionCodes",
+    "id": "102",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-337",
+    "op": "assignUserPermissions",
+    "id": "102",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-338",
+    "op": "getUserPermissionsController",
+    "id": "102",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-339",
+    "op": "assignUserPermissionsController",
+    "id": "102",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-340",
+    "op": "getUserDirectPermissionIds",
+    "id": "103",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-341",
+    "op": "getUserPermissionCodes",
+    "id": "103",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-342",
+    "op": "assignUserPermissions",
+    "id": "103",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-343",
+    "op": "getUserPermissionsController",
+    "id": "103",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-deleted-user-344",
+    "op": "assignUserPermissionsController",
+    "id": "103",
+    "input": {
+      "permissionIds": [
+        "403"
+      ]
+    }
+  },
+  {
+    "name": "disabled-role-assign",
+    "op": "assignRolePermissions",
+    "id": "204",
+    "input": {
+      "permissionIds": [
+        "402"
+      ]
+    }
+  },
+  {
+    "name": "disabled-role-grants",
+    "op": "getUserPermissionCodes",
+    "setup": [
+      "INSERT INTO kh_user_role(id,user_id,role_id) VALUES(399,101,204)"
+    ]
+  },
+  {
+    "name": "admin-getUserPermissionCodes",
+    "op": "getUserPermissionCodes",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+    ]
+  },
+  {
+    "name": "admin-disabled-getUserPermissionCodes",
+    "op": "getUserPermissionCodes",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101",
+      "UPDATE kh_role SET status=0 WHERE id=202"
+    ]
+  },
+  {
+    "name": "admin-buildAuthUser",
+    "op": "buildAuthUser",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+    ]
+  },
+  {
+    "name": "admin-disabled-buildAuthUser",
+    "op": "buildAuthUser",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101",
+      "UPDATE kh_role SET status=0 WHERE id=202"
+    ]
+  },
+  {
+    "name": "admin-login",
+    "op": "login",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+    ]
+  },
+  {
+    "name": "admin-disabled-login",
+    "op": "login",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101",
+      "UPDATE kh_role SET status=0 WHERE id=202"
+    ]
+  },
+  {
+    "name": "admin-refresh",
+    "op": "refresh",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+    ]
+  },
+  {
+    "name": "admin-disabled-refresh",
+    "op": "refresh",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101",
+      "UPDATE kh_role SET status=0 WHERE id=202"
+    ]
+  },
+  {
+    "name": "admin-getMe",
+    "op": "getMe",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+    ]
+  },
+  {
+    "name": "admin-disabled-getMe",
+    "op": "getMe",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101",
+      "UPDATE kh_role SET status=0 WHERE id=202"
+    ]
+  },
+  {
+    "name": "admin-implicit-disabled-db-permission",
+    "op": "getUserPermissionCodes",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101",
+      "UPDATE kh_permission SET status=0,deleted=true WHERE permission_code='document:list'"
+    ]
+  },
+  {
+    "name": "admin-role-flip-between-auth-reads",
+    "op": "buildAuthUser",
+    "setup": [
+      "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+    ],
+    "after": [
+      {
+        "stage": "authRoles.getRawMany",
+        "call": 1,
+        "sql": [
+          "UPDATE kh_role SET status=0 WHERE id=202"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin-role-added-after-auth-roles",
+    "op": "buildAuthUser",
+    "after": [
+      {
+        "stage": "authRoles.getRawMany",
+        "call": 1,
+        "sql": [
+          "UPDATE kh_user_role SET role_id=202 WHERE user_id=101"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "auth-read-fault-360",
+    "op": "buildAuthUser",
+    "failAt": {
+      "stage": "user.findOne",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-361",
+    "op": "buildAuthUser",
+    "failAt": {
+      "stage": "authRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-362",
+    "op": "buildAuthUser",
+    "failAt": {
+      "stage": "userPermission.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-363",
+    "op": "buildAuthUser",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-364",
+    "op": "buildAuthUser",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 2
+    }
+  },
+  {
+    "name": "auth-read-fault-365",
+    "op": "login",
+    "failAt": {
+      "stage": "user.findOne",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-366",
+    "op": "login",
+    "failAt": {
+      "stage": "authRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-367",
+    "op": "login",
+    "failAt": {
+      "stage": "userPermission.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-368",
+    "op": "login",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-369",
+    "op": "login",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 2
+    }
+  },
+  {
+    "name": "auth-read-fault-370",
+    "op": "refresh",
+    "failAt": {
+      "stage": "user.findOne",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-371",
+    "op": "refresh",
+    "failAt": {
+      "stage": "authRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-372",
+    "op": "refresh",
+    "failAt": {
+      "stage": "userPermission.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-373",
+    "op": "refresh",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-374",
+    "op": "refresh",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 2
+    }
+  },
+  {
+    "name": "auth-read-fault-375",
+    "op": "getMe",
+    "failAt": {
+      "stage": "user.findOne",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-376",
+    "op": "getMe",
+    "failAt": {
+      "stage": "authRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-377",
+    "op": "getMe",
+    "failAt": {
+      "stage": "userPermission.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-378",
+    "op": "getMe",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 1
+    }
+  },
+  {
+    "name": "auth-read-fault-379",
+    "op": "getMe",
+    "failAt": {
+      "stage": "permissionRoles.getRawMany",
+      "call": 2
+    }
+  },
+  {
+    "name": "login-last-login-failure",
+    "op": "login",
+    "failAt": {
+      "stage": "user.update",
+      "call": 1
+    }
+  },
+  {
+    "name": "login-first-sign-failure",
+    "op": "login",
+    "failAt": {
+      "stage": "sign.access",
+      "call": 1
+    }
+  },
+  {
+    "name": "login-refresh-sign-failure",
+    "op": "login",
+    "failAt": {
+      "stage": "sign.refresh",
+      "call": 1
+    }
+  },
+  {
+    "name": "build-state-101",
+    "op": "buildAuthUser",
+    "id": "101"
+  },
+  {
+    "name": "build-state-102",
+    "op": "buildAuthUser",
+    "id": "102"
+  },
+  {
+    "name": "build-state-103",
+    "op": "buildAuthUser",
+    "id": "103"
+  },
+  {
+    "name": "build-state-104",
+    "op": "buildAuthUser",
+    "id": "104"
+  },
+  {
+    "name": "build-state-999",
+    "op": "buildAuthUser",
+    "id": "999"
+  },
+  {
+    "name": "login-user-active",
+    "op": "login",
+    "username": "active"
+  },
+  {
+    "name": "login-user-disabled",
+    "op": "login",
+    "username": "disabled"
+  },
+  {
+    "name": "login-user-deleted",
+    "op": "login",
+    "username": "deleted"
+  },
+  {
+    "name": "login-user-unverified",
+    "op": "login",
+    "username": "unverified"
+  },
+  {
+    "name": "login-user-missing",
+    "op": "login",
+    "username": "missing"
+  },
+  {
+    "name": "credentials-bad-password",
+    "op": "validateCredentials",
+    "password": "wrong"
+  },
+  {
+    "name": "role-delete-new-fk",
+    "op": "legacyRoleDelete",
+    "id": "204"
+  },
+  {
+    "name": "role-delete-no-permissions",
+    "op": "legacyRoleDelete",
+    "id": "202"
+  },
+  {
+    "name": "controller-missing-user-before-assignment",
+    "op": "assignUserPermissionsController",
+    "id": "999",
+    "input": {
+      "permissionIds": []
+    }
+  },
+  {
+    "name": "controller-leading-zero",
+    "op": "getUserPermissionsController",
+    "id": "000101"
+  },
+  {
+    "name": "race-distinct-parallelRoleAssign",
+    "op": "parallelRoleAssign",
+    "sets": [
+      [
+        "402"
+      ],
+      [
+        "403"
+      ]
+    ]
+  },
+  {
+    "name": "race-same-parallelRoleAssign",
+    "op": "parallelRoleAssign",
+    "sets": [
+      [
+        "402"
+      ],
+      [
+        "402"
+      ]
+    ]
+  },
+  {
+    "name": "race-distinct-parallelUserAssign",
+    "op": "parallelUserAssign",
+    "sets": [
+      [
+        "402"
+      ],
+      [
+        "403"
+      ]
+    ]
+  },
+  {
+    "name": "race-same-parallelUserAssign",
+    "op": "parallelUserAssign",
+    "sets": [
+      [
+        "402"
+      ],
+      [
+        "402"
+      ]
+    ]
+  }
+]
