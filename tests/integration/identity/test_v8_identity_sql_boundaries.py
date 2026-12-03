@@ -11,6 +11,7 @@ from knowledge_hub.modules.identity.user_service import UserService
 from tests.integration.identity.test_v8_identity_storage import invoke
 from tests.integration.identity.test_v8_identity_storage import v8_postgres as v8_postgres
 from tests.support.v8_identity import OBSERVED, Replay, seed, value, wrap_store
+from tests.support.v9_permission_legacy import HistoricalPermissionReader
 
 NAMES = {
     "v8-page-default",
@@ -50,7 +51,13 @@ async def test_original_sql_boundaries(record, v8_postgres):
     recipe = value(record["input"])
     store = PostgresIdentityStore(v8_postgres)
     wrap_store(store, replay, recipe, v8_postgres)
-    users = UserService(store=store, passwords=replay, ids=replay, clock=replay)
+    users = UserService(
+        permissions=HistoricalPermissionReader(),
+        store=store,
+        passwords=replay,
+        ids=replay,
+        clock=replay,
+    )
     roles = RoleService(store=store, ids=replay)
     statements = []
 

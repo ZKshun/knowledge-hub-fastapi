@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-03T02:55:52.518076+00:00",
+  "http": 401,
+  "launcherPid": 87816,
+  "nodePid": 18152,
+  "port": 43127,
+  "database": "knowledge_hub_legacy_v9_pipeline_r003",
+  "redisDatabase": 5,
+  "sdkFiles": 4307,
+  "smtpNoop": 250,
+  "models": {
+    "embedding": {
+      "synthetic": true,
+      "ready": true,
+      "kind": "embedding",
+      "pid": 64956
+    },
+    "chat": {
+      "synthetic": true,
+      "ready": true,
+      "kind": "chat",
+      "pid": 45756
+    }
+  }
+}

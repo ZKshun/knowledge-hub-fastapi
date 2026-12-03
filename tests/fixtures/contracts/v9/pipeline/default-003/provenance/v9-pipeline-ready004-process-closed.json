@@ -1,0 +1,24 @@
+[
+  {
+    "mode": "default",
+    "nodePid": 18152,
+    "launcherPid": 87816,
+    "port": 43127,
+    "exitCode": 4294967295,
+    "forcedTermination": true,
+    "bindingDrift": false,
+    "runtimeEndingExists": false,
+    "portBindSucceeded": true
+  },
+  {
+    "mode": "no-review",
+    "nodePid": 88728,
+    "launcherPid": 8336,
+    "port": 43128,
+    "exitCode": 4294967295,
+    "forcedTermination": true,
+    "bindingDrift": false,
+    "runtimeEndingExists": false,
+    "portBindSucceeded": true
+  }
+]

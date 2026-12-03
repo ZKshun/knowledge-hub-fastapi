@@ -29,6 +29,11 @@ def run_migrations(connection: Connection) -> None:
             "kh_user",
             "kh_role",
             "kh_user_role",
+            "kh_permission",
+            "kh_role_permission",
+            "kh_user_permission",
+            "kh_team",
+            "kh_team_member",
         )
     ):
         raise RuntimeError(

@@ -1,0 +1,19 @@
+{
+  "source": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "buildManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "recipeSha256": "d23d0abaaa2a9a199ee532a62f54981184c3aee9b7b4d8828a1bf79500202279",
+  "environmentRecipeSha256": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de",
+  "entryRecipeSha256": "d87440befa55a63aa961fa063eb68456e0f6844ab5a0edd700c2e0c20d51515f",
+  "redisOwnerRecipeSha256": "20d39f15cee563e84e1c1df89f7b006d0d35060c9e6b3c761a5ddd69efe8acca",
+  "redisSdkSha256": "3d2d8a6538470697dc1b7952b2a39ec6dc6862450e812e2cc3676d03a2ef117d",
+  "redisDatabase": 3,
+  "node": "v22.23.2",
+  "mode": "no-review",
+  "port": 43126,
+  "database": "knowledge_hub_legacy_v9_http_no_review",
+  "worker": 63,
+  "launcherPid": 25396,
+  "started": "2026-12-02T09:36:54.057409+00:00",
+  "initialized": true,
+  "nodePid": 52724
+}

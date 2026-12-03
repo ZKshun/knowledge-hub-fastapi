@@ -8,6 +8,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts/v1"
 CURRENT = FIXTURES.parent / "v7/http"
@@ -31,6 +32,7 @@ async def client():
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=ContractIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(

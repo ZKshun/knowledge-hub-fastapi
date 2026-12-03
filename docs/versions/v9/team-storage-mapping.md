@@ -1,10 +1,10 @@
 # v9 团队服务与存储映射
 
-2026-12-02，状态 **mapped，待独审与先行提交；未采原R、未实现**。Python v9 从已验收 main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe` 派生，[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)。固定 Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，比较 v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
+2026-12-02，状态 **先行映射已独审并提交94c793a；团队原服务/PG R001已采312例，Python未实现**。Python v9 从已验收 main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe` 派生，[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)。固定 Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，比较 v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
 
-**这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。** 本文覆盖团队模型、九个服务方法、PG读写和失败顺序；[HTTP/DTO](http-mapping.md)、[契约](../../contracts/v9.md)、[公共接口](interface-mapping.md)、[权限](permission-storage-mapping.md)和[显式迁移](migration-mapping.md)由各负责人维护。全部正式映射独审并提交后，才固定原锁导出/安装/构建、绑定SDK/recipe采R和写Python；不能把本文当原运行结果。
+**这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定源。** 本文覆盖团队模型、九个服务方法、PG读写和失败顺序；[HTTP/DTO](http-mapping.md)、[契约](../../contracts/v9.md)、[公共接口](interface-mapping.md)、[权限](permission-storage-mapping.md)和[显式迁移](migration-mapping.md)由各负责人维护。全部正式映射独审并提交后，才固定原锁导出/安装/构建、绑定SDK/recipe采R和写Python；先行S映射不能代替原运行结果，已采R以第9节绑定的原始产物为准。
 
-证据标记：**S**为固定源代码/DDL事实及明确标出的推导；**D**为已验收Python架构或固定依赖的待核适配边界；**R**为原真实运行证据。本文件所有团队R均**待采**。源实体、SQL、service和controller需一起核对，实体装饰器没有声明全部数据库约束。
+证据标记：**S**为固定源代码/DDL事实及明确标出的推导；**D**为已验收Python架构或固定依赖的待核适配边界；**R**为原真实运行证据。第1–8节保留先行映射及采证要求，第9节记录已执行的原服务/PG R001收敛；HTTP原R由其负责人另行核验，Python验证仍待完成。源实体、SQL、service和controller需一起核对，实体装饰器没有声明全部数据库约束。
 
 ## 1. 固定来源与职责
 
@@ -85,7 +85,7 @@ TeamRecord需区分“数据库读取实体”与“save生成/覆盖后的返�
 | `list_enabled_teams()` | deleted=false AND status=1，sort ASC、created_at ASC，不加id排序 |
 | `list_undeleted_user_ids(raw_user_ids)` | 对公开UserRow仅id IN原值、deleted=false；返回查询实际行集合用于长度判断，不能直接拿输入长度或调用身份资格检查 |
 | `find_member(raw_team_id, raw_user_id)` | 查该pair是否存在，先查后写窗口保留；不因memberRole为leader另做处理 |
-| `save_member(record)` | 单个新link插入；ID只在确认未存在后分配，保存memberRole='member'；不ON CONFLICT DO NOTHING |
+| `save_member(record)` | 单次原repo.save；ID只在确认pair未存在后分配，保存memberRole='member'；PK不存在时INSERT，已存在时可UPDATE该PK行（R001重复901）；不ON CONFLICT DO NOTHING |
 | `remove_members(raw_team_id, raw_user_ids)` | 源delete+In组合，不预查用户；空/重复/异常参数按固定SDK R落实 |
 | `list_member_views(raw_team_id)` | 与公开UserRow INNER JOIN，只排除user.deleted，原四字段和未指定排序 |
 
@@ -142,9 +142,9 @@ DTO与传输的唯一实现者为HTTP负责人，本节限定传入service的值
 
 团队seed精确为2+3行，均`ON CONFLICT(id) DO NOTHING`：技术中心 `8000000000000000001` 为root、后端开发组 `8000000000000000002` parent=前者，leader均原admin `1000000000000000001`；member `9000000000000000001/2` 分别把admin以leader放入两团队，`9000000000000000003` 把原user `1000000000000000003`以member放入后端组。名称/code/description/sort及全量常量以固定SQL为准，不能按自然键冲突忽略。
 
-0005从0004新增团队表与seed，不重写旧0001–4或旧10身份seed。升级/降级需保持旧身份状态/email_verified、document/review及journal；团队子集降级先member再team。新member seed引用旧user ID，缺失时不得自动补seed消除FK失败。原v9实时catalog/seed与新库/旧库升级验证均待原R后执行。
+0005从0004新增团队表与seed，不重写旧0001–4或旧10身份seed。升级/降级需保持旧身份状态/email_verified、document/review及journal；团队子集降级先member再team。新member seed引用旧user ID，缺失时不得自动补seed消除FK失败。原v9实时catalog/seed已采R001（第9节），Python新库/旧库升级、降级与失败验证仍待执行。
 
-## 8. 最小采证与验收追踪（全部待R）
+## 8. 最小采证与验收追踪（先行要求，执行状态见第9节）
 
 | 证据组 | 输入/环境与观测 | 需求→Python接点→判定 |
 | --- | --- | --- |
@@ -155,4 +155,35 @@ DTO与传输的唯一实现者为HTTP负责人，本节限定传入service的值
 | T9-FAILURE | 删除软保存后成员删除失败；逐项保存后项失败；双请求唯一冲突；子count后插入及状态变化 | service/store；原await trace、PG每阶段、前序提交残留、ID调用数；不新增恢复和重试 |
 | T9-DDL | 固定原新库两表16列/PK/2FK/复合UNIQUE/2显式索引/5seed及缺失约束 | storage_models与root0005；实际catalog/seed对比、旧库数据/journal/seed不变、降级再升级和失败回滚 |
 
-采证只用固定原源码/锁、隔离合成数据和既有专用PG资源；原SDK/compiled/collector/输入必须始末绑定。HTTP原值转换、直接service输入、PG原约束分层记录，不把一个层的成功或失败冒作其他层结论。原R→有意义RED→最小实现→限定测试→独审后，才进入整版真实服务/CLI/包/CI验收。本文件仅完成先行S映射，不声明任何团队行为已经运行通过。
+采证只用固定原源码/锁、隔离合成数据和既有专用PG资源；原SDK/compiled/collector/输入必须始末绑定。HTTP原值转换、直接service输入、PG原约束分层记录，不把一个层的成功或失败冒作其他层结论。原R→有意义RED→最小实现→限定测试→独审后，才进入整版真实服务/CLI/包/CI验收。第9节仅声明已执行的原服务/PG观察，不声明Python移植、HTTP或整版验收完成。
+
+## 9. 原服务/PG R001收敛
+
+全仓无缓存静态002及采证配方独审通过后，冻结配方实际执行于2026-12-02 09:23:57.560594–09:24:43.447011 UTC，专属库`knowledge_hub_legacy_v9_team`，owner为`knowledge-hub v9 team synthetic evidence only`。启动命令为`.venv/Scripts/python.exe -B scripts/legacy_v9/team_capture.py --source-export .local/legacy-v9 --build-manifest .local/v9-source-build-manifest.json --output tests/fixtures/contracts/v9/team/original-001 --node D:/lxs-software/nodejs/node.exe`；launcher/collector均exit0。
+
+原始证据为[manifest](../../../tests/fixtures/contracts/v9/team/original-001/manifest.json)、[observed](../../../tests/fixtures/contracts/v9/team/original-001/observed.json)、[逐条观察](../../../tests/fixtures/contracts/v9/team/original-001/observations.ndjson)及[初始化catalog/seed](../../../tests/fixtures/contracts/v9/team/original-001/initialization.json)。312输入/观察顺序与原值完全对应，172例顶层返回、140例顶层原异常或受控故障，另有并发结果数组内1个23505；这些异常是被采行为，不是采证进程失败。stderr为空，10产物均保留，未覆盖或修饰原始输出。
+
+| 绑定 | 实际核验值 |
+| --- | --- |
+| 固定构建manifest SHA-256 | `f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0` |
+| R001 manifest SHA-256 | `6caf3929a128d89e51385639f0a096409824c3784130202bebfdfdcbe28eaa3a` |
+| R001 observed SHA-256 | `7056a6bf8f011674ae23f47218661021670d93dd7b7f46582ba0957d0fdfaf84` |
+| 始末指纹 | 固定100源码/277compiled、3配方、21 SDK文件与3个解析入口均一致；具体文件hash见manifest/sdk-resolution |
+| 原运行栈 | TypeORM0.3.27、pg8.22.0、Nest common11.1.28；PostgreSQL16.15，UTC |
+| 原初始化 | 26条固定原SQL；团队两表16列、5索引（含约束索引）、5约束（2PK/2FK/1UNIQUE）、2团队+3成员seed |
+
+| 原R用例 | trace/PG/返回实际事实 | Python边界收敛 |
+| --- | --- | --- |
+| `update-empty`、`update-same-name` | 无UPDATE SQL；PG原时间文本微秒不变，返回JS Date按毫秒 | 不以无条件UPDATE模拟save，不用毫秒返回覆盖PG原微秒 |
+| `create-numeric-ids`、`create-number-fields-string` | save返回leaderId保留输入number；parentId经RETURNING成为字符串`'0'`，sort/status字符串输入成为number | 分开处理赋入值、生成/default列RETURNING与后续读回实体；不统一GET规范化 |
+| `update-self-strict`、`update-self-leading-zero`、`update-self-number`、`update-raw-path-strict` | 同原字符串自父400；`'000401'`或number401可绕过严格比较，PG存为`'401'`而save仍保留赋入原值 | 不在service比较前规范ID，不修原自父漏洞 |
+| `getDetail-id-null`、`getDetail-id-undefined` | find-options省略ID条件，在此数据集中返回首个未删除401及memberCount2 | 保留findOne与其他builder/delete/IN的不同空值准备，不能统一提前拒绝 |
+| `addMembers-repeat`、`addMembers-equivalent` | 重复及PG等值ID使用户查询行数少于原length，在写前404 | 不去重、不提前规范数组，保留查用户→长度判断→逐项写顺序 |
+| `add-second-save-fault-partial`、`add-second-save-trigger-partial` | 后项受控异常或真实PG P0001后，前项user102已提交，user104未写入 | 每次save独立提交，不为整个成员循环新增事务/补偿 |
+| `delete-member-delete-fault-retains-links`、`delete-member-delete-trigger-retains-links` | 后续成员delete失败时团队已deleted=true，两条原link残留 | 保持软删save先于独立delete，不自动清理或回滚软删 |
+| `add-concurrent-same-pair` | 两次原findOne均先观察不存在；屏障后一个save成功、另一个23505，最终只有一个新link | 保留读写窗口和复合UNIQUE错误，不改为upsert/冲突忽略 |
+| `add-reused-generated-id` | 控制生成ID连续为901；先INSERT user102，再按同PK UPDATE为user104；service返回true | `save_member`必须覆盖PK已有时的原save行为，不能固定为INSERT |
+| `list-default-projection`、`list-disabled-and-unverified-users`、`remove-leader-does-not-clear-team` | detail包含软删用户link，list只隐藏deleted；禁用/未验证用户仍返回；移除leader成员不清team.leaderId | 公开UserRow读取仅按源deleted条件，不调用Auth资格过滤，不同步独立关系 |
+| `tree-true`、`tree-false` | 根顺序420/401/419；true无children键，false展开401→411→412；孤儿、无根环和隐藏父子项不自动提根 | 保留源排序/严格比较/树结构；此服务R不证明tree HTTP可达 |
+
+三层证据仍分别验收：本节是直接原TeamService与真实PG/SDK的观察，原DTO、primitive、守卫和wire由HTTP采证承担；Python生产、RED/回放、0005升级降级、整链CLI和双平台包仍未由本节证明。九个公开方法及TeamStore端口粒度保持第2–4节，收敛只纠正原save的INSERT/UPDATE语义及落实已有边界。

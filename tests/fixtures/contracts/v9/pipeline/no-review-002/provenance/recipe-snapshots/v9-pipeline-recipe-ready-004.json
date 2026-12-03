@@ -1,0 +1,82 @@
+{
+  "time": "2026-12-03T02:53:50.308831+00:00",
+  "stage": "ready004 bounded Windows checkpoint-only handling; root independent review and whole gate006 pending",
+  "files": {
+    "scripts/legacy_v9/pipeline_capture.py": {
+      "bytes": 40703,
+      "sha256": "4135e54cbe1c943a40896361457ea97cb0804af2fe4a1f99e6addb0457873805"
+    },
+    "scripts/legacy_v9/pipeline_http.py": {
+      "bytes": 3897,
+      "sha256": "881f6d2a18a2deecd43d3741e85d08a984d9935862e0554bf39f889c94ac1da1"
+    },
+    "scripts/legacy_v9/pipeline_identity.py": {
+      "bytes": 5379,
+      "sha256": "7bba01e318b4c0920eccca489f642878a7e0227108af6517a18e308d7be5b8a4"
+    },
+    "scripts/legacy_v9/pipeline_launch.py": {
+      "bytes": 15639,
+      "sha256": "bcfaaadcb9e960f4d2baaf6a8f3b6ac366b734b519b84f38f67fb4d11efa6460"
+    },
+    "scripts/legacy_v9/pipeline_management.py": {
+      "bytes": 5965,
+      "sha256": "9c8f66658ce1b861feced7f602ee40a06e5e9584dcc0c53bf46f3f8776b77556"
+    },
+    "scripts/legacy_v9/pipeline_model_server.py": {
+      "bytes": 5187,
+      "sha256": "7015f3192378f98583cfc30d4f087737eb15032e4b8a6f5a58552089a217f783"
+    },
+    "scripts/legacy_v9/pipeline_redis_owner.cjs": {
+      "bytes": 1202,
+      "sha256": "9d39af592b3ebd0a1b90095c13ba86d06c78ca319ade8c034217100240f91627"
+    },
+    "scripts/legacy_v9/pipeline_start_original.mjs": {
+      "bytes": 2882,
+      "sha256": "8d9773c725fe82d84d4b656f15edd2ec5441840a94b8e762bf524c48bc71f0df"
+    },
+    "tests/unit/test_v9_pipeline_capture_safety.py": {
+      "bytes": 16129,
+      "sha256": "0d91d5dedbeb0e4daf2d219aa3bf624478525533cb3c257a21a678ffaf8419dc"
+    },
+    "tests/unit/test_v9_pipeline_entry_scope.py": {
+      "bytes": 7755,
+      "sha256": "dd113041a3ab5ab2409225448be301be8e4e00d7772fb5fd9e9e57f8d54f85e3"
+    },
+    "tests/unit/test_v9_pipeline_final_write.py": {
+      "bytes": 4318,
+      "sha256": "0eaa1833053c905d250ad28ceab50abfc80eded5c10680fc4fdc1a86a865e8f5"
+    },
+    "tests/unit/test_v9_pipeline_checkpoint_io.py": {
+      "bytes": 4107,
+      "sha256": "fa1646621414ed8dd0e8604f503180ad654bd6e08813aff91eead396366f76e1"
+    }
+  },
+  "changedSince003": [
+    "scripts/legacy_v9/pipeline_capture.py",
+    "scripts/legacy_v9/pipeline_identity.py",
+    "scripts/legacy_v9/pipeline_launch.py",
+    "scripts/legacy_v9/pipeline_redis_owner.cjs",
+    "scripts/legacy_v9/pipeline_start_original.mjs",
+    "tests/unit/test_v9_pipeline_capture_safety.py",
+    "tests/unit/test_v9_pipeline_entry_scope.py"
+  ],
+  "addedSince003": [
+    "tests/unit/test_v9_pipeline_checkpoint_io.py"
+  ],
+  "reportSha256": "47eaacc37ef11cdd3196dd8e8f58c8360dc936c49e62d7d05ecff343e6bf1d8f",
+  "mappingSha256": "e2c65bf92f8ed0833a083dc4ff1c41ebbfeb9e92d4ad6e08bb399d484cb74846",
+  "checks": {
+    "pureSafetyTests": 34,
+    "ruffFiles": 10,
+    "mypySources": 6,
+    "nodeSyntax": 2,
+    "realWindowsProbe": ".local/v9-pipeline-checkpoint-lock-green-003/result.json",
+    "realWindowsBindings": ".local/v9-pipeline-checkpoint-lock-green-003/bindings.json"
+  },
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "buildManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "originalRuns": 3,
+  "originalSuccessfulRuns": 1,
+  "currentRecipeOriginalRuns": 0,
+  "pythonPipelineReplayImplemented": false
+}

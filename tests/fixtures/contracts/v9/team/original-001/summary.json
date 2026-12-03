@@ -1,0 +1,18 @@
+{
+  "count": 312,
+  "database": "knowledge_hub_legacy_v9_team",
+  "operations": [
+    "create",
+    "update",
+    "getDetail",
+    "delete",
+    "listMembers",
+    "removeMembers",
+    "addMembers",
+    "deleteTwice",
+    "page",
+    "getTree",
+    "raceAdd"
+  ],
+  "scope": "Original direct TeamService; real fixed TypeORM and PG, raw values, explicitly tagged faults/races; no HTTP/DTO/guard acceptance"
+}

@@ -11,6 +11,7 @@ import pytest
 from knowledge_hub.core.json_values import UNDEFINED
 from knowledge_hub.modules.identity.models import RegisterCommand
 from knowledge_hub.modules.identity.service import UserService
+from tests.support.v9_permission_legacy import HistoricalPermissionReader
 
 ROOT = Path(__file__).resolve().parents[3]
 OBSERVED = json.loads(
@@ -79,6 +80,7 @@ def subject(*, verified=1):
     store = Store(verified=verified)
     ids = iter(["901", "902"])
     users = UserService(
+        permissions=HistoricalPermissionReader(),
         store=store,
         passwords=Passwords(store),
         ids=SimpleNamespace(next_id=lambda: next(ids)),

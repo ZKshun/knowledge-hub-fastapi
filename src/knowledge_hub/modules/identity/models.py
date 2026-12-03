@@ -7,6 +7,7 @@ from knowledge_hub.core.json_values import UNDEFINED
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuthUser:
+    permissions: list[str]
     user_id: str
     username: str
     roles: list[str]

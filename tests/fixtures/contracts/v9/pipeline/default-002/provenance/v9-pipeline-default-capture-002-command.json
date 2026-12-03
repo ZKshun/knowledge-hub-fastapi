@@ -1,0 +1,25 @@
+{
+  "arguments": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "scripts.legacy_v9.pipeline_capture",
+    "--mode",
+    "default",
+    "--output",
+    ".local/v9-pipeline-default-capture-002",
+    "--startup",
+    ".local/v9-pipeline-default-start-002",
+    "--original-log",
+    ".local/v9-pipeline-default-start-002/stdout.log",
+    "--smtp-output",
+    ".local/v9-smtp-source-001",
+    "--embedding-ready",
+    ".local/v9-pipeline-models-001/embedding-ready.json",
+    "--chat-ready",
+    ".local/v9-pipeline-models-001/chat-ready.json"
+  ],
+  "started": "2026-12-03T02:32:09.378389+00:00",
+  "executionAccount": "laptop-4pe5j3cn\\donson",
+  "exitCode": 0,
+  "finished": "2026-12-03T02:33:48.671602+00:00"
+}

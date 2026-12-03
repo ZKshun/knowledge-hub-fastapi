@@ -10,7 +10,12 @@ from knowledge_hub.modules.identity.guards import (
     IdentityRoute,
     IdentityServices,
     get_identity_services,
+    permissions,
     roles,
+)
+from knowledge_hub.modules.identity.permission_schemas import (
+    AssignPermissionIdsRequest,
+    assignment_command,
 )
 from knowledge_hub.modules.identity.role_schemas import (
     CreateRoleRequest,
@@ -76,3 +81,34 @@ async def delete_role(role_id: str, request: Request, services: Services) -> Mes
     value = document_path_parameter(request.scope, "identity_id", role_id)
     await services.roles.delete(value)
     return MessageResponse(message="删除成功")
+
+
+@router.get("/{role_id}/permissions")
+@router.head("/{role_id}/permissions", include_in_schema=False)
+@roles("ROLE_ADMIN")
+@permissions("system:role")
+async def get_role_permissions(
+    role_id: str, request: Request, services: Services
+) -> dict[str, object]:
+    value = document_path_parameter(request.scope, "identity_id", role_id)
+    return {
+        "roleId": value,
+        "permissionIds": await services.permissions.get_role_permission_ids(value),
+    }
+
+
+@router.put("/{role_id}/permissions")
+@roles("ROLE_ADMIN")
+@permissions("system:role")
+async def assign_role_permissions(
+    role_id: str,
+    request: Request,
+    services: Services,
+    payload: Annotated[AssignPermissionIdsRequest | None, Body()] = None,
+) -> dict[str, object]:
+    value = document_path_parameter(request.scope, "identity_id", role_id)
+    command = assignment_command(request_body(payload, AssignPermissionIdsRequest))
+    return {
+        "roleId": value,
+        "permissionIds": await services.permissions.assign_role_permissions(value, command),
+    }

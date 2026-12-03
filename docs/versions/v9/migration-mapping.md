@@ -48,3 +48,9 @@
 3. 全部38列类型/nullable/default、5PK/6FK/4UNIQUE/2普通索引和30seed逐字段一致；非法值、唯一冲突、NO ACTION及不存在的非FK parent/leader边界。
 4. downgrade0004再upgrade；缺被引用旧seed时事务回滚；同名新表/无版本拒绝，不移除原数据。迁移失败证据保留。
 5. 生命周期真实资源/可注入未配置边界、正常关闭与历史身份流程；正式CLI执行upgrade/down/up及新旧业务路径。上述当前均未运行。
+
+## 2026-12-02 原catalog与seed实际R
+
+全仓无缓存static002及采证脚本独审C0/I0/M0后，09:23:47–48Z在新owned库knowledge_hub_legacy_v9_migration执行固定26条原SQL，各statement单独提交。原10表91列、23索引、10PK/7UNIQUE/8FK和40seed全部核对，新增5表38列/30seed与映射一致。四份原始产物位于tests/fixtures/contracts/v9/migration/original-001；observed SHA a8b9a9cc622562a93479080e5de1f68708df37d64467bff6cd3419286153470f，原SQL SHA4bf37fd79b3efaabf11978436862f312f47332b1bed2aac4f4149b89048b8abe；source/recipe始末相同、exit0。
+
+采证finalizer两项留证错误曾经5纯模拟中的3项RED，窄修后5全GREEN且独立复核，原SQL/查询不变，历史证明保留.local/v9-migration-collector-review.json。该R只证明原初始化/catalog/seed；Python0005、升级/降级与回滚均仍未实现/运行。

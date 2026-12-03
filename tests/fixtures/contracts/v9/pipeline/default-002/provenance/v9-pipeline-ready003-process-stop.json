@@ -1,0 +1,18 @@
+[
+  {
+    "folder": ".local/v9-pipeline-default-start-002",
+    "method": "Stop-Process only owned pipeline Node; forced, not graceful application shutdown",
+    "launcherPid": 81520,
+    "port": 43127,
+    "at": "2026-12-03T02:41:37.9369376Z",
+    "nodePid": 89860
+  },
+  {
+    "folder": ".local/v9-pipeline-no-review-start-001",
+    "method": "Stop-Process only owned pipeline Node; forced, not graceful application shutdown",
+    "launcherPid": 55256,
+    "port": 43128,
+    "at": "2026-12-03T02:41:38.0134955Z",
+    "nodePid": 73900
+  }
+]

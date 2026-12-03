@@ -18,6 +18,11 @@ from tests.e2e.test_v5_pipeline_e2e import ES, await_graph, await_state, check_m
 from tests.support.v3_pipeline import embedding_http, isolated_vhost
 from tests.support.v5_pipeline import chat_http
 from tests.support.v7_pipeline import Correspondence, authenticate, identity_snapshot
+from tests.support.v9_legacy_permissions import (
+    assert_original_seed,
+    new_tables_snapshot,
+    pipeline_expected,
+)
 
 FIXTURES = Path("tests/fixtures/contracts/v7/pipeline")
 
@@ -116,7 +121,8 @@ async def test_original_v7_two_review_modes_and_three_pipelines(storage, mode):
         or os.environ.get("KH_RUN_GRAPH_NEO4J_TESTS") != "1"
     ):
         pytest.skip("Requires isolated MQ/ES/DB/Neo4j and both pipeline/graph switches")
-    source = json.loads((FIXTURES / f"{mode}.json").read_text("utf-8"))
+    source = pipeline_expected(json.loads((FIXTURES / f"{mode}.json").read_text("utf-8")))
+    new_tables = await assert_original_seed(storage)
     async with (
         embedding_http() as (provider, calls),
         chat_http() as (chat_provider, chat_calls),
@@ -169,6 +175,7 @@ async def test_original_v7_two_review_modes_and_three_pipelines(storage, mode):
                 identities = await replay_steps(
                     source, client, external, probe, exchange, storage, graph
                 )
+                assert await new_tables_snapshot(storage) == new_tables
                 for identity in identities:
                     await external.delete(
                         ES + "/kh_document/_doc/" + identity, params={"refresh": "true"}

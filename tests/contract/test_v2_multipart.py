@@ -10,6 +10,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 FIXTURE = Path(__file__).parents[1] / "fixtures/contracts/v2/multipart-supplement/original.json"
 CASES = json.loads(FIXTURE.read_text(encoding="utf-8"))["cases"]
@@ -66,6 +67,7 @@ async def test_first_duplicate_boundary_is_used_by_actual_http_route():
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=ContractIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     body = b'--good\r\nContent-Disposition: form-data; name="file"; filename="a.txt"\r\n\r\nabc\r\n--good--\r\n'
     async with (
@@ -92,6 +94,7 @@ async def test_multipart_headers_match_original_http(case, chunk_size):
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=ContractIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     body = base64.b64decode(case["request"]["body_base64"])
     assert hashlib.sha256(body).hexdigest() == case["request"]["sha256"]

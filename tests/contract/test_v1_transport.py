@@ -9,6 +9,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.v7_contract_identity import ContractIdentityStore, authenticated_headers
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/contracts"
 SUPPLEMENT = json.loads((FIXTURES / "v1-http-boundaries.json").read_text(encoding="utf-8"))
@@ -32,6 +33,7 @@ async def test_real_legacy_transport_behavior_is_preserved(case):
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=store,
         identity_store=ContractIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     body = case["rawBody"]
     if "rawBodyHex" in case:

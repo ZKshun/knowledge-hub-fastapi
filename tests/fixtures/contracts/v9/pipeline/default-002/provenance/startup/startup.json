@@ -1,0 +1,22 @@
+{
+  "source": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "mode": "default",
+  "port": 43127,
+  "database": "knowledge_hub_legacy_v9_pipeline_r002",
+  "worker": 64,
+  "vhost": "legacy-v9-pipeline-r002",
+  "redisDatabase": 4,
+  "launcherPid": 81520,
+  "started": "2026-12-03T02:31:44.243282+00:00",
+  "initialized": true,
+  "stage": "launch",
+  "node": "v22.23.2",
+  "buildManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "recipeSha256": "8f5eb636955f7ddb4be8dad44a9eaa60ecfebdb72086e5ce646f3011bb71f409",
+  "environmentRecipeSha256": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de",
+  "errorEvidenceRecipeSha256": "881f6d2a18a2deecd43d3741e85d08a984d9935862e0554bf39f889c94ac1da1",
+  "entryRecipeSha256": "8c880191cd5d0e43c88bddf33e60128d8924264436cdd54cc5721068a8303cdd",
+  "redisOwnerRecipeSha256": "9dbe0372d2e8e1c548362d42eae82d581df5c041e01bef1d977eadb538da44ff",
+  "redisSdkSha256": "3d2d8a6538470697dc1b7952b2a39ec6dc6862450e812e2cc3676d03a2ef117d",
+  "nodePid": 89860
+}

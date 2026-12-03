@@ -96,6 +96,7 @@ class AuthUserResponse(WireModel):
     email: str | None
     avatar: str | None
     roles: list[str]
+    permissions: list[str]
 
 
 class LoginResponse(WireModel):

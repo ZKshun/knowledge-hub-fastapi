@@ -8,6 +8,7 @@ from knowledge_hub.modules.documents.transport import (
     validate_document_path,
 )
 from knowledge_hub.modules.identity.transport import normalize_identity_path
+from knowledge_hub.modules.teams.transport import normalize_team_path
 
 
 class LegacyTransportMiddleware:
@@ -20,6 +21,7 @@ class LegacyTransportMiddleware:
             return
         normalize_document_path(scope)
         normalize_identity_path(scope)
+        normalize_team_path(scope)
         try:
             prepared, body = await prepare_request_body(scope, receive)
             validate_document_path(scope)

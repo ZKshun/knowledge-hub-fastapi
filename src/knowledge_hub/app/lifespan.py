@@ -10,6 +10,7 @@ from sqlalchemy import text
 from knowledge_hub.app.identity import build_identity_services, verification_resources
 from knowledge_hub.app.pipeline import PipelineRuntime, UnconfiguredDocumentReader
 from knowledge_hub.app.reviews import build_review_service
+from knowledge_hub.app.teams import build_team_service
 from knowledge_hub.core.clock import SystemClock
 from knowledge_hub.core.config import Settings
 from knowledge_hub.core.ids import SnowflakeIdGenerator
@@ -26,12 +27,14 @@ from knowledge_hub.modules.documents.router import DocumentServices
 from knowledge_hub.modules.documents.storage_models import DocumentContentRecord
 from knowledge_hub.modules.documents.store import PostgresMongoDocumentStore
 from knowledge_hub.modules.identity.models import IdentityStore
+from knowledge_hub.modules.identity.permission_models import PermissionStore
 from knowledge_hub.modules.ingestion.dispatcher import FileParser
 from knowledge_hub.modules.ingestion.models import ObjectStorage
 from knowledge_hub.modules.ingestion.router import IngestionServices
 from knowledge_hub.modules.pipeline.models import DocumentReader
 from knowledge_hub.modules.reviews.models import ReviewStore
 from knowledge_hub.modules.reviews.router import ReviewServices
+from knowledge_hub.modules.teams.models import TeamStore
 
 
 @asynccontextmanager
@@ -46,6 +49,8 @@ async def application_lifespan(
     identity_store: IdentityStore | None = None,
     redis_store: RedisStore | None = None,
     mailer: Mailer | None = None,
+    permission_store: PermissionStore | None = None,
+    team_store: TeamStore | None = None,
 ) -> AsyncIterator[None]:
     config = settings if settings is not None else Settings()
     validate_strategy_secret(config.jwt_secret.get_secret_value())
@@ -91,6 +96,7 @@ async def application_lifespan(
         identity_services = build_identity_services(
             documents=document_store,
             store=identity_store,
+            permission_store=permission_store,
             config=config,
             ids=ids,
             clock=clock,
@@ -98,6 +104,7 @@ async def application_lifespan(
             activation=activation,
             reset_codes=reset_codes,
         )
+        team_service = build_team_service(documents=document_store, store=team_store, ids=ids)
         document_services = DocumentServices(
             store=document_store,
             publisher=publisher,
@@ -119,6 +126,7 @@ async def application_lifespan(
         app.state.document_services = document_services
         app.state.review_services = ReviewServices(review_service)
         app.state.identity_services = identity_services
+        app.state.team_service = team_service
         app.state.ingestion_services = ingestion_services
         app.state.pipeline = pipeline
         try:
@@ -127,6 +135,7 @@ async def application_lifespan(
             del app.state.document_services
             del app.state.review_services
             del app.state.identity_services
+            del app.state.team_service
             del app.state.ingestion_services
             del app.state.pipeline
 

@@ -1,0 +1,67 @@
+[Nest] 88728  - 2026/12/03 02:59:51   ERROR [PipelineOrchestrator] RAG 索引失败：documentId=386713085764964352, 400 synthetic embedding failure
+[Nest] 88728  - 2026/12/03 02:59:51   ERROR [GraphBuildService] KG 抽取失败，跳过该块：documentId=386713085764964352, chunk=0, 400 synthetic KG failure
+[Nest] 88728  - 2026/12/03 02:59:52   ERROR [PipelineOrchestrator] RAG 索引失败：documentId=386713085764964352, 400 synthetic embedding failure
+[Nest] 88728  - 2026/12/03 02:59:52   ERROR [GraphBuildService] KG 抽取失败，跳过该块：documentId=386713085764964352, chunk=0, 400 synthetic KG failure
+[Nest] 88728  - 2026/12/03 03:00:06   ERROR [ExceptionsHandler] QueryFailedError: update or delete on table "kh_role" violates foreign key constraint "kh_role_permission_role_id_fkey" on table "kh_role_permission"
+    at PostgresQueryRunner.query (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\driver\postgres\PostgresQueryRunner.js:216:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async DeleteQueryBuilder.execute (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\query-builder\DeleteQueryBuilder.js:52:33)
+    at async SubjectExecutor.executeRemoveOperations (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\persistence\SubjectExecutor.js:455:17)
+    at async SubjectExecutor.execute (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\persistence\SubjectExecutor.js:104:9)
+    at async EntityPersistExecutor.execute (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\persistence\EntityPersistExecutor.js:140:21)
+    at async RoleService.delete (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\dist\user\role.service.js:69:9)
+    at async RoleController.deleteRole (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\dist\user\role.controller.js:70:9)
+    at async D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\@nestjs+core@11.1.28_@nestj_68e0b03b87639797ffd703cc1293c4af\node_modules\@nestjs\core\router\router-execution-context.js:47:62
+    at async D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\@nestjs+core@11.1.28_@nestj_68e0b03b87639797ffd703cc1293c4af\node_modules\@nestjs\core\router\router-proxy.js:9:17 {
+  query: 'DELETE FROM "kh_role" WHERE "id" = $1',
+  parameters: [
+    '386713048968335360'
+  ],
+  driverError: error: update or delete on table "kh_role" violates foreign key constraint "kh_role_permission_role_id_fkey" on table "kh_role_permission"
+      at D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\pg@8.22.0\node_modules\pg\lib\client.js:652:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async PostgresQueryRunner.query (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\driver\postgres\PostgresQueryRunner.js:181:25)
+      at async DeleteQueryBuilder.execute (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\query-builder\DeleteQueryBuilder.js:52:33)
+      at async SubjectExecutor.executeRemoveOperations (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\persistence\SubjectExecutor.js:455:17)
+      at async SubjectExecutor.execute (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\persistence\SubjectExecutor.js:104:9)
+      at async EntityPersistExecutor.execute (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\typeorm@0.3.27_ioredis@5.11_1982fecaae756d6a4188db434c8724f2\node_modules\typeorm\persistence\EntityPersistExecutor.js:140:21)
+      at async RoleService.delete (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\dist\user\role.service.js:69:9)
+      at async RoleController.deleteRole (D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\dist\user\role.controller.js:70:9)
+      at async D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\@nestjs+core@11.1.28_@nestj_68e0b03b87639797ffd703cc1293c4af\node_modules\@nestjs\core\router\router-execution-context.js:47:62
+      at async D:\lxs-projects\knowledge-hub-project\knowledge-hub\knowledge-hub-fastapi-port\.local\legacy-v9\node_modules\.pnpm\@nestjs+core@11.1.28_@nestj_68e0b03b87639797ffd703cc1293c4af\node_modules\@nestjs\core\router\router-proxy.js:9:17 {
+    length: 345,
+    severity: 'ERROR',
+    code: '23503',
+    detail: 'Key (id)=(386713048968335360) is still referenced from table "kh_role_permission".',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'kh_role_permission',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'kh_role_permission_role_id_fkey',
+    file: 'ri_triggers.c',
+    line: '2621',
+    routine: 'ri_ReportViolation'
+  },
+  length: 345,
+  severity: 'ERROR',
+  code: '23503',
+  detail: 'Key (id)=(386713048968335360) is still referenced from table "kh_role_permission".',
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: 'public',
+  table: 'kh_role_permission',
+  column: undefined,
+  dataType: undefined,
+  constraint: 'kh_role_permission_role_id_fkey',
+  file: 'ri_triggers.c',
+  line: '2621',
+  routine: 'ri_ReportViolation'
+}

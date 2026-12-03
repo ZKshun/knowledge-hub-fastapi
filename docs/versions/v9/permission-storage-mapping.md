@@ -189,3 +189,26 @@ ON CONFLICT (id) DO NOTHING;
 | src/user/permission.controller.ts | b94b345f514cffd8bae4de52f637109043b9e809 | bdcdf919d57a9db3d021ad7cb376614a207ab1ae16280962d928b4bf2768c6bc |
 | src/user/role.controller.ts | 2be5ee00f8f478cecec79850fd8f5bf214260331 | 1956f2ca254c757a0b20eca48c2f4fe0ee7a4ebb3193f9b82f6a880416415f84 |
 | src/user/user.controller.ts | 6eb466b0fb1672999b50697fee89159a0ad59f19 | 8124b2785cc297de7a2622dea6ffa0b0ace9f0648bd2959261f18b3da27dc661 |
+
+
+## 8. 原 R001 收敛（2026-12-02，Python 尚未实施）
+
+第 1–7 节及文首“仅 S/P、原 R 未运行”保留先行映射时点的事实；本节记录随后在完整静态 gate 放行后取得的 **R**，只收敛已实际观察的存储行为。共享接口签名不变，HTTP/DTO、Python RED/GREEN、升级/降级与完整验收不能由本节推定完成。
+
+固定源仍为 `64dedb2f442aed9d54b15da9877f34f38a256081`，先行映射提交 `94c793a8e4e2cb69279fb86804ac7bdea11c4d8c`。构建 manifest SHA256 `f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0`。原采证 09:23:42.661792–09:24:56.184968 UTC，wrapper/Node exit 0；**402 输入/观察、185 原成功/217 原错误、23 操作含全部 13 权限方法**。错误包含非法输入、显式故障与真实 PG 约束，不是 217 个采集失败。
+
+证据为 [原观察与逐调用 trace](../../../tests/fixtures/contracts/v9/permissions/original-001/observed.json)、[输入](../../../tests/fixtures/contracts/v9/permissions/original-001/recipes.json)、[manifest](../../../tests/fixtures/contracts/v9/permissions/original-001/manifest.json)和[汇总](../../../tests/fixtures/contracts/v9/permissions/original-001/summary.json)。12 原文件按原字节保留；manifest SHA256 `7349c44b58fea60b477ca179a5d626c7aa3359b18b3e05087b3d8e0df028da84`。100 source/277 compiled/3 recipes 始末一致；实际19 SDK包组/1351文件始末字节相同；HTTP/DTO pipe未在本批执行。
+
+| 需求链与实际 case | R：入口→存储/副作用→失败/响应 | 对 Python 存储实现的约束（仍为待实施 P） |
+| --- | --- | --- |
+| 身份当前权限；`normal-buildAuthUser`、`admin-role-flip-between-auth-reads`、`admin-role-added-after-auth-roles` | user→旧 enabled roles→direct→viaRole→新的 enabled roles，共5次读；默认 codes=`direct,shared,role`。中间禁用ADMIN可返回roles含ADMIN但没有隐式码；中间新增ADMIN可返回roles为USER但已有隐式码 | 必注入permission reader；保留5个await边界和两次独立角色读，不能缓存或合并查询；direct先于viaRole、Set按插入顺序去重 |
+| 禁用角色/隐式权限；`disabled-role-grants`、`admin-implicit-disabled-db-permission` | disabled role仍由viaRole提供关系码；ADMIN隐式码在相应permission行禁用/软删时仍追加 | viaRole不能额外join/filter角色status；隐式码不改成数据库seed/存在校验 |
+| 缺失/null路径；`raw-id-14/20`、`raw-id-19/25` | findOptions省略undefined/null ID，本基准getById取得401、buildAuthUser先取得101；后续仍使用原raw ID作查询，roles/permissions为空 | 不能统一拒绝、canonicalize后代换或把已读user.id替换所有raw参数；401/101是本基准观察，不是给无ORDER BY查询增加“首ID”排序 |
+| **关联 save 不是“新link必定INSERT”**；两个`assign-duplicate-generated-id-*` | 每项仍重新分配ID、调用原save；显式重复ID901时，第二次save按已存在PK发UPDATE，返回原输入`[402,403]`，实际只剩`901→403` | `NewRolePermissionValues/NewUserPermissionValues`只是service创建值，不保证PK未存在；两个`save_*_permission_link`必须保留TypeORM按PK读取后插入/更新的行为。不能强制INSERT、用ON CONFLICT吞错或批量upsert替代；不改变公开接口签名 |
+| 全替换故障与重复；两个`assign-trigger-second-*`、`assign-raw-275/277` | DELETE旧关系后首项402已COMMIT，真实PG触发器令第二项403以P0001失败并回滚该次save，首项保留。重复402及等价`402/000402`在数量验证处404，尚未DELETE | 单次save内部事务不等于整段服务事务；保留原输入、验证数量、逐项提交、原错误与部分残留，不补偿 |
+| 用户预查边界；`assign-target-320/321/324/325`、`disabled-deleted-user-342/343` | 缺user+[]成功；缺user+非空是FK23503；undefined空集成功而非空23502。软删用户可由direct service分配，Controller先查用户则404；禁用用户通过Controller存在检查 | 不把HTTP存在检查移入PermissionService；FK/NOT NULL仍由存储裁定，不能对空集合额外查用户 |
+| 更新/删除；`create-deleted-code`、`update-deleted-code`、`update-concurrent-field`、`delete-role-count-does-not-shortcircuit-user`、`delete-count-then-new-link`、`role-delete-new-fk` | 软删code触发UNIQUE23505；加载后另改icon再save会用旧实体覆盖icon。roleBound>0仍可先传播后续userBound错误；计数后新link可留在已软删permission；旧RoleService remove触发新FK23503 | 保留save的实体快照/并发覆盖、三个count顺序及错误优先级；不新增锁/删除关联/回滚整段；不修旧角色业务以绕过FK |
+| 分页/树；`normal-page`、`tree-disabled-parent`、`tree-deleted-parent`及独立root-zero环输入 | 无JOIN的权限page实际成功：page1/pageSize20/total13；禁用/软删父节点下子树隐藏；root-zero环保留原RangeError | 不因旧UserService分页的另一种JOIN错误而给权限page预造同样异常；保留原filter/order/递归规则，不提升孤儿为根或提前修环 |
+| 真正双调用但受控交错；四个`race-*` | 两调用者各DELETE后才释放屏障；不同权限均成功并留下402+403并集；相同权限一成功、一嵌套23505，最终只存402 | 保留无全局事务/补锁的原边界；该结果限定于显式屏障调度，不写成任何自然竞态必然发生的结果 |
+
+后续实现和测试应直接引用这些 case 的 input/outcome/trace/after 原值，保留生成ID、PG时间、SQL类型与显式故障标签的含义。新增代码仍按职责映射落在 identity 权限模块；本节不扩展 HTTP、修改 shared interface，也不提前加入 v10 行为。

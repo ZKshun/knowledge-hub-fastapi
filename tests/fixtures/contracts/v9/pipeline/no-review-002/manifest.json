@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "files": {
+    "capture-run.json": "edb1dcaf8d090bbcc300520e96622bbd551e40ea433b8949c82b31f54a3ab180",
+    "chat-requests.jsonl": "f062d517357ed3b1f59482c57f9c06c815c11d12839aacedea5c9ba3b6fb3b6c",
+    "checkpoint-io.jsonl": "b2824351299ef54a951641f01b95395384805266517ba07cc4c8615819d58b17",
+    "checkpoints.jsonl": "d28814dec036bc8f777f0d4ffd59e12ea11af1e2b62f7f74278ae40fe64b7170",
+    "embedding-requests.jsonl": "ce3dd344fa7e23a72279aa38e0345a9a4f5df8ae0d26e95db1799dbf21d70bdb",
+    "observed.json": "d7b68edb8146d155b70c65ae4d71501c073526950eb3c575563bbcad4084f475",
+    "stderr.log": "11d4e1935137a01f2241f2eddc9fdaa4a41d699a3713981dd1790a25625e6f32",
+    "stdout.log": "7fb6f7b0f3b85b118ec45f0c8d371549a2f4ed15df74f07978659d23c3be9da0"
+  }
+}

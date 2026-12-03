@@ -1,0 +1,1718 @@
+{
+  "status": "pending-original-R; inputs and launcher checks only",
+  "fixed_source": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "prior_mapping_commit": "94c793a8e4e2cb69279fb86804ac7bdea11c4d8c",
+  "build_manifest_sha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "database": "knowledge_hub_legacy_v9_team",
+  "owner_comment": "knowledge-hub v9 team synthetic evidence only",
+  "recipe_hashes": {
+    "scripts/legacy_v9/team_capture.cjs": "db0983b58190e23c034cdf3afdbfee6342bc67e256871cd638d2e206233bbd59",
+    "scripts/legacy_v9/team_capture.py": "8769ccf58e2ac60e8537a8a58cddd03b57cdbab9227b5fd5d18e8db094d92adb",
+    "scripts/legacy_v9/team_cases.cjs": "57d8760309c5c6b87f5e6eb3473a27f12c39b516a97903b21e332dad26b17f17"
+  },
+  "input_recipe_count": 312,
+  "cases": [
+    {
+      "name": "create-defaults",
+      "op": "create"
+    },
+    {
+      "name": "create-empty-text",
+      "op": "create"
+    },
+    {
+      "name": "create-null-optionals",
+      "op": "create"
+    },
+    {
+      "name": "create-missing-name",
+      "op": "create"
+    },
+    {
+      "name": "create-null-name",
+      "op": "create"
+    },
+    {
+      "name": "create-same-code-allowed",
+      "op": "create"
+    },
+    {
+      "name": "create-absent-parent-and-leader",
+      "op": "create"
+    },
+    {
+      "name": "create-numeric-ids",
+      "op": "create"
+    },
+    {
+      "name": "create-number-fields-string",
+      "op": "create"
+    },
+    {
+      "name": "create-unicode",
+      "op": "create"
+    },
+    {
+      "name": "create-long-name",
+      "op": "create"
+    },
+    {
+      "name": "create-long-code",
+      "op": "create"
+    },
+    {
+      "name": "create-long-description",
+      "op": "create"
+    },
+    {
+      "name": "create-nul-text",
+      "op": "create"
+    },
+    {
+      "name": "create-null-dto",
+      "op": "create"
+    },
+    {
+      "name": "create-undefined-dto",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-null",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-false",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-array",
+      "op": "create"
+    },
+    {
+      "name": "create-teamName-object",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-null",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-false",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-array",
+      "op": "create"
+    },
+    {
+      "name": "create-teamCode-object",
+      "op": "create"
+    },
+    {
+      "name": "create-description-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-description-null",
+      "op": "create"
+    },
+    {
+      "name": "create-description-false",
+      "op": "create"
+    },
+    {
+      "name": "create-description-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-description-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-description-array",
+      "op": "create"
+    },
+    {
+      "name": "create-description-object",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-null",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-false",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-array",
+      "op": "create"
+    },
+    {
+      "name": "create-leaderId-object",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-null",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-false",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-array",
+      "op": "create"
+    },
+    {
+      "name": "create-parentId-object",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-null",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-false",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-array",
+      "op": "create"
+    },
+    {
+      "name": "create-sort-object",
+      "op": "create"
+    },
+    {
+      "name": "create-status-undefined",
+      "op": "create"
+    },
+    {
+      "name": "create-status-null",
+      "op": "create"
+    },
+    {
+      "name": "create-status-false",
+      "op": "create"
+    },
+    {
+      "name": "create-status-zero",
+      "op": "create"
+    },
+    {
+      "name": "create-status-empty",
+      "op": "create"
+    },
+    {
+      "name": "create-status-array",
+      "op": "create"
+    },
+    {
+      "name": "create-status-object",
+      "op": "create"
+    },
+    {
+      "name": "create-parent-self-no-check",
+      "op": "create"
+    },
+    {
+      "name": "create-team-save-fault",
+      "op": "create"
+    },
+    {
+      "name": "update-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-same-name",
+      "op": "update"
+    },
+    {
+      "name": "update-all-fields",
+      "op": "update"
+    },
+    {
+      "name": "update-clear-nullables",
+      "op": "update"
+    },
+    {
+      "name": "update-self-strict",
+      "op": "update"
+    },
+    {
+      "name": "update-self-leading-zero",
+      "op": "update"
+    },
+    {
+      "name": "update-self-number",
+      "op": "update"
+    },
+    {
+      "name": "update-indirect-cycle",
+      "op": "update"
+    },
+    {
+      "name": "update-null-dto",
+      "op": "update"
+    },
+    {
+      "name": "update-undefined-dto",
+      "op": "update"
+    },
+    {
+      "name": "update-teamName-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-teamName-null",
+      "op": "update"
+    },
+    {
+      "name": "update-teamName-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-teamName-number",
+      "op": "update"
+    },
+    {
+      "name": "update-teamName-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-teamCode-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-teamCode-null",
+      "op": "update"
+    },
+    {
+      "name": "update-teamCode-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-teamCode-number",
+      "op": "update"
+    },
+    {
+      "name": "update-teamCode-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-description-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-description-null",
+      "op": "update"
+    },
+    {
+      "name": "update-description-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-description-number",
+      "op": "update"
+    },
+    {
+      "name": "update-description-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-leaderId-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-leaderId-null",
+      "op": "update"
+    },
+    {
+      "name": "update-leaderId-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-leaderId-number",
+      "op": "update"
+    },
+    {
+      "name": "update-leaderId-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-parentId-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-parentId-null",
+      "op": "update"
+    },
+    {
+      "name": "update-parentId-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-parentId-number",
+      "op": "update"
+    },
+    {
+      "name": "update-parentId-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-sort-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-sort-null",
+      "op": "update"
+    },
+    {
+      "name": "update-sort-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-sort-number",
+      "op": "update"
+    },
+    {
+      "name": "update-sort-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-status-undefined",
+      "op": "update"
+    },
+    {
+      "name": "update-status-null",
+      "op": "update"
+    },
+    {
+      "name": "update-status-empty",
+      "op": "update"
+    },
+    {
+      "name": "update-status-number",
+      "op": "update"
+    },
+    {
+      "name": "update-status-boolean",
+      "op": "update"
+    },
+    {
+      "name": "update-raw-path-strict",
+      "op": "update"
+    },
+    {
+      "name": "update-concurrent-column",
+      "op": "update"
+    },
+    {
+      "name": "update-physical-delete-reinsert",
+      "op": "update"
+    },
+    {
+      "name": "update-save-fault",
+      "op": "update"
+    },
+    {
+      "name": "getDetail-id-normal",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-normal",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-normal",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-normal",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-normal",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-leading-zero",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-leading-zero",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-leading-zero",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-leading-zero",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-leading-zero",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-spaces",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-spaces",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-spaces",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-spaces",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-spaces",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-plus",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-plus",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-plus",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-plus",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-plus",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-number",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-number",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-number",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-number",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-number",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-disabled",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-disabled",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-disabled",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-disabled",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-disabled",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-deleted",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-deleted",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-deleted",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-deleted",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-deleted",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-missing",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-missing",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-missing",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-missing",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-missing",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-null",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-null",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-null",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-null",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-null",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-undefined",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-undefined",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-undefined",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-undefined",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-undefined",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-false",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-false",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-false",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-false",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-false",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-empty",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-empty",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-empty",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-empty",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-empty",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-array",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-array",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-array",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-array",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-array",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-object",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-object",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-object",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-object",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-object",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-bad",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-bad",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-bad",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-bad",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-bad",
+      "op": "addMembers"
+    },
+    {
+      "name": "getDetail-id-overflow",
+      "op": "getDetail"
+    },
+    {
+      "name": "delete-id-overflow",
+      "op": "delete"
+    },
+    {
+      "name": "listMembers-id-overflow",
+      "op": "listMembers"
+    },
+    {
+      "name": "removeMembers-id-overflow",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-id-overflow",
+      "op": "addMembers"
+    },
+    {
+      "name": "delete-disabled-child-blocks",
+      "op": "delete"
+    },
+    {
+      "name": "delete-softdeleted-child-allowed",
+      "op": "delete"
+    },
+    {
+      "name": "delete-second-call",
+      "op": "deleteTwice"
+    },
+    {
+      "name": "delete-count-fault",
+      "op": "delete"
+    },
+    {
+      "name": "delete-save-fault",
+      "op": "delete"
+    },
+    {
+      "name": "delete-member-delete-fault-retains-links",
+      "op": "delete"
+    },
+    {
+      "name": "delete-member-delete-trigger-retains-links",
+      "op": "delete"
+    },
+    {
+      "name": "delete-count-then-child-insert",
+      "op": "delete"
+    },
+    {
+      "name": "detail-count-fault",
+      "op": "getDetail"
+    },
+    {
+      "name": "detail-team-deleted-before-count",
+      "op": "getDetail"
+    },
+    {
+      "name": "detail-member-added-before-count",
+      "op": "getDetail"
+    },
+    {
+      "name": "page-default",
+      "op": "page"
+    },
+    {
+      "name": "page-first",
+      "op": "page"
+    },
+    {
+      "name": "page-second",
+      "op": "page"
+    },
+    {
+      "name": "page-past",
+      "op": "page"
+    },
+    {
+      "name": "page-null-page",
+      "op": "page"
+    },
+    {
+      "name": "page-string-page",
+      "op": "page"
+    },
+    {
+      "name": "page-zero-page",
+      "op": "page"
+    },
+    {
+      "name": "page-zero-size",
+      "op": "page"
+    },
+    {
+      "name": "page-negative-page",
+      "op": "page"
+    },
+    {
+      "name": "page-negative-size",
+      "op": "page"
+    },
+    {
+      "name": "page-fraction-page",
+      "op": "page"
+    },
+    {
+      "name": "page-fraction-size",
+      "op": "page"
+    },
+    {
+      "name": "page-nan-page",
+      "op": "page"
+    },
+    {
+      "name": "page-infinity-size",
+      "op": "page"
+    },
+    {
+      "name": "page-object-page",
+      "op": "page"
+    },
+    {
+      "name": "page-array-size",
+      "op": "page"
+    },
+    {
+      "name": "page-keyword-trim",
+      "op": "page"
+    },
+    {
+      "name": "page-keyword-spaces",
+      "op": "page"
+    },
+    {
+      "name": "page-wildcard-percent",
+      "op": "page"
+    },
+    {
+      "name": "page-wildcard-underscore",
+      "op": "page"
+    },
+    {
+      "name": "page-keyword-null",
+      "op": "page"
+    },
+    {
+      "name": "page-keyword-number",
+      "op": "page"
+    },
+    {
+      "name": "page-keyword-array",
+      "op": "page"
+    },
+    {
+      "name": "page-status-undefined",
+      "op": "page"
+    },
+    {
+      "name": "page-status-null",
+      "op": "page"
+    },
+    {
+      "name": "page-status-zero",
+      "op": "page"
+    },
+    {
+      "name": "page-status-nine",
+      "op": "page"
+    },
+    {
+      "name": "page-status-string",
+      "op": "page"
+    },
+    {
+      "name": "page-terminal-fault",
+      "op": "page"
+    },
+    {
+      "name": "tree-default",
+      "op": "getTree"
+    },
+    {
+      "name": "tree-false",
+      "op": "getTree"
+    },
+    {
+      "name": "tree-true",
+      "op": "getTree"
+    },
+    {
+      "name": "tree-string-false",
+      "op": "getTree"
+    },
+    {
+      "name": "tree-zero",
+      "op": "getTree"
+    },
+    {
+      "name": "tree-query-fault",
+      "op": "getTree"
+    },
+    {
+      "name": "addMembers-empty",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-empty",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-existing",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-existing",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-new",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-new",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-multiple",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-multiple",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-repeat",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-repeat",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-equivalent",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-equivalent",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-mixed-equivalent",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-mixed-equivalent",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-leading-zero",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-leading-zero",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-number-element",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-number-element",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-missing",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-missing",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-mixed-missing",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-mixed-missing",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-softdeleted-existing",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-softdeleted-existing",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-unverified",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-unverified",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-null",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-null",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-undefined",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-undefined",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-string",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-string",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-number",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-number",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-boolean",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-boolean",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-object",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-object",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-arraylike",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-arraylike",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-null-element",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-null-element",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-undefined-element",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-undefined-element",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-nested-array",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-nested-array",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-object-element",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-object-element",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-bad-element",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-bad-element",
+      "op": "removeMembers"
+    },
+    {
+      "name": "addMembers-overflow",
+      "op": "addMembers"
+    },
+    {
+      "name": "removeMembers-overflow",
+      "op": "removeMembers"
+    },
+    {
+      "name": "add-fault-team.findOne",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-fault-user.find",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-fault-member.findOne",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-fault-member.save",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-second-save-fault-partial",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-second-save-trigger-partial",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-reused-generated-id",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-existing-generated-id",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-user-deleted-after-validation",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-user-removed-after-first-save",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-team-deleted-after-validation",
+      "op": "addMembers"
+    },
+    {
+      "name": "add-concurrent-same-pair",
+      "op": "raceAdd"
+    },
+    {
+      "name": "remove-leader-does-not-clear-team",
+      "op": "removeMembers"
+    },
+    {
+      "name": "remove-delete-fault",
+      "op": "removeMembers"
+    },
+    {
+      "name": "list-default-projection",
+      "op": "listMembers"
+    },
+    {
+      "name": "list-disabled-and-unverified-users",
+      "op": "listMembers"
+    },
+    {
+      "name": "list-terminal-fault",
+      "op": "listMembers"
+    },
+    {
+      "name": "list-team-deleted-after-find",
+      "op": "listMembers"
+    }
+  ],
+  "matrix": [
+    {
+      "requirement": "T9-CREATE",
+      "operation": "create",
+      "question": "Defaults, null/missing/raw values, SQL constraints, no code uniqueness/parent/leader checks",
+      "status": "pending-original-R",
+      "cases": [
+        "create-defaults",
+        "create-empty-text",
+        "create-null-optionals",
+        "create-missing-name",
+        "create-null-name",
+        "create-same-code-allowed",
+        "create-absent-parent-and-leader",
+        "create-numeric-ids",
+        "create-number-fields-string",
+        "create-unicode",
+        "create-long-name",
+        "create-long-code",
+        "create-long-description",
+        "create-nul-text",
+        "create-null-dto",
+        "create-undefined-dto",
+        "create-teamName-undefined",
+        "create-teamName-null",
+        "create-teamName-false",
+        "create-teamName-zero",
+        "create-teamName-empty",
+        "create-teamName-array",
+        "create-teamName-object",
+        "create-teamCode-undefined",
+        "create-teamCode-null",
+        "create-teamCode-false",
+        "create-teamCode-zero",
+        "create-teamCode-empty",
+        "create-teamCode-array",
+        "create-teamCode-object",
+        "create-description-undefined",
+        "create-description-null",
+        "create-description-false",
+        "create-description-zero",
+        "create-description-empty",
+        "create-description-array",
+        "create-description-object",
+        "create-leaderId-undefined",
+        "create-leaderId-null",
+        "create-leaderId-false",
+        "create-leaderId-zero",
+        "create-leaderId-empty",
+        "create-leaderId-array",
+        "create-leaderId-object",
+        "create-parentId-undefined",
+        "create-parentId-null",
+        "create-parentId-false",
+        "create-parentId-zero",
+        "create-parentId-empty",
+        "create-parentId-array",
+        "create-parentId-object",
+        "create-sort-undefined",
+        "create-sort-null",
+        "create-sort-false",
+        "create-sort-zero",
+        "create-sort-empty",
+        "create-sort-array",
+        "create-sort-object",
+        "create-status-undefined",
+        "create-status-null",
+        "create-status-false",
+        "create-status-zero",
+        "create-status-empty",
+        "create-status-array",
+        "create-status-object",
+        "create-parent-self-no-check",
+        "create-team-save-fault"
+      ]
+    },
+    {
+      "requirement": "T9-UPDATE",
+      "operation": "update",
+      "question": "Missing/null, save return raw types, no-op and PG timestamps, strict raw self-parent, concurrency",
+      "status": "pending-original-R",
+      "cases": [
+        "update-empty",
+        "update-same-name",
+        "update-all-fields",
+        "update-clear-nullables",
+        "update-self-strict",
+        "update-self-leading-zero",
+        "update-self-number",
+        "update-indirect-cycle",
+        "update-null-dto",
+        "update-undefined-dto",
+        "update-teamName-undefined",
+        "update-teamName-null",
+        "update-teamName-empty",
+        "update-teamName-number",
+        "update-teamName-boolean",
+        "update-teamCode-undefined",
+        "update-teamCode-null",
+        "update-teamCode-empty",
+        "update-teamCode-number",
+        "update-teamCode-boolean",
+        "update-description-undefined",
+        "update-description-null",
+        "update-description-empty",
+        "update-description-number",
+        "update-description-boolean",
+        "update-leaderId-undefined",
+        "update-leaderId-null",
+        "update-leaderId-empty",
+        "update-leaderId-number",
+        "update-leaderId-boolean",
+        "update-parentId-undefined",
+        "update-parentId-null",
+        "update-parentId-empty",
+        "update-parentId-number",
+        "update-parentId-boolean",
+        "update-sort-undefined",
+        "update-sort-null",
+        "update-sort-empty",
+        "update-sort-number",
+        "update-sort-boolean",
+        "update-status-undefined",
+        "update-status-null",
+        "update-status-empty",
+        "update-status-number",
+        "update-status-boolean",
+        "update-raw-path-strict",
+        "update-concurrent-column",
+        "update-physical-delete-reinsert",
+        "update-save-fault"
+      ]
+    },
+    {
+      "requirement": "T9-DELETE",
+      "operation": "delete",
+      "question": "Child filter, deleted parent, member-delete failure after soft save, no compensation",
+      "status": "pending-original-R",
+      "cases": [
+        "update-physical-delete-reinsert",
+        "delete-id-normal",
+        "delete-id-leading-zero",
+        "delete-id-spaces",
+        "delete-id-plus",
+        "delete-id-number",
+        "delete-id-disabled",
+        "delete-id-deleted",
+        "delete-id-missing",
+        "delete-id-null",
+        "delete-id-undefined",
+        "delete-id-false",
+        "delete-id-empty",
+        "delete-id-array",
+        "delete-id-object",
+        "delete-id-bad",
+        "delete-id-overflow",
+        "delete-disabled-child-blocks",
+        "delete-softdeleted-child-allowed",
+        "delete-second-call",
+        "delete-count-fault",
+        "delete-save-fault",
+        "delete-member-delete-fault-retains-links",
+        "delete-member-delete-trigger-retains-links",
+        "delete-count-then-child-insert",
+        "remove-delete-fault"
+      ]
+    },
+    {
+      "requirement": "T9-DETAIL",
+      "operation": "getDetail",
+      "question": "Raw find-options IDs, member count includes softdeleted user links, interleaving",
+      "status": "pending-original-R",
+      "cases": [
+        "getDetail-id-normal",
+        "getDetail-id-leading-zero",
+        "getDetail-id-spaces",
+        "getDetail-id-plus",
+        "getDetail-id-number",
+        "getDetail-id-disabled",
+        "getDetail-id-deleted",
+        "getDetail-id-missing",
+        "getDetail-id-null",
+        "getDetail-id-undefined",
+        "getDetail-id-false",
+        "getDetail-id-empty",
+        "getDetail-id-array",
+        "getDetail-id-object",
+        "getDetail-id-bad",
+        "getDetail-id-overflow",
+        "detail-count-fault",
+        "detail-team-deleted-before-count",
+        "detail-member-added-before-count"
+      ]
+    },
+    {
+      "requirement": "T9-PAGE",
+      "operation": "page",
+      "question": "Filtering, wildcard, order, raw pagination and actual SDK SQL/count boundary",
+      "status": "pending-original-R",
+      "cases": [
+        "page-default",
+        "page-first",
+        "page-second",
+        "page-past",
+        "page-null-page",
+        "page-string-page",
+        "page-zero-page",
+        "page-zero-size",
+        "page-negative-page",
+        "page-negative-size",
+        "page-fraction-page",
+        "page-fraction-size",
+        "page-nan-page",
+        "page-infinity-size",
+        "page-object-page",
+        "page-array-size",
+        "page-keyword-trim",
+        "page-keyword-spaces",
+        "page-wildcard-percent",
+        "page-wildcard-underscore",
+        "page-keyword-null",
+        "page-keyword-number",
+        "page-keyword-array",
+        "page-status-undefined",
+        "page-status-null",
+        "page-status-zero",
+        "page-status-nine",
+        "page-status-string",
+        "page-terminal-fault"
+      ]
+    },
+    {
+      "requirement": "T9-TREE",
+      "operation": "getTree",
+      "question": "rootOnly shape, roots/children/orphan/self-cycle/mutual-cycle/status and ordering",
+      "status": "pending-original-R",
+      "cases": [
+        "tree-default",
+        "tree-false",
+        "tree-true",
+        "tree-string-false",
+        "tree-zero",
+        "tree-query-fault"
+      ]
+    },
+    {
+      "requirement": "T9-ADD",
+      "operation": "addMembers",
+      "question": "Raw arrays and nonarrays, repeated/equivalent IDs, status/verified, unchanged existing role, sequential writes",
+      "status": "pending-original-R",
+      "cases": [
+        "addMembers-id-normal",
+        "addMembers-id-leading-zero",
+        "addMembers-id-spaces",
+        "addMembers-id-plus",
+        "addMembers-id-number",
+        "addMembers-id-disabled",
+        "addMembers-id-deleted",
+        "addMembers-id-missing",
+        "addMembers-id-null",
+        "addMembers-id-undefined",
+        "addMembers-id-false",
+        "addMembers-id-empty",
+        "addMembers-id-array",
+        "addMembers-id-object",
+        "addMembers-id-bad",
+        "addMembers-id-overflow",
+        "addMembers-empty",
+        "addMembers-existing",
+        "addMembers-new",
+        "addMembers-multiple",
+        "addMembers-repeat",
+        "addMembers-equivalent",
+        "addMembers-mixed-equivalent",
+        "addMembers-leading-zero",
+        "addMembers-number-element",
+        "addMembers-missing",
+        "addMembers-mixed-missing",
+        "addMembers-softdeleted-existing",
+        "addMembers-unverified",
+        "addMembers-null",
+        "addMembers-undefined",
+        "addMembers-string",
+        "addMembers-number",
+        "addMembers-boolean",
+        "addMembers-object",
+        "addMembers-arraylike",
+        "addMembers-null-element",
+        "addMembers-undefined-element",
+        "addMembers-nested-array",
+        "addMembers-object-element",
+        "addMembers-bad-element",
+        "addMembers-overflow",
+        "add-fault-team.findOne",
+        "add-fault-user.find",
+        "add-fault-member.findOne",
+        "add-fault-member.save",
+        "add-second-save-fault-partial",
+        "add-second-save-trigger-partial",
+        "add-reused-generated-id",
+        "add-existing-generated-id",
+        "add-user-deleted-after-validation",
+        "add-user-removed-after-first-save",
+        "add-team-deleted-after-validation",
+        "add-concurrent-same-pair"
+      ]
+    },
+    {
+      "requirement": "T9-REMOVE",
+      "operation": "removeMembers",
+      "question": "No user precheck, empty/duplicates/raw values, leader independence, SQL failure",
+      "status": "pending-original-R",
+      "cases": [
+        "removeMembers-id-normal",
+        "removeMembers-id-leading-zero",
+        "removeMembers-id-spaces",
+        "removeMembers-id-plus",
+        "removeMembers-id-number",
+        "removeMembers-id-disabled",
+        "removeMembers-id-deleted",
+        "removeMembers-id-missing",
+        "removeMembers-id-null",
+        "removeMembers-id-undefined",
+        "removeMembers-id-false",
+        "removeMembers-id-empty",
+        "removeMembers-id-array",
+        "removeMembers-id-object",
+        "removeMembers-id-bad",
+        "removeMembers-id-overflow",
+        "removeMembers-empty",
+        "removeMembers-existing",
+        "removeMembers-new",
+        "removeMembers-multiple",
+        "removeMembers-repeat",
+        "removeMembers-equivalent",
+        "removeMembers-mixed-equivalent",
+        "removeMembers-leading-zero",
+        "removeMembers-number-element",
+        "removeMembers-missing",
+        "removeMembers-mixed-missing",
+        "removeMembers-softdeleted-existing",
+        "removeMembers-unverified",
+        "removeMembers-null",
+        "removeMembers-undefined",
+        "removeMembers-string",
+        "removeMembers-number",
+        "removeMembers-boolean",
+        "removeMembers-object",
+        "removeMembers-arraylike",
+        "removeMembers-null-element",
+        "removeMembers-undefined-element",
+        "removeMembers-nested-array",
+        "removeMembers-object-element",
+        "removeMembers-bad-element",
+        "removeMembers-overflow",
+        "remove-leader-does-not-clear-team",
+        "remove-delete-fault"
+      ]
+    },
+    {
+      "requirement": "T9-MEMBERS",
+      "operation": "listMembers",
+      "question": "Four raw aliases, deleted-only user filter, unsorted results, stale team read",
+      "status": "pending-original-R",
+      "cases": [
+        "listMembers-id-normal",
+        "listMembers-id-leading-zero",
+        "listMembers-id-spaces",
+        "listMembers-id-plus",
+        "listMembers-id-number",
+        "listMembers-id-disabled",
+        "listMembers-id-deleted",
+        "listMembers-id-missing",
+        "listMembers-id-null",
+        "listMembers-id-undefined",
+        "listMembers-id-false",
+        "listMembers-id-empty",
+        "listMembers-id-array",
+        "listMembers-id-object",
+        "listMembers-id-bad",
+        "listMembers-id-overflow",
+        "list-default-projection",
+        "list-disabled-and-unverified-users",
+        "list-terminal-fault",
+        "list-team-deleted-after-find"
+      ]
+    },
+    {
+      "requirement": "T9-FAILURE-RACE",
+      "operation": "multiple",
+      "question": "Injected faults, real PG triggers, find/save pair race, child-after-count, independent partial commits",
+      "status": "pending-original-R",
+      "cases": [
+        "create-defaults",
+        "create-team-save-fault",
+        "update-concurrent-column",
+        "update-physical-delete-reinsert",
+        "update-save-fault",
+        "delete-second-call",
+        "delete-count-fault",
+        "delete-save-fault",
+        "delete-member-delete-fault-retains-links",
+        "delete-member-delete-trigger-retains-links",
+        "detail-count-fault",
+        "page-default",
+        "page-terminal-fault",
+        "tree-default",
+        "tree-query-fault",
+        "add-fault-team.findOne",
+        "add-fault-user.find",
+        "add-fault-member.findOne",
+        "add-fault-member.save",
+        "add-second-save-fault-partial",
+        "add-second-save-trigger-partial",
+        "add-reused-generated-id",
+        "add-existing-generated-id",
+        "add-user-deleted-after-validation",
+        "add-user-removed-after-first-save",
+        "add-team-deleted-after-validation",
+        "add-concurrent-same-pair",
+        "remove-delete-fault",
+        "list-default-projection",
+        "list-terminal-fault",
+        "list-team-deleted-after-find"
+      ]
+    }
+  ],
+  "captured_per_case": [
+    "input preserving undefined/nonfinite values",
+    "before PG snapshot",
+    "PG clock before",
+    "original repository calls/returns",
+    "real SQL/parameters/errors",
+    "value plus exact JSON.stringify result",
+    "after PG snapshot with timestamp text",
+    "PG clock after"
+  ],
+  "boundaries": [
+    "No original service/SDK executed when generating this matrix; only own pure input recipe module loaded.",
+    "No expected original outputs fabricated. No Python team production code written.",
+    "HTTP/DTO and Public+ADMIN tree behavior belong to B; direct service tree results cannot certify HTTP access.",
+    "Fixtures use only the explicitly owned isolated DB. No production or another agent database.",
+    "Full source/build, selected SDK files, and recipes are fingerprinted before and after an eventual run, including failure.",
+    "First run refuses existing database or output. Failed artifacts and databases remain for explicit later ownership decisions."
+  ],
+  "local_validation": {
+    "ruff_format": "passed",
+    "ruff_check_no_cache": "passed",
+    "mypy_team_launcher": "passed",
+    "node_check_runner_and_cases": "passed",
+    "launcher_unit_tests": "7 passed in 0.16s",
+    "full_repository_static_gate": "pending root release",
+    "original_collector": "NOT RUN"
+  }
+}

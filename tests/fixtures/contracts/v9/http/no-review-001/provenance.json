@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "64dedb2f442aed9d54b15da9877f34f38a256081",
+  "mode": "no-review",
+  "database": "knowledge_hub_legacy_v9_http_no_review",
+  "redisDatabase": 3,
+  "httpPort": 43126,
+  "sourceManifestSha256": "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+  "recipes": {
+    "scripts/legacy_v9/http_capture.py": "f326fa3965f472b8f7f83ac96b132efbd934376f577746e90e01d273a4511dbc",
+    "scripts/legacy_v9/http_cases.py": "6ac548d3c65b759ea91cd27b6b6d495a60c425ac898dc729268e14735b145819",
+    "scripts/legacy_v9/http_dto_cases.py": "9060ca8529e547a99f0ea4eda3a726ef4674a059a967e0bff4253919b6f314bb",
+    "scripts/legacy_v9/http_evidence.py": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de",
+    "scripts/legacy_v9/http_launch.py": "d23d0abaaa2a9a199ee532a62f54981184c3aee9b7b4d8828a1bf79500202279",
+    "scripts/legacy_v9/http_redis_owner.cjs": "20d39f15cee563e84e1c1df89f7b006d0d35060c9e6b3c761a5ddd69efe8acca",
+    "scripts/legacy_v9/http_sdk.cjs": "36fb131885ac0ad11317ebbd1d943578ef911a6a3612c981ce1122d5a97abea3",
+    "scripts/legacy_v9/http_sdk_capture.py": "7e3cc8c6ff6ba66cd84f7b7e17dc7e3e2a38004eb9698fe41a3b8226b488f95a",
+    "scripts/legacy_v9/http_start_original.mjs": "d87440befa55a63aa961fa063eb68456e0f6844ab5a0edd700c2e0c20d51515f",
+    "scripts/legacy_v9/http_support.py": "4d5a84b38c6e461fb8e4c8f2acff8f7dedad9676cbaa4b7370b43a231ea04fae",
+    "scripts/legacy_v8/http_cases.py": "87b9a01bde161a01fe17f7f550bdab00f7f2aec11bb1c02a1cefe9b6367d3026",
+    "scripts/legacy_v8/http_dto_cases.py": "49209cfb952d3eb36055636a39c0640452ef57404a5b1c4b236695847cb474ae"
+  },
+  "runtime": {
+    "startupSha256": "e9afe6137df206b334e955ef4d109d460e0a74c9f6cdd4ebb17459981d44bfa0",
+    "runtimeStartSha256": "75c96459d8b644e3f35a2b922c103257db26844d4b2d14940f08101b910a76ca"
+  },
+  "oldInputs": {
+    "path": "tests/fixtures/contracts/v8/http/no-review/inputs.json",
+    "sha256": "9ac129eac382273c1d97b2a385a61a017e9c70eef304f302b8a5f0d2076b3ecc",
+    "count": 19
+  }
+}

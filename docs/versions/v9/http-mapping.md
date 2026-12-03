@@ -1,12 +1,12 @@
 # v9 HTTP、DTO 与权限守卫先行映射
 
-2026-12-02，**mapping；原v9未导出/构建/运行，Python v9未实现。** v8已验收并合并；v9按root核验从accepted main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe`创建，[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)。固定Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，比较v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
+2026-12-02，**原SDK与三模式HTTP已采R并封存；Python T3已完成最小实现及1379 HTTP限定回放，整版尚未验收。** 先行映射提交为`94c793a8e4e2cb69279fb86804ac7bdea11c4d8c`；本批R范围见第11节，T3限定实现/验证见第12节。v8已验收并合并；v9按root核验从accepted main `752fe61f583a9c6fabea8e863a879b7ad53d1dfe`创建，[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)。固定Nest v9 `64dedb2f442aed9d54b15da9877f34f38a256081`，比较v8 `7c36ac86e3860f240c0dc9740177c6d505aaff52`。
 
 **这是移植不是重写，不顺便优化；先映射再代码；不确定先查固定原项目。** 本文件与[契约](../../contracts/v9.md)只记录本版源边界。先映射独审/提交，之后才固定原锁隔离构建、原R→RED→最小实现。用户持续执行授权已存在，不为普通技术接线另设审批。
 
 入口：[规格](spec.md)、[总映射](source-mapping.md)、[权限与身份存储](permission-storage-mapping.md)、[团队存储](team-storage-mapping.md)、[共享接口](interface-mapping.md)、[迁移](migration-mapping.md)、[兼容策略](../../refactor/compatibility.md)。本文件唯一writer/后续HTTP owner为B；文档分工不替代root整版集成。
 
-S=固定Git源码/DDL/锁；D=同锁SDK及已验收v8事实的推导；R=真实固定原运行。本阶段只有S/D，没有v9 R。方法数量不是已通过用例数；TS注解、装饰器与源码return不是HTTP线协议证据。原主入口、JWT、AuthService、document controller和package/lock与v8原bytes相同，35份读取文件的指纹见末节。
+S=固定Git源码/DDL/锁；D=同锁SDK及已验收v8事实的推导；R=真实固定原运行。第1–10节保留先行S/D映射及当时的待R标记；本批已证与仍未覆盖的边界由第11节逐项限定。方法数量不是已通过用例数；TS注解、装饰器与源码return不是HTTP线协议证据。原主入口、JWT、AuthService、document controller和package/lock与v8原bytes相同，35份读取文件的指纹见第10节。
 
 ## 1. 范围、数量与逐请求承接
 
@@ -321,4 +321,49 @@ C候选`TeamService(*,store:TeamStore,ids:IdGenerator)`：async create(CreateTea
 | `src/user/user.service.ts` | 12770 | `a9af91acc04f68e171612d8242455806473f2664e5c37167caf3ce336e36fba1` |
 | `tsconfig.json` | 677 | `8e755a976490a8c311848a89701feb4472c4b72920f43dd5fa911578d07a6caf` |
 
-当前未运行：v9原导出/原锁安装/构建、HTTP/DTO/guard/存储原R、Python RED/GREEN、CLI、完整门禁。此阶段交付只含先行映射和契约；先独审并提交后继续。
+先行映射冻结时尚未运行：v9原导出/原锁安装/构建、HTTP/DTO/guard/存储原R、Python RED/GREEN、CLI、完整门禁。该历史状态之后的本批采证如下。
+
+## 11. 2026-12-02 原SDK与HTTP R001封存
+
+先行映射94c793a、配方独审C0/I0/M0及root全仓static002通过后才执行。固定原100 source/277 compiled，build manifest SHA `f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0`；Node22.23.2。B004配方冻结SHA `5565bcf59b67481cc41ddfffcebdfb97e1a45827d41dae3ada5e0ca0fcbd111c`。采集结束重新验证源、12份配方/测试文件、direct SDK1778文件和三个HTTP进程各4307加载文件，均无漂移。
+
+证据入口为[HTTP总manifest](../../../tests/fixtures/contracts/v9/http/manifest.json)（SHA `7e21554f83ebfb7d370eca387063a72110466450c76a90c1c1346b2c1d384467`），绑定197文件/20,405,273bytes，不含该总manifest自身。各目录保留inputs、observed、stdout/stderr、capture-run始末绑定、manifest；HTTP另存逐请求raw JSONL、PG/Mongo/Redis前后状态与实际启动/SDK记录。
+
+| 归档 | 实际观察数量 | 证明范围 |
+| --- | --- | --- |
+| `sdk-001` | DTO1654、primitive39、rawMembers30、guard70组 | 旧632 DTO加7新DTO/42字段；13 primitive分别走实际String metadata三入口；15 raw分别走add/remove实际Array metadata；直接Roles/Permissions/JWT Public分支，不冒作真实HTTP |
+| `default-001` | HTTP1333、97种状态快照 | 旧452输入精确前缀、新旧62路由认证矩阵、新DTO/CRUD/赋权/成员/URI/HEAD/实时身份与故障 |
+| `email-verify-001` | HTTP27、38种状态快照 | 旧27输入原样重放，真实新Redis与回环SMTP激活/重置 |
+| `no-review-001` | HTTP19、21种状态快照 | 旧19输入原样重放，免审文档HTTP行为；可选pipeline关闭，不代替完整三管线验证 |
+
+四个capture-run均success、bindingDrift=false，HTTP总1379。此处success只指采证器完整结束；原应用400/401/403/404/409/413/500响应仍是原观察，不能改成采证失败或Python通过。旧498 HTTP输入和632 DTO/13 primitive输入不改；旧632 DTO观察精确相同。旧primitive中的一条TypeError名称/消息相同，新配方额外显式编码status/response为undefined标记，这是观察序列化差别，不是原协议变化。
+
+| 原边界 | 本批R事实 | Python要求 |
+| --- | --- | --- |
+| Public团队树 | 真实匿名/USER/ADMIN的GET和HEAD及rootOnly形状均受类Roles阻拦403；实际metadata为Public=true、classRoles=[ROLE_ADMIN]、无handlerRoles覆盖 | Public仅跳JWT，角色仍执行；不能修成公开树。service树本身另由团队服务R证明 |
+| 成员成功wire | POST add为201、DELETE remove为200；均`Content-Type: text/html; charset=utf-8`，原body字节为`true` | 不能返回FastAPI JSON布尔或包装对象 |
+| raw成员参数 | 实际compiled为`[String,Array]`；direct pipe保留undefined/null/对象/数字/空数组；HTTP缺body/对象为500，JSON null由解析器400，空数组add201/remove200且body true | 不给raw body新增list[str]校验或422；分清parser、pipe和service边界 |
+| 重复成员 | 重复ID及前导零等值ID混合在写前404“部分用户不存在” | 保留原用户集合数量与输入length比较，不能先去重/规范化 |
+| 旧role delete新FK | 无用户但有权限关联时，原HTTP500、JSON `{statusCode:500,message:"Internal server error"}` | 不自动解绑或新增角色业务错误 |
+| 身份权限SQL故障 | 合成列重命名使JWT身份构建的权限查询失败，原旧保护接口HTTP500；恢复列后请求恢复成功 | 不统一吞成401或空permissions；保持错误阶段 |
+| DTO与直接guard | 新建权限的permissionType必填；直接guard70组包含OR、方法覆盖、ADMIN权限旁路、缺失字段TypeError；所有原输出已保存 | 实际RED与回放以该R为准，不凭TypeScript注解补规则 |
+
+使用新专属HTTP43124/43125/43126、各自PG/Mongo库、Redis56380 DB1/2/3及回环SMTP58118；没有外部邮件或付费模型。两条免审启动前的宿主复合命令返回exit -1、无输出，未观察到启动目录/新Python；原因未知、无自动审批拒绝文本。完整合成命令和诊断留ignored `.local`，最小Hidden启动随后成功，未改配方、源、输入或数据库初始化规则。原采集器失败数为0。
+
+采集结束时原Node20628/19584/52724仍分别监听三端口，未执行关闭；采集末端SDK验证不等同进程正常退出。封存时T3及1379 HTTP回放尚未执行；其后实际RED/最小实现/限定回放见第12节。完整文档三管线、正式CLI、完整suite与版本验收不在本批T3结论内。原scripts及本批fixtures保持冻结。
+
+## 12. T3 Python最小实现与限定验证
+
+T3在原R封存和全局生产解冻后开始。先运行实际RED：SDK 1092 failed/671 passed（1022新DTO缺实现、70 guard缺权限边界），路由首轮63 failed/36 passed，其中57项为缺路由/guard，6项公开认证需要实库依赖而误入无lifespan边界测试；后者移交下述完整1379回放覆盖，未修改生产来迎合harness。随后只补本版HTTP层；没有修改固定原配方、原JSON或旧golden。
+
+| 需求/原事实 | Python入口及编排 | 限定验证 |
+| --- | --- | --- |
+| 7新DTO、missing/null、Number/IsInt、数组继承sort | identity/validation；permission_schemas、teams/schemas保留command_fields与UNDEFINED | 固定原1654 DTO逐条回放；39 String参数与30 raw成员参数；数组根值的sort读取仍触发原整数错误 |
+| JWT→Roles→Permissions、Public只跳JWT | identity/guards；IdentityServices必需同一PermissionService；用户身份构建由A/root接线 | 70组直接guard原R、93项匿名/树HTTP边界；额外逐路由检查21个RequirePermission metadata，避免ADMIN旁路掩盖拼写错误 |
+| 权限8、角色授权2、用户直授权2、旧用户roles权限增加 | permission_router、role_router、user_router；用户GET/PUT仍先find_by_id_or_throw，service直调用规则不变 | 默认模式含新旧62操作认证矩阵、CRUD、FK错误、编码路径、授权前后实时身份及权限SQL500 |
+| 团队9、实体spread、raw true | teams/router、schemas、transport；app.state.team_service独立；树Public保留Roles403，成员返回Response text/html | 原1379 HTTP比较JSON语义、非JSON字节、content-type/length、HEAD；成员body不增加Pydantic数组校验 |
+| 同输入新版本副作用 | v9_http_replay使用0005随机隔离schema/Mongo collection、owner Redis DB与临时回环SMTP | 每请求比较10张PG表、Mongo、Redis、密码/签名验证后的动态绑定与时间变化；不吞原错误或补事务 |
+
+[直接SDK测试](../../../tests/unit/identity/test_v9_http_sdk.py)实际1795 passed（含197文件封存与metadata检查）；[HTTP边界测试](../../../tests/contract/test_v9_http.py)93 passed。[三模式实库回放](../../../tests/contract/test_v9_http_storage.py)实际3 passed/258.37s，对应1333+27+19=1379原观察，全部通过；这是3个顺序场景测试，不将观察数伪称pytest测试数。Python依赖真实隔离PG/Mongo/Redis及本地SMTP，无原Nest导出、node_modules、私有env或Node运行依赖。
+
+旧v8 [498输入入口](../../../tests/contract/test_v8_http_storage.py)只将本版期望改用v9 R的452+27+19同输入前缀，并逐条断言case完全相同；该旧入口实际3 passed/97.81s；旧498 golden及旧shared helper未改，也不从actual删除permissions。重复入口是历史行为回归，不能与1379相加声称新增覆盖。完整suite、覆盖率、三文档管线、CLI及最终独审由root另行完成，T3限定通过不等于v9验收。

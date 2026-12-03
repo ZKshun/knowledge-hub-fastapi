@@ -1,0 +1,18 @@
+[
+  {
+    "launcherPid": 87816,
+    "method": "Stop-Process only owned pipeline Node after successful capture; forced, not graceful shutdown",
+    "at": "2026-12-03T03:01:07.9997438Z",
+    "nodePid": 18152,
+    "port": 43127,
+    "folder": ".local/v9-pipeline-default-start-003"
+  },
+  {
+    "launcherPid": 8336,
+    "method": "Stop-Process only owned pipeline Node after successful capture; forced, not graceful shutdown",
+    "at": "2026-12-03T03:01:08.0369515Z",
+    "nodePid": 88728,
+    "port": 43128,
+    "folder": ".local/v9-pipeline-no-review-start-002"
+  }
+]

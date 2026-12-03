@@ -47,6 +47,7 @@ class RecordingReview:
 async def test_original_controller_actor_arguments(case: dict[str, Any]) -> None:
     raw = case["user"]
     actor = AuthUser(
+        permissions=[],
         user_id=raw["userId"],
         username=raw["username"],
         roles=raw["roles"],

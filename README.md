@@ -8,9 +8,9 @@
 
 ## 当前状态
 
-2026-12-02：**v8已验收并通过[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)合并main；v9从更新main752fe61f创建，正在权限与团队的先行映射，原采证和实现尚未开始。** v8最终[完整Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)全部通过：5279 passed、0 skipped、覆盖94.29%；正式CLI、Windows/Linux包内容门禁与独审通过。[v8验收](docs/versions/v8/acceptance.md)、[讲义](docs/versions/v8/implementation-flow-report.md)、[CLI](docs/versions/v8/cli-verification.md)保留范围及历史失败。
+2026-12-03：**v8已通过[PR16](https://github.com/ZKshun/knowledge-hub-fastapi/pull/16)合并main；v9权限和团队实现、逐域与两模式完整链路回放已独审通过，正在执行整版验收。** v8最终[Linux CI](https://github.com/ZKshun/knowledge-hub-fastapi/actions/runs/46837605656)5279 passed、0 skipped、覆盖94.29%；[v8验收](docs/versions/v8/acceptance.md)保存正式CLI、双平台包与验证范围。
 
-远程main与保留v8同树，原工作区四份用户改动和学习资料已恢复。v9固定源64dedb2f，范围为权限CRUD/赋权/身份权限码与团队CRUD/成员/树；[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[规格](docs/versions/v9/spec.md)、[总映射](docs/versions/v9/source-mapping.md)、[计划](docs/superpowers/plans/2026-12-02-v9.md)。下一步以[状态](docs/refactor/status.md)为准；映射先行，未将v9规划当作可用功能。
+v9从已验收main752fe61f派生，先行映射94c793a早于实现；[Issue17](https://github.com/ZKshun/knowledge-hub-fastapi/issues/17)、[PR18](https://github.com/ZKshun/knowledge-hub-fastapi/pull/18)、[规格](docs/versions/v9/spec.md)、[计划](docs/superpowers/plans/2026-12-02-v9.md)。源版本固定64dedb2f，按映射保留原权限、团队及失败语义。整版验收尚未完成，正式CLI已通过，精确提交CI和最终发布仍未完成，接续以[当前状态](docs/refactor/status.md)为准。原工作区用户四文件和学习资料仍独立保护。
 
 2026-12-01 维护版本发布复核：现有模块整理后的完整真实双库回归 **441 passed、0 skipped、覆盖率94.31%**，Ruff/mypy/锁检查通过；较首次验收减少的10项是已取消的文件行数门禁测试。原版协议测试和业务验证均保留。下段451项与94.71%是2026-10-29首次验收历史结果；维护PR与下一版状态以[当前状态](docs/refactor/status.md)为准。
 
@@ -90,7 +90,7 @@ Python 仓库位于本目录；同级 `../knowledge-hub-backend` 与 `../knowled
 
 Linux 从源码安装前需 C 编译器及图像运行库：`sudo apt-get install build-essential libegl1 libfontconfig1`。构建时将原版固定的 Chromium zlib 编译为包内私有 PNG 依赖，以保持跨平台图片字节一致；Windows 使用现有 Skia 内置依赖，无需编译器。来源、安装包方式和平台验证范围见[固定依赖说明](vendor/chromium-zlib/README.md)。
 
-需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/56379/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。本轮 CLI 实测复用 `kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS。
+需 Python 3.12、uv 和 Docker Compose。以下为 Windows PowerShell 的上传/CRUD 演示，只使用合成数据，明确关闭v3管线外部服务。原版即使关闭MQ/ES也要求Embedding key，因此示例提供不会用于模型调用的合成占位。先确认 55432/57017/59000/56379/38122 空闲；若专用测试服务已运行，应复用已核实的对应服务，跳过 `compose up`，不要另起同端口项目。下面沿用此前已验收版本的 CRUD 演示及其隔离服务：`kh-fastapi-port-test` 的 PostgreSQL/MongoDB 和 `kh-fastapi-v2-storage-test` 的 RustFS；这不代表 v9 正式 CLI 已运行。
 
 从空闲环境新建专用服务时使用下方 `kh-fastapi-v2-test` 项目。PostgreSQL 的[旧版 SQL 夹具](tests/fixtures/legacy_v1/postgresql/init.sql)仅用于原版契约库；FastAPI 自身另建全新命名的空库，迁移不接管已有无版本业务表。环境文件显式生成在 `.local/`，不读取真实 `.env`：
 

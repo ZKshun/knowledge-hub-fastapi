@@ -10,6 +10,7 @@ from knowledge_hub.core.config import Settings
 from knowledge_hub.modules.ingestion import dispatcher
 from tests.contract.api_support import MemoryStore
 from tests.support.unit_identity import UnitIdentityStore, authorization
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 async def test_owned_storage_initializes_without_delaying_http_and_closes_after_cancel(monkeypatch):
@@ -35,7 +36,10 @@ async def test_owned_storage_initializes_without_delaying_http_and_closes_after_
 
     monkeypatch.setattr(lifespan, "RustfsStorage", Storage)
     app = create_app(
-        Settings(_env_file=None), document_store=MemoryStore(), identity_store=UnitIdentityStore()
+        Settings(_env_file=None),
+        document_store=MemoryStore(),
+        identity_store=UnitIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with (
         app.router.lifespan_context(app),
@@ -97,6 +101,7 @@ async def test_cancelled_parser_releases_event_loop_and_never_creates_document(m
         Settings(_env_file=None, rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=UnitIdentityStore(),
+        permission_store=HistoricalPermissionStore(),
     )
     async with (
         app.router.lifespan_context(app),

@@ -18,6 +18,7 @@ from tests.integration.identity.test_v7_identity_store import (
     store,
 )
 from tests.support.v8_identity_ports import unused_verification_arguments
+from tests.support.v9_permission_legacy import HistoricalPermissionReader, historical_auth_shape
 
 RECORDS = [
     r
@@ -301,7 +302,13 @@ async def test_original_identity_service_over_real_postgres(identity_postgres, r
     replay = Replay(record)
     subject = store(identity_postgres)
     wrap_store(subject, replay, recipe)
-    users = UserService(store=subject, passwords=replay, ids=replay, clock=replay)
+    users = UserService(
+        permissions=HistoricalPermissionReader(),
+        store=subject,
+        passwords=replay,
+        ids=replay,
+        clock=replay,
+    )
     if recipe.get("deleteAfterCredentials"):
         original = users.validate_credentials
 
@@ -325,7 +332,7 @@ async def test_original_identity_service_over_real_postgres(identity_postgres, r
     expected = record["outcome"]
     if expected["ok"]:
         result = await invoke(users, auth, recipe, record, identity_postgres)
-        assert wire(result) == (
+        assert historical_auth_shape(wire(result)) == (
             None if expected["value"] == {"$undefined": True} else expected["value"]
         )
     else:

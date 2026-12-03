@@ -6,6 +6,7 @@ from knowledge_hub.app.factory import create_app
 from knowledge_hub.core.config import Settings
 from tests.contract.api_support import MemoryStore
 from tests.support.v8_identity_ports import UnexpectedVerificationIO
+from tests.support.v9_identity_ports import HistoricalPermissionStore
 
 
 class RedisProbe:
@@ -33,6 +34,7 @@ async def test_injected_resources_remain_owned_by_caller_and_share_user_store():
         Settings(rustfs_enabled=False),
         document_store=MemoryStore(),
         identity_store=store,
+        permission_store=HistoricalPermissionStore(),
         redis_store=redis,
         mailer=mailer,
     )

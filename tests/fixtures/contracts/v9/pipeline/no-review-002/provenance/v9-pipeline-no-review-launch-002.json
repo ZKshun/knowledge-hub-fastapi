@@ -1,0 +1,22 @@
+{
+  "launcherPid": 86488,
+  "account": "laptop-4pe5j3cn\\donson",
+  "executable": "D:\\lxs-projects\\knowledge-hub-project\\knowledge-hub\\knowledge-hub-fastapi-port\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "scripts.legacy_v9.pipeline_launch",
+    "--source-export",
+    "D:/lxs-projects/knowledge-hub-project/knowledge-hub/knowledge-hub-fastapi-port/.local/legacy-v9",
+    "--manifest",
+    "D:/lxs-projects/knowledge-hub-project/knowledge-hub/knowledge-hub-fastapi-port/.local/v9-source-build-manifest.json",
+    "--manifest-sha256",
+    "f64ee27dc2d3afbd9fa9cfb910d346a35e92702fc13cb005240a5343e49260d0",
+    "--mode",
+    "no-review",
+    "--initialize-databases",
+    "--output",
+    "D:/lxs-projects/knowledge-hub-project/knowledge-hub/knowledge-hub-fastapi-port/.local/v9-pipeline-no-review-start-002"
+  ],
+  "windowStyle": "Hidden",
+  "at": "2026-12-03T02:58:52.6106324Z"
+}

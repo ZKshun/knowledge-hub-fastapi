@@ -11,6 +11,7 @@ from knowledge_hub.modules.identity.store import PostgresIdentityStore
 from knowledge_hub.modules.identity.user_service import UserService
 from tests.integration.identity.test_v8_identity_storage import v8_postgres as v8_postgres
 from tests.support.v8_identity import OBSERVED, seed
+from tests.support.v9_permission_legacy import HistoricalPermissionReader
 
 
 @pytest.mark.parametrize(
@@ -57,6 +58,7 @@ async def test_original_identity_races_keep_partial_persistence(v8_postgres, rec
         return hashes.pop(0)
 
     users = UserService(
+        permissions=HistoricalPermissionReader(),
         store=subject,
         passwords=SimpleNamespace(hash=encode),
         ids=SimpleNamespace(next_id=next_id),

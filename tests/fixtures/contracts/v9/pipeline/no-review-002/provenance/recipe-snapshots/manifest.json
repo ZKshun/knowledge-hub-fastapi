@@ -1,0 +1,99 @@
+{
+  "files": {
+    "scripts/legacy_v3/embedding_server.py": {
+      "snapshot": "scripts/legacy_v3/embedding_server.py.txt",
+      "bytes": 3178,
+      "sha256": "ffa97e7d24ca4cf76f3f4cfd1fc7aa168001fd8212fd1f4526457899c7ff291b"
+    },
+    "scripts/legacy_v5/chat_server.py": {
+      "snapshot": "scripts/legacy_v5/chat_server.py.txt",
+      "bytes": 3801,
+      "sha256": "e6ef6ad59907ba414f9c37c80df3913063e581cd12ec55fce27eeff74c1099e2"
+    },
+    "scripts/legacy_v5/launch.py": {
+      "snapshot": "scripts/legacy_v5/launch.py.txt",
+      "bytes": 3363,
+      "sha256": "41ac2376ec194ac957749b9dbc394fbbf74fd3b3480b1b49749ab005e65434cf"
+    },
+    "scripts/legacy_v5/pipeline_capture.py": {
+      "snapshot": "scripts/legacy_v5/pipeline_capture.py.txt",
+      "bytes": 13999,
+      "sha256": "cb1498013a5a4530056a4557793c565a30039f2442d830009f516adf8586f916"
+    },
+    "scripts/legacy_v5/pipeline_graph.py": {
+      "snapshot": "scripts/legacy_v5/pipeline_graph.py.txt",
+      "bytes": 2115,
+      "sha256": "2a728b7683025d6438b19f79af5fe1cd9afa46672eaca7b92baa31a141f4b39c"
+    },
+    "scripts/legacy_v8/smtp_sink.py": {
+      "snapshot": "scripts/legacy_v8/smtp_sink.py.txt",
+      "bytes": 7622,
+      "sha256": "9bd926a1e7a22dd7e9f2f7c6a4386b1eea77671b8e0168409cbc7947aa2565e0"
+    },
+    "scripts/legacy_v9/http_evidence.py": {
+      "snapshot": "scripts/legacy_v9/http_evidence.py.txt",
+      "bytes": 4490,
+      "sha256": "84b1d18cc8515fed9cc7acf3b8ec1bc9cb5abb8f02058abb235dc2d4d180e0de"
+    },
+    "scripts/legacy_v9/pipeline_capture.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_capture.py.txt",
+      "bytes": 40703,
+      "sha256": "4135e54cbe1c943a40896361457ea97cb0804af2fe4a1f99e6addb0457873805"
+    },
+    "scripts/legacy_v9/pipeline_http.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_http.py.txt",
+      "bytes": 3897,
+      "sha256": "881f6d2a18a2deecd43d3741e85d08a984d9935862e0554bf39f889c94ac1da1"
+    },
+    "scripts/legacy_v9/pipeline_identity.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_identity.py.txt",
+      "bytes": 5379,
+      "sha256": "7bba01e318b4c0920eccca489f642878a7e0227108af6517a18e308d7be5b8a4"
+    },
+    "scripts/legacy_v9/pipeline_launch.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_launch.py.txt",
+      "bytes": 15639,
+      "sha256": "bcfaaadcb9e960f4d2baaf6a8f3b6ac366b734b519b84f38f67fb4d11efa6460"
+    },
+    "scripts/legacy_v9/pipeline_management.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_management.py.txt",
+      "bytes": 5965,
+      "sha256": "9c8f66658ce1b861feced7f602ee40a06e5e9584dcc0c53bf46f3f8776b77556"
+    },
+    "scripts/legacy_v9/pipeline_model_server.py": {
+      "snapshot": "scripts/legacy_v9/pipeline_model_server.py.txt",
+      "bytes": 5187,
+      "sha256": "7015f3192378f98583cfc30d4f087737eb15032e4b8a6f5a58552089a217f783"
+    },
+    "scripts/legacy_v9/pipeline_redis_owner.cjs": {
+      "snapshot": "scripts/legacy_v9/pipeline_redis_owner.cjs.txt",
+      "bytes": 1202,
+      "sha256": "9d39af592b3ebd0a1b90095c13ba86d06c78ca319ade8c034217100240f91627"
+    },
+    "scripts/legacy_v9/pipeline_start_original.mjs": {
+      "snapshot": "scripts/legacy_v9/pipeline_start_original.mjs.txt",
+      "bytes": 2882,
+      "sha256": "8d9773c725fe82d84d4b656f15edd2ec5441840a94b8e762bf524c48bc71f0df"
+    },
+    "tests/unit/test_v9_pipeline_capture_safety.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_capture_safety.py.txt",
+      "bytes": 16129,
+      "sha256": "0d91d5dedbeb0e4daf2d219aa3bf624478525533cb3c257a21a678ffaf8419dc"
+    },
+    "tests/unit/test_v9_pipeline_checkpoint_io.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_checkpoint_io.py.txt",
+      "bytes": 4107,
+      "sha256": "fa1646621414ed8dd0e8604f503180ad654bd6e08813aff91eead396366f76e1"
+    },
+    "tests/unit/test_v9_pipeline_entry_scope.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_entry_scope.py.txt",
+      "bytes": 7755,
+      "sha256": "dd113041a3ab5ab2409225448be301be8e4e00d7772fb5fd9e9e57f8d54f85e3"
+    },
+    "tests/unit/test_v9_pipeline_final_write.py": {
+      "snapshot": "tests/unit/test_v9_pipeline_final_write.py.txt",
+      "bytes": 4318,
+      "sha256": "0eaa1833053c905d250ad28ceab50abfc80eded5c10680fc4fdc1a86a865e8f5"
+    }
+  }
+}
